@@ -8,6 +8,7 @@
  */
 
 import {InvalidLoginError, login, logout, sessionFor} from '@app/xmpp/Accounts';
+import {jidOfGuild} from '@app/xmpp/Ids';
 import type {XmppSession} from '@app/xmpp/XmppSession';
 import {GatewayCloseCodes, GatewayOpcodes} from '@fluxer/constants/src/GatewayConstants';
 
@@ -66,6 +67,14 @@ type Handler = (request: Request, match: RegExpMatchArray) => Promise<Response> 
 
 const json = (body: unknown, status = 200) =>
 	new Response(JSON.stringify(body), {status, headers: {'content-type': 'application/json'}});
+
+const reasonOf = (error: unknown) => (error instanceof Error ? error.message : String(error));
+
+/** a form error fluxer shows under the field it names */
+const formError = (path: string, message: string) =>
+	json({code: 'INVALID_FORM_BODY', message, errors: [{path, code: 'INVALID_FORM_BODY', message}]}, 400);
+
+const unknownInvite = () => json({code: 'UNKNOWN_INVITE', message: 'there is no room at that address'}, 404);
 
 /** the session a request is signed in as, from the token fluxer sends as its authorization */
 const sessionOf = (request: Request) => sessionFor(request.headers.get('authorization'));
@@ -136,6 +145,51 @@ const routes: Array<[string, RegExp, Handler]> = [
 		authed(async (session, request, [, channelId = '']) => {
 			const body = (await request.json()) as {content?: string; nonce?: string};
 			return json(await session.sendMessage(channelId, body.content ?? '', body.nonce));
+		}),
+	],
+	// a room is a community: making one makes a room, its address is its invite, leaving leaves it
+	[
+		'POST',
+		/^\/api\/guilds$/,
+		authed(async (session, request) => {
+			const body = (await request.json()) as {name?: string};
+			try {
+				const room = await session.rooms.create(body.name?.trim() || 'room');
+				return json(session.rooms.guildOf(room).properties);
+			} catch (error) {
+				return formError('name', reasonOf(error));
+			}
+		}),
+	],
+	[
+		'GET',
+		/^\/api\/invites\/([^/]+)$/,
+		authed(async (session, _request, [, code = '']) => {
+			const invite = await session.rooms.invite(code);
+			return invite ? json(invite.wire) : unknownInvite();
+		}),
+	],
+	[
+		'POST',
+		/^\/api\/invites\/([^/]+)$/,
+		authed(async (session, _request, [, code = '']) => {
+			const invite = await session.rooms.invite(code);
+			if (!invite) return unknownInvite();
+			try {
+				await session.rooms.joinAndBookmark(invite.jid, invite.wire.guild.name);
+			} catch (error) {
+				return formError('code', reasonOf(error));
+			}
+			return json(invite.wire);
+		}),
+	],
+	[
+		'DELETE',
+		/^\/api\/users\/@me\/guilds\/(\d+)$/,
+		authed(async (session, _request, [, guildId = '']) => {
+			const jid = jidOfGuild(guildId);
+			if (jid) await session.rooms.leave(jid);
+			return new Response(null, {status: 204});
 		}),
 	],
 	[
@@ -213,6 +267,7 @@ class LocalGatewaySocket extends EventTarget {
 	onerror: ((event: Event) => void) | null = null;
 	private sequence = 0;
 	private unsubscribe: (() => void) | null = null;
+	private session: XmppSession | null = null;
 
 	constructor(url: string | URL) {
 		super();
@@ -254,6 +309,11 @@ class LocalGatewaySocket extends EventTarget {
 				break;
 			case GatewayOpcodes.PRESENCE_UPDATE:
 				break;
+			case GatewayOpcodes.LAZY_REQUEST: {
+				const {subscriptions} = (payload.d ?? {}) as {subscriptions?: Parameters<XmppSession['rooms']['subscribe']>[0]};
+				if (subscriptions) this.session?.rooms.subscribe(subscriptions);
+				break;
+			}
 			default:
 				unhandledOps.push(payload.op);
 				console.warn('[LocalInstance] unhandled gateway op', payload);
@@ -274,6 +334,7 @@ class LocalGatewaySocket extends EventTarget {
 			this.close(GatewayCloseCodes.AUTHENTICATION_FAILED, 'Authentication failed');
 			return;
 		}
+		this.session = session;
 		this.dispatch('READY', session.readyPayload());
 		this.unsubscribe ??= session.subscribe((event, data) => this.dispatch(event, data));
 	}

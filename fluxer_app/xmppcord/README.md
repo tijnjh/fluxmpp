@@ -13,10 +13,16 @@ ask a Fluxer server is answered inside the page.
 - `src/xmpp/XmppSession.ts` is one XMPP account as Fluxer data and events: the roster becomes users
   and friends, each contact a direct message channel, chat messages `MESSAGE_CREATE`, chat states
   `TYPING_START`, presence `PRESENCE_UPDATE`, and history comes from the archive (XEP-0313).
-- `src/xmpp/Ids.ts` gives JIDs and messages the snowflakes Fluxer expects.
+- `src/xmpp/Rooms.ts` is group chats (XEP-0045) as communities: each joined room is a community with
+  one `chat` channel, its occupants are the members (answering the member list of gateway op 14),
+  and the rooms to join come from the bookmarks of the account (XEP-0402). Creating a community makes
+  a room on the group chat service of your server, joining one takes the address of a room as the
+  invite code, and leaving removes the bookmark. A contact's invite joins the room right away.
+- `src/xmpp/Ids.ts` gives JIDs, rooms and messages the snowflakes Fluxer expects.
 - `src/xmpp/Omemo.ts` is OMEMO (XEP-0384, the `eu.siacs.conversations.axolotl` version Conversations
   uses), ported from xmppcord with its keys in a per-account IndexedDB store (`src/xmpp/Kv.ts`).
-  Chats are encrypted whenever the contact has an OMEMO device. Decrypted and sent text is cached
+  Chats are encrypted whenever the contact has an OMEMO device, and rooms when they are private
+  (members only, real JIDs visible), for every member. Decrypted and sent text is cached
   in the same store, since the archive's copies can't be decrypted twice.
 - `xmppcord/discover-middleware.mjs` finds the WebSocket of a server (XEP-0156) in the dev server,
   since most servers publish it without CORS headers.
@@ -31,14 +37,15 @@ fluxer_app/xmppcord/setup.sh
 cd fluxer_app && FLUXER_APP_DEV_PORT=5173 ./node_modules/.bin/rspack serve --mode development
 ```
 
-Sign in with a JID in the email field. Direct messages work, with OMEMO. Rooms, reactions, replies
-and uploads are not wired up yet.
+Sign in with a JID in the email field. Direct messages and rooms work, with OMEMO. Reactions,
+replies and uploads are not wired up yet.
 
 ## Debug against a local server
 
 `xmppcord/dev/prosody.sh` starts a throwaway Prosody on localhost (it needs `apt install prosody`,
 and runs as you, not as the system service) with `alice@localhost` and `bob@localhost`, password
-`password`, as contacts of each other. Discovery maps `localhost` to it, so sign in to the fork as
+`password`, as contacts of each other, and a group chat service at `conference.localhost`.
+Discovery maps `localhost` to it, so sign in to the fork as
 one of them. Running the original xmppcord as the other one (its WebSocket field set to
 `ws://localhost:5280/xmpp-websocket`) gives a second OMEMO client to talk to.
 

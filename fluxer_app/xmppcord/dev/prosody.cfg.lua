@@ -30,3 +30,9 @@ cross_domain_websocket = true
 http_cors_override = { websocket = { enabled = true; origins = { "*" } } }
 
 VirtualHost "localhost"
+
+-- group chats, with their own archive so history loads when a room is opened
+Component "conference.localhost" "muc"
+  modules_enabled = { "muc_mam" }
+  muc_log_by_default = true
+  muc_log_expires_after = "never"

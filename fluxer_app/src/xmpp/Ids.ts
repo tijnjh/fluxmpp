@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 /*
- * xmppcord: fluxer knows everything by a snowflake, xmpp by a jid or a stanza id. contacts and
- * their direct message channels get a snowflake the first time we see them, kept in local storage
- * so they stay the same after a reload. a message gets one from its time and a hash of its key, so
- * a live copy, a carbon and the archived copy of one message all land on the same id
+ * xmppcord: fluxer knows everything by a snowflake, xmpp by a jid or a stanza id. contacts, their
+ * direct message channels, and rooms with their one channel get a snowflake the first time we see
+ * them, kept in local storage so they stay the same after a reload. a message gets one from its
+ * time and a hash of its key, so a live copy, a carbon and the archived copy of one message all
+ * land on the same id
  */
 
 import {createSnowflake, createSnowflakeGenerator} from '@fluxer/snowflake/src/Snowflake';
@@ -15,19 +16,21 @@ const generator = createSnowflakeGenerator();
 interface Stored {
 	users: Record<string, string>;
 	channels: Record<string, string>;
+	guilds: Record<string, string>;
 }
 
 function load(): Stored {
 	try {
-		const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null') as Stored | null;
-		if (saved?.users && saved.channels) return saved;
+		const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null') as Partial<Stored> | null;
+		if (saved?.users && saved.channels) return {users: saved.users, channels: saved.channels, guilds: saved.guilds ?? {}};
 	} catch {}
-	return {users: {}, channels: {}};
+	return {users: {}, channels: {}, guilds: {}};
 }
 
 const stored = load();
 const jidByUser = new Map(Object.entries(stored.users).map(([jid, id]) => [id, jid]));
 const jidByChannel = new Map(Object.entries(stored.channels).map(([jid, id]) => [id, jid]));
+const jidByGuild = new Map(Object.entries(stored.guilds).map(([jid, id]) => [id, jid]));
 
 function save() {
 	try {
@@ -52,6 +55,9 @@ export const userIdOf = (jid: string) => idFor(stored.users, jidByUser, jid);
 export const channelIdOf = (jid: string) => idFor(stored.channels, jidByChannel, jid);
 export const jidOfUser = (id: string) => jidByUser.get(id);
 export const jidOfChannel = (id: string) => jidByChannel.get(id);
+/** the snowflake of the community a room is shown as. its one channel is channelIdOf the room */
+export const guildIdOf = (jid: string) => idFor(stored.guilds, jidByGuild, jid);
+export const jidOfGuild = (id: string) => jidByGuild.get(id);
 
 /** 32 bits of fnv-1a, enough to tell apart the messages of one millisecond */
 function hash(text: string) {
