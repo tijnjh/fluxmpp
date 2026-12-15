@@ -25,3 +25,6 @@ export BUILD_VERSION="${WORKERS_CI_COMMIT_SHA:-$(git rev-parse HEAD)}"
 pnpm tsx scripts/build-sw.mjs
 # the source maps are most of the upload and only devtools reads them
 find dist -name '*.map' -delete
+# workers assets cap a file at 25 MiB and the onnxruntime wasm for voice
+# camera effects is over it, voice is off in the in page instance
+find dist/assets -name '*.wasm' -size +25M -print -delete
