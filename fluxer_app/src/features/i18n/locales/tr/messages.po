@@ -4,8 +4,8 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-09-12 11:17+0200\n"
-"PO-Revision-Date: 2026-12-13 21:50+0000\n"
-"Last-Translator: Hampus <hampus@fluxer.com>\n"
+"PO-Revision-Date: 2026-12-15 15:25+0000\n"
+"Last-Translator: y4ee <liquidthunderbird@gmail.com>\n"
 "Language-Team: Turkish <https://weblate.fluxer.tools/projects/fluxer/app/tr/>\n"
 "Language: tr\n"
 "MIME-Version: 1.0\n"
@@ -1842,7 +1842,7 @@ msgstr "{days, plural, one {# gün} other {# gün}}"
 #. Text under a generated invite link. {days} is how long the link stays valid, in whole days.
 #: src/features/invite/components/modals/InviteModal.tsx
 msgid "{days, plural, one {Your invite link expires in # day.} other {Your invite link expires in # days.}}"
-msgstr "{days, plural, one {Davet bağlantın # gün içinde sona erecek.} other {Davet bağlantın # gün içinde sona erecek.}}"
+msgstr "{days, plural, one {Davet bağlantın # gün sonra sona erecek.} other {Davet bağlantın # gün sonra sona erecek.}}"
 
 #. Audio device label for a default route with the concrete microphone or speaker endpoint in parentheses. defaultDeviceLabel is already localized, for example "Windows Default".
 #: src/features/voice/utils/VoiceMessageDescriptors.ts
@@ -1877,17 +1877,17 @@ msgstr "{displayName} sana bir arkadaşlık isteği gönderdi"
 #. Instance selector error shown when the address responded to the discovery request with something other than JSON, such as a web page. Domain is interpolated. Keep /.well-known/fluxer and JSON as written.
 #: src/features/auth/flow/instance_selector/InstanceDiscoveryFailure.ts
 msgid "{domain} didn't return JSON for /.well-known/fluxer. Check that the address points to a Fluxer instance."
-msgstr "{domain}, /.well-known/fluxer için JSON döndürmedi. Adresin bir Fluxer kurulumunu gösterip göstermediğini kontrol et."
+msgstr "{domain}, /.well-known/fluxer için JSON döndürmedi. Adresin bir Fluxer sunucusunu gösterip göstermediğini kontrol et."
 
 #. Instance selector error shown when the address responded to the discovery request with an HTTP error such as 404. Domain is interpolated. Keep /.well-known/fluxer as written.
 #: src/features/auth/flow/instance_selector/InstanceDiscoveryFailure.ts
 msgid "{domain} doesn't serve /.well-known/fluxer. Check that the address points to a Fluxer instance."
-msgstr "{domain}, /.well-known/fluxer sunmuyor. Adresin bir Fluxer kurulumunu gösterip göstermediğini kontrol et."
+msgstr "{domain}, /.well-known/fluxer sunmuyor. Adresin bir Fluxer sunucusunu gösterip göstermediğini kontrol et."
 
 #. Instance selector error shown when the discovery document at the address declares an API on a different address that does not point back to it. Domain is interpolated.
 #: src/features/auth/flow/instance_selector/InstanceDiscoveryFailure.ts
 msgid "{domain} points to an API at another address that doesn't point back. Check the instance's public origin setting."
-msgstr "{domain}, başka bir adresteki bir API'yi gösteriyor ama o adres geri göstermiyor. Kurulumun genel adres ayarını kontrol et."
+msgstr "{domain}, başka bir adresteki bir API'yi gösteriyor ama o adres geri göstermiyor. Sunucunun genel adres ayarını kontrol et."
 
 #. Instance selector error shown when the address responded to the discovery request with a redirect, which Fluxer never follows. Domain is interpolated. Keep /.well-known/fluxer as written.
 #: src/features/auth/flow/instance_selector/InstanceDiscoveryFailure.ts
@@ -1902,7 +1902,7 @@ msgstr "{domain} adresi, bu uygulamadan daha yeni bir Fluxer sürümü çalışt
 #. Instance selector message shown when the instance presents a certificate that no authority on this device vouches for, usually one the instance signed itself. The fingerprint and a button to trust the certificate follow. Domain is interpolated.
 #: src/features/auth/flow/instance_selector/InstanceCertificateNotice.tsx
 msgid "{domain} uses a certificate this device doesn't trust, such as one the instance signed itself. Before you trust it, check that the SHA-256 fingerprint below matches the one the instance's admin gives you."
-msgstr "{domain}, bu cihazın güvenmediği bir sertifika kullanıyor. Bu, örneğin kurulumun kendi imzaladığı bir sertifika olabilir. Güvenmeden önce aşağıdaki SHA-256 parmak izinin kurulum yöneticisinin sana verdiğiyle eşleştiğini kontrol et."
+msgstr "{domain}, bu cihazın güvenmediği bir sertifika kullanıyor. Bu, örneğin sunucunun kendi imzaladığı bir sertifika olabilir. Güvenmeden önce aşağıdaki SHA-256 parmak izinin Fluxer sunucusunun yöneticisinin sana verdiğiyle eşleştiğini kontrol et."
 
 #. Profile timezone difference text. duration is a localized hours/minutes phrase for how far ahead the target user's local time is.
 #: src/features/user/components/popouts/UserProfileShared.tsx
@@ -2119,7 +2119,7 @@ msgstr "{hours, plural, one {# saat} other {# saat}} ve {minutes, plural, one {#
 #. Text under a generated invite link. {hours} is how long the link stays valid, in whole hours.
 #: src/features/invite/components/modals/InviteModal.tsx
 msgid "{hours, plural, one {Your invite link expires in # hour.} other {Your invite link expires in # hours.}}"
-msgstr "{hours, plural, one {Davet bağlantın # saat içinde sona erecek.} other {Davet bağlantın # saat içinde sona erecek.}}"
+msgstr "{hours, plural, one {Davet bağlantın # saat sonra sona erecek.} other {Davet bağlantın # saat sonra sona erecek.}}"
 
 #. Attachment summary in the forward modal message preview when the message has both images and videos. imageCount and videoCount are the number of each.
 #: src/features/messaging/components/modals/ForwardMessagePreview.tsx
@@ -2288,7 +2288,7 @@ msgstr "{minutes, plural, one {Ağından çok fazla yanlış kurulum belirteci d
 #. Text under a generated invite link. {minutes} is how long the link stays valid, in whole minutes.
 #: src/features/invite/components/modals/InviteModal.tsx
 msgid "{minutes, plural, one {Your invite link expires in # minute.} other {Your invite link expires in # minutes.}}"
-msgstr "{minutes, plural, one {Davet bağlantın # dakika içinde sona erecek.} other {Davet bağlantın # dakika içinde sona erecek.}}"
+msgstr "{minutes, plural, one {Davet bağlantın # dakika sonra sona erecek.} other {Davet bağlantın # dakika sonra sona erecek.}}"
 
 #. Compact monthly price on the Plutonium page hero. Preserve the monthlyPrice placeholder exactly. The price is shown bold and any text around it in a lighter style, so keep the period words outside the placeholder.
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
@@ -2445,7 +2445,7 @@ msgstr "{premiumProductName} hediyesi, satın alma tarihi {date}."
 #. Plutonium page hero text for people without the paid tier on fluxer.com. premiumProductName is the paid tier name and productName is the app name.
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
 msgid "{premiumProductName} is the main way people support {productName}. You get higher limits and a few extras on your own account in return."
-msgstr "{premiumProductName}, {productName} uygulamasını desteklemenin ana yolu. Karşılığında kendi hesabında daha yüksek sınırlar ve birkaç ekstra özellik elde edersin."
+msgstr "{premiumProductName}, insanların {productName} uygulamasını desteklemesinin ana yolu. Karşılığında kendi hesabında daha yüksek sınırlar ve birkaç ekstra özellik kazanırsın."
 
 #. Accessible label of the Plutonium page region. premiumProductName is the paid tier name.
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
@@ -2827,7 +2827,7 @@ msgstr "{resolution} {fps} FPS"
 #. Video quality value on the Plutonium page, such as "720p at 30 fps". resolution is a video size such as 4K or 720p, fps is a number.
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
 msgid "{resolution} at {fps} fps"
-msgstr "{fps} fps ile {resolution}"
+msgstr "{resolution}, {fps} fps"
 
 #. Footer summary under the preset name in the web stream setup modal. {resolution} is a technical token like 1080p. {fps} is a whole number of frames per second, and FPS is a technical token.
 #: src/features/voice/components/modals/screen_share_picker_modal/WebStreamSetupModal.tsx
@@ -2876,7 +2876,7 @@ msgstr "{seconds, plural, one {# saniye} other {# saniye}}"
 #. Text under a generated invite link. {seconds} is how long the link stays valid, in whole seconds.
 #: src/features/invite/components/modals/InviteModal.tsx
 msgid "{seconds, plural, one {Your invite link expires in # second.} other {Your invite link expires in # seconds.}}"
-msgstr "{seconds, plural, one {Davet bağlantın # saniye içinde sona erecek.} other {Davet bağlantın # saniye içinde sona erecek.}}"
+msgstr "{seconds, plural, one {Davet bağlantın # saniye sonra sona erecek.} other {Davet bağlantın # saniye sonra sona erecek.}}"
 
 #: src/features/auth/flow/GiftHeader.tsx
 msgid "{sender} sent you a gift"
@@ -3591,7 +3591,7 @@ msgstr "birkaç saniye"
 #. Hint shown beside ext:. Sentence case, no trailing punctuation.
 #: src/features/search/utils/SearchUtils.ts
 msgid "a file extension, e.g. png"
-msgstr "bir dosya uzantısı, örn. png"
+msgstr "bir dosya uzantısı, ör. png"
 
 #. Description for has:forward. Sentence case, no trailing punctuation.
 #: src/features/search/utils/SearchUtils.ts
@@ -3606,7 +3606,7 @@ msgstr "Harika şeyler yapan yardımcı bir bot!"
 #. Hint shown beside link: with an example domain. Sentence case, no trailing punctuation.
 #: src/features/search/utils/SearchUtils.ts
 msgid "a hostname, e.g. {exampleDomain}"
-msgstr "bir ana bilgisayar adı, örn. {exampleDomain}"
+msgstr "bir alan adı, ör. {exampleDomain}"
 
 #. Short hint under the sign-in background field in the setup wizard branding step.
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
@@ -3702,7 +3702,7 @@ msgstr "Her topluluk için ayrı bir profil"
 #. Where the symbol branding image appears and the recommended format, in the setup wizard. size is a file size such as 10 MB.
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
 msgid "A small mark next to your instance's name in the account switcher and the instance list. Use a square PNG or SVG with a transparent background that is still clear at 16 pixels, up to {size}."
-msgstr "Hesap değiştiricide ve kurulum listesinde kurulumunun adının yanında görünen küçük bir işarettir. 16 pikselde de net görünen, şeffaf arka planlı, en fazla {size} boyutunda kare bir PNG veya SVG kullan."
+msgstr "Hesap değiştiricide ve sunucu listesinde sunucunun adının yanında görünen küçük bir işarettir. 16 pikselde de net görünen, şeffaf arka planlı, en fazla {size} boyutunda kare bir PNG veya SVG kullan."
 
 #. Option in the send dialog. Only one chosen person can claim the gift.
 #: src/features/gift/components/GiftSendModal.tsx
@@ -3712,7 +3712,7 @@ msgstr "Belirli bir kişi"
 #. Heading of a slide in the Operator Pass checkout dialog about the Operators' wall. The Operators' wall is a section on the website's homepage that shows Operators, the people who have an Operator Pass, with their avatars and names. Keep the word Operators in English. Never suggest the spot belongs to the buyer or is what the price pays for.
 #: src/features/premium/components/operator_pass/checkout/OperatorPassShowcaseSlides.ts
 msgid "A spot on the Operators' wall"
-msgstr "Operators duvarında bir yer"
+msgstr "Operator'ler duvarında bir yer"
 
 #. Second sentence of the peer-to-peer connection failure dialog, shown when the call can be switched to an ordinary call.
 #: src/features/voice/utils/VoiceMessageDescriptors.ts
@@ -3832,7 +3832,7 @@ msgstr "Erişim geçersiz kılmaları"
 #. OAuth scope description shown on the consent screen for the identify scope.
 #: src/features/app/constants/AppConstants.ts
 msgid "Access your basic profile information (username, avatar, etc.)"
-msgstr "Temel profil bilgilerine (kullanıcı adı, avatar vb.) erişme"
+msgstr "Temel profil bilgilerine (kullanıcı adı, avatar vb.) eriş"
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/SharedDescriptors.ts
@@ -4120,7 +4120,7 @@ msgstr "{providerName} bağlantısı ekle"
 #. OAuth scope description shown on the consent screen for the bot scope.
 #: src/features/app/constants/AppConstants.ts
 msgid "Add a bot to a community with requested permissions"
-msgstr "İstenen izinlerle bir topluluğa bot ekleme"
+msgstr "İstenen izinlerle bir topluluğa bot ekle"
 
 #. Placeholder text in the optional comment field of the forward modal.
 #: src/features/messaging/components/modals/ForwardModal.tsx
@@ -4503,7 +4503,7 @@ msgstr "Başka bir özel tuş ataması ekle"
 #. Button label that opens the self-hosted instance URL step.
 #: src/features/auth/flow/instance_selector/InstancePickerRows.tsx
 msgid "Add another instance"
-msgstr "Başka bir kurulum ekle"
+msgstr "Başka bir sunucu ekle"
 
 #. Button or menu action label in the channel and chat message action bottom sheet. Keep it concise.
 #: src/features/channel/components/MessageActionBottomSheet.tsx
@@ -4639,7 +4639,7 @@ msgstr "Üyeler veya roller ekle"
 #. Switch in the Operators' wall settings, off by default. When on, the name on the Operators' wall goes into The Operators list for the year, which Fluxer publishes once a year. Operators are the people who have an Operator Pass, keep the word Operators in English.
 #: src/features/user/components/modals/tabs/operator_pass_tab/OperatorPassWallSettings.tsx
 msgid "Add my name to the yearly Operators list"
-msgstr "Adımı yıllık Operators listesine ekle"
+msgstr "Adımı yıllık Operator'ler listesine ekle"
 
 #. Permission description in the channel-scoped permissions editor for the Add Reactions permission. "New" reaction means starting a new reaction emoji on a message (not stacking onto an existing one).
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
@@ -5622,7 +5622,7 @@ msgstr "Gerektiğinde indirilen {productName} Hunspell sözlüklerini her zaman 
 #. Color name. Names a suggested theme color in the setup wizard branding step and is read out by screen readers.
 #: src/features/app/components/setup/SetupBrandingFields.tsx
 msgid "Amber"
-msgstr "Amber"
+msgstr "Kehribar"
 
 #. Column header for invoice amount.
 #: src/features/app/components/dialogs/components/plutonium/InvoiceList.tsx
@@ -5637,7 +5637,7 @@ msgstr "Hareketli simge ve afiş"
 #. Plutonium page list item for the voice channel entrance sound perk.
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
 msgid "An entrance sound that plays when you join a voice channel"
-msgstr "Bir ses kanalına katıldığında çalan bir giriş sesi"
+msgstr "Bir ses kanalına katıldığında çalan giriş sesi"
 
 #. Fallback error message shown when the channel search request fails for an unknown reason.
 #: src/features/channel/components/channel_search_results/ChannelSearchResultsShared.tsx
@@ -5647,7 +5647,7 @@ msgstr "Arama sırasında bir hata oluştu."
 #. Description of export and import in Favorites settings.
 #: src/features/favorites/components/FavoritesSettings.tsx
 msgid "An export is a single .zip with every file and a list of names, tags and where each one came from. Importing it doesn't need the original messages or links and skips anything you already have."
-msgstr "Dışa aktarma, tüm dosyaları ve adların, etiketlerin ve her birinin nereden geldiğinin listesini içeren tek bir .zip dosyasıdır. İçe aktarırken orijinal mesajlara veya bağlantılara gerek yoktur ve zaten sahip olduğun her şey atlanır."
+msgstr "Dışa aktarılan dosya, tüm dosyaları ve her birinin adını, etiketlerini ve nereden geldiğini gösteren bir listeyi içeren tek bir .zip dosyasıdır. İçe aktarmak için orijinal mesajlar veya bağlantılar gerekmez ve zaten sahip olduğun her şey atlanır."
 
 #. Toast when an export or import is started while another one runs.
 #: src/features/favorites/commands/FavoritesTransferCommands.tsx
@@ -5714,7 +5714,7 @@ msgstr "Hareketli avatarlar ({ANIMATED_AVATAR_FORMATS}), yalnızca {PREMIUM_PROD
 
 #: src/features/user/components/modals/tabs/my_profile_tab/AvatarUploader.tsx
 msgid "Animated avatars ({ANIMATED_AVATAR_FORMATS}) are not available on this instance. Upload a static image instead."
-msgstr "Hareketli avatarlar ({ANIMATED_AVATAR_FORMATS}) bu kurulumda kullanılamıyor. Bunun yerine statik bir görsel yükle."
+msgstr "Hareketli avatarlar ({ANIMATED_AVATAR_FORMATS}) bu sunucuda kullanılamıyor. Bunun yerine statik bir görsel yükle."
 
 #. Extra note in the avatar asset upload source modal. Preserve {animatedAvatarFormats} and {premiumProductName}; they are inserted by code.
 #: src/features/user/components/modals/tabs/my_profile_tab/AvatarUploader.tsx
@@ -6018,7 +6018,7 @@ msgstr "Topluluklarımdaki herkes"
 #. Description of the open registration mode in the setup wizard.
 #: src/features/app/components/setup/SetupPolicySteps.tsx
 msgid "Anyone who can open your instance can sign up."
-msgstr "Kurulumunu açabilen herkes kaydolabilir."
+msgstr "Sunucunu açabilen herkes kaydolabilir."
 
 #. Bullet point in the P2P call dialog. Some networks block direct connections. A standard call goes through a server.
 #: src/features/voice/utils/VoiceMessageDescriptors.ts
@@ -6186,7 +6186,7 @@ msgstr "Uygulamalar ve botlar"
 #. Shown in the Explore tab in community settings on a self-hosted instance whose admins paused applications to Explore.
 #: src/features/guild/components/modals/guild_tabs/GuildDiscoveryPausedSlate.tsx
 msgid "Applications to Explore are paused on this instance."
-msgstr "Bu kurulumda Keşfet başvuruları duraklatıldı."
+msgstr "Bu sunucuda Keşfet başvuruları duraklatıldı."
 
 #. Short label in the entrance sound section. Keep it concise.
 #: src/features/user/components/modals/tabs/components/EntranceSoundSection.tsx
@@ -6360,12 +6360,12 @@ msgstr "ARIA"
 #: src/features/search/components/bottomsheets/QuickSwitcherBottomSheet.tsx
 #: src/features/search/components/quick_switcher/QuickSwitcherModal.tsx
 msgid "Arrow keys navigate. Enter opens, Escape closes."
-msgstr "Ok tuşlarıyla gezin. Enter açar, Esc kapatır."
+msgstr "Ok tuşları gezinir. Enter açar, Esc kapatır."
 
 #. Screen-reader-only instructions describing the keyboard shortcuts for the message search autocomplete. Announced when the input is focused. Sentence case.
 #: src/features/channel/components/message_search_bar/MessageSearchBar.tsx
 msgid "Arrow keys review suggestions. Enter selects, Escape clears, Tab moves on."
-msgstr "Ok tuşları önerileri inceler. Enter seçer, Esc temizler, Tab ilerler."
+msgstr "Ok tuşları önerilerde gezinir. Enter seçer, Esc temizler, Tab sonraki alana geçer."
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/ChatSettingsIndex.ts
@@ -6401,12 +6401,12 @@ msgstr "Sahneye davet et"
 #. Permission description in the role/permission editor for the Request to Speak permission at community scope. The quoted names "Moderate stage", "Manage channels", "Mute members" and "Move members" are community-scope permission names. Reuse the translations of those permission names.
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
 msgid "Ask to speak in stage channels. Stage moderators decide who becomes a speaker. Members with \"Moderate stage\", or with \"Manage channels\", \"Mute members\" and \"Move members\" together, are stage moderators."
-msgstr "Yeni: Sahne kanallarında söz iste. Kimin sahneye çıkacağına sahne moderatörleri karar verir. \"Sahneyi yönet\" iznine ya da \"Kanalları yönet\", \"Üyeleri sustur\" ve \"Üyeleri taşı\" izinlerinin üçüne birden sahip üyeler sahne moderatörüdür."
+msgstr "Sahne kanallarında söz iste. Kimin sahneye çıkacağına sahne moderatörleri karar verir. \"Sahneyi yönet\" iznine veya \"Kanalları yönet\", \"Üyeleri sustur\" ve \"Üyeleri taşı\" izinlerinin üçüne birden sahip üyeler sahne moderatörüdür."
 
 #. Permission description in the channel-scoped permissions editor for the Request to Speak permission. The quoted names "Moderate stage", "Manage channel", "Mute members" and "Move members" are channel-scope permission names. Reuse the translations of those permission names.
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
 msgid "Ask to speak in this stage. Stage moderators decide who becomes a speaker. Members with \"Moderate stage\", or with \"Manage channel\", \"Mute members\" and \"Move members\" together, are stage moderators."
-msgstr "Bu sahnede söz iste. Kimin sahneye çıkacağına sahne moderatörleri karar verir. \"Sahneyi yönet\" iznine ya da \"Kanalı yönet\", \"Üyeleri sustur\" ve \"Üyeleri taşı\" izinlerinin üçüne birden sahip üyeler sahne moderatörüdür."
+msgstr "Bu sahnede söz iste. Kimin sahneye çıkacağına sahne moderatörleri karar verir. \"Sahneyi yönet\" iznine veya \"Kanalı yönet\", \"Üyeleri sustur\" ve \"Üyeleri taşı\" izinlerinin üçüne birden sahip üyeler sahne moderatörüdür."
 
 #. Detail next to an uploaded theme asset in the completion list of the quick CSS editor.
 #: src/features/theme_settings/editor/CssCompletions.ts
@@ -7833,12 +7833,12 @@ msgstr "Tarayıcılar, ekran paylaşımı seçicisinde kameraları listelemez. B
 #. Shown on a self-hosted instance opened over plain HTTP when someone tries to use the microphone, camera or screen sharing, which browsers block there. HTTPS is a technical term, keep it as is.
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 msgid "Browsers only allow the microphone, camera and screen sharing on sites that use HTTPS, and this instance doesn't use HTTPS. You can still join voice channels and listen."
-msgstr "Tarayıcılar mikrofon, kamera ve ekran paylaşımına yalnızca HTTPS kullanan sitelerde izin verir ve bu kurulum HTTPS kullanmıyor. Yine de ses kanallarına katılıp dinleyebilirsin."
+msgstr "Tarayıcılar mikrofon, kamera ve ekran paylaşımına yalnızca HTTPS kullanan sitelerde izin verir ve bu sunucu HTTPS kullanmıyor. Yine de ses kanallarına katılıp dinleyebilirsin."
 
 #. Short note next to a setting or button that browsers turn off on a self-hosted instance opened over plain HTTP, such as notifications or passkeys. HTTPS is a technical term, keep it as is.
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 msgid "Browsers only allow this on sites that use HTTPS, and this instance doesn't use HTTPS."
-msgstr "Tarayıcılar buna yalnızca HTTPS kullanan sitelerde izin verir ve bu kurulum HTTPS kullanmıyor."
+msgstr "Tarayıcılar buna yalnızca HTTPS kullanan sitelerde izin verir ve bu sunucu HTTPS kullanmıyor."
 
 #. Where the dark mode favicon appears and the recommended format, in the setup wizard. size is a file size such as 10 MB.
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
@@ -8179,7 +8179,7 @@ msgstr "İki kişi aynı kullanıcı adına sahip olabilir mi?"
 #. Setup wizard title asking whether the person has an email service ready for the instance.
 #: src/features/app/components/setup/SetupIdentitySteps.tsx
 msgid "Can your instance send email?"
-msgstr "Kurulumun e-posta gönderebilir mi?"
+msgstr "Sunucun e-posta gönderebilir mi?"
 
 #. Line on a sent gift when the only person who can claim it deleted their account.
 #: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
@@ -8586,7 +8586,7 @@ msgstr "Sistem ayarlarında değiştir"
 #. Generic action label that returns the user to instance selection.
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 msgid "Change instance"
-msgstr "Kurulumu değiştir"
+msgstr "Sunucuyu değiştir"
 
 #. Title of the modal where the user picks a community invite background source. Keep it concise. Keep the tone plain and specific.
 #: src/features/guild/components/modals/guild_tabs/guild_overview_tab/fields/GuildInviteSplashUploadField.tsx
@@ -9423,7 +9423,7 @@ msgstr "Hedef seç"
 #: src/features/auth/flow/AuthRuntimeTargetBoundary.tsx
 #: src/features/auth/flow/AuthRuntimeTargetResetAction.tsx
 msgid "Choose a different instance"
-msgstr "Farklı bir kurulum seç"
+msgstr "Farklı bir sunucu seç"
 
 #. Empty-state title in the screen-share picker displays tab on Linux/Wayland.
 #: src/features/voice/components/modals/screen_share_picker_modal/useNativePickerCopy.ts
@@ -9730,7 +9730,7 @@ msgstr "Varsayılanlarını seç"
 #: src/features/auth/flow/AuthLoginLayout.tsx
 #: src/features/auth/flow/AuthRuntimeTargetGate.tsx
 msgid "Choose your instance"
-msgstr "Kurulumunu seç"
+msgstr "Sunucunu seç"
 
 #. Settings search entry description. One-line summary of what the settings search entry controls.
 #: src/features/user/components/settings_utils/search_index/LanguageIndex.ts
@@ -11892,7 +11892,7 @@ msgstr "Çıkartma URL'sini kopyala"
 #. For an older bookmark whose copy of the message was taken later than the bookmark itself. {date} is a date such as 9 Dec 2026.
 #: src/features/favorites/components/BookmarkMessages.ts
 msgid "Copy taken {date}"
-msgstr "Kopya alınma tarihi: {date}"
+msgstr "Kopya {date} tarihinde alındı"
 
 #. Action label that copies a message body / selected text to the clipboard.
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
@@ -11998,7 +11998,7 @@ msgstr "Veri dışa aktarımın indirilemedi"
 #. Error shown when the setup wizard fails to load the instance configuration.
 #: src/features/app/components/setup/SelfHostedSetupWizardGate.tsx
 msgid "Could not load the instance configuration. Try reloading the page."
-msgstr "Kurulum yapılandırması yüklenemedi. Sayfayı yeniden yüklemeyi dene."
+msgstr "Sunucu yapılandırması yüklenemedi. Sayfayı yeniden yüklemeyi dene."
 
 #: src/features/auth/flow/AuthRouteLoadError.tsx
 #: src/features/auth/flow/AuthRuntimeTargetBoundary.tsx
@@ -12155,12 +12155,12 @@ msgstr "{names} ile bağlantı kurulamadı"
 #. Instance selector error shown when no Fluxer instance answered at the address. Domain is interpolated.
 #: src/features/auth/flow/instance_selector/InstanceDiscoveryFailure.ts
 msgid "Couldn't connect to a Fluxer instance at {domain}. Check the address and that the instance is online."
-msgstr "{domain} adresinde bir Fluxer kurulumuna bağlanılamadı. Adresi ve kurulumun çevrimiçi olduğunu kontrol et."
+msgstr "{domain} adresinde bir Fluxer sunucusuna bağlanılamadı. Adresi ve sunucunun çevrimiçi olduğunu kontrol et."
 
 #. Instance selector error shown when no Fluxer instance answered at an IP address or a name that only works on a local network, where the instance often uses a certificate it signed itself. The certificate comes over plain HTTP, so the fingerprint check guards against a swapped file. Domain and certificate URL are interpolated.
 #: src/features/auth/flow/instance_selector/InstanceDiscoveryFailure.ts
 msgid "Couldn't connect to a Fluxer instance at {domain}. Check the address and that the instance is online. If the instance signs its own certificate, download it from {certificateUrl}, check that its SHA-256 fingerprint matches the one the instance's admin gives you, install it on this device, then try again."
-msgstr "{domain} adresinde bir Fluxer kurulumuna bağlanılamadı. Adresi ve kurulumun çevrimiçi olduğunu kontrol et. Kurulum kendi sertifikasını kendisi imzalıyorsa {certificateUrl} adresinden indir, SHA-256 parmak izinin kurulum yöneticisinin sana verdiğiyle eşleştiğini kontrol et, bu cihaza yükle ve tekrar dene."
+msgstr "{domain} adresinde bir Fluxer sunucusuna bağlanılamadı. Adresi ve sunucunun çevrimiçi olduğunu kontrol et. Sunucu kendinden imzalı bir sertifika kullanıyorsa {certificateUrl} adresinden indir, SHA-256 parmak izinin sunucu yöneticisinin sana verdiğiyle eşleştiğini kontrol et, bu cihaza yükle ve tekrar dene."
 
 #. Toast shown when joining a voice channel fails because the connection timed out or the transport dropped.
 #: src/features/voice/engine/media_engine_facade/shared.ts
@@ -12590,7 +12590,7 @@ msgstr "Etiket kaydedilemedi: {detail}"
 #. Toast shown when renaming or tagging a favorite failed.
 #: src/features/favorites/commands/FavoriteItemCommands.tsx
 msgid "Couldn't save your changes. Try again."
-msgstr "Değişiklikler kaydedilemedi. Tekrar dene."
+msgstr "Değişikliklerin kaydedilemedi. Tekrar dene."
 
 #. Toast when saving the Operators' wall settings or the welcome in #operators failed.
 #: src/features/premium/utils/PremiumMessageDescriptors.ts
@@ -12637,7 +12637,7 @@ msgstr "Doğrulama e-postası gönderilemedi"
 #. Shown on a crash screen when sending the crash report failed.
 #: src/features/platform/crash_reports/CrashScreen.tsx
 msgid "Couldn't send, try again later."
-msgstr "Gönderilemedi, daha sonra tekrar deneyin."
+msgstr "Gönderilemedi, daha sonra tekrar dene."
 
 #. Heading when a one-time sign-in link could not sign the person in.
 #: src/features/auth/components/pages/SignInLinkPage.tsx
@@ -12779,7 +12779,7 @@ msgstr "Bu ayar güncellenemedi. Tekrar dene."
 #. Privacy > Active now: error modal title shown when the mass-update request fails.
 #: src/features/user/components/modals/tabs/privacy_safety_tab/ActiveNowTab.tsx
 msgid "Couldn't update voice activity sharing right now"
-msgstr "Ses etkinliği paylaşımı şu anda güncellenemedi"
+msgstr "Sesli sohbet etkinliği paylaşımı şu anda güncellenemedi"
 
 #. Error shown in the passkey update modal when saving the updated passkey failed. Keep plain.
 #: src/features/auth/passkey_migration/PasskeyUpdateModal.tsx
@@ -13373,7 +13373,7 @@ msgstr "Özel tarih aralığı"
 #. Error message in the FluxerTag change modal.
 #: src/features/user/components/modals/FluxerTagChangeModal.tsx
 msgid "Custom discriminators are not available on this instance"
-msgstr "Özel etiketler bu kurulumda kullanılamıyor"
+msgstr "Özel etiketler bu sunucuda kullanılamıyor"
 
 #. Accessible label for a custom emoji in the message composer. Preserve {emojiName} and {communityName}.
 #: src/features/lexical/composer/nodes/ComposerCustomEmoji.tsx
@@ -13389,7 +13389,7 @@ msgstr "Topluluktan özel emoji {emojiName}"
 #: src/features/user/components/modals/tabs/components/EntranceSoundSection.tsx
 #: src/features/user/components/modals/tabs/hooks/useEntranceSound.ts
 msgid "Custom entrance sounds are not enabled on this instance."
-msgstr "Özel giriş sesleri bu kurulumda etkin değil."
+msgstr "Özel giriş sesleri bu sunucuda etkin değil."
 
 #. Premium upsell title in entrance sound settings.
 #: src/features/user/components/modals/tabs/components/EntranceSoundSection.tsx
@@ -13585,7 +13585,7 @@ msgstr "Profilindeki kenarlık ve afiş rengini özelleştirir"
 
 #: src/features/user/components/modals/tabs/my_profile_tab/PerGuildPremiumUpsell.tsx
 msgid "Customizing your avatar, banner, accent color, and bio for individual communities is not enabled on this instance. Community nicknames and pronouns are available for everyone."
-msgstr "Avatarını, afişini, vurgu rengini ve biyografini topluluk bazında özelleştirme bu kurulumda etkin değil. Topluluk takma adları ve zamirler herkes tarafından kullanılabilir."
+msgstr "Avatarını, afişini, vurgu rengini ve biyografini topluluk bazında özelleştirme bu Fluxer sunucusunda etkin değil. Topluluk takma adları ve zamirler herkes tarafından kullanılabilir."
 
 #: src/features/user/components/modals/tabs/my_profile_tab/PerGuildPremiumUpsell.tsx
 msgid "Customizing your avatar, banner, accent color, and bio for individual communities requires {PREMIUM_PRODUCT_NAME}. Community nicknames and pronouns are free for everyone."
@@ -14370,7 +14370,7 @@ msgstr "Silindi."
 #. Row description and confirmation text for "Reset theme data" in Settings > Themes while an account's own theme is being edited. {username} is the account's username and {instanceName} is its instance. Quick CSS is custom CSS the user writes.
 #: src/features/theme_settings/components/ShareAndBackUpSection.tsx
 msgid "Deletes the quick CSS for {username} on {instanceName}, and every saved theme, asset and local file reference on this device."
-msgstr "Yeni: {username} hesabının {instanceName} kurulumundaki hızlı CSS'ini ve bu cihazdaki tüm kayıtlı temaları, varlıkları ve yerel dosya referanslarını siler."
+msgstr "{username} hesabının {instanceName} sunucusundaki hızlı CSS'ini ve bu cihazdaki tüm kayıtlı temaları, varlıkları ve yerel dosya referanslarını siler."
 
 #. Row description and confirmation text for "Reset theme data" in Settings > Themes while the desktop app theme is being edited. Quick CSS is custom CSS the user writes.
 #: src/features/theme_settings/components/ShareAndBackUpSection.tsx
@@ -14908,7 +14908,7 @@ msgstr "Yerleşik tuş atamalarını devre dışı bırak"
 #. Button or menu action label in the keybinds tab. Keep it concise.
 #: src/features/user/components/modals/tabs/keybinds_tab/CustomKeybindsList.tsx
 msgid "Disable built-ins"
-msgstr "Yerleşik tuş atamalarını devre dışı bırak"
+msgstr "Yerleşik atamaları kapat"
 
 #. Confirmation modal title shown before dismissing the desktop-notification nagbar.
 #: src/features/app/components/layout/app_layout/nagbars/DesktopNotificationNagbar.tsx
@@ -15596,7 +15596,7 @@ msgstr "Yığın izlerinin ve geliştirici araçlarının gerçek kaynak koda i�
 #. Status line in the desktop update window when an update download stopped making progress. {seconds} counts down each second. Use the short unit for seconds so the text reads well for any number, because plural forms are not available here.
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "Download stalled. Retrying in {seconds} sec…"
-msgstr "İndirme durdu. {seconds} sn içinde tekrar deneniyor…"
+msgstr "İndirme durdu. {seconds} sn sonra tekrar deneniyor…"
 
 #. Nagbar button label in the desktop app that opens the desktop app download page.
 #: src/features/app/components/layout/app_layout/nagbars/CorruptedInstallationNagbar.tsx
@@ -15771,7 +15771,7 @@ msgstr "Hollandaca"
 #. Placeholder or example text in the authentication passkey name modal. Keep the tone plain and specific.
 #: src/features/auth/components/modals/PasskeyNameModal.tsx
 msgid "e.g., YubiKey, iPhone, work computer"
-msgstr "örn. YubiKey, iPhone, iş bilgisayarı"
+msgstr "ör. YubiKey, iPhone, iş bilgisayarı"
 
 #. Note under the two-factor backup codes heading in the printed or downloaded recovery kit.
 #: src/features/auth/components/modals/RecoveryKitModal.tsx
@@ -15816,7 +15816,7 @@ msgstr "Her kullanıcı adı tek bir kişiye aittir. Bir ad alınmışsa başka 
 #. Description under the switch that adds the Operators' wall name to the yearly Operators list. A Fluxer release is a published version of the app. Operators are the people who have an Operator Pass, keep the word Operators in English.
 #: src/features/user/components/modals/tabs/operator_pass_tab/OperatorPassWallSettings.tsx
 msgid "Each yearly list of Operators that we publish goes into the notes of a Fluxer release and a file in its source code. Your wall name is only on it if you turn this on. If you ask us to remove it later, we take it out of future lists, the release notes and that file, but earlier versions of the source code and copies others made can't be recalled."
-msgstr "Yayımladığımız her yıllık Operators listesi bir Fluxer sürümünün notlarına ve kaynak kodundaki bir dosyaya girer. Duvardaki adın bu listeye yalnızca bunu açarsan girer. Daha sonra kaldırılmasını istersen adını gelecekteki listelerden, sürüm notlarından ve o dosyadan çıkarırız, ancak kaynak kodun önceki sürümleri ve başkalarının yaptığı kopyalar geri alınamaz."
+msgstr "Yayımladığımız her yıllık Operator'ler listesi bir Fluxer sürümünün notlarına ve kaynak kodundaki bir dosyaya girer. Duvardaki adın bu listeye yalnızca bunu açarsan girer. Daha sonra kaldırılmasını istersen adını gelecekteki listelerden, sürüm notlarından ve o dosyadan çıkarırız, ancak kaynak kodun önceki sürümleri ve başkalarının yaptığı kopyalar geri alınamaz."
 
 #. Heading of a slide in the Operator Pass checkout dialog about being invited to try new features before they are released. Plain, no hype. No trailing punctuation.
 #: src/features/premium/components/operator_pass/checkout/OperatorPassShowcaseSlides.ts
@@ -16627,7 +16627,7 @@ msgstr "Seçimi etkinleştir"
 #. Developer / debug surface — keep terse and technical. Tooltip / description for the self-hosted mode override toggle.
 #: src/features/devtools/components/DeveloperOptionsToggleGroups.ts
 msgid "Enable self-hosted mode client-side. Hides all premium and billing UI."
-msgstr "Kendi barındırdığın kurulum modunu istemci tarafında etkinleştir. Tüm premium ve faturalandırma arayüzünü gizler."
+msgstr "Kendi sunucunda barındırma modunu istemci tarafında etkinleştir. Tüm premium ve faturalandırma arayüzünü gizler."
 
 #. Short label for an advanced message action bar preference.
 #: src/features/user/components/modals/tabs/advanced_settings_tab/AdvancedChatControls.tsx
@@ -16835,7 +16835,7 @@ msgstr "1 ile 80 karakter arasında bir ad gir."
 #. Error under the Operators' wall name field when it is empty and the switch "Show me on the Operators' wall" is on. Use the same words as the label of that switch.
 #: src/features/premium/components/operator_pass/OperatorPassWallNameField.tsx
 msgid "Enter a name, or turn off \"Show me on the Operators' wall\"."
-msgstr "Bir ad gir veya \"Beni Operators duvarında göster\" seçeneğini kapat."
+msgstr "Bir ad gir veya \"Beni Operator'ler duvarında göster\" seçeneğini kapat."
 
 #. Error under the SMTP port field.
 #: src/features/app/components/setup/SetupEmailSteps.tsx
@@ -16900,7 +16900,7 @@ msgstr "Bir e-posta adresi gir."
 #. Validation message shown when the authentication instance selector is submitted empty.
 #: src/features/auth/flow/InstanceSelector.tsx
 msgid "Enter an instance URL"
-msgstr "Bir kurulum URL'si gir"
+msgstr "Bir sunucu URL'si gir"
 
 #. Button that opens the dialog where people type the code we emailed them to confirm their address.
 #: src/features/app/components/dialogs/components/EmailVerificationAlert.tsx
@@ -16936,7 +16936,7 @@ msgstr "Resim içinde resim moduna gir"
 #. Instance selector text input placeholder. Example instance domain is interpolated.
 #: src/features/auth/flow/InstanceSelector.tsx
 msgid "Enter self-hosted instance URL (e.g. {exampleInstanceDomain})"
-msgstr "Kendi barındırdığın kurulumun URL'sini gir (ör. {exampleInstanceDomain})"
+msgstr "Kendi barındırdığın sunucunun URL'sini gir (ör. {exampleInstanceDomain})"
 
 #. Short label in the inputs tab. Keep it concise.
 #: src/features/user/components/modals/tabs/component_gallery_tab/ComponentGalleryTabInputsTab.tsx
@@ -17219,7 +17219,7 @@ msgstr "Masaüstü uygulama temasını kullanan her hesap bu temel temayı alır
 #. Description under the "Use the desktop app theme for this account" switch in Settings > Themes.
 #: src/features/theme_settings/components/ThisAccountSection.tsx
 msgid "Every account you add to this desktop app uses the same theme, on any instance. Turn this off to use this account's own theme. Its own theme stays saved either way."
-msgstr "Bu masaüstü uygulamasına eklediğin her hesap, hangi kurulumda olursa olsun aynı temayı kullanır. Bu hesabın kendi temasını kullanmak için bunu kapat. Hesabın kendi teması her durumda kayıtlı kalır."
+msgstr "Bu masaüstü uygulamasına eklediğin her hesap, hangi sunucuda olursa olsun aynı temayı kullanır. Bu hesabın kendi temasını kullanmak için bunu kapat. Hesabın kendi teması her durumda kayıtlı kalır."
 
 #. Short label in the text to speech. Keep it concise.
 #: src/features/user/components/modals/tabs/notifications_tab/TextToSpeech.tsx
@@ -17306,7 +17306,7 @@ msgstr "Buradaki her şey isteğe bağlıdır."
 #. Text of the one-time hint shown after someone adds their first favorite.
 #: src/features/favorites/components/FavoritesMessages.ts
 msgid "Everything you add shows up in this tab. Select one to send it, or rename and tag it from its menu."
-msgstr "Eklediğin her şey bu sekmede görünür. Göndermek için birini seç ya da menüsünden yeniden adlandırıp etiketle."
+msgstr "Eklediğin her şey bu sekmede görünür. Göndermek için birini seç veya menüsünden yeniden adlandırıp etiketle."
 
 #. Hint shown beside -has: (negation). Lists all supported content categories in lowercase.
 #: src/features/search/utils/SearchUtils.ts
@@ -17326,7 +17326,7 @@ msgstr "bir dosya uzantısını hariç tut, ör. png"
 #. Hint shown beside -link: (negation) with an example domain. Sentence case, no trailing punctuation.
 #: src/features/search/utils/SearchUtils.ts
 msgid "exclude a hostname, e.g. {exampleDomain}"
-msgstr "bir ana bilgisayar adını hariç tut, ör. {exampleDomain}"
+msgstr "bir alan adını hariç tut, ör. {exampleDomain}"
 
 #. Hint shown beside -from: and -mentions: (negation). Sentence case, no trailing punctuation.
 #: src/features/search/utils/SearchUtils.ts
@@ -17465,7 +17465,7 @@ msgstr "<0>{expiredDate}</0> tarihinde sona erdi. <1/> artık etkin değil. İst
 #. Generic column or field label for an expiration date.
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 msgid "Expires"
-msgstr "Sona eriyor"
+msgstr "Sona erme"
 
 #. Label in the channel and chat attachment mosaic. Preserve {earliest}, {latest}; they are inserted by code.
 #: src/features/channel/components/embeds/attachments/AttachmentMosaic.tsx
@@ -17474,11 +17474,11 @@ msgstr "{earliest} ile {latest} arasında sona eriyor"
 
 #: src/features/auth/flow/HandoffCodeDisplay.tsx
 msgid "Expires in {remaining}s"
-msgstr "{remaining} sn içinde sona eriyor"
+msgstr "{remaining} sn sonra sona eriyor"
 
 #: src/features/auth/flow/auth_login_core/AuthLoginBrowserStep.tsx
 msgid "Expires in {remainingSeconds}s"
-msgstr "{remainingSeconds} sn içinde sona eriyor"
+msgstr "{remainingSeconds} sn sonra sona eriyor"
 
 #. Short label in the shared app expiry footnote. Preserve {date}; it is inserted by code.
 #: src/features/app/components/shared/ExpiryFootnote.tsx
@@ -17861,7 +17861,7 @@ msgstr "Özel ses kaldırılamadı"
 #. Status message shown when a recent instance cannot be removed from the authentication instance selector.
 #: src/features/auth/flow/InstanceSelector.tsx
 msgid "Failed to remove instance from recent instances"
-msgstr "Kurulum, son kullanılan kurulumlar listesinden kaldırılamadı"
+msgstr "Son kullanılan sunucular listesinden kaldırılamadı"
 
 #: src/features/moderation/components/modals/RemoveTimeoutModal.tsx
 msgid "Failed to remove timeout. Try again."
@@ -18450,7 +18450,7 @@ msgstr "Fluxer {host} sunucusuna bağlanamadı. Sunucunun yanıtı: \"{error}\""
 #. Status shown in the desktop app when it stopped checking the browser sign-in because the instance could not be reached. instanceName is the server name, such as Fluxer. "Try again" is the label of the button below and must match its translation.
 #: src/features/auth/flow/auth_login_core/AuthLoginBrowserStep.tsx
 msgid "Fluxer couldn't connect to {instanceName} to check whether your browser approved this sign-in. Check your connection, then select \"Try again\"."
-msgstr "Fluxer, tarayıcının bu girişi onaylayıp onaylamadığını kontrol etmek için {instanceName} kurulumuna bağlanamadı. Bağlantını kontrol et, ardından \"Tekrar dene\" seçeneğini seç."
+msgstr "Fluxer, tarayıcının bu girişi onaylayıp onaylamadığını kontrol etmek için {instanceName} sunucusuna bağlanamadı. Bağlantını kontrol et, ardından \"Tekrar dene\" seçeneğini seç."
 
 #. Error shown in the desktop app when a passkey prompt starts but no security key is connected to the computer.
 #: src/features/auth/utils/PasskeyErrorMessages.ts
@@ -18465,7 +18465,7 @@ msgstr "Fluxer, {domain} için sertifikayı doğrulayamadı. Adresi kontrol et v
 #. Quote from the founder of Fluxer on the Plutonium page, shown above his photo and name. Keep Fluxer Platform AB unchanged. Only shown on fluxer.com.
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
 msgid "Fluxer is made by Fluxer Platform AB, a small independent company in Sweden. We have no venture capital, and we won't take any. Fluxer is paid for by the people who use it and choose to support it."
-msgstr "Fluxer, İsveç'te küçük ve bağımsız bir şirket olan Fluxer Platform AB tarafından yapılıyor. Risk sermayemiz yok ve almayacağız. Fluxer'ın masraflarını onu kullanan ve desteklemeyi seçen insanlar karşılıyor."
+msgstr "Fluxer, İsveç'te küçük ve bağımsız bir şirket olan Fluxer Platform AB tarafından geliştiriliyor. Risk sermayesi almadık ve almayacağız da. Fluxer'ın masraflarını, onu kullanan ve desteklemeyi seçen kişiler karşılıyor."
 
 #. Error when the folder for copies of favorites cannot be written to.
 #: src/features/favorites/components/FavoritesCopiesStatus.ts
@@ -19029,7 +19029,7 @@ msgstr "Arkadaşlık istekleri"
 #. Error shown when sending or accepting a friend request fails because the instance admins have turned off friends for the whole instance.
 #: src/features/relationship/utils/RelationshipMessageDescriptors.ts
 msgid "Friend requests are turned off on this instance."
-msgstr "Arkadaşlık istekleri bu kurulumda kapalı."
+msgstr "Arkadaşlık istekleri bu sunucuda kapalı."
 
 #. Description text in the bot profile section.
 #: src/features/user/components/modals/tabs/applications_tab/application_detail/BotProfileSection.tsx
@@ -19873,7 +19873,7 @@ msgstr "Sayfaya git"
 #. Accessible label of each pagination page button. page is the 1-indexed page number.
 #: src/features/ui/components/Pagination.tsx
 msgid "Go to page {page}"
-msgstr "{page} sayfasına git"
+msgstr "Sayfaya git: {page}"
 
 #. Keyboard shortcut action label shown in the shortcuts list and keybind editor. Keep short, sentence case.
 #: src/features/input/state/input_keybind/shared.ts
@@ -20646,7 +20646,7 @@ msgstr "Kısayol tuşları"
 #. Text in the empty Favorites tab on computers. Media means an image, GIF or video in chat.
 #: src/features/favorites/components/FavoritesMessages.ts
 msgid "Hover any media and select the star, or right-click it"
-msgstr "Herhangi bir medyanın üzerine gel ve yıldızı seç veya sağ tıkla"
+msgstr "Herhangi bir medyanın üzerine gel ve yıldızı seç veya medyaya sağ tıkla"
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/ChatSettingsIndex.ts
@@ -20690,7 +20690,7 @@ msgstr "Bu kişinin ne kadar süre zaman aşımında kalacağı."
 #: src/features/gift/components/GiftQuantityStepper.tsx
 #: src/features/gift/components/GiftSendModal.tsx
 msgid "How many"
-msgstr "Adet"
+msgstr "Kaç tane"
 
 #. Description for the /ban delete_messages option.
 #: src/features/devtools/hooks/useCommands.ts
@@ -20710,7 +20710,7 @@ msgstr "Kurulumdan sonra kullanıcıların nasıl giriş yapacağı değiştiril
 #. Setup wizard explanation when the sign-in method is fixed for a reason the app does not know.
 #: src/features/app/components/setup/SetupWizardSteps.tsx
 msgid "How people sign in on this instance can't change anymore."
-msgstr "Bu kurulumda giriş yöntemi artık değiştirilemez."
+msgstr "Bu sunucuda giriş yöntemi artık değiştirilemez."
 
 #. Link under the Operators' wall settings. It opens the question about the wall on the Operator Pass page.
 #: src/features/user/components/modals/tabs/operator_pass_tab/OperatorPassWallSettings.tsx
@@ -20896,7 +20896,7 @@ msgstr "macOS {productName} uygulamasını kapatıp yeniden açmanı isterse \"D
 #. Text under the Plutonium page heading about other ways to support the app. productName is the app name.
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
 msgid "If open source and self-hosting are the parts you care about most, the Operator Pass and donations are good ways to support {productName}."
-msgstr "Senin için en önemli olan açık kaynak ve kendi sunucunda barındırma ise Operator Pass ve bağışlar {productName} uygulamasını desteklemenin iyi yollarıdır."
+msgstr "En çok önem verdiğin şey açık kaynak ve kendi sunucunda barındırma ise Operator Pass ve bağışlar {productName} uygulamasını desteklemenin iyi yollarıdır."
 
 #. Report flow: safety banner shown on urgent questions and on the summary of an urgent report.
 #: src/features/moderation/components/report_flow/ReportFlowCopy.ts
@@ -21479,7 +21479,7 @@ msgstr "Topluluk kimliğini gir."
 #. Short note under the Send crash report button that says what a crash report contains.
 #: src/features/platform/crash_reports/CrashScreen.tsx
 msgid "Includes the error, app version and browser, never your messages."
-msgstr "Hatayı, uygulama sürümünü ve tarayıcıyı içerir, mesajlarınızı asla içermez."
+msgstr "Hatayı, uygulama sürümünü ve tarayıcıyı içerir, mesajlarını asla içermez."
 
 #. Note under the Operator Pass price when buying one pass. The price includes tax and is paid once, it never renews.
 #: src/features/premium/components/operator_pass/checkout/OperatorPassPriceBlock.tsx
@@ -21744,37 +21744,37 @@ msgstr "Güncelleme yükleniyor: {current}/{total}…"
 #. Label for the server address in the printed or downloaded recovery kit.
 #: src/features/auth/components/modals/RecoveryKitModal.tsx
 msgid "Instance"
-msgstr "Kurulum"
+msgstr "Sunucu"
 
 #. Setup wizard branding preview tab that shows how the instance appears in the account switcher and instance list.
 #: src/features/app/components/setup/SetupBrandingPreview.tsx
 msgid "Instance list"
-msgstr "Kurulum listesi"
+msgstr "Sunucu listesi"
 
 #. Accessible label for the authentication instance selector carousel.
 #: src/features/auth/flow/InstanceSelector.tsx
 msgid "Instance selection"
-msgstr "Kurulum seçimi"
+msgstr "Sunucu seçimi"
 
 #. Accessible label for the group that holds the setup wizard screens.
 #: src/features/app/components/setup/SelfHostedSetupWizardGate.tsx
 msgid "Instance setup"
-msgstr "Kurulum yapılandırması"
+msgstr "Sunucu kurulumu"
 
 #. Status label for a saved account whose instance cannot currently be reached.
 #: src/features/auth/AuthMessageDescriptors.ts
 msgid "Instance unavailable"
-msgstr "Kurulum kullanılamıyor"
+msgstr "Sunucu kullanılamıyor"
 
 #. Generic field label for the address of a self-hosted instance.
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 msgid "Instance URL"
-msgstr "Kurulum URL'si"
+msgstr "Sunucu URL'si"
 
 #. Validation message shown when the authentication instance URL exceeds the supported length.
 #: src/features/auth/flow/InstanceSelector.tsx
 msgid "Instance URL is too long"
-msgstr "Kurulum URL'si çok uzun"
+msgstr "Sunucu URL'si çok uzun"
 
 #. Comment of the Linux .desktop entry. One-line app description shown as a tooltip in Linux launchers and software centres. VoIP is voice over IP; keep the term if it is used untranslated in your language.
 #: src/features/platform/utils/DesktopLocaleBridge.ts
@@ -22165,7 +22165,7 @@ msgstr "İrlanda"
 #. Setup wizard title for choosing between many communities and a single community.
 #: src/features/app/components/setup/SetupPolicySteps.tsx
 msgid "Is this instance for one community or many?"
-msgstr "Bu kurulum tek bir topluluk için mi, birçok topluluk için mi?"
+msgstr "Bu Fluxer sunucusu tek bir topluluk için mi, birçok topluluk için mi?"
 
 #. Date format option named after the international standard. Keep "ISO 8601" as is.
 #. Settings search synonym for the international date format standard. Keep "ISO 8601" as is.
@@ -25176,12 +25176,12 @@ msgstr "Sahte içeriğin süresi doldu"
 #. Developer-mode label describing a mocked attachment expiry.
 #: src/features/ui/action_menu/MediaContextMenu.tsx
 msgid "Mock expires in 1 day"
-msgstr "Sahte içerik 1 gün içinde sona eriyor"
+msgstr "Sahte içerik 1 gün sonra sona eriyor"
 
 #. Developer-mode label describing a mocked attachment expiry.
 #: src/features/ui/action_menu/MediaContextMenu.tsx
 msgid "Mock expires in 7 days"
-msgstr "Sahte içerik 7 gün içinde sona eriyor"
+msgstr "Sahte içerik 7 gün sonra sona eriyor"
 
 #: src/features/channel/components/channel_header_components/developer_tools/MockingMenu.tsx
 msgid "Mock gift inventory"
@@ -26036,7 +26036,7 @@ msgstr "Geçiş anahtarı adlandırma formu"
 #. Setup wizard title for choosing the instance name.
 #: src/features/app/components/setup/SetupNameStep.tsx
 msgid "Name your instance"
-msgstr "Kurulumuna bir ad ver"
+msgstr "Sunucuna bir ad ver"
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/NotificationsSections.ts
@@ -26071,12 +26071,12 @@ msgstr "Git"
 #. Tip explaining Tab and Shift+Tab navigation in the keyboard mode intro modal.
 #: src/features/input/components/modals/KeyboardModeIntroModal.tsx
 msgid "Navigate buttons, inputs, and links."
-msgstr "Düğmeler, giriş alanları ve bağlantılar arasında gezin."
+msgstr "Düğmeler, giriş alanları ve bağlantılar arasında gezinir."
 
 #. Tip explaining up/down arrow navigation in the keyboard mode intro modal.
 #: src/features/input/components/modals/KeyboardModeIntroModal.tsx
 msgid "Navigate messages and actions in chat."
-msgstr "Sohbetteki mesajlar ve eylemler arasında gezin."
+msgstr "Sohbetteki mesajlar ve eylemler arasında gezinir."
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #. Short heading in the keyboard shortcuts cheatsheet.
@@ -26401,7 +26401,7 @@ msgstr "Erişilebilir kanal yok"
 #. Error under the email field when the address is new and the instance does not allow sign-ups.
 #: src/features/auth/flow/identifier_first/AuthIdentifierEmailStep.tsx
 msgid "No account uses this email, and this instance isn't taking new accounts right now."
-msgstr "Bu e-posta adresini kullanan bir hesap yok ve bu kurulum şu anda yeni hesap kabul etmiyor."
+msgstr "Bu e-posta adresini kullanan bir hesap yok ve bu sunucu şu anda yeni hesap kabul etmiyor."
 
 #. Shown in the account switcher when the account search finds nothing. query is what the user typed.
 #: src/features/auth/components/accounts/account_switcher/AccountSwitcherMessages.ts
@@ -26857,7 +26857,7 @@ msgstr "Yakın zamanda bahsetme yok"
 
 #: src/features/auth/components/pages/RecoverAccountPage.tsx
 msgid "No recovery kit? Ask an admin of this instance for a password reset link."
-msgstr "Kurtarma kitin yok mu? Şifre sıfırlama bağlantısı için bu kurulumun bir yöneticisine başvur."
+msgstr "Kurtarma kitin yok mu? Şifre sıfırlama bağlantısı için bu Fluxer sunucusunun bir yöneticisine başvur."
 
 #: src/features/channel/components/modals/UnaddableRecipientsConfirmModal.tsx
 msgid "No remaining recipients to create a group DM with."
@@ -27561,7 +27561,7 @@ msgstr "{name} adlı kişiye teklif edildi"
 #. Accessible label for identifying the official Fluxer instance.
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 msgid "Official instance"
-msgstr "Resmi kurulum"
+msgstr "Resmi sunucu"
 
 #. Generic presence-status label indicating the user is offline.
 #. Status under a saved account in the account switcher when the app cannot reach its instance because the device is offline.
@@ -27616,7 +27616,7 @@ msgstr "Açık"
 #. Screen reader part of an account tile in the account switcher, naming the instance the account is on. instanceLabel is an instance name or host.
 #: src/features/auth/components/accounts/account_switcher/AccountSwitcherMessages.ts
 msgid "on {instanceLabel}"
-msgstr "{instanceLabel} kurulumunda"
+msgstr "{instanceLabel} sunucusunda"
 
 #. Billing confirmation body for moving an active subscription down to the current price. {listPriceEffectiveDate} is a date, and {listPriceCurrentLabel} and {listPriceNewLabel} are currency amounts, all already formatted and localized by code; never write a date or an amount into the translation.
 #: src/features/app/components/dialogs/components/plutonium/SubscriptionCard.tsx
@@ -27924,7 +27924,7 @@ msgstr "Yalnızca CSS metni eşitlenir. Yüklenen öğeler ve yerel dosya refera
 #. Notice under the search results pagination when a search has more pages than can be shown. maxPages is a number.
 #: src/features/channel/components/channel_search_results/ChannelSearchResultsShared.tsx
 msgid "Only the first {maxPages} pages of results can be shown. Try a more specific search."
-msgstr "Sonuçların yalnızca ilk {maxPages} sayfası gösterilebilir. Daha belirli bir arama yap."
+msgstr "Sonuçların yalnızca ilk {maxPages} sayfası gösterilebilir. Daha belirli bir arama dene."
 
 #. Shown for a watched theme folder in Settings > Themes when it has more than 200 CSS files.
 #: src/features/theme_settings/components/YourThemesSection.tsx
@@ -27972,7 +27972,7 @@ msgstr "Yalnızca en yeni yer işaretlerinde arandı."
 #. Tag next to the author of a forum post on their own messages in that post. Short for original poster, keep it to two or three letters.
 #: src/features/channel/components/ChannelUserTag.tsx
 msgid "OP"
-msgstr "OP"
+msgstr "Yazar"
 
 #. Short label in the index. Keep it concise.
 #: src/features/user/components/modals/tabs/component_gallery_tab/index.tsx
@@ -28031,7 +28031,7 @@ msgstr "{landmarkName} öğesini aç"
 #. Button on the last setup wizard screen that opens the app. name is the instance name.
 #: src/features/app/components/setup/SetupWizardSteps.tsx
 msgid "Open {name}"
-msgstr "{name} kurulumunu aç"
+msgstr "{name} sunucusunu aç"
 
 #. Button on the settings card that opens the Plutonium page. premiumProductFullName is the full paid tier name.
 #: src/features/premium/components/plutonium_page/PlutoniumPageLinkCard.tsx
@@ -28375,7 +28375,7 @@ msgstr "Menü açma simgesi"
 #. Button in the invite accept modal that switches to the signed-in account on another instance and opens the invite there, used when the account name is unknown. instanceName is a server or instance domain.
 #: src/features/invite/components/modals/InviteAcceptModal.tsx
 msgid "Open on {instanceName}"
-msgstr "{instanceName} kurulumunda aç"
+msgstr "{instanceName} sunucusunda aç"
 
 #. Button in the Operator Pass checkout dialog while the app waits for the payment. It opens the same payment page again in the web browser.
 #: src/features/premium/components/modals/OperatorPassCheckoutModal.tsx
@@ -28586,7 +28586,7 @@ msgstr "Ses ve video ayarlarını aç"
 #. Button in the invite accept modal that switches to another signed-in account and opens the invite there. instanceName is a server or instance domain.
 #: src/features/invite/components/modals/InviteAcceptModal.tsx
 msgid "Open with {accountName} on {instanceName}"
-msgstr "{accountName} ile {instanceName} kurulumunda aç"
+msgstr "{accountName} ile {instanceName} sunucusunda aç"
 
 #: src/features/auth/flow/BrowserLoginHandoffModal.tsx
 msgid "Open your browser, sign in, then enter the code below to link your account."
@@ -28664,12 +28664,12 @@ msgstr "Operator Pass şartları"
 #. Alternative text of the screenshot on a slide in the Operator Pass checkout dialog, read out by screen readers. The screenshot shows a short chat in the #operators channel. Operators are the people who have an Operator Pass, keep the word Operators in English. Fluxer Labs is the name of the official community, keep it unchanged. #operators is the channel's literal name, keep it unchanged. Talking means chatting with each other, never asking for or giving support. No trailing punctuation.
 #: src/features/premium/components/operator_pass/checkout/OperatorPassShowcaseSlides.ts
 msgid "Operators and the Fluxer Team talking about self-hosting in the #operators channel of Fluxer Labs"
-msgstr "Operators ve Fluxer ekibi, Fluxer Labs'taki #operators kanalında kendi sunucunda barındırma hakkında sohbet ediyor"
+msgstr "Operator'ler ve Fluxer ekibi, Fluxer Labs'taki #operators kanalında kendi sunucunda barındırma hakkında sohbet ediyor"
 
 #. Heading of the Operators' wall section in the Operator Pass settings tab. Operators' wall is the name of a section of the homepage.
 #: src/features/premium/utils/PremiumMessageDescriptors.ts
 msgid "Operators' wall"
-msgstr "Operators duvarı"
+msgstr "Operator'ler duvarı"
 
 #. Settings search entry description. One-line summary of what the setting controls.
 #: src/features/user/components/settings_utils/search_index/AdvancedSettingsIndex.ts
@@ -29314,7 +29314,7 @@ msgstr "Hindistan bankandan RBI uyumlu bir e-ödeme talimatı oluşturmak için 
 #. Plain line under the prices on the Plutonium page hero. percent is a whole number such as 17. Keep it a calm statement of fact, not a sales prompt.
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
 msgid "Paying yearly costs {percent}% less than paying monthly."
-msgstr "Yıllık ödemek, aylık ödemekten %{percent} daha ucuzdur."
+msgstr "Yıllık ödeme, aylık ödemeye göre %{percent} daha ucuz."
 
 #: src/features/premium/components/pages/PremiumCallbackPage.tsx
 msgid "Payment canceled"
@@ -29425,7 +29425,7 @@ msgstr "Kullanıcılar yine de kaydolabilir ve giriş yapabilir. Yönetici panel
 #. Description of the username sign-in option in the setup wizard.
 #: src/features/app/components/setup/SetupIdentitySteps.tsx
 msgid "People choose a username and a password, and nobody needs an email address. If someone forgets their password, they use the recovery kit they saved, or an admin makes them a reset link."
-msgstr "Kullanıcılar bir kullanıcı adı ve şifre seçer, kimsenin e-posta adresine ihtiyacı olmaz. Şifresini unutan kişi kaydettiği kurtarma kitini kullanır ya da bir yönetici ona sıfırlama bağlantısı oluşturur."
+msgstr "Kullanıcılar bir kullanıcı adı ve şifre seçer, kimsenin e-posta adresine ihtiyacı olmaz. Şifresini unutan kişi kaydettiği kurtarma kitini kullanır veya bir yönetici ona sıfırlama bağlantısı oluşturur."
 
 #. Description of the "No preference" option in the reply mention preference settings. The @ character is literal.
 #: src/features/user/components/modals/tabs/notifications_tab/MentionPreferenceTab.tsx
@@ -29480,12 +29480,12 @@ msgstr "Kullanıcılar e-posta adresleriyle giriş yapar"
 #. Description of the email sign-in option in the setup wizard. SMTP must not be translated.
 #: src/features/app/components/setup/SetupIdentitySteps.tsx
 msgid "People sign up with their email address. To reset forgotten passwords by email, your instance needs an email service with SMTP details, which you can add in a few steps."
-msgstr "Kullanıcılar e-posta adresleriyle kaydolur. Unutulan şifreleri e-posta yoluyla sıfırlamak için kurulumunun SMTP bilgilerine sahip bir e-posta hizmetine ihtiyacı vardır; bunu birkaç adımda ekleyebilirsin."
+msgstr "Kullanıcılar e-posta adresleriyle kaydolur. Unutulan şifreleri e-posta yoluyla sıfırlamak için sunucunun SMTP bilgilerine sahip bir e-posta hizmetine ihtiyacı vardır; bunu birkaç adımda ekleyebilirsin."
 
 #. Description of leaving the push relay off in the setup wizard.
 #: src/features/app/components/setup/SetupPolicySteps.tsx
 msgid "People using the Fluxer mobile apps won't get notifications from your instance. You can turn this on later in the admin panel."
-msgstr "Fluxer mobil uygulamalarını kullananlar kurulumundan bildirim almaz. Bunu daha sonra yönetici panelinden açabilirsin."
+msgstr "Fluxer mobil uygulamalarını kullananlar Fluxer sunucundan bildirim almaz. Bunu daha sonra yönetici panelinden açabilirsin."
 
 #. Description under the "Anyone in my communities" privacy setup option.
 #: src/features/user/components/modals/PrivacySetupModal.tsx
@@ -29503,7 +29503,7 @@ msgstr "Seninle en az bir ortak arkadaşı olan kişiler."
 #. Caption under the instance list preview in the setup wizard branding step.
 #: src/features/app/components/setup/SetupBrandingPreview.tsx
 msgid "People who use more than one instance see this in the account switcher and when they pick an instance to sign in to."
-msgstr "Birden fazla kurulum kullanan kişiler bunu hesap değiştiricide ve giriş yapacakları kurulumu seçerken görür."
+msgstr "Birden fazla sunucu kullanan kişiler bunu hesap değiştiricide ve giriş yapacakları yeri seçerken görür."
 
 #. Help text under the switch that lets people preview a community before joining.
 #: src/features/guild/components/modals/guild_tabs/guild_overview_tab/sections/GuildVisitsSection.tsx
@@ -29543,7 +29543,7 @@ msgstr "Performans"
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/PlutoniumIndex.ts
 msgid "Perks"
-msgstr "Ayrıcalıklar"
+msgstr "Avantajlar"
 
 #. Ban duration option in the destructive ban-member modal meaning the ban never expires. Short standalone label.
 #: src/features/moderation/components/modals/BanMemberModal.tsx
@@ -29848,7 +29848,7 @@ msgstr "Bu mesajı herkesin görmesi için kanala sabitle."
 #. Sticker context menu action that keeps the sticker at the top of the sticker picker.
 #: src/features/ui/action_menu/items/ExpressionMenuConfig.ts
 msgid "Pin to top"
-msgstr "En üste sabitle"
+msgstr "Üste sabitle"
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #. Voice stats field label (mobile voice lobby). Shows current latency in ms.
@@ -30276,7 +30276,7 @@ msgstr "Premium süresi doldu bildirim çubuğu"
 #. Developer control label for the premium grace-period banner.
 #: src/features/devtools/components/NagbarControls.ts
 msgid "Premium grace period nagbar"
-msgstr "Premium ek süre bildirim çubuğu"
+msgstr "Premium ödemesiz dönem bildirim çubuğu"
 
 #. Developer control label for the premium-onboarding banner.
 #: src/features/devtools/components/NagbarControls.ts
@@ -30643,7 +30643,7 @@ msgstr "Profil afişleri bir {PREMIUM_PRODUCT_NAME} özelliğidir. Profiline afi
 #. Profile banner uploader notice shown when the instance configuration disables profile banners.
 #: src/features/user/components/modals/tabs/my_profile_tab/BannerUploader.tsx
 msgid "Profile banners are not enabled on this instance."
-msgstr "Bu kurulumda profil afişleri etkin değil."
+msgstr "Bu sunucuda profil afişleri etkin değil."
 
 #. Label in the banner uploader. Preserve {premiumProductName}; it is inserted by code. Keep the tone plain and specific.
 #: src/features/user/components/modals/tabs/my_profile_tab/BannerUploader.tsx
@@ -31400,7 +31400,7 @@ msgstr "Son aramalar"
 #: src/features/forum/utils/ForumMessageDescriptors.ts
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogForumPresentation.ts
 msgid "Recently active"
-msgstr "Yakın zamanda etkin"
+msgstr "Son etkinlik"
 
 #. Sort option for favorites, newest first.
 #: src/features/favorites/components/FavoritesMessages.ts
@@ -31992,7 +31992,7 @@ msgstr "Listeden kaldır"
 #. Context menu item that removes a self-hosted instance from the authentication instance picker history.
 #: src/features/auth/flow/instance_selector/InstancePickerRows.tsx
 msgid "Remove from recent instances"
-msgstr "Son kurulumlardan kaldır"
+msgstr "Son sunuculardan kaldır"
 
 #. Action that removes the selected media from saved media.
 #: src/features/ui/action_menu/items/MediaMenuData.tsx
@@ -32385,7 +32385,7 @@ msgstr "Tüm mesajlarını bilinmeyen bir mesaj türü olarak göster."
 
 #: src/features/app/components/dialogs/components/plutonium/SubscriptionCard.tsx
 msgid "Renews on <0>{renewalDate}.</0>"
-msgstr "<0>{renewalDate}</0> tarihinde yenilenir"
+msgstr "<0>{renewalDate}</0> tarihinde yenilenir."
 
 #. Button or menu action label in the background image gallery modal. Keep it concise.
 #. Button that lets the person enter a new API key in place of the stored one.
@@ -33240,12 +33240,12 @@ msgstr "Sonuçlar anket bittiğinde görünür"
 #. Button that resumes copying favorites to this computer.
 #: src/features/favorites/components/FavoritesSettings.tsx
 msgid "Resume"
-msgstr "Devam et"
+msgstr "Devam ettir"
 
 #. Second line when copying favorites was paused by the person.
 #: src/features/favorites/components/FavoritesCopiesStatus.ts
 msgid "Resume from Favorites settings"
-msgstr "Favori ayarlarından devam et"
+msgstr "Favori ayarlarından devam ettir"
 
 #. Activity log detail line under a community settings update, shown when invites were resumed after they were paused. Resuming invites enables the invite links of the community again, so people can join through them. It is the reverse of pausing invites and matches the Enable invites button. It does not mean invites were repeated or sent again. It continues the entry summary, so it has no subject. It is a past tense record of a change the actor in the summary already made, never an instruction to the reader. Do not write it as a command, a button label or in first or second person.
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogGuildMessages.ts
@@ -33843,7 +33843,7 @@ msgstr "Kurtarma kitini kaydet"
 #. When a message was bookmarked. {date} is a date such as 9 Dec 2026.
 #: src/features/favorites/components/BookmarkMessages.ts
 msgid "Saved {date}"
-msgstr "Kaydedilme tarihi: {date}"
+msgstr "{date} tarihinde kaydedildi"
 
 #. Accessible label for the saved account list.
 #: src/features/auth/components/accounts/account_switcher_modal/AccountPickerShared.ts
@@ -33993,7 +33993,7 @@ msgstr "Ekran paylaşımı sona erdi"
 #. Caption under a Plutonium page illustration of a screen share. resolution is a video size such as 4K or 1080p, fps is a number such as 120.
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
 msgid "Screen share in up to {resolution} at {fps} fps"
-msgstr "{fps} fps ile {resolution} çözünürlüğe kadar ekran paylaşımı"
+msgstr "{resolution} çözünürlük ve {fps} fps'e kadar ekran paylaşımı"
 
 #. Warning banner shown when a watched screen share uses a software video decoder instead of hardware-accelerated decoding. {codec} is the codec name such as H.264 or AV1.
 #: src/features/voice/components/SoftwareEncoderNagbar.tsx
@@ -34961,7 +34961,7 @@ msgstr "Bir favori gönder."
 #. Body of the staff-only add-friend confirmation modal. The staff override is a Fluxer-staff-only feature that bypasses the normal request flow. {userName} is the target user.
 #: src/features/relationship/utils/RelationshipActionUtils.tsx
 msgid "Send a friend request to {userName}, or use the staff override to add them immediately."
-msgstr "Yeni: {userName} kişisine arkadaşlık isteği gönder veya hemen eklemek için personel geçersiz kılmasını kullan."
+msgstr "{userName} kişisine arkadaşlık isteği gönder veya hemen eklemek için personel geçersiz kılmasını kullan."
 
 #. Title of the dialog that sends a gift from the gift list to a person, a community or anyone with the link.
 #: src/features/gift/components/GiftSendModal.tsx
@@ -35180,7 +35180,7 @@ msgstr "Metin okuma mesajlarını /tts ile gönder. Metin okumayı açan üyeler
 #. Unpin confirmation body. Keep the time-travel quip.
 #: src/features/app/components/shared/ChannelPinsContent.tsx
 msgid "Send this pin back in time?"
-msgstr "Bu sabitlemeyi zamanda geriye gönderelim mi?"
+msgstr "Bu mesajın sabitlemesi kaldırılsın mı?"
 
 #. Permission name: allows sending text-to-speech messages.
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
@@ -35845,7 +35845,7 @@ msgstr "Kurulum belirteci"
 #. Setup wizard explanation of why the sign-in method is fixed: the configuration says setup is done.
 #: src/features/app/components/setup/SetupWizardSteps.tsx
 msgid "Setup was marked as finished in this instance's configuration, so how people sign in can't change anymore."
-msgstr "Bu kurulumun yapılandırmasında ilk ayarların tamamlandığı işaretlenmiş, bu yüzden giriş yapma yöntemi artık değiştirilemez."
+msgstr "Bu sunucunun yapılandırmasında kurulumun tamamlandığı işaretlenmiş, bu yüzden giriş yöntemi artık değiştirilemez."
 
 #. Label in the channel and chat typing users.
 #: src/features/typing/utils/TypingTierText.ts
@@ -36372,7 +36372,7 @@ msgstr "Nasıl yapıldığını göster"
 #. Switch above the Operators' wall name field, on by default. When it is off, the person is not shown on the Operators' wall and the name field is hidden. The Operators' wall is the list of Operators on the homepage.
 #: src/features/premium/components/operator_pass/OperatorPassWallNameField.tsx
 msgid "Show me on the Operators' wall"
-msgstr "Beni Operators duvarında göster"
+msgstr "Beni Operator'ler duvarında göster"
 
 #. Plus menu submenu toggle that shows the saved media (memes) button next to the textarea.
 #. Short label for an advanced message input preference.
@@ -36666,7 +36666,7 @@ msgstr "Toplam {totalCount, plural, one {# üye} other {# üye}} içinden {displ
 #. Note under search results when only part of a very large collection could be searched.
 #: src/features/favorites/components/FavoritesMessages.ts
 msgid "Showing results from your newest {count} favorites"
-msgstr "En yeni {count} favorindeki sonuçlar gösteriliyor"
+msgstr "En yeni {count} favorinden sonuçlar gösteriliyor"
 
 #. Extra note in the chat embed background asset upload source modal.
 #: src/features/guild/components/modals/guild_tabs/guild_overview_tab/fields/GuildEmbedSplashUploadField.tsx
@@ -36748,12 +36748,12 @@ msgstr "{premiumProductName} almak için giriş yap veya hesap oluştur"
 #. Shown in the desktop app while it waits for the browser. instanceName is the server name, such as Fluxer.
 #: src/features/auth/flow/auth_login_core/AuthLoginBrowserStep.tsx
 msgid "Sign in to {instanceName} in your browser and confirm. This app finishes signing in on its own."
-msgstr "Tarayıcında {instanceName} kurulumuna giriş yap ve onayla. Bu uygulama girişi kendiliğinden tamamlar."
+msgstr "Tarayıcında {instanceName} sunucusuna giriş yap ve onayla. Bu uygulama girişi kendiliğinden tamamlar."
 
 #. Shown in the desktop app above the code when the browser cannot return the sign-in automatically. instanceName is the server name, such as Fluxer.
 #: src/features/auth/flow/auth_login_core/AuthLoginBrowserStep.tsx
 msgid "Sign in to {instanceName} in your browser, and check that it shows this code:"
-msgstr "Tarayıcında {instanceName} kurulumuna giriş yap ve şu kodun gösterildiğini kontrol et:"
+msgstr "Tarayıcında {instanceName} sunucusuna giriş yap ve şu kodun gösterildiğini kontrol et:"
 
 #. Quiet text button under the age notice that goes to sign-in for an account that already exists.
 #: src/features/auth/flow/identifier_first/AuthIdentifierFirstStep.tsx
@@ -36897,7 +36897,7 @@ msgstr "Giriş bilgileri"
 #. Title shown in place of a sign-in step that crashed.
 #: src/features/auth/flow/AuthRouteLoadError.tsx
 msgid "Sign-in didn't load"
-msgstr "Giriş yüklenemedi"
+msgstr "Giriş ekranı yüklenemedi"
 
 #. Accessible label for the stepped sign-in panel.
 #: src/features/auth/flow/AuthLoginLayout.tsx
@@ -37362,7 +37362,7 @@ msgstr "Bazı kullanıcılar eklenemiyor"
 #. Plutonium page hero subtitle for gifted members. date is a formatted calendar date.
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
 msgid "Someone gifted you {premiumProductName}. Your perks stay active until {date}."
-msgstr "Birisi sana {premiumProductName} hediye etti. Ayrıcalıkların {date} tarihine kadar geçerli kalacak."
+msgstr "Biri sana {premiumProductName} hediye etti. Avantajların {date} tarihine kadar etkin kalacak."
 
 #. Error when the sender changes a gift while another person is claiming it at the same moment.
 #: src/features/gift/utils/GiftMessageDescriptors.ts
@@ -38118,7 +38118,7 @@ msgstr "Bu role sahip üyeler ayrı olarak gösterilmeye başlandı"
 #. Status shown under a file name in the downloads panel while the download is starting and no data has arrived yet. Keep it short.
 #: src/features/app/components/layout/NativeDownloads.tsx
 msgid "Starting"
-msgstr "Başlatılıyor"
+msgstr "Başlıyor"
 
 #. Status line in the desktop update window when the app opens without checking for updates because the update server cannot be reached.
 #: src/features/platform/utils/DesktopLocaleBridge.ts
@@ -38465,7 +38465,7 @@ msgstr "Ses etkinliğini tüm arkadaşlarınla paylaşmayı durdurmak istiyor mu
 #: src/features/channel/components/MessageActionMenu.tsx
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "Stop speaking"
-msgstr "Konuşmayı durdur"
+msgstr "Seslendirmeyi durdur"
 
 #. Danger action that stops the active screen share.
 #. Voice screen share menu action that stops the current user stream.
@@ -39523,7 +39523,7 @@ msgstr "Bize bildirdiğin için teşekkürler. Bu tek başına kurallarımızı 
 #. Report flow: body of the final screen when the chosen answer does not lead to a report, so nothing was sent. "Abusive or harmful content" is the name of an answer in the same flow.
 #: src/features/moderation/components/report_flow/ReportFlowCopy.ts
 msgid "Thanks for telling us. This doesn't break our rules on its own, so we didn't send a report. If it targets someone or uses slurs, report it again and choose Abusive or harmful content."
-msgstr "Bize bildirdiğin için teşekkürler. Bu tek başına kurallarımızı ihlal etmiyor, bu yüzden rapor göndermedik. Birini hedef alıyorsa veya aşağılayıcı ifadeler içeriyorsa tekrar bildir ve \"Saldırgan veya zararlı içerik\" seçeneğini seç."
+msgstr "Bize bildirdiğin için teşekkürler. Bu tek başına kurallarımızı ihlal etmiyor, bu yüzden rapor göndermedik. Birini hedef alıyorsa veya aşağılayıcı ifadeler içeriyorsa tekrar bildir ve “Saldırgan veya zararlı içerik” seçeneğini seç."
 
 #. Error when an Operator Pass cannot be offered to the chosen account right now. Operator Pass is a product name and stays untranslated.
 #: src/features/premium/components/operator_pass/OperatorPassPassItOnModal.tsx
@@ -39566,7 +39566,7 @@ msgstr "Geçerli bir URL gibi görünmüyor."
 #. Instance selector error shown when the typed address cannot be an address at all. Example instance domain is interpolated. Keep the IP address as written.
 #: src/features/auth/flow/instance_selector/InstanceDiscoveryFailure.ts
 msgid "That doesn't look like an instance address. Try a domain such as {exampleInstanceDomain} or an IP address such as 192.168.1.20."
-msgstr "Bu bir kurulum adresine benzemiyor. {exampleInstanceDomain} gibi bir alan adı veya 192.168.1.20 gibi bir IP adresi dene."
+msgstr "Bu bir sunucu adresine benzemiyor. {exampleInstanceDomain} gibi bir alan adı veya 192.168.1.20 gibi bir IP adresi dene."
 
 #. Toast when the chosen import file is not a favorites archive.
 #: src/features/favorites/commands/FavoritesTransferCommands.tsx
@@ -39596,7 +39596,7 @@ msgstr "Bu mesaj silinemedi"
 #. Error message in the search result open failed modal.
 #: src/features/search/components/alerts/SearchResultOpenFailedModal.tsx
 msgid "That message is gone, or you lost access to the conversation."
-msgstr "Bu mesaj silinmiş veya sohbete erişimini kaybetmişsin."
+msgstr "Bu mesaj artık yok veya sohbete erişimini kaybettin."
 
 #. Error under the setup token field when the token is wrong.
 #: src/features/app/components/setup/SetupTokenStep.tsx
@@ -39655,12 +39655,12 @@ msgstr "Verilerini nasıl işlediğimizi <0>gizlilik politikası</0> açıklar."
 #. Report flow: body of the final screen after a report was sent, on a self-hosted instance whose own administrators handle reports. The second sentence promises the reported person is not told who reported them.
 #: src/features/moderation/components/report_flow/ReportFlowCopy.ts
 msgid "The administrators of this instance will review your report. We won't reveal that it came from you."
-msgstr "Bu kurulumun yöneticileri raporunu inceleyecek. Raporun senden geldiğini belli etmeyeceğiz."
+msgstr "Bu Fluxer sunucusunun yöneticileri raporunu inceleyecek. Raporun senden geldiğini belli etmeyeceğiz."
 
 #. Error shown when the setup wizard cannot load because the API origin differs from the page origin.
 #: src/features/app/components/setup/SelfHostedSetupWizardGate.tsx
 msgid "The API is on a different origin than this page, so setup requests are sent without your session. Check the public origin and port this instance is configured with, then reload."
-msgstr "API bu sayfadan farklı bir kaynakta olduğu için kurulum istekleri oturumun olmadan gönderiliyor. Bu kurulum için yapılandırılan genel kaynağı ve portu kontrol et, ardından sayfayı yeniden yükle."
+msgstr "API bu sayfadan farklı bir kaynakta olduğu için kurulum istekleri oturumun olmadan gönderiliyor. Bu sunucu için yapılandırılan genel kaynağı ve portu kontrol et, ardından sayfayı yeniden yükle."
 
 #. Text under the heading The Operator badge on a slide in the Operator Pass checkout dialog. The quoted example is the text on the badge, translate it the way the app shows it in your language. Operator badge is a name, keep Operator in English. Never add a word that says how long the badge lasts.
 #: src/features/premium/components/operator_pass/checkout/OperatorPassShowcaseSlides.ts
@@ -39698,22 +39698,22 @@ msgstr "Kamera önizlemesi hâlâ durduruluyor. Birazdan tekrar yayın yapmayı 
 #. Instance selector message shown when the instance certificate fails a check that cannot be overridden, such as a weak key. Domain is interpolated.
 #: src/features/auth/flow/instance_selector/InstanceCertificateNotice.tsx
 msgid "The certificate for {domain} can't be trusted. Ask the instance's admin to check it."
-msgstr "{domain} için sertifikaya güvenilemez. Kurulum yöneticisinden sertifikayı kontrol etmesini iste."
+msgstr "{domain} için sertifikaya güvenilemez. Fluxer sunucusunun yöneticisinden sertifikayı kontrol etmesini iste."
 
 #. Instance selector message shown when an instance whose certificate the person trusted now presents a different certificate. The new fingerprint and a button to trust it follow. Domain is interpolated.
 #: src/features/auth/flow/instance_selector/InstanceCertificateNotice.tsx
 msgid "The certificate for {domain} changed since you trusted it, so Fluxer stopped connecting. If the instance's admin replaced it, check the new SHA-256 fingerprint with them before you trust it. If they didn't, someone may be intercepting the connection."
-msgstr "{domain} için kullanılan sertifika sen güvendikten sonra değişti, bu yüzden Fluxer bağlanmayı durdurdu. Sertifikayı kurulum yöneticisi değiştirdiyse güvenmeden önce yeni SHA-256 parmak izini onunla kontrol et. Değiştirmediyse biri bağlantıya müdahale ediyor olabilir."
+msgstr "{domain} için kullanılan sertifika sen güvendikten sonra değişti, bu yüzden Fluxer bağlanmayı durdurdu. Sertifikayı Fluxer sunucusunun yöneticisi değiştirdiyse güvenmeden önce yeni SHA-256 parmak izini onunla kontrol et. Değiştirmediyse biri bağlantıya müdahale ediyor olabilir."
 
 #. Instance selector message shown when the instance certificate is outside its validity period. There is no way to trust it. Domain is interpolated.
 #: src/features/auth/flow/instance_selector/InstanceCertificateNotice.tsx
 msgid "The certificate for {domain} has expired or isn't valid yet, so Fluxer can't trust it. Check the date and time on this device, or ask the instance's admin to renew the certificate."
-msgstr "{domain} için sertifikanın süresi dolmuş veya henüz geçerli değil, bu yüzden Fluxer ona güvenemiyor. Bu cihazdaki tarih ve saati kontrol et ya da kurulum yöneticisinden sertifikayı yenilemesini iste."
+msgstr "{domain} için sertifikanın süresi dolmuş veya henüz geçerli değil, bu yüzden Fluxer ona güvenemiyor. Bu cihazdaki tarih ve saati kontrol et ya da Fluxer sunucusunun yöneticisinden sertifikayı yenilemesini iste."
 
 #. Instance selector message shown when the instance certificate does not list the address the person entered. There is no way to trust it. Domain is interpolated twice.
 #: src/features/auth/flow/instance_selector/InstanceCertificateNotice.tsx
 msgid "The certificate for {domain} was issued for a different address, so Fluxer can't trust it. Ask the instance's admin for a certificate that covers {domain}."
-msgstr "{domain} için sertifika başka bir adrese verilmiş, bu yüzden Fluxer ona güvenemiyor. Kurulum yöneticisinden {domain} adresini kapsayan bir sertifika iste."
+msgstr "{domain} için sertifika başka bir adrese verilmiş, bu yüzden Fluxer ona güvenemiyor. Fluxer sunucusunun yöneticisinden {domain} adresini kapsayan bir sertifika iste."
 
 #: src/features/channel/components/ChannelLayout.tsx
 msgid "The channel you're looking for may have been deleted or you may not have access to it."
@@ -40017,7 +40017,7 @@ msgstr "Satıcı, şirket merkezi Haninge'de bulunan bir İsveç şirketi olan F
 #. Setup wizard body explaining what the setup token is for.
 #: src/features/app/components/setup/SetupTokenStep.tsx
 msgid "The setup token shows that you're the person who installed this instance."
-msgstr "Kurulum belirteci, bu kurulumu yapan kişinin sen olduğunu gösterir."
+msgstr "Kurulum belirteci, bu sunucuyu kuran kişinin sen olduğunu gösterir."
 
 #. Caption under the sign-in page preview in the setup wizard branding step.
 #: src/features/app/components/setup/SetupBrandingPreview.tsx
@@ -40253,7 +40253,7 @@ msgstr "CSS dosyalarından içe aktardığın temalar. Açık olanlar, gösteril
 #. Note under the list of what every community gets for free on the Plutonium page. Boosts means paying to upgrade a community. premiumProductName is the paid tier name.
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
 msgid "There are no boosts. {premiumProductName} only changes your own account."
-msgstr "Takviye yok. {premiumProductName} yalnızca kendi hesabını değiştirir."
+msgstr "Ücretli topluluk yükseltmesi yok. {premiumProductName} yalnızca senin hesabını değiştirir."
 
 #: src/features/invite/components/modals/InviteModal.tsx
 msgid "There are no channels available to create an invite for."
@@ -40362,7 +40362,7 @@ msgstr "Aramadan ayrıldı"
 #. Body of the error modal shown when a DM cannot be opened (blocked or no shared community).
 #: src/features/app/components/alerts/DmActionErrorModal.tsx
 msgid "They might not be accepting messages from you, or you no longer share a community."
-msgstr "Senden mesaj kabul etmiyor olabilir veya artık ikinizin ortak bir topluluğu olmayabilir."
+msgstr "Senden mesaj kabul etmiyor olabilir veya artık ortak bir topluluğunuz olmayabilir."
 
 #. Body of the friend-request error modal when the target user has friend requests disabled. Keep tone plain and not blaming.
 #. Error toast when sending a friend request fails because the target user has disabled friend requests. Keep tone plain and not blaming.
@@ -40403,7 +40403,7 @@ msgstr "Bu hesabın henüz bir şifresi yok. Diğer cihazlarda giriş yapmak iç
 #. Error shown in the setup wizard when the signed-in account lacks admin access to the unconfigured instance. A sign out button follows.
 #: src/features/app/components/setup/SelfHostedSetupWizardGate.tsx
 msgid "This account is not an admin of this instance. Sign in with an admin account to finish setup."
-msgstr "Bu hesap bu kurulumun yöneticisi değil. Kurulumu tamamlamak için bir yönetici hesabıyla giriş yap."
+msgstr "Bu hesap bu Fluxer sunucusunun yöneticisi değil. Kurulumu tamamlamak için bir yönetici hesabıyla giriş yap."
 
 #. Error in the browser when the chosen account belongs to a different server than the app that asked to sign in. accountHost and requestHost are server addresses. productName is the app name, such as Fluxer.
 #: src/features/auth/flow/auth_login_core/useDesktopHandoffFlow.ts
@@ -40447,7 +40447,7 @@ msgstr "Bu eylem geri alınamaz. Bot kullanıcısı dahil olmak üzere ilgili t�
 #. Body of the one-time Linux app menu prompt. fluxer:// is the link scheme and must stay as written. {productName} is Fluxer.
 #: src/features/platform/components/LinuxAppMenuEntryPromptGate.tsx
 msgid "This also lets fluxer:// links open {productName} and lets the launcher icon show unread badges. You can change this later in settings."
-msgstr "Böylece fluxer:// bağlantıları {productName} uygulamasında açılır ve uygulama simgesinde okunmamış mesaj rozeti gösterilebilir. Bunu daha sonra ayarlardan değiştirebilirsiniz."
+msgstr "Böylece fluxer:// bağlantıları {productName} uygulamasında açılır ve uygulama simgesinde okunmamış mesaj rozeti gösterilebilir. Bunu daha sonra ayarlardan değiştirebilirsin."
 
 #. Error modal body shown when an animated image has too many frames or pixels to crop in the browser.
 #: src/features/messaging/components/modals/ImageCropModal.tsx
@@ -40518,7 +40518,7 @@ msgstr "Bu tarayıcıda WebAssembly kapalı olduğundan hareketli görseller kı
 #. Error shown when the browser or security key does not support the requested passkey type.
 #: src/features/auth/utils/PasskeyErrorMessages.ts
 msgid "This browser or authenticator cannot create the kind of passkey this instance asks for."
-msgstr "Bu tarayıcı veya kimlik doğrulayıcı, bu kurulumun istediği türde bir geçiş anahtarı oluşturamıyor."
+msgstr "Bu tarayıcı veya kimlik doğrulayıcı, bu sunucunun istediği türde bir geçiş anahtarı oluşturamıyor."
 
 #. Pre-join indicator shown beneath the Join button on a DM or group DM call where every connected participant supports E2EE.
 #: src/features/voice/utils/VoiceMessageDescriptors.ts
@@ -40572,7 +40572,7 @@ msgstr "Bu kanal art arda 10 mesaj yayınlayabilir, ardından her 6 dakikada bir
 #. Body of the alert shown when an announcement channel hit its publishing limit and no wait time is known.
 #: src/features/messaging/components/alerts/MessageCrosspostLimitModal.tsx
 msgid "This channel can publish 10 messages in a row, then one more every 6 minutes. Try again in a few minutes."
-msgstr "Bu kanal art arda 10 mesaj yayınlayabilir, ardından her 6 dakikada bir tane daha. Birkaç dakika içinde tekrar dene."
+msgstr "Bu kanal art arda 10 mesaj yayınlayabilir, ardından her 6 dakikada bir tane daha. Birkaç dakika sonra tekrar dene."
 
 #: src/features/channel/components/modals/channel_tabs/ChannelWebhooksTab.tsx
 msgid "This channel does not support webhooks."
@@ -40981,51 +40981,51 @@ msgstr "Bu yükleme eksik. {appName} uygulamasını yeniden yükle"
 #. Setup wizard explanation of why the sign-in method is fixed: accounts already exist.
 #: src/features/app/components/setup/SetupWizardSteps.tsx
 msgid "This instance already has accounts, so how people sign in can't change anymore. To use a different sign-in method, start again with an empty database."
-msgstr "Bu kurulumda zaten hesaplar var, bu yüzden giriş yöntemi artık değiştirilemez. Farklı bir giriş yöntemi kullanmak için boş bir veritabanıyla baştan başla."
+msgstr "Bu sunucuda zaten hesaplar var, bu yüzden giriş yöntemi artık değiştirilemez. Farklı bir giriş yöntemi kullanmak için boş bir veritabanıyla baştan başla."
 
 #. Setup wizard body shown to someone signed out after the administrator account was created.
 #: src/features/app/components/setup/SetupWizardSteps.tsx
 msgid "This instance already has an administrator. Sign in with that account to finish setting it up."
-msgstr "Bu kurulumun zaten bir yöneticisi var. Kurulumu tamamlamak için o hesapla giriş yap."
+msgstr "Bu Fluxer sunucusunun zaten bir yöneticisi var. Kurulumu tamamlamak için o hesapla giriş yap."
 
 #. Neutral video settings note shown when instance limits cap screen share quality. {resolution} is a short label such as 1080p and {frameRate} is a whole number such as 30. FPS is a technical token.
 #: src/features/user/components/modals/tabs/UserVideoTab.tsx
 msgid "This instance currently allows screen sharing up to {resolution} at {frameRate} FPS."
-msgstr "Bu kurulum şu anda {resolution} çözünürlükte ve {frameRate} FPS'e kadar ekran paylaşımına izin veriyor."
+msgstr "Bu sunucu şu anda {resolution} çözünürlükte ve {frameRate} FPS'e kadar ekran paylaşımına izin veriyor."
 
 #. Setup wizard body explaining why the administrator needs a recovery kit.
 #: src/features/app/components/setup/SetupRecoveryKitStep.tsx
 msgid "This instance doesn't use email, and you're the only administrator. If you forget your password, your recovery kit is the only way back into your account."
-msgstr "Bu kurulum e-posta kullanmıyor ve tek yönetici sensin. Şifreni unutursan hesabına yeniden erişmenin tek yolu kurtarma kitindir."
+msgstr "Bu Fluxer sunucusu e-posta kullanmıyor ve tek yönetici sensin. Şifreni unutursan hesabına yeniden erişmenin tek yolu kurtarma kitindir."
 
 #: src/features/moderation/components/report/ReportStepUnavailable.tsx
 msgid "This instance doesn't use email, so it can't take reports through this form. Report content from inside the app, or contact the administrators of this instance."
-msgstr "Bu kurulum e-posta kullanmıyor, bu yüzden bu form üzerinden rapor alamaz. İçeriği uygulama içinden bildir veya bu kurulumun yöneticileriyle iletişime geç."
+msgstr "Bu Fluxer sunucusu e-posta kullanmıyor, bu yüzden bu form üzerinden rapor alamaz. İçeriği uygulama içinden bildir veya sunucunun yöneticileriyle iletişime geç."
 
 #. Title of the dialog shown when someone tries to use the microphone, camera or screen sharing on a self-hosted instance opened over plain HTTP. HTTPS is a technical term, keep it as is.
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 msgid "This instance doesn't use HTTPS"
-msgstr "Bu kurulum HTTPS kullanmıyor"
+msgstr "Bu sunucu HTTPS kullanmıyor"
 
 #. Explanation shown in place of the single sign-on description when the instance offers no SSO provider.
 #: src/features/auth/flow/AuthSsoPanel.tsx
 msgid "This instance has not finished setting up single sign-on. Ask an administrator to enable it."
-msgstr "Bu kurulum, tek oturum açmayı henüz ayarlamamış. Etkinleştirmesi için bir yöneticiye başvur."
+msgstr "Bu Fluxer sunucusu tek oturum açmayı henüz ayarlamamış. Etkinleştirmesi için bir yöneticiye başvur."
 
 #. Description of the account settings row for single sign-on when the instance requires it. providerName is the provider name typed by the admin.
 #: src/features/user/components/modals/tabs/account_security_tab/SsoDisconnectRow.tsx
 msgid "This instance requires you to sign in with {providerName}."
-msgstr "Bu kurulum {providerName} ile giriş yapmanı gerektiriyor."
+msgstr "Bu sunucu {providerName} ile giriş yapmanı gerektiriyor."
 
 #. Description of the account settings row for single sign-on when the instance requires it and the admin has not given the provider a name.
 #: src/features/user/components/modals/tabs/account_security_tab/SsoDisconnectRow.tsx
 msgid "This instance requires you to sign in with single sign-on."
-msgstr "Bu kurulum tek oturum açma ile giriş yapmanı gerektiriyor."
+msgstr "Bu sunucu tek oturum açma ile giriş yapmanı gerektiriyor."
 
 #. Setup wizard explanation of why the sign-in method is fixed: the instance is older than username sign-in.
 #: src/features/app/components/setup/SetupWizardSteps.tsx
 msgid "This instance was upgraded from a version of Fluxer that used email sign-in, so it stays on email."
-msgstr "Bu kurulum, e-postayla giriş kullanan bir Fluxer sürümünden yükseltildi, bu yüzden e-postayla giriş kullanmaya devam eder."
+msgstr "Bu sunucu, e-postayla giriş kullanan bir Fluxer sürümünden yükseltildi, bu yüzden e-postayla giriş kullanmaya devam eder."
 
 #. Helper text shown on an invite embed while streaming privacy is active.
 #: src/features/channel/components/InviteEmbed.tsx
@@ -41035,7 +41035,7 @@ msgstr "Paylaşım korumalıyken bu davet gizlenir."
 #. Invite accept modal text shown when the invite does not exist on the current instance but does on another instance the user is signed in to. instanceName is a server or instance domain.
 #: src/features/invite/components/modals/InviteAcceptModal.tsx
 msgid "This invite is on {instanceName}, where you also have an account."
-msgstr "Bu davet, hesabının da bulunduğu {instanceName} kurulumunda."
+msgstr "Bu davet, hesabının da bulunduğu {instanceName} Fluxer sunucusunda."
 
 #: src/features/invite/components/modals/InviteModal.tsx
 msgid "This invite link never expires."
@@ -41117,7 +41117,7 @@ msgstr "Bu, ilk seçenek açıklamasıdır"
 #. Shown in the quick CSS editor window while it edits an account's own quick CSS. {username} is the account's username and {instanceName} is its instance.
 #: src/features/theme_settings/components/QuickCssFiles.tsx
 msgid "This is the quick CSS of {username} on {instanceName}."
-msgstr "Bu, {username} kullanıcısının {instanceName} kurulumundaki hızlı CSS'idir."
+msgstr "Bu, {username} kullanıcısının {instanceName} sunucusundaki hızlı CSS'idir."
 
 #. Shown in the quick CSS editor window while it edits the quick CSS shared by every account in the desktop app.
 #: src/features/theme_settings/components/QuickCssFiles.tsx
@@ -41147,7 +41147,7 @@ msgstr "Bu son geçiş anahtarın. Bunu sildikten sonra ikinci aşama olarak ge�
 #. Setup wizard body for creating the administrator account.
 #: src/features/app/components/setup/SetupAccountStep.tsx
 msgid "This is your own account, and it can change every setting on this instance."
-msgstr "Bu senin kendi hesabın ve bu kurulumun tüm ayarlarını değiştirebilir."
+msgstr "Bu senin kendi hesabın ve bu sunucunun tüm ayarlarını değiştirebilir."
 
 #. Hint under the push-to-talk key recorder in voice settings on Linux when the desktop owns system-wide shortcuts. {settingsTabName} is the name of the settings tab with keyboard shortcuts and {sectionName} the title of its system-wide shortcuts section, both filled in by the app. {productName} is the app name.
 #: src/features/user/components/modals/tabs/keybinds_tab/SystemShortcutRowHint.tsx
@@ -41157,7 +41157,7 @@ msgstr "Bu tuş {productName} odaklanmışken çalışır. Sistem genelindeki tu
 #. Extra file-too-large alert sentence shown when premium upload-limit upgrades are unavailable.
 #: src/features/messaging/components/alerts/FileSizeTooLargeModal.tsx
 msgid "This limit is configured by your instance administrator."
-msgstr "Bu sınır, kurulum yöneticin tarafından yapılandırıldı."
+msgstr "Bu sınırı, bu Fluxer sunucusunun yöneticisi belirledi."
 
 #. Body in the channel gate modal for a mature link channel when no custom warning is set.
 #: src/features/channel/components/modals/ChannelAccessGateModal.tsx
@@ -41336,7 +41336,7 @@ msgstr "Bu plan kullanılamıyor. Destekle iletişime geç."
 #. Error modal body shown on a self-hosted instance when the selected Plutonium plan has no price ID configured.
 #: src/features/app/components/dialogs/components/plutonium/hooks/useCheckoutActions.tsx
 msgid "This plan isn't available. Contact the administrators of this instance."
-msgstr "Bu plan kullanılamıyor. Bu kurulumun yöneticileriyle iletişime geç."
+msgstr "Bu plan kullanılamıyor. Bu Fluxer sunucusunun yöneticileriyle iletişime geç."
 
 #. Toast shown when someone votes on a poll that closed before the server got the vote.
 #: src/features/messaging/commands/PollCommands.tsx
@@ -41398,7 +41398,7 @@ msgstr "Bu işlem tüm özel tuş atamalarını kaldırır ve tüm yerleşik tu�
 #. Shown in the modal that applies a shared theme to the current account's own theme. {username} is the account's username and {instanceName} is its instance.
 #: src/features/theme/components/modals/ThemeAcceptModal.tsx
 msgid "This replaces the quick CSS for {username} on {instanceName}."
-msgstr "Bu, {instanceName} kurulumundaki {username} hesabının hızlı CSS'ini değiştirir."
+msgstr "Bu, {instanceName} sunucusundaki {username} hesabının hızlı CSS'ini değiştirir."
 
 #. Shown in the modal that applies a shared theme while the desktop app theme is being edited.
 #: src/features/theme/components/modals/ThemeAcceptModal.tsx
@@ -41436,7 +41436,7 @@ msgstr "Bu rol Roller sayfasında, ancak moderasyon izinleri olduğu sürece üy
 #. Body of the first setup wizard screen. An instance is one installation of Fluxer run by the person reading this.
 #: src/features/app/components/setup/SetupWizardSteps.tsx
 msgid "This sets up your instance, the copy of Fluxer you installed, and creates your account on it. It takes about five minutes. You can change most choices later in the admin panel, and a screen tells you when you can't."
-msgstr "Bu sihirbaz kurulumunu, yani yüklediğin Fluxer kopyasını yapılandırır ve üzerinde hesabını oluşturur. Yaklaşık beş dakika sürer. Seçimlerin çoğunu daha sonra yönetici panelinden değiştirebilirsin, değiştiremeyeceğin durumlarda bir ekran seni uyarır."
+msgstr "Bu sihirbaz sunucunu, yani yüklediğin Fluxer kopyasını kurar ve üzerinde hesabını oluşturur. Yaklaşık beş dakika sürer. Seçimlerin çoğunu daha sonra yönetici panelinden değiştirebilirsin, değiştiremeyeceğin durumlarda bir ekran seni uyarır."
 
 #. Label in the accessibility tab. Preserve {linkPreviewExampleUrl}; it is inserted by code.
 #: src/features/user/components/modals/tabs/AccessibilityTab.tsx
@@ -41456,7 +41456,7 @@ msgstr "Bu giriş isteğinin {productName} uygulamasında süresi doldu veya ist
 #. Body of the confirmation shown before clearing local app data from a crash screen. Drafts are kept.
 #: src/features/platform/crash_reports/ResetAppDataDialog.tsx
 msgid "This signs you out on this device and clears local settings. Your account and messages are not affected."
-msgstr "Bu işlem bu cihazda oturumunuzu kapatır ve yerel ayarları temizler. Hesabınız ve mesajlarınız etkilenmez."
+msgstr "Bu işlem bu cihazda oturumunu kapatır ve yerel ayarları temizler. Hesabın ve mesajların etkilenmez."
 
 #. Error shown when the gateway this session is connected to does not support stage channels yet, for example during an update.
 #: src/features/voice/engine/media_engine_facade/shared.ts
@@ -41611,7 +41611,7 @@ msgstr "Bu ses kanalı uçtan uca şifreleme kullanıyor ve bu tarayıcı şifre
 #. Error shown when someone tries to join an end-to-end encrypted voice channel on a self-hosted instance opened over plain HTTP. HTTPS is a technical term, keep it as is.
 #: src/features/voice/engine/media_engine_facade/shared.ts
 msgid "This voice channel uses end-to-end encryption. Browsers only allow encrypted calls on sites that use HTTPS, and this instance doesn't use HTTPS."
-msgstr "Bu ses kanalı uçtan uca şifreleme kullanıyor. Tarayıcılar şifreli aramalara yalnızca HTTPS kullanan sitelerde izin verir ve bu kurulum HTTPS kullanmıyor."
+msgstr "Bu ses kanalı uçtan uca şifreleme kullanıyor. Tarayıcılar şifreli aramalara yalnızca HTTPS kullanan sitelerde izin verir ve bu sunucu HTTPS kullanmıyor."
 
 #. Description text in the channel and chat user message. Preserve {silentMention}; it is inserted by code.
 #: src/features/channel/components/UserMessage.tsx
@@ -43759,7 +43759,7 @@ msgstr "Güncelleme mevcut"
 #. Status line in the desktop update window when an update attempt failed. {seconds} counts down each second. Use the short unit for seconds so the text reads well for any number, because plural forms are not available here.
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "Update failed. Retrying in {seconds} sec…"
-msgstr "Güncelleme başarısız oldu. {seconds} sn içinde yeniden deneniyor…"
+msgstr "Güncelleme başarısız oldu. {seconds} sn sonra tekrar deneniyor…"
 
 #: src/features/user/components/modals/CustomStatusModal.tsx
 msgid "Update my status"
@@ -43897,7 +43897,7 @@ msgstr "Dosya yükle"
 #. Button on a favorite whose kept file expired. It opens a file picker to upload the same file again.
 #: src/features/favorites/components/FavoritesMessages.ts
 msgid "Upload again"
-msgstr "Yeniden yükle"
+msgstr "Tekrar yükle"
 
 #. Helper text under the role icon label in the community role editor.
 #: src/features/guild/components/modals/guild_tabs/guild_roles_tab/RoleIconField.tsx
@@ -44134,7 +44134,7 @@ msgstr "{everyoneMention}/{hereMention} ve {rolesMention} kullan"
 #. Accessible label for a known authentication instance option. Preserve {name} and {domain}. Code inserts them.
 #: src/features/auth/flow/instance_selector/InstancePickerRows.tsx
 msgid "Use {name} on {domain}"
-msgstr "{domain} üzerindeki {name} kurulumunu kullan"
+msgstr "{domain} üzerindeki {name} sunucusunu kullan"
 
 #. Plutonium subscription payment method picker button. Selects Pix as the payment method.
 #: src/features/app/components/dialogs/components/plutonium/hooks/useCheckoutActions.tsx
@@ -44198,7 +44198,7 @@ msgstr "{host} için kaydedilmiş bir geçiş anahtarı kullan"
 
 #: src/features/auth/flow/instance_selector/InstancePickerRows.tsx
 msgid "Use a self-hosted instance URL"
-msgstr "Kendi barındırdığın bir kurulumun URL'sini kullan"
+msgstr "Kendi barındırdığın bir sunucunun URL'sini kullan"
 
 #. Developer tools debug menu label. Internal-only surface for developers; translators may keep this terse.
 #: src/features/channel/components/channel_header_components/developer_tools/NagbarControls.ts
@@ -44419,7 +44419,7 @@ msgstr "Bu hesap için masaüstü uygulama temasını kullan"
 #. Accessible label for the official Fluxer instance option.
 #: src/features/auth/flow/instance_selector/InstancePickerRows.tsx
 msgid "Use the official Fluxer instance"
-msgstr "Resmi Fluxer kurulumunu kullan"
+msgstr "Resmi Fluxer sunucusunu kullan"
 
 #. Settings search entry description. One-line summary of what the settings search entry controls.
 #: src/features/user/components/settings_utils/search_index/DesktopSettingsIndex.ts
@@ -44748,7 +44748,7 @@ msgstr "Gerçek doğrulama durumu kullanılıyor"
 #. Label for the validity period of an instance certificate. The value is a date range.
 #: src/features/auth/flow/instance_selector/InstanceCertificateNotice.tsx
 msgid "Valid"
-msgstr "Geçerlilik"
+msgstr "Geçerlilik süresi"
 
 #. Short label in the connection add connection modal.
 #: src/features/connection/components/modals/AddConnectionModal.tsx
@@ -45424,7 +45424,7 @@ msgstr "Ses ve video"
 #. Plutonium page item in the list of what every account gets for free.
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
 msgid "Voice and video calls and screen sharing"
-msgstr "Sesli ve görüntülü aramalar ve ekran paylaşımı"
+msgstr "Sesli ve görüntülü aramalar ile ekran paylaşımı"
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/KeybindsIndex.ts
@@ -45776,12 +45776,12 @@ msgstr "Bu adı bir sertifikaya basamıyoruz. Lütfen başka bir ad seç."
 #. Error under the Operators' wall name field when the server turned the name down, for example because it looks like it comes from Fluxer or another brand. Never say which rule matched.
 #: src/features/premium/components/operator_pass/OperatorPassWallNameField.tsx
 msgid "We can't show this name on the Operators' wall. Please choose another one."
-msgstr "Bu adı Operators duvarında gösteremiyoruz. Lütfen başka bir ad seç."
+msgstr "Bu adı Operator'ler duvarında gösteremiyoruz. Lütfen başka bir ad seç."
 
 #. Plutonium page hero subtitle while a failed renewal is in its grace period.
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
 msgid "We could not renew your subscription. Update your payment method to keep your perks."
-msgstr "Aboneliğini yenileyemedik. Ayrıcalıklarını korumak için ödeme yöntemini güncelle."
+msgstr "Aboneliğini yenileyemedik. Avantajlarını korumak için ödeme yöntemini güncelle."
 
 #. Error message in the theme accept modal.
 #: src/features/theme/components/modals/ThemeAcceptModal.tsx
@@ -45796,12 +45796,12 @@ msgstr "{instanceHost} adresine bağlanılamadı. Bağlantını kontrol edip tek
 #. Modal body shown when switching to an account on a named unreachable instance fails. instanceLabel is a hostname or endpoint label.
 #: src/features/auth/utils/AccountSwitcherModalUtils.tsx
 msgid "We couldn't connect to {instanceLabel} to switch accounts. Your current account is still active. Try again when the instance is back online."
-msgstr "Hesap değiştirmek için {instanceLabel} kurulumuna bağlanılamadı. Mevcut hesabın hâlâ etkin. Kurulum yeniden çevrimiçi olduğunda tekrar dene."
+msgstr "Hesap değiştirmek için {instanceLabel} sunucusuna bağlanılamadı. Mevcut hesabın hâlâ etkin. Sunucu yeniden çevrimiçi olduğunda tekrar dene."
 
 #. Modal body shown when switching to an account on an unreachable instance fails.
 #: src/features/auth/utils/AccountSwitcherModalUtils.tsx
 msgid "We couldn't connect to that account's instance to switch accounts. Your current account is still active. Try again when the instance is back online."
-msgstr "Hesabın bulunduğu kuruluma bağlanılamadığı için hesap değiştirilemedi. Mevcut hesabın hâlâ etkin. Kurulum yeniden çevrimiçi olduğunda tekrar dene."
+msgstr "Hesabın bulunduğu sunucuya bağlanılamadığı için hesap değiştirilemedi. Mevcut hesabın hâlâ etkin. Sunucu yeniden çevrimiçi olduğunda tekrar dene."
 
 #: src/features/messaging/components/alerts/AttachmentUploadConnectivityModal.tsx
 msgid "We couldn't connect to the attachment upload service. {PRODUCT_NAME} can fall back to the standard upload path for messages up to {fallbackSizeFormatted} total, but these attachments exceed that combined limit and can't be sent until connectivity is restored. Try again later or contact <0>{SUPPORT_EMAIL}</0> if this keeps happening."
@@ -45809,7 +45809,7 @@ msgstr "Ek yükleme hizmetine ulaşılamadı. {PRODUCT_NAME}, toplamda {fallback
 
 #: src/features/messaging/components/alerts/AttachmentUploadConnectivityModal.tsx
 msgid "We couldn't connect to the attachment upload service. {PRODUCT_NAME} can fall back to the standard upload path for messages up to {fallbackSizeFormatted} total, but these attachments exceed that combined limit and can't be sent until connectivity is restored. Try again later or contact the administrators of this instance if this keeps happening."
-msgstr "Ek yükleme hizmetine ulaşılamadı. {PRODUCT_NAME}, toplamda {fallbackSizeFormatted} boyutuna kadar olan mesajlar için standart yükleme yoluna geri dönebilir ancak bu ekler birleşik sınırı aşıyor ve bağlantı yeniden sağlanana kadar gönderilemez. Daha sonra tekrar dene veya bu durum devam ederse bu kurulumun yöneticileriyle iletişime geç."
+msgstr "Ek yükleme hizmetine ulaşılamadı. {PRODUCT_NAME}, toplamda {fallbackSizeFormatted} boyutuna kadar olan mesajlar için standart yükleme yoluna geri dönebilir ancak bu ekler birleşik sınırı aşıyor ve bağlantı yeniden sağlanana kadar gönderilemez. Daha sonra tekrar dene veya bu durum devam ederse bu Fluxer sunucusunun yöneticileriyle iletişime geç."
 
 #. Error message after copying the CSS reference of a theme asset failed.
 #: src/features/theme_settings/components/AssetsSection.tsx
@@ -45963,7 +45963,7 @@ msgstr "Yeni bir kod gönderdik."
 #. Description under the switch "Welcome me in #operators" in the Operator Pass settings. #operators is a channel in the Fluxer Labs community, keep it as is. Turning the switch on after the pass is delivered still queues the one welcome. Operator Pass is a product name and stays untranslated. A limited profile means the profile privacy setting is anything other than "Friends and all communities". A welcome already sent is edited so it no longer mentions the person.
 #: src/features/user/components/modals/tabs/operator_pass_tab/OperatorPassLabsGreetingSetting.tsx
 msgid "We welcome you by name in #operators once, soon after your pass is delivered or you turn this on. While your Operator Pass badge is hidden or your profile is limited, we skip the welcome and take your name out of one we already sent."
-msgstr "Operator Pass'in teslim edildikten ya da bunu açtıktan kısa süre sonra #operators kanalında seni bir kez adınla karşılarız. Operator Pass rozetin gizliyken ya da profilin sınırlıyken karşılamayı atlarız ve adını daha önce gönderdiğimiz karşılamadan çıkarırız."
+msgstr "Operator Pass'in teslim edildikten veya bunu açtıktan kısa süre sonra #operators kanalında seni bir kez adınla karşılarız. Operator Pass rozetin gizliyken veya profilin sınırlıyken karşılamayı atlarız ve adını daha önce gönderdiğimiz karşılamadan çıkarırız."
 
 #: src/features/auth/flow/BrowserLoginHandoffModal.tsx
 msgid "We will prefill {prefillEmail} once browser sign-in opens."
@@ -46298,7 +46298,7 @@ msgstr "Hoş geldin! Haydi profilini ayarlayalım"
 #. Heading of the Plutonium page list of everything the paid tier changes on your account. premiumProductName is the paid tier name.
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
 msgid "What {premiumProductName} adds"
-msgstr "{premiumProductName} neler ekler"
+msgstr "{premiumProductName} ile gelenler"
 
 #. Accessible name of the slideshow on the left side of the Operator Pass checkout dialog, which shows what comes with the pass one slide at a time. Operator Pass is a product name and stays untranslated. Never use a word that means bonus, perks, gift, included or free.
 #: src/features/premium/components/operator_pass/checkout/OperatorPassShowcase.tsx
@@ -46455,12 +46455,12 @@ msgstr "Test için hazır yeni bir {productName} özelliğimiz olduğunda, seni 
 #. Note under the copies folder in Favorites settings.
 #: src/features/favorites/components/FavoritesSettings.tsx
 msgid "When you remove a favorite, its copy moves to the Removed folder in this folder and is deleted after 30 days."
-msgstr "Bir favoriyi kaldırdığında kopyası bu klasördeki Kaldırılanlar klasörüne taşınır ve 30 gün sonra silinir."
+msgstr "Bir favoriyi kaldırdığında kopyası bu klasördeki \"Kaldırılanlar\" klasörüne taşınır ve 30 gün sonra silinir."
 
 #. Description of the switch Show favorites in suggestions.
 #: src/features/favorites/components/FavoritesSettings.tsx
 msgid "When you type a colon and a word in the message box, matching favorites show up next to emojis."
-msgstr "Mesaj kutusuna iki nokta üst üste ve bir kelime yazdığında, eşleşen favoriler emojilerin yanında görünür."
+msgstr "Mesaj kutusuna iki nokta üst üste ve bir kelime yazdığında eşleşen favoriler emojilerin yanında görünür."
 
 #. Empty state body in the friends list when the user has no friends. Tone can be friendly and playful.
 #: src/features/channel/components/friends/views/FriendsList.tsx
@@ -46484,7 +46484,7 @@ msgstr "Bas-konuş açıkken tuş ataman mikrofonunu kontrol eder, bu yüzden mi
 #. Note under the Visionary badge row in the "Badges" profile settings. {labsName} is the name of the official community, such as Fluxer Labs. Visionary is the role name and #operators is a channel name, keep both as is. Masked means the switch "Mask Visionary as subscription" is on.
 #: src/features/user/components/modals/tabs/my_profile_tab/ProfileBadgeSettings.tsx
 msgid "While this badge is hidden or masked, {labsName} shows you without the Visionary role, and you keep #operators."
-msgstr "Bu rozet gizliyken ya da abonelik olarak maskelenmişken {labsName} seni Visionary rolü olmadan gösterir ve #operators sende kalır."
+msgstr "Bu rozet gizliyken veya abonelik olarak maskelenmişken {labsName} seni Visionary rolü olmadan gösterir ve #operators sende kalır."
 
 #. Note under the Operator Pass badge row in the "Badges" profile settings. {labsName} is the name of the official community, such as Fluxer Labs. Operator is the role name and #operators is a channel name, keep both as is.
 #: src/features/user/components/modals/tabs/my_profile_tab/ProfileBadgeSettings.tsx
@@ -46706,7 +46706,7 @@ msgstr "CNPJ ile bu bir şirket satın alımıdır, bu nedenle Brezilya hukuku �
 #. Line in the dialog for an Operator Pass someone passed on to you. The Operators' wall is the list of Operators on the homepage. Operator is the badge name and #operators is a channel name, keep both as is. {labsName} is the community name. Name these things plainly and never call them a bonus, a perk, free or included.
 #: src/features/premium/utils/PremiumMessageDescriptors.ts
 msgid "With a pass on your account, you have the Operator badge, a spot on the Operators' wall and #operators in {labsName}."
-msgstr "Hesabında bir Operator Pass olduğunda Operator rozeti, Operators duvarında bir yer ve {labsName} içindeki #operators kanalı senin olur."
+msgstr "Hesabında bir Operator Pass olduğunda Operator rozeti, Operator'ler duvarında bir yer ve {labsName} içindeki #operators kanalı senin olur."
 
 #. Setup wizard option where people sign in with a username and a password.
 #: src/features/app/components/setup/SetupIdentitySteps.tsx
@@ -47022,7 +47022,7 @@ msgstr "Bunu istediğin zaman gizlilik ayarlarından, her topluluk için ayrı a
 #. Line after a successful Operator Pass purchase. The linked text opens the Operator Pass tab in the user settings, where the person can change how they show on the Operators' wall and the welcome in #operators. The Operators' wall is the list of Operators on the homepage. Keep #operators as is, it is a channel name. {OPERATOR_PASS_NAME} is a product name and stays untranslated.
 #: src/features/premium/components/operator_pass/checkout/CheckoutDoneStage.tsx
 msgid "You can change your spot on the Operators' wall and your welcome in #operators in <0><1>your {OPERATOR_PASS_NAME} settings</1></0>."
-msgstr "Operators duvarındaki yerini ve #operators kanalındaki karşılamanı <0><1>{OPERATOR_PASS_NAME} ayarlarından</1></0> değiştirebilirsin."
+msgstr "Operator'ler duvarındaki yerini ve #operators kanalındaki karşılamanı <0><1>{OPERATOR_PASS_NAME} ayarlarından</1></0> değiştirebilirsin."
 
 #. Informational text in the favorite GIF import modal while import is running.
 #: src/features/channel/components/pickers/gif/ImportFavoriteGifsModal.tsx
@@ -47482,7 +47482,7 @@ msgstr "Ücretsiz yer işareti sınırına ulaştın ({count, plural, one {# yer
 #. Modal body shown when the bookmarks limit is reached on a self-hosted instance with no upgrade path. {count} is the bookmark cap.
 #: src/features/app/components/alerts/MaxBookmarksModal.tsx
 msgid "You have {count, plural, one {# bookmark} other {# bookmarks}}, the most your instance admin allows. Remove one to add another."
-msgstr "Yer işareti sınırına ulaştın ({count, plural, one {# yer işareti} other {# yer işareti}}). Bu sınırı kurulum yöneticin belirler. Başka bir tane eklemek için birini kaldır."
+msgstr "Yer işareti sınırına ulaştın ({count, plural, one {# yer işareti} other {# yer işareti}}). Bu sınırı bu Fluxer sunucusunun yöneticisi belirler. Başka bir tane eklemek için birini kaldır."
 
 #. Modal body shown when the free favorite-memes limit is reached and Plutonium would increase it. {count} is the free cap, {premiumCount} the Plutonium cap.
 #: src/features/app/components/alerts/MaxFavoriteMemesModal.tsx
@@ -47492,7 +47492,7 @@ msgstr "Ücretsiz kayıtlı medya sınırına ulaştın ({count, plural, one {# 
 #. Modal body shown when the favorite-memes limit is reached on a self-hosted instance with no Plutonium upgrade path. {count} is the saved media cap.
 #: src/features/app/components/alerts/MaxFavoriteMemesModal.tsx
 msgid "You have {count, plural, one {# saved media item} other {# saved media items}}, the most your instance admin allows."
-msgstr "Kayıtlı medya sınırına ulaştın ({count, plural, one {# öğe} other {# öğe}}). Bu sınırı kurulum yöneticin belirler."
+msgstr "Kayıtlı medya sınırına ulaştın ({count, plural, one {# öğe} other {# öğe}}). Bu sınırı bu Fluxer sunucusunun yöneticisi belirler."
 
 #. Body of the error modal shown when the user is banned from a community in Explore.
 #: src/features/discovery/commands/DiscoveryJoinCommands.tsx
@@ -47575,7 +47575,7 @@ msgstr "Tüm {PREMIUM_PRODUCT_NAME} avantajlarını anında kaybedersin ve abone
 #. Saved-messages card prompt shown when the user no longer has access to a saved message and is offered to remove it.
 #: src/features/app/components/shared/SavedMessageMissingCard.tsx
 msgid "You lost access to this saved message. Remove?"
-msgstr "Bu kayıtlı mesaja erişimini kaybettin. Kaldırılsın mı?"
+msgstr "Bu kayıtlı mesaja artık erişimin yok. Kaldırılsın mı?"
 
 #: src/features/channel/components/CallMessage.tsx
 msgid "You missed a call from <0/> that lasted {durationText}."
@@ -47666,7 +47666,7 @@ msgstr "Senin veya eklediğin kişinin açık grup DM sayısı üst sınıra ula
 #. Label in the mature content rejected modal for one-to-one direct messages. Preserve {sensitiveContentSettingsPath}; it is a user settings path inserted by code.
 #: src/features/moderation/components/alerts/MatureContentRejectedModal.tsx
 msgid "You or the person you are messaging has chosen to block sensitive media in direct messages. Each of you can change this in {sensitiveContentSettingsPath}."
-msgstr "Sen veya mesajlaştığın kişi direkt mesajlarda hassas medyayı engellemeyi seçmiş. Her ikiniz de bunu {sensitiveContentSettingsPath} ayarlarından değiştirebilirsiniz."
+msgstr "Sen veya mesajlaştığın kişi direkt mesajlarda hassas medyayı engellemeyi seçmiş. Her biriniz bunu {sensitiveContentSettingsPath} ayarlarından değiştirebilir."
 
 #. Line under a Plutonium subscription in the Payments settings, next to the Withdraw from contract here button, when the refund is less than what was paid. "Withdraw" means using the consumer right of withdrawal to get money back, never a word for taking money out. {paid} and {amount} are prices with currency: {paid} is what the user paid and {amount} is what they get back. {paidDate} is the payment date and {endDate} the last day of the withdrawal period, such as Dec 4, 2026. {premiumProductName} is the plan name, such as Plutonium, keep it as is.
 #: src/features/app/components/dialogs/components/plutonium/RefundsSection.tsx
@@ -47776,7 +47776,7 @@ msgstr "{premiumProductName} üyesisin. Bağımsız bir iletişim platformunu de
 #. Plutonium page hero subtitle for lifetime Visionary members.
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
 msgid "You're a Visionary. Your perks never expire, and gifts for friends are always available."
-msgstr "Visionary üyesisin. Ayrıcalıkların asla sona ermez ve arkadaşların için hediyeler her zaman kullanılabilir."
+msgstr "Visionary üyesisin. Avantajların asla sona ermez ve arkadaşların için hediyeler her zaman kullanılabilir."
 
 #. Privacy > Active now: confirmation modal body when turning sharing on.
 #: src/features/user/components/modals/tabs/privacy_safety_tab/ActiveNowTab.tsx
@@ -47832,7 +47832,7 @@ msgstr "Topluluk sınırına ulaştın"
 #: src/features/messaging/components/popouts/RecentMentionsContent.tsx
 #: src/features/messaging/components/popouts/SavedMessagesContent.tsx
 msgid "You're at the end"
-msgstr "Sonuna ulaştın"
+msgstr "Sona ulaştın"
 
 #. Title of the error modal shown when no more favorite GIFs can be added.
 #: src/features/expressions/commands/FavoriteGifCommands.ts
@@ -48071,7 +48071,7 @@ msgstr "{premiumProductFullName} aboneliğin {storeName} üzerinden faturalandı
 #. Plutonium page hero subtitle when a subscription has ended. premiumProductName is the paid tier name.
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
 msgid "Your {premiumProductName} perks have ended. Subscribe again to bring them back."
-msgstr "{premiumProductName} ayrıcalıkların sona erdi. Yeniden abone olarak geri getirebilirsin."
+msgstr "{premiumProductName} avantajların sona erdi. Onları geri almak için yeniden abone ol."
 
 #. Nagbar body shown while a premium subscription is in its grace period after a failed renewal. {premiumProductName} is the premium product name and {formattedGraceDate} is already localized. Use the same word for "features" as in "See all {premiumProductName} features".
 #: src/features/app/components/layout/app_layout/nagbars/PremiumStatusNagbar.tsx
@@ -48141,7 +48141,7 @@ msgstr "Hesabın çok aşamalı doğrulama gerektiriyor ancak bu cihazda destekl
 
 #: src/features/auth/components/modals/SudoVerificationModal.tsx
 msgid "Your account requires multi-factor authentication, but no supported methods are set up on this device. Sign in on a device with your authenticator app or security key, or contact the administrators of this instance."
-msgstr "Hesabın çok aşamalı doğrulama gerektiriyor ancak bu cihazda desteklenen bir yöntem ayarlanmamış. Kimlik doğrulayıcı uygulamanın veya güvenlik anahtarının olduğu bir cihazdan giriş yap ya da bu kurulumun yöneticileriyle iletişime geç."
+msgstr "Hesabın çok aşamalı doğrulama gerektiriyor ancak bu cihazda desteklenen bir yöntem ayarlanmamış. Kimlik doğrulayıcı uygulamanın veya güvenlik anahtarının olduğu bir cihazdan giriş yap ya da bu Fluxer sunucusunun yöneticileriyle iletişime geç."
 
 #. Security settings: confirmation modal body for turning off passkey-based two-factor authentication when passkeys are the only second factor on the account.
 #: src/features/user/components/modals/tabs/account_security_tab/SecurityTab.tsx
@@ -48161,7 +48161,7 @@ msgstr "İşlemin güvenlik sistemlerimiz tarafından işaretlendiği için tama
 #. Modal body shown on a self-hosted instance when the safety system blocks the requested action. Keep plain and calm.
 #: src/features/auth/components/ContentBlockedHandler.tsx
 msgid "Your action could not be completed because it was flagged by our safety systems. If you believe this is a mistake, please contact the administrators of this instance."
-msgstr "İşlemin güvenlik sistemlerimiz tarafından işaretlendiği için tamamlanamadı. Bunun bir hata olduğunu düşünüyorsan lütfen bu kurulumun yöneticileriyle iletişime geç."
+msgstr "İşlemin güvenlik sistemlerimiz tarafından işaretlendiği için tamamlanamadı. Bunun bir hata olduğunu düşünüyorsan lütfen bu Fluxer sunucusunun yöneticileriyle iletişime geç."
 
 #. Report flow: section heading above the list of answers the reporter picked, on the summary screen.
 #: src/features/moderation/components/report_flow/ReportFlowCopy.ts
@@ -48210,12 +48210,12 @@ msgstr "Tarayıcın düzenleyici penceresini engelledi. Bu site için pop-up'lar
 #. Error shown when the browser refuses a passkey because the page address does not match its domain.
 #: src/features/auth/utils/PasskeyErrorMessages.ts
 msgid "Your browser blocked the passkey because this page address does not match the passkey domain of this instance. Ask the instance owner to check the passkey domain setting."
-msgstr "Tarayıcın geçiş anahtarını engelledi çünkü bu sayfanın adresi bu kurulumun geçiş anahtarı alan adıyla eşleşmiyor. Kurulum sahibinden geçiş anahtarı alan adı ayarını kontrol etmesini iste."
+msgstr "Tarayıcın geçiş anahtarını engelledi çünkü bu sayfanın adresi bu sunucunun geçiş anahtarı alan adıyla eşleşmiyor. Fluxer sunucusunun sahibinden geçiş anahtarı alan adı ayarını kontrol etmesini iste."
 
 #. Error shown when the browser refuses a passkey because the page address does not match the domain the passkey belongs to. {rpId} is a domain name such as example.com.
 #: src/features/auth/utils/PasskeyErrorMessages.ts
 msgid "Your browser blocked the passkey because this page is not on {rpId}, the passkey domain of this instance. Ask the instance owner to check the passkey domain setting."
-msgstr "Tarayıcın geçiş anahtarını engelledi çünkü bu sayfa, bu kurulumun geçiş anahtarı alan adı olan {rpId} üzerinde değil. Kurulum sahibinden geçiş anahtarı alan adı ayarını kontrol etmesini iste."
+msgstr "Tarayıcın geçiş anahtarını engelledi çünkü bu sayfa, bu sunucunun geçiş anahtarı alan adı olan {rpId} üzerinde değil. Fluxer sunucusunun sahibinden geçiş anahtarı alan adı ayarını kontrol etmesini iste."
 
 #. Description under the "Share audio" switch in the web stream setup modal. The browser picker owns the final audio choice.
 #: src/features/voice/components/modals/screen_share_picker_modal/WebStreamSetupModal.tsx
@@ -48431,11 +48431,11 @@ msgstr "Yüklemen bozuk. Tüm işlevlerin çalışması için uygulamayı yenide
 #. Extra line on the setup wizard account screen when the instance has no email service.
 #: src/features/app/components/setup/SetupAccountStep.tsx
 msgid "Your instance can't send email yet, so keep this password safe."
-msgstr "Kurulumun henüz e-posta gönderemiyor, bu yüzden bu şifreyi güvenli bir yerde sakla."
+msgstr "Sunucun henüz e-posta gönderemiyor, bu yüzden bu şifreyi güvenli bir yerde sakla."
 
 #: src/features/relationship/components/modals/AddFriendsToGroupModal.tsx
 msgid "Your invite expires in 24 hours"
-msgstr "Davetin 24 saat içinde sona erecek"
+msgstr "Davetin 24 saat sonra sona erecek"
 
 #: src/features/auth/components/pages/AuthorizeIPPage.tsx
 msgid "Your IP address has been successfully authorized. You can close this page or sign in again."
@@ -48463,7 +48463,7 @@ msgstr "Mesajın güvenlik sistemlerimiz tarafından işaretlendiği için tesli
 #. Message send error on a self-hosted instance when the safety system blocks the message.
 #: src/features/messaging/state/MessageQueue.tsx
 msgid "Your message could not be delivered because it was flagged by our safety systems. If you believe this is a mistake, please contact the administrators of this instance."
-msgstr "Mesajın güvenlik sistemlerimiz tarafından işaretlendiği için teslim edilemedi. Bunun bir hata olduğunu düşünüyorsan lütfen bu kurulumun yöneticileriyle iletişime geç."
+msgstr "Mesajın güvenlik sistemlerimiz tarafından işaretlendiği için teslim edilemedi. Bunun bir hata olduğunu düşünüyorsan lütfen bu Fluxer sunucusunun yöneticileriyle iletişime geç."
 
 #. System message in a DM after a send fails because the only community the two people share has turned off direct messages between members who are not friends.
 #: src/features/messaging/state/MessageQueue.tsx
@@ -48513,7 +48513,7 @@ msgstr "Adının kendi yazı stilinle hali. Giriş sayfasında logonun altında,
 #. Label of the text field for the name shown on the Operators' wall, at checkout and when accepting an Operator Pass someone passed on. The Operators' wall is the list of Operators on the homepage.
 #: src/features/premium/components/operator_pass/OperatorPassWallNameField.tsx
 msgid "Your name on the Operators' wall"
-msgstr "Operators duvarındaki adın"
+msgstr "Operator'ler duvarındaki adın"
 
 #. Heading when someone made a new account on the website while already signed in to another account.
 #: src/features/auth/components/pages/StartPage.tsx
@@ -48543,7 +48543,7 @@ msgstr "Operator Pass'in açık. Sertifikan indirilmeye hazır."
 #. Line for someone who already has an Operator Pass and gets another one, at checkout or when accepting an offer. The Operators' wall is the list of Operators on the homepage.
 #: src/features/premium/utils/PremiumMessageDescriptors.ts
 msgid "Your Operators' wall listing stays the same."
-msgstr "Operators duvarındaki kaydın aynı kalır."
+msgstr "Operator'ler duvarındaki kaydın aynı kalır."
 
 #. Report flow: heading above the box of follow-up actions on the final screen.
 #: src/features/moderation/components/report_flow/ReportFlowCopy.ts
@@ -48573,7 +48573,7 @@ msgstr "Operator Pass'lerin"
 #. Settings search entry description for the Operator Pass settings tab. One-line summary of what the tab holds. Operators' wall is the name of a section of the homepage.
 #: src/features/user/components/settings_utils/search_index/OperatorPassIndex.ts
 msgid "Your passes, your certificate and your spot on the Operators' wall"
-msgstr "Operator Pass'lerin, sertifikan ve Operators duvarındaki yerin"
+msgstr "Operator Pass'lerin, sertifikan ve Operator'ler duvarındaki yerin"
 
 #. Error shown when a passkey or security key prompt fails for a reason Fluxer has no specific message for. {detail} is a technical error code such as UnknownError or com.apple.AuthenticationServices.AuthorizationError 1004. Keep {detail} unchanged.
 #: src/features/auth/utils/PasskeyErrorMessages.ts
