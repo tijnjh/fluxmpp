@@ -14,4 +14,9 @@ import '@app/features/theme/styles/generated/color-system.css';
 import '@app/features/theme/styles/generated/message-layout.css';
 import '@app/features/theme/styles/preflight.css';
 
-void import(/* webpackMode: "eager" */ '@app/indexMain');
+import {preloadLocalMedia} from '@app/xmpp/LocalMedia';
+
+// xmppcord: the saved profile pictures first, but never more than a moment
+void Promise.race([preloadLocalMedia().catch(() => {}), new Promise((resolve) => setTimeout(resolve, 1500))]).finally(
+	() => import(/* webpackMode: "eager" */ '@app/indexMain'),
+);

@@ -11,6 +11,7 @@ import {
 } from '@app/features/messaging/utils/MediaProxyUtils';
 import {mediaUrl, setPathQueryParams} from '@app/features/messaging/utils/MessagingUrlUtils';
 import {getAppRemScale} from '@app/features/ui/utils/AppZoomUtils';
+import {localMediaUrl} from '@app/xmpp/LocalMedia';
 import type {User} from '@app/features/user/models/User';
 import avatar0 from '@app/media/images/avatars/0.png';
 import avatar1 from '@app/media/images/avatars/1.png';
@@ -177,6 +178,9 @@ const parseMediaHashForRequest = (value: string, animated = false) => {
 	};
 };
 const getMediaURL = ({path, id, hash, size, format, animated, endpoint, instanceKey}: MediaURLParams) => {
+	// xmppcord: avatars that came over xmpp live in the page
+	const local = localMediaUrl(parseAvatarHash(hash).hash);
+	if (local) return local;
 	const baseEndpoint = endpoint === undefined ? RuntimeConfig.mediaEndpoint : endpoint;
 	if (!baseEndpoint) {
 		return '';

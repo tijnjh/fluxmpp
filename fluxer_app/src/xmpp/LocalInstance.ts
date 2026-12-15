@@ -126,6 +126,22 @@ const routes: Array<[string, RegExp, Handler]> = [
 	],
 	['GET', /^\/api\/users\/@me$/, authed((session) => json(session.privateUser()))],
 	[
+		'PATCH',
+		/^\/api\/users\/@me$/,
+		authed(async (session, request) => {
+			// the profile picture, as a data url, or null to take it away. the rest is not ours to change
+			const body = (await request.json()) as {avatar?: string | null};
+			if (body.avatar !== undefined) {
+				try {
+					await session.avatars.publish(body.avatar ? await (await fetch(body.avatar)).blob() : null);
+				} catch (error) {
+					return formError('avatar', reasonOf(error));
+				}
+			}
+			return json(session.privateUser());
+		}),
+	],
+	[
 		'GET',
 		/^\/api\/channels\/(\d+)\/messages$/,
 		authed(async (session, request, [, channelId = '']) => {
@@ -143,6 +159,19 @@ const routes: Array<[string, RegExp, Handler]> = [
 		'POST',
 		/^\/api\/channels\/(\d+)\/messages$/,
 		authed(async (session, request, [, channelId = '']) => {
+			// files come as multipart: the message in payload_json and each file as files[n]
+			if (request.headers.get('content-type')?.includes('multipart/form-data')) {
+				const form = await request.formData();
+				const payload = JSON.parse(String(form.get('payload_json') ?? '{}')) as {content?: string; nonce?: string};
+				const files = [...form.entries()].flatMap(([name, value]) =>
+					name.startsWith('files[') && value instanceof File ? [value] : [],
+				);
+				try {
+					return json(await session.sendFiles(channelId, files, payload.content ?? '', payload.nonce));
+				} catch (error) {
+					return json({code: 'FILE_UPLOAD_FAILED', message: reasonOf(error)}, 400);
+				}
+			}
 			const body = (await request.json()) as {content?: string; nonce?: string};
 			return json(await session.sendMessage(channelId, body.content ?? '', body.nonce));
 		}),

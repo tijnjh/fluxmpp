@@ -9,10 +9,12 @@
  * room is private. ported from session.ts of xmppcord
  */
 
+import {AVATAR_METADATA, Avatars, photoOf} from '@app/xmpp/Avatars';
 import {toBase64} from '@app/xmpp/Bytes';
 import {channelIdOf, guildIdOf, jidOfChannel, messageIdOf, userIdOf} from '@app/xmpp/Ids';
 import {bare, domainOf, localOf, resourceOf, type Status, statusOfShow} from '@app/xmpp/Jid';
 import {type Kv, kvOf} from '@app/xmpp/Kv';
+import {Media, mediaUrlOf} from '@app/xmpp/Media';
 import {DEVICELIST_NODE, OMEMO_NS, Omemo, parseDeviceList} from '@app/xmpp/Omemo';
 import {type Room, Rooms, type UserWire} from '@app/xmpp/Rooms';
 import {snowflakeToDate} from '@fluxer/snowflake/src/Snowflake';
@@ -39,6 +41,7 @@ const NS = {
 	mucUser: 'http://jabber.org/protocol/muc#user',
 	conference: 'jabber:x:conference',
 	bookmarks: 'urn:xmpp:bookmarks:1',
+	oob: 'jabber:x:oob',
 };
 
 const CAPS_NODE = 'https://github.com/tijnjh/fluxer';
@@ -50,7 +53,9 @@ const FEATURES = [
 	NS.chatStates,
 	NS.muc,
 	NS.conference,
+	NS.oob,
 	`${DEVICELIST_NODE}+notify`,
+	`${AVATAR_METADATA}+notify`,
 	`${NS.bookmarks}+notify`,
 ].toSorted();
 const FALLBACK = 'this message is encrypted with omemo, which your client does not seem to support';
@@ -87,6 +92,8 @@ export async function discoverService(domain: string) {
 export class XmppSession {
 	readonly me: string;
 	readonly rooms: Rooms;
+	readonly avatars: Avatars;
+	private readonly media: Media;
 	private xmpp: Client | null = null;
 	private readonly listeners = new Set<Listener>();
 	private readonly roster = new Map<string, {name: string | null; subscription: string}>();
@@ -108,6 +115,7 @@ export class XmppSession {
 	constructor(readonly account: Account) {
 		this.me = bare(account.jid);
 		this.kv = kvOf(this.me);
+		const request = (iq: Element, timeout = 15_000) => this.client.iqCaller.request(iq, timeout);
 		this.rooms = new Rooms({
 			me: this.me,
 			kv: this.kv,
@@ -115,7 +123,17 @@ export class XmppSession {
 			emit: (event, data) => this.emit(event, data),
 			userOf: (jid) => this.userOf(jid),
 			isContact: (jid) => this.roster.has(jid),
+			avatarOf: (key) => this.avatars.hashOf(key),
+			photo: (key, hash) => this.photo(key, hash),
 		});
+		this.avatars = new Avatars({
+			me: this.me,
+			kv: this.kv,
+			request,
+			realJid: (room, nick) => this.rooms.realJidOf(room, nick),
+			changed: (key) => this.avatarChanged(key),
+		});
+		this.media = new Media({me: this.me, kv: this.kv, request});
 	}
 
 	private enqueue<T>(work: () => Promise<T>) {
@@ -133,7 +151,7 @@ export class XmppSession {
 			username: localOf(jid),
 			discriminator: '0000',
 			global_name: name,
-			avatar: null,
+			avatar: this.avatars.hashOf(jid),
 			avatar_color: null,
 			bot: false,
 			system: false,
@@ -278,6 +296,8 @@ export class XmppSession {
 
 	private async online() {
 		const xmpp = this.client;
+		// the pictures of the last session, so READY already has them
+		const restored = this.avatars.restore().catch(() => {});
 		await xmpp
 			.send(xml('iq', {type: 'set', id: crypto.randomUUID()}, xml('enable', {xmlns: NS.carbons})))
 			.catch(() => {});
@@ -288,6 +308,9 @@ export class XmppSession {
 			this.roster.set(jid, {name: item.attrs.name ?? null, subscription: item.attrs.subscription ?? 'none'});
 		}
 		await xmpp.send(xml('presence', {}, xml('c', {xmlns: NS.caps, hash: 'sha-1', node: CAPS_NODE, ver: await capsVer()})));
+		await restored;
+		// contacts with a pep avatar push it to us, the others are asked
+		for (const jid of [this.me, ...this.roster.keys()]) this.avatars.want(jid);
 		// the archive may hold omemo messages, so the keys are ready before fluxer asks for history
 		const omemo = new Omemo({me: () => this.me, request: (iq) => xmpp.iqCaller.request(iq, 15_000)}, this.kv);
 		try {
@@ -299,11 +322,30 @@ export class XmppSession {
 		await this.rooms.start().catch((error: unknown) => console.warn('[XmppSession] rooms did not start', error));
 	}
 
+	// pictures
+
+	/** the vcard hash a presence carried, if it said one */
+	private photo(key: string, hash: string | null | undefined) {
+		if (hash !== undefined) void this.avatars.announce(key, hash, 'vcard');
+		else this.avatars.want(key);
+	}
+
+	/** a picture changed: whoever shows it in fluxer is updated */
+	private avatarChanged(key: string) {
+		if (key === this.me) this.emit('USER_UPDATE', this.privateUser());
+		else if (this.rooms.has(key)) this.rooms.iconChanged(key);
+		else if (key.includes('/')) this.rooms.occupantAvatarChanged(key);
+		else this.emit('USER_UPDATE', this.userOf(key));
+	}
+
 	// incoming
 
 	private handle(stanza: Element) {
 		if (stanza.is('presence')) {
-			if (!this.rooms.handlePresence(stanza)) this.handlePresence(stanza);
+			if (this.rooms.handlePresence(stanza)) return;
+			this.handlePresence(stanza);
+			const jid = bare(stanza.attrs.from);
+			if (jid === this.me || this.roster.has(jid)) this.photo(jid, photoOf(stanza));
 			return;
 		}
 		if (!stanza.is('message')) return;
@@ -325,6 +367,9 @@ export class XmppSession {
 			if (items?.attrs.node === DEVICELIST_NODE) {
 				const list = items.getChild('item')?.getChild('list', OMEMO_NS);
 				await this.omemo?.onDeviceList(from, parseDeviceList(list));
+			} else if (items?.attrs.node === AVATAR_METADATA) {
+				const info = items.getChild('item')?.getChild('metadata', AVATAR_METADATA)?.getChild('info');
+				await this.avatars.announce(from, info?.attrs.id ?? null, 'pep');
 			} else if (items?.attrs.node === NS.bookmarks && from === this.me) {
 				void this.rooms.applyBookmarks(items.getChildren('item'));
 				this.rooms.applyRetractions(items.getChildren('retract').map((retract) => retract.attrs.id ?? ''));
@@ -459,16 +504,29 @@ export class XmppSession {
 			// a key transport message, which only sets up the session
 			if (body === null) return null;
 		}
+		// a message that is only a file link shows the file
+		let content = body ?? '';
+		const extra: Record<string, unknown> = {};
+		const link = mediaUrlOf(stanza, content);
+		if (link) {
+			try {
+				extra.attachments = [await this.media.attachment(link, id)];
+				content = '';
+			} catch (error) {
+				content = `🔒 *could not open this file: ${error instanceof Error ? error.message : String(error)}*`;
+			}
+		}
 		if (room) {
 			const member = this.rooms.memberOf(room, {nick});
-			const wire = this.wireMessage(id, channelIdOf(chat), member.user, body ?? '', time, {
+			const wire = this.wireMessage(id, channelIdOf(chat), member.user, content, time, {
+				...extra,
 				guild_id: guildIdOf(chat),
 				member,
 			});
 			return {chat, key, room, wire};
 		}
 		const author = from === this.me ? this.me : chat;
-		return {chat, key, room, wire: this.wireMessage(id, channelIdOf(chat), this.userOf(author), body ?? '', time)};
+		return {chat, key, room, wire: this.wireMessage(id, channelIdOf(chat), this.userOf(author), content, time, extra)};
 	}
 
 	private async plaintextOf(key: string, from: string, encrypted: Element) {
@@ -623,37 +681,94 @@ export class XmppSession {
 		});
 	}
 
-	async sendMessage(channelId: string, content: string, nonce?: string) {
+	/** who a message to a chat is encrypted for, or null when it goes out as it is */
+	private async recipientsOf(jid: string, room: Room | undefined) {
+		if (!this.omemo) return null;
+		// encrypted whenever they have an omemo device, as conversations does, and in private rooms
+		if (room) return room.secret ? await this.rooms.members(jid) : null;
+		return (await this.omemo.supports(jid)) ? [jid] : null;
+	}
+
+	private chatOf(channelId: string) {
 		const jid = jidOfChannel(channelId);
 		if (!jid) throw new Error(`no chat for channel ${channelId}`);
-		const room = this.rooms.get(jid);
-		const stanzaId = crypto.randomUUID();
+		return {jid, room: this.rooms.get(jid)};
+	}
+
+	async sendMessage(channelId: string, content: string, nonce?: string) {
+		const {jid, room} = this.chatOf(channelId);
+		return this.send(jid, room, content, {recipients: await this.recipientsOf(jid, room), nonce});
+	}
+
+	/**
+	 * files, each as a message that is only its link as every xmpp client sends them, then the
+	 * text. fluxer shows its pending message where the first file lands, so they go in that order
+	 */
+	async sendFiles(channelId: string, files: Array<File>, content: string, nonce?: string) {
+		const {jid, room} = this.chatOf(channelId);
+		const recipients = await this.recipientsOf(jid, room);
+		let first = null;
+		for (const file of files) {
+			const stanzaId = crypto.randomUUID();
+			// oxlint-disable-next-line no-await-in-loop -- in the order they were picked
+			const upload = await this.media.upload(file, recipients !== null, this.idOf(`${jid}/${stanzaId}`, Date.now()));
+			// oxlint-disable-next-line no-await-in-loop
+			const message = await this.send(jid, room, upload.url, {
+				recipients,
+				stanzaId,
+				oob: upload.oob,
+				shown: {content: '', attachments: [upload.attachment]},
+				nonce: first ? undefined : nonce,
+			});
+			first ??= message;
+		}
+		if (content.trim()) {
+			const text = await this.send(jid, room, content, {recipients, nonce: first ? undefined : nonce});
+			first ??= text;
+		}
+		return first;
+	}
+
+	private async send(
+		jid: string,
+		room: Room | undefined,
+		body: string,
+		options: {
+			recipients: Array<string> | null;
+			nonce?: string | undefined;
+			stanzaId?: string;
+			oob?: string | null;
+			/** what fluxer shows, when it is not the body */
+			shown?: {content: string; attachments: Array<unknown>};
+		},
+	) {
+		const stanzaId = options.stanzaId ?? crypto.randomUUID();
 		const key = `${jid}/${stanzaId}`;
 		const time = Date.now();
 		const children = [xml('origin-id', {xmlns: NS.sid, id: stanzaId}), xml('active', {xmlns: NS.chatStates})];
-		// encrypted whenever they have an omemo device, as conversations does, and in private rooms
-		let recipients: Array<string> | null = null;
-		if (this.omemo && room) {
-			recipients = room.secret ? await this.rooms.members(jid) : null;
-		} else if (this.omemo && (await this.omemo.supports(jid))) {
-			recipients = [jid];
-		}
-		if (this.omemo && recipients) {
+		if (this.omemo && options.recipients) {
 			children.push(
-				await this.omemo.encrypt(recipients, content),
+				await this.omemo.encrypt(options.recipients, body),
 				xml('encryption', {xmlns: NS.eme, namespace: OMEMO_NS, name: 'OMEMO'}),
 				xml('store', {xmlns: NS.hints}),
 				xml('body', {}, FALLBACK),
 			);
 			// our own copy is not encrypted for this device, so its text is kept for the archive
-			await this.kv.set(`plain:${key}`, content);
+			await this.kv.set(`plain:${key}`, body);
 		} else {
-			children.push(xml('body', {}, content));
+			children.push(xml('body', {}, body));
+			// the link of a file, said again so clients know to show it
+			if (options.oob) children.push(xml('x', {xmlns: NS.oob}, xml('url', {}, options.oob)));
 		}
 		if (room) this.sentToRooms.add(key);
 		await this.client.send(xml('message', {to: jid, type: room ? 'groupchat' : 'chat', id: stanzaId}, ...children));
 		const id = this.idOf(key, time);
-		const extra: Record<string, unknown> = nonce ? {nonce} : {};
+		const content = options.shown?.content ?? body;
+		const extra: Record<string, unknown> = {
+			...(options.nonce ? {nonce: options.nonce} : {}),
+			...(options.shown ? {attachments: options.shown.attachments} : {}),
+		};
+		const channelId = channelIdOf(jid);
 		if (room) {
 			const member = this.rooms.memberOf(room, {nick: room.nick});
 			const message = this.wireMessage(id, channelId, member.user, content, time, {

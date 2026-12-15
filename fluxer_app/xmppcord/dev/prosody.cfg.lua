@@ -36,3 +36,8 @@ Component "conference.localhost" "muc"
   modules_enabled = { "muc_mam" }
   muc_log_by_default = true
   muc_log_expires_after = "never"
+
+-- file uploads (xep-0363), served at http://upload.localhost:5280/file_share/
+Component "upload.localhost" "http_file_share"
+  http_file_share_size_limit = 50 * 1024 * 1024
+  http_file_share_expires_after = -1

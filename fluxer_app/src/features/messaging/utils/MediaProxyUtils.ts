@@ -6,6 +6,7 @@ import {
 	unwrapDesktopLocalResourceURL,
 } from '@app/features/messaging/utils/DesktopResourceUrl';
 import {MEDIA_PROXY_IMAGE_SIZES, type MediaProxyImageSize} from '@fluxer/constants/src/MediaProxyImageSizes';
+import {isFluxerMedia} from '@app/xmpp/LocalMedia';
 
 export const MEDIA_PROXY_IMAGE_SIZE_LADDER = MEDIA_PROXY_IMAGE_SIZES;
 
@@ -97,6 +98,8 @@ function getFitInsideProxyOptions(options: FitInsideMediaProxyOptions): MediaPro
 
 export function buildMediaProxyURL(originalUrl: string, options: MediaProxyOptions = {}): string {
 	if (!originalUrl) return originalUrl;
+	// xmppcord: media on other servers, or in the page, takes no proxy options
+	if (!isFluxerMedia(originalUrl)) return originalUrl;
 	const url = new URL(unwrapDesktopLocalResourceURL(originalUrl));
 	appendMediaProxyParams(url, options);
 	return resolveDesktopDisplayResourceURL(url.toString());
@@ -108,6 +111,8 @@ export function buildMediaProxyURLForInstance(
 	options: MediaProxyOptions = {},
 ): string {
 	if (!originalUrl) return originalUrl;
+	// xmppcord: media on other servers, or in the page, takes no proxy options
+	if (!isFluxerMedia(originalUrl)) return originalUrl;
 	const url = new URL(unwrapDesktopLocalResourceURL(originalUrl));
 	appendMediaProxyParams(url, options);
 	return resolveDesktopDisplayResourceURLForInstance(url.toString(), instanceKey);
@@ -115,6 +120,8 @@ export function buildMediaProxyURLForInstance(
 
 export function buildFitInsideMediaProxyURL(originalUrl: string, options: FitInsideMediaProxyOptions = {}): string {
 	if (!originalUrl) return originalUrl;
+	// xmppcord: media on other servers, or in the page, takes no proxy options
+	if (!isFluxerMedia(originalUrl)) return originalUrl;
 	const url = new URL(unwrapDesktopLocalResourceURL(originalUrl));
 	appendMediaProxyParams(url, getFitInsideProxyOptions(options));
 	return resolveDesktopDisplayResourceURL(url.toString());
@@ -144,6 +151,7 @@ function variantDimensions(proxyURL: string, width?: number, height?: number): {
 }
 
 export function stripMediaProxyParams(proxyURL: string): string {
+	if (!isFluxerMedia(proxyURL)) return proxyURL;
 	const url = new URL(unwrapDesktopLocalResourceURL(proxyURL));
 	url.searchParams.delete('width');
 	url.searchParams.delete('height');

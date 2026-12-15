@@ -18,6 +18,16 @@ ask a Fluxer server is answered inside the page.
   and the rooms to join come from the bookmarks of the account (XEP-0402). Creating a community makes
   a room on the group chat service of your server, joining one takes the address of a room as the
   invite code, and leaving removes the bookmark. A contact's invite joins the room right away.
+- `src/xmpp/Avatars.ts` is profile pictures: PEP avatars (XEP-0084), else vCard photos (XEP-0153),
+  cached by hash. Fluxer knows a picture by its hash, so `getMediaURL` in
+  `src/features/user/utils/AvatarUtils.ts` asks `src/xmpp/LocalMedia.ts` for a blob URL first, and
+  `index.tsx` loads the saved pictures before the app starts, since Fluxer first draws from its own
+  cache. Changing your avatar in the settings publishes a PEP avatar. A room's picture is its
+  community icon.
+- `src/xmpp/Media.ts` is files: a message that is only a file link becomes an attachment, an
+  `aesgcm://` link (XEP-0454) is downloaded and decrypted into a blob URL, and files you attach go up
+  through HTTP upload (XEP-0363), encrypted whenever the chat is. `src/features/messaging/utils/
+  MediaProxyUtils.ts` leaves URLs that are not on the Fluxer media server alone.
 - `src/xmpp/Ids.ts` gives JIDs, rooms and messages the snowflakes Fluxer expects.
 - `src/xmpp/Omemo.ts` is OMEMO (XEP-0384, the `eu.siacs.conversations.axolotl` version Conversations
   uses), ported from xmppcord with its keys in a per-account IndexedDB store (`src/xmpp/Kv.ts`).
@@ -37,14 +47,15 @@ fluxer_app/xmppcord/setup.sh
 cd fluxer_app && FLUXER_APP_DEV_PORT=5173 ./node_modules/.bin/rspack serve --mode development
 ```
 
-Sign in with a JID in the email field. Direct messages and rooms work, with OMEMO. Reactions,
-replies and uploads are not wired up yet.
+Sign in with a JID in the email field. Direct messages and rooms work, with OMEMO, profile pictures
+and files. Reactions and replies are not wired up yet.
 
 ## Debug against a local server
 
 `xmppcord/dev/prosody.sh` starts a throwaway Prosody on localhost (it needs `apt install prosody`,
 and runs as you, not as the system service) with `alice@localhost` and `bob@localhost`, password
-`password`, as contacts of each other, and a group chat service at `conference.localhost`.
+`password`, as contacts of each other, a group chat service at `conference.localhost` and file
+upload at `upload.localhost`.
 Discovery maps `localhost` to it, so sign in to the fork as
 one of them. Running the original xmppcord as the other one (its WebSocket field set to
 `ws://localhost:5280/xmpp-websocket`) gives a second OMEMO client to talk to.

@@ -7,6 +7,7 @@
  * encrypted with omemo for its members. ported from the rooms part of session.ts of xmppcord
  */
 
+import {photoOf} from '@app/xmpp/Avatars';
 import {channelIdOf, guildIdOf, userIdOf} from '@app/xmpp/Ids';
 import {bare, domainOf, localOf, resourceOf, type Status, statusOfShow} from '@app/xmpp/Jid';
 import type {Kv} from '@app/xmpp/Kv';
@@ -49,6 +50,10 @@ export interface RoomHost {
 	userOf(jid: string): UserWire;
 	/** whether a jid is in the roster, whose presence then comes from there */
 	isContact(jid: string): boolean;
+	/** the hash of the picture of a jid, room or `room/nick` */
+	avatarOf(key: string): string | null;
+	/** the picture hash a presence carried (undefined when it said none), or a picture to fetch */
+	photo(key: string, hash: string | null | undefined): void;
 }
 
 interface Occupant {
@@ -374,6 +379,13 @@ export class Rooms {
 		if (!room) return Boolean(muc);
 		const nick = resourceOf(from);
 		const type = stanza.attrs.type;
+		const item = muc?.getChild('item');
+		const realJid = item?.attrs.jid ? bare(item.attrs.jid) : undefined;
+		if (type !== 'error' && type !== 'unavailable') {
+			// a picture hash in the presence, or else the picture is asked for once
+			const key = nick ? (realJid ?? this.realJidOf(roomJid, nick) ?? `${roomJid}/${nick}`) : roomJid;
+			this.host.photo(key, photoOf(stanza));
+		}
 
 		if (type === 'error') {
 			const error = stanza.getChild('error');
@@ -387,10 +399,8 @@ export class Rooms {
 		}
 		if (!nick) return true;
 
-		const item = muc?.getChild('item');
 		const codes = new Set(muc?.getChildren('status').map((status) => status.attrs.code));
 		const self = codes.has('110') || nick === room.nick;
-		const realJid = item?.attrs.jid ? bare(item.attrs.jid) : undefined;
 		if (realJid) void this.rememberJid(roomJid, nick, realJid);
 
 		if (type === 'unavailable') {
@@ -451,6 +461,19 @@ export class Rooms {
 		if (nick === room.nick || (real && (real === this.host.me || this.host.isContact(real)))) return;
 		const user = this.userOfOccupant(room, nick, real);
 		this.host.emit('PRESENCE_UPDATE', {user: {id: user.id}, status, guild_id: guildIdOf(room.jid)});
+	}
+
+	/** the picture of a room changed, which is the icon of its community */
+	iconChanged(jid: string) {
+		const room = this.rooms.get(bare(jid));
+		if (room?.joined) this.host.emit('GUILD_UPDATE', this.guildOf(room).properties);
+	}
+
+	/** the picture of someone known only by `room/nick` changed */
+	occupantAvatarChanged(key: string) {
+		const [roomJid = '', ...rest] = key.split('/');
+		const room = this.rooms.get(roomJid);
+		if (room) this.host.emit('USER_UPDATE', this.userOfOccupant(room, rest.join('/')));
 	}
 
 	setSubject(jid: string, subject: string) {
@@ -515,7 +538,7 @@ export class Rooms {
 			username: nick,
 			discriminator: '0000',
 			global_name: nick,
-			avatar: null,
+			avatar: this.host.avatarOf(`${room.jid}/${nick}`),
 			avatar_color: null,
 			bot: false,
 			system: false,
@@ -565,7 +588,7 @@ export class Rooms {
 			properties: {
 				id,
 				name: room.name ?? localOf(room.jid),
-				icon: null,
+				icon: this.host.avatarOf(room.jid),
 				banner: null,
 				splash: null,
 				splash_card_alignment: GuildSplashCardAlignment.CENTER,
