@@ -6,6 +6,8 @@
  * sent encrypted, which the archive can only give back as ciphertext
  */
 
+import {getProtectedIndexedDB} from '@app/features/platform/state/ProtectedWebStorage';
+
 export interface Kv {
 	get<T>(key: string): Promise<T | undefined>;
 	set(key: string, value: unknown): Promise<void>;
@@ -27,10 +29,16 @@ function request<T>(open: (store: IDBObjectStore) => IDBRequest<T>, database: ID
 /** the store of a bare jid, in a database of its own */
 export function kvOf(jid: string): Kv {
 	const opened = new Promise<IDBDatabase>((resolve, reject) => {
-		const open = indexedDB.open(`xmppcord:${jid}`, 1);
+		const factory = getProtectedIndexedDB();
+		if (!factory) {
+			reject(new Error('indexeddb is not available'));
+			return;
+		}
+		const open = factory.open(`xmppcord:${jid}`, 1);
 		open.addEventListener('upgradeneeded', () => open.result.createObjectStore(STORE));
 		open.addEventListener('success', () => resolve(open.result));
 		open.addEventListener('error', () => reject(open.error));
+		open.addEventListener('blocked', () => reject(new Error('indexeddb open was blocked')));
 	});
 	return {
 		async get<T>(key: string) {

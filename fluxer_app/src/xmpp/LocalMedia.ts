@@ -7,6 +7,8 @@
  * that are not on its media server, see MediaProxyUtils.ts
  */
 
+import {getProtectedLocalStorage} from '@app/features/platform/state/ProtectedWebStorage';
+
 // on window, as the app is more than one bundle and each may carry its own copy of this module
 const shared = window as unknown as {__xmppcordMedia?: Map<string, string>};
 shared.__xmppcordMedia ??= new Map();
@@ -40,7 +42,7 @@ export async function preloadLocalMedia() {
 	const {kvOf} = await import('@app/xmpp/Kv');
 	let jids: Array<string> = [];
 	try {
-		const accounts = JSON.parse(localStorage.getItem('xmppcord:accounts') ?? '{}') as Record<string, {jid: string}>;
+		const accounts = JSON.parse(getProtectedLocalStorage()?.getItem('xmppcord:accounts') ?? '{}') as Record<string, {jid: string}>;
 		jids = [...new Set(Object.values(accounts).map((account) => account.jid))];
 	} catch {}
 	await Promise.all(

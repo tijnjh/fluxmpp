@@ -5,6 +5,7 @@
  * credentials stay in local storage so a reload signs in again, as xmppcord kept them before
  */
 
+import {getProtectedLocalStorage} from '@app/features/platform/state/ProtectedWebStorage';
 import {type Account, discoverService, XmppSession} from '@app/xmpp/XmppSession';
 
 const STORAGE_KEY = 'xmppcord:accounts';
@@ -12,7 +13,7 @@ const sessions = new Map<string, XmppSession>();
 
 function loadAccounts(): Record<string, Account> {
 	try {
-		return (JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null') as Record<string, Account> | null) ?? {};
+		return (JSON.parse(getProtectedLocalStorage()?.getItem(STORAGE_KEY) ?? 'null') as Record<string, Account> | null) ?? {};
 	} catch {
 		return {};
 	}
@@ -20,7 +21,7 @@ function loadAccounts(): Record<string, Account> {
 
 function saveAccounts(accounts: Record<string, Account>) {
 	try {
-		localStorage.setItem(STORAGE_KEY, JSON.stringify(accounts));
+		getProtectedLocalStorage()?.setItem(STORAGE_KEY, JSON.stringify(accounts));
 	} catch {}
 }
 

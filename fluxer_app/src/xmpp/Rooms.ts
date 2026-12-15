@@ -485,7 +485,12 @@ export class Rooms {
 
 	private async loadJids(room: string) {
 		if (this.jids.has(room)) return;
-		const saved = await this.host.kv.get<Array<[string, string]>>(`room:jids:${room}`);
+		let saved: Array<[string, string]> | undefined;
+		try {
+			saved = await this.host.kv.get<Array<[string, string]>>(`room:jids:${room}`);
+		} catch (error) {
+			console.warn(`[Rooms] could not load known jids for ${room}`, error);
+		}
 		if (!this.jids.has(room)) this.jids.set(room, new Map(saved ?? []));
 	}
 
@@ -494,7 +499,9 @@ export class Rooms {
 		const known = this.jids.get(room)!;
 		if (known.get(nick) === jid) return;
 		known.set(nick, jid);
-		await this.host.kv.set(`room:jids:${room}`, [...known]);
+		await this.host.kv.set(`room:jids:${room}`, [...known]).catch((error: unknown) => {
+			console.warn(`[Rooms] could not save known jids for ${room}`, error);
+		});
 	}
 
 	/** the real jid behind a nickname, if the room ever showed it */

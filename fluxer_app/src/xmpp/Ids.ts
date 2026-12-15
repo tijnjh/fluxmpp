@@ -8,6 +8,7 @@
  * land on the same id
  */
 
+import {getProtectedLocalStorage} from '@app/features/platform/state/ProtectedWebStorage';
 import {createSnowflake, createSnowflakeGenerator} from '@fluxer/snowflake/src/Snowflake';
 
 const STORAGE_KEY = 'xmppcord:ids';
@@ -21,7 +22,7 @@ interface Stored {
 
 function load(): Stored {
 	try {
-		const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null') as Partial<Stored> | null;
+		const saved = JSON.parse(getProtectedLocalStorage()?.getItem(STORAGE_KEY) ?? 'null') as Partial<Stored> | null;
 		if (saved?.users && saved.channels) return {users: saved.users, channels: saved.channels, guilds: saved.guilds ?? {}};
 	} catch {}
 	return {users: {}, channels: {}, guilds: {}};
@@ -34,7 +35,7 @@ const jidByGuild = new Map(Object.entries(stored.guilds).map(([jid, id]) => [id,
 
 function save() {
 	try {
-		localStorage.setItem(STORAGE_KEY, JSON.stringify(stored));
+		getProtectedLocalStorage()?.setItem(STORAGE_KEY, JSON.stringify(stored));
 	} catch {}
 }
 

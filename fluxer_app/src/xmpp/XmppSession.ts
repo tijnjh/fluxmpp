@@ -530,12 +530,19 @@ export class XmppSession {
 	}
 
 	private async plaintextOf(key: string, from: string, encrypted: Element) {
-		const known = await this.kv.get<string>(`plain:${key}`);
+		const known = await this.kv.get<string>(`plain:${key}`).catch((error: unknown) => {
+			console.warn('[XmppSession] could not read cached plaintext', error);
+			return undefined;
+		});
 		if (known !== undefined) return known;
 		if (!this.omemo) return '🔒 *encrypted message, omemo is not running*';
 		try {
 			const text = await this.omemo.decrypt(from, encrypted);
-			if (text !== null) await this.kv.set(`plain:${key}`, text);
+			if (text !== null) {
+				await this.kv.set(`plain:${key}`, text).catch((error: unknown) => {
+					console.warn('[XmppSession] could not cache plaintext', error);
+				});
+			}
 			return text;
 		} catch (error) {
 			return `🔒 *could not decrypt: ${error instanceof Error ? error.message : String(error)}*`;
@@ -754,7 +761,9 @@ export class XmppSession {
 				xml('body', {}, FALLBACK),
 			);
 			// our own copy is not encrypted for this device, so its text is kept for the archive
-			await this.kv.set(`plain:${key}`, body);
+			await this.kv.set(`plain:${key}`, body).catch((error: unknown) => {
+				console.warn('[XmppSession] could not cache sent plaintext', error);
+			});
 		} else {
 			children.push(xml('body', {}, body));
 			// the link of a file, said again so clients know to show it
