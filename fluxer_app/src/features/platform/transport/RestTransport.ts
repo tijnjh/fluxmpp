@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import {handleLocalRequest} from '@app/xmpp/LocalInstance';
 import {accountRestrictionFromBody} from '@app/features/auth/state/AccountRestriction';
 import {isDesktopLocalAppDocument, isDesktopLocalAppOrigin} from '@app/features/platform/DesktopLocalAppRuntime';
 import {
@@ -738,7 +739,36 @@ function attachLocalUploadProgress(
 	return true;
 }
 
+/** xmppcord: a request the in page instance answers, as the reply an xhr would have given */
+async function performLocalTransport(response: Promise<Response>): Promise<TransportOutcome> {
+	const reply = await response;
+	const headers: Record<string, string> = {};
+	reply.headers.forEach((value, name) => {
+		headers[name] = value;
+	});
+	const base = {ok: reply.ok, status: reply.status, statusText: reply.statusText, headers};
+	const text = await reply.text();
+	if (!text) {
+		return {status: 'reply', reply: {...base, body: undefined, text: ''}, receivedSudoToken: undefined};
+	}
+	let body: unknown = text;
+	try {
+		body = JSON.parse(text);
+	} catch {}
+	return {status: 'reply', reply: {...base, body, text}, receivedSudoToken: undefined};
+}
+
 function performTransport(plan: Plan, handle: RestRequestHandle): Promise<TransportOutcome> {
+	const local = handleLocalRequest(
+		new Request(plan.url, {
+			method: plan.method,
+			headers: plan.headers,
+			body: plan.method === 'GET' || plan.method === 'HEAD' ? null : materializeBody(plan.body),
+		}),
+	);
+	if (local) {
+		return performLocalTransport(local);
+	}
 	return new Promise<TransportOutcome>((resolve) => {
 		const xhr = new XMLHttpRequest();
 		const finishWithReply = () => {

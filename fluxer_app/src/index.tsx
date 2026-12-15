@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// xmppcord: the in page instance answers the network calls of fluxer, so it loads first
+import '@app/xmpp/LocalInstance';
 import '@app/app/BootShell.css';
 import '@fluxer/fonts/css/fluxer-sans.css';
 import '@fluxer/fonts/css/fluxer-mono.css';
