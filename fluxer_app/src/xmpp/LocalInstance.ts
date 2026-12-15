@@ -121,10 +121,13 @@ const routes: Array<[string, RegExp, Handler]> = [
 		/^\/api\/channels\/(\d+)\/messages$/,
 		authed(async (session, request, [, channelId = '']) => {
 			const query = new URL(request.url).searchParams;
-			// a jump to newer messages is not in the spike, the history only pages backwards
-			if (query.get('after') || query.get('around')) return json([]);
-			const limit = Number(query.get('limit')) || 50;
-			return json(await session.listMessages(channelId, query.get('before'), limit));
+			const page = {
+				before: query.get('before'),
+				after: query.get('after'),
+				around: query.get('around'),
+				limit: Number(query.get('limit')) || 50,
+			};
+			return json(await session.listMessages(channelId, page));
 		}),
 	],
 	[
@@ -147,6 +150,8 @@ const routes: Array<[string, RegExp, Handler]> = [
 
 /** the requests nobody answers yet, to see what to build next */
 export const unhandled: Array<string> = [];
+/** the last requests to the instance, for debugging */
+export const requests: Array<string> = [];
 
 const nativeFetch = window.fetch.bind(window);
 
@@ -161,6 +166,8 @@ export function handleLocalRequest(request: Request): Promise<Response> | null {
 	}
 	// the rest client puts the api version in the path
 	const path = url.pathname.replace(/^\/api\/v\d+\//, '/api/');
+	requests.push(`${request.method} ${path}${url.search}`);
+	if (requests.length > 200) requests.shift();
 	for (const [method, pattern, handler] of routes) {
 		const match = path.match(pattern);
 		if (match && method === request.method) {
@@ -293,4 +300,4 @@ window.WebSocket = new Proxy(NativeWebSocket, {
 	},
 });
 
-(window as unknown as {__localInstance: unknown}).__localInstance = {unhandled, unhandledOps};
+(window as unknown as {__localInstance: unknown}).__localInstance = {unhandled, unhandledOps, requests};

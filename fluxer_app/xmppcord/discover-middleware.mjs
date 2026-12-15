@@ -34,6 +34,11 @@ export const xmppcordDiscoverMiddleware = {
 	middleware: async (request, response) => {
 		const domain = new URL(request.url, 'http://localhost').searchParams.get('domain') ?? '';
 		response.setHeader('content-type', 'application/json');
+		// a prosody on this machine, for debugging: it serves its websocket over plain http on 5280
+		if (domain === 'localhost') {
+			response.end(JSON.stringify({url: 'ws://localhost:5280/xmpp-websocket'}));
+			return;
+		}
 		if (!DOMAIN.test(domain)) {
 			response.statusCode = 400;
 			response.end(JSON.stringify({url: null}));

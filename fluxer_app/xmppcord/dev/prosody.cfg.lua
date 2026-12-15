@@ -1,0 +1,32 @@
+-- throwaway xmpp server for debugging xmppcord, filled in by prosody.sh. plain text and no tls:
+-- it only listens on localhost
+pidfile = "@STATE@/prosody.pid"
+data_path = "@STATE@/data"
+log = { debug = "@STATE@/prosody.log", info = "*console" }
+admin_socket = "@SOCKET@"
+daemonize = false
+admins = {}
+
+modules_enabled = {
+  "roster"; "saslauth"; "tls"; "disco"; "carbons"; "pep"; "private"; "vcard4"; "vcard_legacy";
+  "version"; "uptime"; "time"; "ping"; "register"; "mam"; "csi_simple"; "smacks"; "bookmarks";
+  "blocklist"; "http"; "websocket"; "posix"; "admin_shell";
+}
+modules_disabled = { "s2s" }
+
+c2s_require_encryption = false
+allow_unencrypted_plain_auth = true
+authentication = "internal_hashed"
+storage = "internal"
+archive_expires_after = "never"
+default_archive_policy = true
+
+c2s_ports = { 5222 }
+http_ports = { 5280 }
+http_interfaces = { "127.0.0.1" }
+https_ports = {}
+consider_websocket_secure = true
+cross_domain_websocket = true
+http_cors_override = { websocket = { enabled = true; origins = { "*" } } }
+
+VirtualHost "localhost"

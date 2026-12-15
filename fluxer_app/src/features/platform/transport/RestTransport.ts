@@ -763,7 +763,7 @@ function performTransport(plan: Plan, handle: RestRequestHandle): Promise<Transp
 		new Request(plan.url, {
 			method: plan.method,
 			headers: plan.headers,
-			body: plan.method === 'GET' || plan.method === 'HEAD' ? null : materializeBody(plan.body),
+			body: plan.method === 'GET' ? null : materializeBody(plan.body),
 		}),
 	);
 	if (local) {

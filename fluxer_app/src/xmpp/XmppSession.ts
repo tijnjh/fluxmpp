@@ -4,11 +4,15 @@
  * xmppcord: one signed in xmpp account, as the data and events a fluxer server would give. the
  * roster becomes users and friends, each contact gets a direct message channel, chat messages
  * become MESSAGE_CREATE, chat states TYPING_START and presence PRESENCE_UPDATE. history comes
- * from the archive of the account (xep-0313). ported from session.ts of xmppcord, for direct
- * messages without omemo so far
+ * from the archive of the account (xep-0313), and direct messages are encrypted with omemo when
+ * the contact has a device for it. ported from session.ts of xmppcord
  */
 
+import {toBase64} from '@app/xmpp/Bytes';
 import {channelIdOf, jidOfChannel, messageIdOf, userIdOf} from '@app/xmpp/Ids';
+import {type Kv, kvOf} from '@app/xmpp/Kv';
+import {DEVICELIST_NODE, OMEMO_NS, Omemo, parseDeviceList} from '@app/xmpp/Omemo';
+import {snowflakeToDate} from '@fluxer/snowflake/src/Snowflake';
 import {client, xml} from '@xmpp/client';
 import type {Client} from '@xmpp/client';
 import type {Element} from '@xmpp/xml';
@@ -24,7 +28,21 @@ const NS = {
 	form: 'jabber:x:data',
 	hints: 'urn:xmpp:hints',
 	chatStates: 'http://jabber.org/protocol/chatstates',
+	eme: 'urn:xmpp:eme:0',
+	discoInfo: 'http://jabber.org/protocol/disco#info',
+	caps: 'http://jabber.org/protocol/caps',
+	pubsubEvent: 'http://jabber.org/protocol/pubsub#event',
 };
+
+const CAPS_NODE = 'https://github.com/tijnjh/fluxer';
+/** what we tell others we do. +notify makes the server push the omemo devices of contacts */
+const FEATURES = [NS.discoInfo, NS.caps, NS.carbons, NS.chatStates, `${DEVICELIST_NODE}+notify`].toSorted();
+const FALLBACK = 'this message is encrypted with omemo, which your client does not seem to support';
+
+async function capsVer() {
+	const text = `client/web//xmppcord<${FEATURES.join('<')}<`;
+	return toBase64(await crypto.subtle.digest('SHA-1', new TextEncoder().encode(text)));
+}
 
 export interface Account {
 	jid: string;
@@ -62,15 +80,24 @@ export class XmppSession {
 	private readonly listeners = new Set<Listener>();
 	private readonly roster = new Map<string, {name: string | null; subscription: string}>();
 	private readonly resources = new Map<string, Map<string, Status>>();
-	/** the archive id of a message, by its snowflake, to page further back from */
-	private readonly archiveIds = new Map<string, string>();
 	private readonly collectors = new Map<string, Array<Element>>();
 	/** direct message channels fluxer has heard of, so a stranger writing first gets one */
 	private readonly knownChannels = new Set<string>();
 	private onlineOnce: Promise<void> | null = null;
+	private readonly kv: Kv;
+	private omemo: Omemo | null = null;
+	/** incoming stanzas, one at a time: omemo ratchets must move in the order messages came */
+	private queue: Promise<unknown> = Promise.resolve();
 
 	constructor(readonly account: Account) {
 		this.me = bare(account.jid);
+		this.kv = kvOf(this.me);
+	}
+
+	private enqueue<T>(work: () => Promise<T>) {
+		const next = this.queue.then(work);
+		this.queue = next.catch((error: unknown) => console.warn('[XmppSession]', error));
+		return next;
 	}
 
 	// the shapes of fluxer-schema
@@ -196,6 +223,14 @@ export class XmppSession {
 				reject(error);
 			});
 			xmpp.on('stanza', (stanza) => this.handle(stanza));
+			xmpp.iqCallee.get(NS.discoInfo, 'query', ({stanza}) =>
+				xml(
+					'query',
+					{xmlns: NS.discoInfo, node: stanza.getChild('query', NS.discoInfo)?.attrs.node},
+					xml('identity', {category: 'client', type: 'web', name: 'xmppcord'}),
+					FEATURES.map((feature) => xml('feature', {var: feature})),
+				),
+			);
 			xmpp.on('online', () => {
 				void this.online().then(resolve, reject);
 			});
@@ -228,7 +263,15 @@ export class XmppSession {
 			if (!jid) continue;
 			this.roster.set(jid, {name: item.attrs.name ?? null, subscription: item.attrs.subscription ?? 'none'});
 		}
-		await xmpp.send(xml('presence'));
+		await xmpp.send(xml('presence', {}, xml('c', {xmlns: NS.caps, hash: 'sha-1', node: CAPS_NODE, ver: await capsVer()})));
+		// the archive may hold omemo messages, so the keys are ready before fluxer asks for history
+		const omemo = new Omemo({me: () => this.me, request: (iq) => xmpp.iqCaller.request(iq, 15_000)}, this.kv);
+		try {
+			await omemo.start();
+			this.omemo = omemo;
+		} catch (error) {
+			console.warn('[XmppSession] omemo did not start, messages go out unencrypted', error);
+		}
 	}
 
 	// incoming
@@ -246,6 +289,19 @@ export class XmppSession {
 			if (from === this.me) this.collectors.get(result.attrs.queryid ?? '')?.push(result);
 			return;
 		}
+		void this.enqueue(() => this.handleMessageStanza(stanza, from));
+	}
+
+	private async handleMessageStanza(stanza: Element, from: string) {
+		const event = stanza.getChild('event', NS.pubsubEvent);
+		if (event) {
+			const items = event.getChild('items');
+			if (items?.attrs.node === DEVICELIST_NODE) {
+				const list = items.getChild('item')?.getChild('list', OMEMO_NS);
+				await this.omemo?.onDeviceList(from, parseDeviceList(list));
+			}
+			return;
+		}
 
 		// a copy of what another client of ours sent or got
 		for (const direction of ['sent', 'received']) {
@@ -253,17 +309,17 @@ export class XmppSession {
 			if (!carbon) continue;
 			if (from !== this.me) return;
 			const inner = carbon.getChild('forwarded', NS.forward)?.getChild('message');
-			if (inner) this.handleLive(inner, Date.now());
+			if (inner) await this.handleLive(inner, Date.now());
 			return;
 		}
 
 		if (stanza.attrs.type === 'error' || stanza.attrs.type === 'groupchat') return;
 		const delay = stanza.getChild('delay', NS.delay)?.attrs.stamp;
-		this.handleLive(stanza, delay ? Date.parse(delay) : Date.now());
+		await this.handleLive(stanza, delay ? Date.parse(delay) : Date.now());
 	}
 
-	private handleLive(stanza: Element, time: number) {
-		const message = this.messageOf(stanza, time);
+	private async handleLive(stanza: Element, time: number) {
+		const message = await this.messageOf(stanza, time);
 		if (message) {
 			if (!this.knownChannels.has(message.chat)) {
 				this.emit('CHANNEL_CREATE', this.channelOf(message.chat));
@@ -278,10 +334,15 @@ export class XmppSession {
 		}
 	}
 
-	/** a chat message as a fluxer message, with the jid of the chat it is in */
-	private messageOf(stanza: Element, time: number, archiveId?: string) {
-		const body = stanza.getChildText('body');
-		if (!body) return null;
+	/**
+	 * a chat message as a fluxer message, with the jid of the chat it is in. an omemo message is
+	 * decrypted once and its text kept, as its key is spent after that and the archive keeps
+	 * giving the ciphertext back
+	 */
+	private async messageOf(stanza: Element, time: number, archiveId?: string) {
+		const encrypted = stanza.getChild('encrypted', OMEMO_NS);
+		let body = stanza.getChildText('body');
+		if (!body && !encrypted) return null;
 		const from = bare(stanza.attrs.from ?? this.me);
 		const outgoing = from === this.me;
 		const chat = outgoing ? bare(stanza.attrs.to) : from;
@@ -292,9 +353,27 @@ export class XmppSession {
 			stanza.getChildren('stanza-id', NS.sid)[0]?.attrs.id ??
 			archiveId ??
 			String(time);
-		const id = messageIdOf(`${chat}/${stanzaId}`, time);
-		if (archiveId) this.archiveIds.set(id, archiveId);
-		return {chat, wire: this.wireMessage(id, chat, outgoing ? this.me : chat, body, time)};
+		const key = `${chat}/${stanzaId}`;
+		const id = messageIdOf(key, time);
+		if (encrypted) {
+			body = await this.plaintextOf(key, from, encrypted);
+			// a key transport message, which only sets up the session
+			if (body === null) return null;
+		}
+		return {chat, wire: this.wireMessage(id, chat, outgoing ? this.me : chat, body ?? '', time)};
+	}
+
+	private async plaintextOf(key: string, from: string, encrypted: Element) {
+		const known = await this.kv.get<string>(`plain:${key}`);
+		if (known !== undefined) return known;
+		if (!this.omemo) return '🔒 *encrypted message, omemo is not running*';
+		try {
+			const text = await this.omemo.decrypt(from, encrypted);
+			if (text !== null) await this.kv.set(`plain:${key}`, text);
+			return text;
+		} catch (error) {
+			return `🔒 *could not decrypt: ${error instanceof Error ? error.message : String(error)}*`;
+		}
 	}
 
 	private wireMessage(id: string, chat: string, author: string, content: string, time: number, nonce?: string) {
@@ -339,16 +418,42 @@ export class XmppSession {
 
 	// requests of the fluxer client
 
-	/** a page of the history of a direct message, newest first, like GET /channels/:id/messages */
-	async listMessages(channelId: string, before: string | null, limit: number) {
+	/**
+	 * a page of the history of a direct message, newest first, like GET /channels/:id/messages.
+	 * a snowflake holds the time it was made, so before, after and around become time windows of
+	 * the archive, cut to the exact message at their edge
+	 */
+	async listMessages(channelId: string, page: {before: string | null; after: string | null; around: string | null; limit: number}) {
 		const jid = jidOfChannel(channelId);
 		if (!jid) return [];
-		// the last page, or the page before a message we got from the archive
-		const beforeArchive = before === null ? '' : this.archiveIds.get(before);
-		if (beforeArchive === undefined) return [];
+		const limit = Math.min(Math.max(page.limit, 1), 100);
+		const timeOf = (id: string) => snowflakeToDate(BigInt(id)).toISOString();
+		const newer = (a: {id: string}, b: string) => BigInt(a.id) > BigInt(b);
+		if (page.around) {
+			const half = Math.ceil(limit / 2);
+			const [older, later] = await Promise.all([
+				this.queryArchive(jid, {end: timeOf(page.around), last: true, max: half + 1}),
+				this.queryArchive(jid, {start: timeOf(page.around), last: false, max: half}),
+			]);
+			const byId = new Map([...older, ...later].map((message) => [message.id, message]));
+			return [...byId.values()].toSorted((a, b) => (newer(a, b.id) ? -1 : 1));
+		}
+		if (page.after) {
+			const after = page.after;
+			const later = await this.queryArchive(jid, {start: timeOf(after), last: false, max: limit + 1});
+			return later.filter((message) => newer(message, after)).slice(0, limit).reverse();
+		}
+		const before = page.before;
+		const older = await this.queryArchive(jid, before ? {end: timeOf(before), last: true, max: limit + 1} : {last: true, max: limit});
+		return (before ? older.filter((message) => !newer(message, before) && message.id !== before) : older).slice(-limit).reverse();
+	}
+
+	/** messages of the archive with a jid, oldest first: the first or the last page of a time window */
+	private async queryArchive(jid: string, window: {start?: string; end?: string; last: boolean; max: number}) {
 		const queryid = crypto.randomUUID();
 		const collected: Array<Element> = [];
 		this.collectors.set(queryid, collected);
+		const field = (name: string, value: string) => xml('field', {var: name}, xml('value', {}, value));
 		try {
 			await this.client.iqCaller.request(
 				xml(
@@ -361,9 +466,11 @@ export class XmppSession {
 							'x',
 							{xmlns: NS.form, type: 'submit'},
 							xml('field', {var: 'FORM_TYPE', type: 'hidden'}, xml('value', {}, NS.mam)),
-							xml('field', {var: 'with'}, xml('value', {}, jid)),
+							field('with', jid),
+							window.start ? field('start', window.start) : null,
+							window.end ? field('end', window.end) : null,
 						),
-						xml('set', {xmlns: NS.rsm}, xml('max', {}, String(Math.min(limit, 100))), xml('before', {}, beforeArchive)),
+						xml('set', {xmlns: NS.rsm}, xml('max', {}, String(window.max)), window.last ? xml('before') : null),
 					),
 				),
 				30_000,
@@ -371,16 +478,20 @@ export class XmppSession {
 		} finally {
 			this.collectors.delete(queryid);
 		}
-		const messages = [];
-		for (const result of collected) {
-			const forwarded = result.getChild('forwarded', NS.forward);
-			const inner = forwarded?.getChild('message');
-			const stamp = forwarded?.getChild('delay', NS.delay)?.attrs.stamp;
-			if (!inner || !stamp) continue;
-			const message = this.messageOf(inner, Date.parse(stamp), result.attrs.id);
-			if (message) messages.push(message.wire);
-		}
-		return messages.reverse();
+		// in the queue, so an archived message and its live copy are never decrypted at once
+		return this.enqueue(async () => {
+			const out = [];
+			for (const result of collected) {
+				const forwarded = result.getChild('forwarded', NS.forward);
+				const inner = forwarded?.getChild('message');
+				const stamp = forwarded?.getChild('delay', NS.delay)?.attrs.stamp;
+				if (!inner || !stamp) continue;
+				// oxlint-disable-next-line no-await-in-loop -- in order, for the omemo ratchets
+				const message = await this.messageOf(inner, Date.parse(stamp), result.attrs.id);
+				if (message) out.push(message.wire);
+			}
+			return out;
+		});
 	}
 
 	async sendMessage(channelId: string, content: string, nonce?: string) {
@@ -388,15 +499,21 @@ export class XmppSession {
 		if (!jid) throw new Error(`no chat for channel ${channelId}`);
 		const stanzaId = crypto.randomUUID();
 		const time = Date.now();
-		await this.client.send(
-			xml(
-				'message',
-				{to: jid, type: 'chat', id: stanzaId},
-				xml('origin-id', {xmlns: NS.sid, id: stanzaId}),
-				xml('active', {xmlns: NS.chatStates}),
-				xml('body', {}, content),
-			),
-		);
+		const children = [xml('origin-id', {xmlns: NS.sid, id: stanzaId}), xml('active', {xmlns: NS.chatStates})];
+		// encrypted whenever they have an omemo device, as conversations does
+		if (this.omemo && (await this.omemo.supports(jid))) {
+			children.push(
+				await this.omemo.encrypt([jid], content),
+				xml('encryption', {xmlns: NS.eme, namespace: OMEMO_NS, name: 'OMEMO'}),
+				xml('store', {xmlns: NS.hints}),
+				xml('body', {}, FALLBACK),
+			);
+			// our own copy is not encrypted for this device, so its text is kept for the archive
+			await this.kv.set(`plain:${jid}/${stanzaId}`, content);
+		} else {
+			children.push(xml('body', {}, content));
+		}
+		await this.client.send(xml('message', {to: jid, type: 'chat', id: stanzaId}, ...children));
 		const message = this.wireMessage(messageIdOf(`${jid}/${stanzaId}`, time), jid, this.me, content, time, nonce);
 		this.emit('MESSAGE_CREATE', message);
 		return message;
