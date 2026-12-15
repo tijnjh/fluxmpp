@@ -4,11 +4,12 @@
  * xmppcord: the fluxer instance this app talks to, running inside the page. fluxer reaches its
  * server through fetch (discovery and the rest api) and a websocket (the gateway). this answers
  * both here, so the fluxer ui runs unchanged on top of whatever feeds this module, which will be
- * xmpp. for now StubBackend feeds it
+ * xmpp: each token fluxer holds is a signed in xmpp session, see Accounts.ts
  */
 
-import {GatewayOpcodes} from '@fluxer/constants/src/GatewayConstants';
-import {DM, listMessages, ME, ME_PRIVATE, readyPayload, sendMessage, subscribe} from '@app/xmpp/StubBackend';
+import {InvalidLoginError, login, logout, sessionFor} from '@app/xmpp/Accounts';
+import type {XmppSession} from '@app/xmpp/XmppSession';
+import {GatewayCloseCodes, GatewayOpcodes} from '@fluxer/constants/src/GatewayConstants';
 
 const ORIGIN = window.location.origin;
 const API = `${ORIGIN}/api`;
@@ -66,29 +67,82 @@ type Handler = (request: Request, match: RegExpMatchArray) => Promise<Response> 
 const json = (body: unknown, status = 200) =>
 	new Response(JSON.stringify(body), {status, headers: {'content-type': 'application/json'}});
 
-const TOKEN = 'xmppcord-local';
+/** the session a request is signed in as, from the token fluxer sends as its authorization */
+const sessionOf = (request: Request) => sessionFor(request.headers.get('authorization'));
+
+/** a route that needs a signed in, connected session */
+const authed =
+	(handler: (session: XmppSession, request: Request, match: RegExpMatchArray) => Promise<Response> | Response): Handler =>
+	async (request, match) => {
+		const session = sessionOf(request);
+		if (!session) return json({code: 'UNAUTHORIZED', message: '401: Unauthorized'}, 401);
+		await session.connect();
+		return handler(session, request, match);
+	};
 
 const routes: Array<[string, RegExp, Handler]> = [
 	['GET', /^\/(api\/)?\.well-known\/fluxer$/, () => json(DISCOVERY)],
 	['GET', /^\/api\/ip$/, () => json({ip: '127.0.0.1'})],
-	// any address and password signs in, until this asks an xmpp server
-	['POST', /^\/api\/auth\/login$/, () => json({token: TOKEN, user_id: ME.id, user: ME})],
-	['GET', /^\/api\/users\/@me$/, () => json(ME_PRIVATE)],
-	['GET', /^\/api\/users\/@me\/channels$/, () => json([DM])],
+	[
+		'POST',
+		/^\/api\/auth\/login$/,
+		async (request) => {
+			// the login form asks for an email, which here is the jid
+			const body = (await request.json()) as {email?: string; login?: string; password?: string};
+			const field = body.email === undefined ? 'login' : 'email';
+			try {
+				const {token, session} = await login(body.email ?? body.login ?? '', body.password ?? '');
+				const user = session.userOf(session.me);
+				return json({token, user_id: user.id, user});
+			} catch (error) {
+				if (!(error instanceof InvalidLoginError)) throw error;
+				return json(
+					{
+						code: 'INVALID_FORM_BODY',
+						message: error.reason,
+						errors: [{path: field, code: 'INVALID_EMAIL_OR_PASSWORD', message: error.reason}],
+					},
+					400,
+				);
+			}
+		},
+	],
+	[
+		'POST',
+		/^\/api\/auth\/logout$/,
+		async (request) => {
+			await logout(request.headers.get('authorization'));
+			return new Response(null, {status: 204});
+		},
+	],
+	['GET', /^\/api\/users\/@me$/, authed((session) => json(session.privateUser()))],
 	[
 		'GET',
 		/^\/api\/channels\/(\d+)\/messages$/,
-		(request, [, channelId = '']) => json(listMessages(channelId, Number(new URL(request.url).searchParams.get('limit')) || 50)),
+		authed(async (session, request, [, channelId = '']) => {
+			const query = new URL(request.url).searchParams;
+			// a jump to newer messages is not in the spike, the history only pages backwards
+			if (query.get('after') || query.get('around')) return json([]);
+			const limit = Number(query.get('limit')) || 50;
+			return json(await session.listMessages(channelId, query.get('before'), limit));
+		}),
 	],
 	[
 		'POST',
 		/^\/api\/channels\/(\d+)\/messages$/,
-		async (request, [, channelId = '']) => {
+		authed(async (session, request, [, channelId = '']) => {
 			const body = (await request.json()) as {content?: string; nonce?: string};
-			return json(sendMessage(channelId, body.content ?? '', body.nonce));
-		},
+			return json(await session.sendMessage(channelId, body.content ?? '', body.nonce));
+		}),
 	],
-	['POST', /^\/api\/channels\/(\d+)\/typing$/, () => new Response(null, {status: 204})],
+	[
+		'POST',
+		/^\/api\/channels\/(\d+)\/typing$/,
+		authed(async (session, _request, [, channelId = '']) => {
+			await session.sendTyping(channelId);
+			return new Response(null, {status: 204});
+		}),
+	],
 ];
 
 /** the requests nobody answers yet, to see what to build next */
@@ -189,8 +243,7 @@ class LocalGatewaySocket extends EventTarget {
 				break;
 			case GatewayOpcodes.IDENTIFY:
 			case GatewayOpcodes.RESUME:
-				this.dispatch('READY', readyPayload());
-				this.unsubscribe ??= subscribe((event, data) => this.dispatch(event, data));
+				void this.identify((payload.d as {token?: string}).token ?? null);
 				break;
 			case GatewayOpcodes.PRESENCE_UPDATE:
 				break;
@@ -198,6 +251,24 @@ class LocalGatewaySocket extends EventTarget {
 				unhandledOps.push(payload.op);
 				console.warn('[LocalInstance] unhandled gateway op', payload);
 		}
+	}
+
+	/** READY once the xmpp session of the token is online, or a close fluxer reads as a bad token */
+	private async identify(token: string | null) {
+		const session = sessionFor(token);
+		if (!session) {
+			this.close(GatewayCloseCodes.AUTHENTICATION_FAILED, 'Authentication failed');
+			return;
+		}
+		try {
+			await session.connect();
+		} catch (error) {
+			console.warn('[LocalInstance] xmpp did not come online', error);
+			this.close(GatewayCloseCodes.AUTHENTICATION_FAILED, 'Authentication failed');
+			return;
+		}
+		this.dispatch('READY', session.readyPayload());
+		this.unsubscribe ??= session.subscribe((event, data) => this.dispatch(event, data));
 	}
 
 	close(code = 1000, reason = '') {

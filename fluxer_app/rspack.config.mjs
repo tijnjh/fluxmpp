@@ -33,6 +33,7 @@ import * as BootStateBrowserFormat from './src/features/boot_state/BootStateBrow
 import {SNAPSHOT_SCHEMA_EPOCH} from './src/features/gateway/snapshot/SnapshotSchemaEpoch.ts';
 import {APP_SHELL_BUILD_META_NAME} from './src/features/platform/service_worker/WorkerCacheCleanup.ts';
 import * as AppStorageDatabase from './src/features/platform/state/AppStorageDatabase.ts';
+import {xmppcordDiscoverMiddleware} from './xmppcord/discover-middleware.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -920,6 +921,8 @@ export default () => {
 			},
 		},
 		plugins: [
+			// xmppcord: @xmpp/resolve looks up srv records for tcp, which a browser never connects over
+			new NormalModuleReplacementPlugin(/^node:dns$/, path.join(ROOT_DIR, 'xmppcord', 'empty-dns.js')),
 			...(isDesktopRenderer
 				? [
 						new NormalModuleReplacementPlugin(/^livekit-client$/, (resource) => {
@@ -1271,6 +1274,8 @@ export default () => {
 			webSocketServer: false,
 			historyApiFallback: true,
 			allowedHosts: 'all',
+			// xmppcord: finds the websocket of an xmpp server, see xmppcord/discover-middleware.mjs
+			setupMiddlewares: (middlewares) => [xmppcordDiscoverMiddleware, ...middlewares],
 			headers: isDevelopment ? devServerHeaders : devCorsHeaders,
 			static: {
 				directory: DIST_DIR,

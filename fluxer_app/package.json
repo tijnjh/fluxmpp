@@ -194,6 +194,7 @@
 		"@sapphi-red/web-noise-suppressor": "catalog:",
 		"@simplewebauthn/browser": "catalog:",
 		"@tanstack/react-virtual": "^3.14.32",
+		"@xmpp/client": "0.14.0",
 		"altcha-lib": "catalog:",
 		"animejs": "5.0.0",
 		"bowser": "catalog:",

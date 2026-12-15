@@ -8,8 +8,14 @@ ask a Fluxer server is answered inside the page.
 - `src/xmpp/LocalInstance.ts` is the Fluxer instance the app talks to, running in the page. It
   answers discovery and the REST API (through `fetch`, and through `performTransport` in
   `src/features/platform/transport/RestTransport.ts`), and runs the gateway as a fake `WebSocket`.
-- `src/xmpp/StubBackend.ts` is made-up data in Fluxer's wire shapes. This is the part XMPP
-  replaces: the roster becomes users, chats become channels, stanzas become messages.
+- `src/xmpp/Accounts.ts` signs in to XMPP and keeps each account under the token Fluxer holds, so a
+  reload signs in again.
+- `src/xmpp/XmppSession.ts` is one XMPP account as Fluxer data and events: the roster becomes users
+  and friends, each contact a direct message channel, chat messages `MESSAGE_CREATE`, chat states
+  `TYPING_START`, presence `PRESENCE_UPDATE`, and history comes from the archive (XEP-0313).
+- `src/xmpp/Ids.ts` gives JIDs and messages the snowflakes Fluxer expects.
+- `xmppcord/discover-middleware.mjs` finds the WebSocket of a server (XEP-0156) in the dev server,
+  since most servers publish it without CORS headers.
 
 ## Run it
 
@@ -21,7 +27,8 @@ fluxer_app/xmppcord/setup.sh
 cd fluxer_app && FLUXER_APP_DEV_PORT=5173 ./node_modules/.bin/rspack serve --mode development
 ```
 
-Any email and password sign in for now.
+Sign in with a JID in the email field. Direct messages work, without OMEMO so far: encrypted chats
+show the fallback text. Rooms, reactions, replies and uploads are not wired up yet.
 
 ## Cut so far
 
