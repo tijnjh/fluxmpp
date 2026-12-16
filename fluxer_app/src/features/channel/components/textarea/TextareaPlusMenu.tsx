@@ -2,14 +2,12 @@
 
 import * as AccessibilityCommands from '@app/features/accessibility/commands/AccessibilityCommands';
 import Accessibility from '@app/features/accessibility/state/Accessibility';
-import FavoritesRollout from '@app/features/favorites/state/FavoritesRollout';
-import {openChatGift} from '@app/features/gift/commands/ChatGiftEntry';
-import {
-	CANNOT_SEND_MESSAGES_IN_CHANNEL_DESCRIPTOR,
-	CREATE_POLL_DESCRIPTOR,
-} from '@app/features/i18n/utils/CommonMessageDescriptors';
+// import FavoritesRollout from '@app/features/favorites/state/FavoritesRollout'; // xmppcord: unused
+// import {openChatGift} from '@app/features/gift/commands/ChatGiftEntry'; // xmppcord: unused
+import {CANNOT_SEND_MESSAGES_IN_CHANNEL_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors';
+// import {CREATE_POLL_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
 import Keybind from '@app/features/input/state/InputKeybind';
-import {useCanSendGift} from '@app/features/premium/hooks/useCanSendGift';
+// import {useCanSendGift} from '@app/features/premium/hooks/useCanSendGift'; // xmppcord: unused
 import {CREATE_THREAD_DESCRIPTOR} from '@app/features/threads/utils/ThreadMessageDescriptors';
 import {CheckboxItem, SubMenu as MenuItemSubmenu} from '@app/features/ui/action_menu/ContextMenu';
 import {CreateThreadIcon} from '@app/features/ui/action_menu/ContextMenuIcons';
@@ -19,7 +17,8 @@ import {MenuItem} from '@app/features/ui/action_menu/MenuItem';
 import {KeybindHint} from '@app/features/ui/keybind_hint/KeybindHint';
 import {msg} from '@lingui/core/macro';
 import {useLingui} from '@lingui/react/macro';
-import {ChartBarHorizontalIcon, GiftIcon, MicrophoneIcon, PaperclipIcon, UploadSimpleIcon} from '@phosphor-icons/react';
+import {MicrophoneIcon, PaperclipIcon, UploadSimpleIcon} from '@phosphor-icons/react';
+// import {ChartBarHorizontalIcon, GiftIcon} from '@phosphor-icons/react'; // xmppcord: unused
 import {observer} from 'mobx-react-lite';
 
 const YOU_DO_NOT_HAVE_PERMISSION_TO_UPLOAD_FILES_DESCRIPTOR = msg({
@@ -34,10 +33,10 @@ const UPLOAD_YOUR_MESSAGE_AS_A_FILE_DESCRIPTOR = msg({
 	message: 'Upload your message as a file',
 	comment: 'Plus menu item that uploads the current textarea content as a .txt file when it exceeds the size limit.',
 });
-const SEND_GIFT_DESCRIPTOR = msg({
-	message: 'Send gift',
-	comment: 'Plus menu item that opens the gift purchase flow.',
-});
+// const SEND_GIFT_DESCRIPTOR = msg({
+// 	message: 'Send gift',
+// 	comment: 'Plus menu item that opens the gift purchase flow.',
+// }); // xmppcord: unused
 const SEND_VOICE_MESSAGE_DESCRIPTOR = msg({
 	message: 'Send voice message',
 	comment: 'Plus menu item that opens the desktop voice message composer to record and send a voice clip.',
@@ -46,22 +45,22 @@ const CUSTOMIZE_DESCRIPTOR = msg({
 	message: 'Customize',
 	comment: 'Plus menu submenu label for visibility toggles on textarea adornment buttons.',
 });
-const SHOW_GIFS_BUTTON_DESCRIPTOR = msg({
-	message: 'Show GIFs button',
-	comment: 'Plus menu submenu toggle that shows the GIFs button next to the textarea.',
-});
-const SHOW_FAVORITES_BUTTON_DESCRIPTOR = msg({
-	message: 'Show Favorites button',
-	comment: 'Switch that shows the Favorites button next to the message box.',
-});
-const SHOW_MEDIA_BUTTON_DESCRIPTOR = msg({
-	message: 'Show media button',
-	comment: 'Plus menu submenu toggle that shows the saved media (memes) button next to the textarea.',
-});
-const SHOW_STICKERS_BUTTON_DESCRIPTOR = msg({
-	message: 'Show stickers button',
-	comment: 'Short label in the channel and chat textarea plus menu. Keep it concise.',
-});
+// const SHOW_GIFS_BUTTON_DESCRIPTOR = msg({
+// 	message: 'Show GIFs button',
+// 	comment: 'Plus menu submenu toggle that shows the GIFs button next to the textarea.',
+// }); // xmppcord: unused
+// const SHOW_FAVORITES_BUTTON_DESCRIPTOR = msg({
+// 	message: 'Show Favorites button',
+// 	comment: 'Switch that shows the Favorites button next to the message box.',
+// }); // xmppcord: unused
+// const SHOW_MEDIA_BUTTON_DESCRIPTOR = msg({
+// 	message: 'Show media button',
+// 	comment: 'Plus menu submenu toggle that shows the saved media (memes) button next to the textarea.',
+// }); // xmppcord: unused
+// const SHOW_STICKERS_BUTTON_DESCRIPTOR = msg({
+// 	message: 'Show stickers button',
+// 	comment: 'Short label in the channel and chat textarea plus menu. Keep it concise.',
+// }); // xmppcord: unused
 const SHOW_EMOJI_BUTTON_DESCRIPTOR = msg({
 	message: 'Show emoji button',
 	comment: 'Short label in the channel and chat textarea plus menu. Keep it concise.',
@@ -85,7 +84,7 @@ interface TextareaPlusMenuProps {
 
 export const TextareaPlusMenu = observer(
 	({
-		giftChannelId,
+		// giftChannelId, // xmppcord: unused
 		onUploadFile,
 		canAttachFiles,
 		canSendMessages,
@@ -93,15 +92,15 @@ export const TextareaPlusMenu = observer(
 		onUploadAsFile,
 		onSendVoiceMessage,
 		onCreateThread,
-		onCreatePoll,
+		// onCreatePoll, // xmppcord: unused
 	}: TextareaPlusMenuProps) => {
 		const {i18n} = useLingui();
-		const showGifButton = Accessibility.showGifButton;
-		const showMemesButton = Accessibility.showMemesButton;
-		const showStickersButton = Accessibility.showStickersButton;
+		// const showGifButton = Accessibility.showGifButton; // xmppcord: unused
+		// const showMemesButton = Accessibility.showMemesButton; // xmppcord: unused
+		// const showStickersButton = Accessibility.showStickersButton; // xmppcord: unused
 		const showEmojiButton = Accessibility.showEmojiButton;
 		const showMessageSendButton = Accessibility.showMessageSendButton;
-		const canSendGift = useCanSendGift();
+		// const canSendGift = useCanSendGift(); // xmppcord: unused
 		const hasTextContent = textareaValue && textareaValue.trim().length > 0;
 		const cannotSendMessagesHint = i18n._(CANNOT_SEND_MESSAGES_IN_CHANNEL_DESCRIPTOR);
 		const cannotUploadFilesHint = i18n._(YOU_DO_NOT_HAVE_PERMISSION_TO_UPLOAD_FILES_DESCRIPTOR);
@@ -111,7 +110,7 @@ export const TextareaPlusMenu = observer(
 		} else if (!canAttachFiles) {
 			uploadActionHint = cannotUploadFilesHint;
 		}
-		const sendGiftHint = !canSendMessages ? cannotSendMessagesHint : undefined;
+		// const sendGiftHint = !canSendMessages ? cannotSendMessagesHint : undefined; // xmppcord: unused
 		const sendVoiceMessageKeybind = Keybind.getByAction('chat_send_voice_message').combo;
 		const sendVoiceMessageKeybindHint =
 			sendVoiceMessageKeybind.key || sendVoiceMessageKeybind.code ? (
@@ -151,6 +150,7 @@ export const TextareaPlusMenu = observer(
 						{i18n._(CREATE_THREAD_DESCRIPTOR)}
 					</MenuItem>
 				)}
+				{/* xmppcord: no polls or gifts over xmpp
 				{onCreatePoll && (
 					<MenuItem
 						icon={
@@ -166,8 +166,8 @@ export const TextareaPlusMenu = observer(
 					>
 						{i18n._(CREATE_POLL_DESCRIPTOR)}
 					</MenuItem>
-				)}
-				{canSendGift && (
+				)} */}
+				{/* {canSendGift && (
 					<MenuItem
 						icon={<GiftIcon data-flx="channel.textarea.textarea-plus-menu.gift-icon" />}
 						onClick={() => void openChatGift(giftChannelId)}
@@ -177,7 +177,7 @@ export const TextareaPlusMenu = observer(
 					>
 						{i18n._(SEND_GIFT_DESCRIPTOR)}
 					</MenuItem>
-				)}
+				)} */}
 				{onSendVoiceMessage && (
 					<MenuItem
 						icon={<MicrophoneIcon weight="bold" data-flx="channel.textarea.textarea-plus-menu.microphone-icon" />}
@@ -194,6 +194,7 @@ export const TextareaPlusMenu = observer(
 					render={() => (
 						<>
 							<MenuGroup data-flx="channel.textarea.textarea-plus-menu.menu-group--2">
+								{/* xmppcord: no gifs, saved media or stickers over xmpp
 								<CheckboxItem
 									checked={showGifButton}
 									onCheckedChange={(checked) => AccessibilityCommands.update({showGifButton: checked})}
@@ -217,7 +218,7 @@ export const TextareaPlusMenu = observer(
 									data-flx="channel.textarea.textarea-plus-menu.checkbox-item--3"
 								>
 									{i18n._(SHOW_STICKERS_BUTTON_DESCRIPTOR)}
-								</CheckboxItem>
+								</CheckboxItem> */}
 								<CheckboxItem
 									checked={showEmojiButton}
 									onCheckedChange={(checked) => AccessibilityCommands.update({showEmojiButton: checked})}

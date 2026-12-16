@@ -322,9 +322,13 @@ export const LexicalChannelTextareaContent = observer(
 			}
 			setIsFocused(false);
 		}, [inputSuppressed]);
-		const showGifButton = Accessibility.showGifButton && RuntimeConfig.gifEnabled;
-		const showMemesButton = Accessibility.showMemesButton;
-		const showStickersButton = Accessibility.showStickersButton;
+		// xmppcord: no gifs, saved media or stickers over xmpp
+		// const showGifButton = Accessibility.showGifButton && RuntimeConfig.gifEnabled;
+		// const showMemesButton = Accessibility.showMemesButton;
+		// const showStickersButton = Accessibility.showStickersButton;
+		const showGifButton = false && Accessibility.showGifButton && RuntimeConfig.gifEnabled;
+		const showMemesButton = false && Accessibility.showMemesButton;
+		const showStickersButton = false && Accessibility.showStickersButton;
 		const showEmojiButton = Accessibility.showEmojiButton;
 		const showMessageSendButton = Accessibility.showMessageSendButton;
 		const desktopComposerActionCount = [

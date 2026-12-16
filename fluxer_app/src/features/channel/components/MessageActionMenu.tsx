@@ -5,67 +5,52 @@ import {
 	createMessageActionHandlers,
 	getEffectiveContent,
 	isClientSystemMessage,
-	isEmbedsSuppressed,
 	type MessageActionHandlers,
 	type MessagePermissions,
 	requestSpeakMessage,
 	useMessagePermissions,
 } from '@app/features/channel/components/MessageActionUtils';
+// import {isEmbedsSuppressed} from '@app/features/channel/components/MessageActionUtils'; // xmppcord: unused
 import {useQuickReactionEmojis} from '@app/features/channel/state/QuickReactionStore';
 import {MessageDebugModal} from '@app/features/devtools/components/debug/MessageDebugModal';
 import type {FlatEmoji} from '@app/features/emoji/types/EmojiTypes';
 import FavoritesRollout from '@app/features/favorites/state/FavoritesRollout';
 import {
 	ADD_REACTION_DESCRIPTOR,
-	BOOKMARK_MESSAGE_DESCRIPTOR,
 	COPY_MESSAGE_ID_DESCRIPTOR,
 	COPY_MESSAGE_LINK_DESCRIPTOR,
 	DELETE_MESSAGE_DESCRIPTOR,
 	EDIT_MESSAGE_DESCRIPTOR,
-	END_POLL_NOW_DESCRIPTOR,
-	MARK_AS_UNREAD_DESCRIPTOR,
-	PIN_MESSAGE_DESCRIPTOR,
-	REMOVE_BOOKMARK_DESCRIPTOR,
 	REPLY_DESCRIPTOR,
-	REPORT_MESSAGE_DESCRIPTOR,
-	SUPPRESS_EMBEDS_DESCRIPTOR,
 	TRY_AGAIN_DESCRIPTOR,
-	UNPIN_MESSAGE_DESCRIPTOR,
 } from '@app/features/i18n/utils/CommonMessageDescriptors';
+// import {BOOKMARK_MESSAGE_DESCRIPTOR, END_POLL_NOW_DESCRIPTOR, MARK_AS_UNREAD_DESCRIPTOR, PIN_MESSAGE_DESCRIPTOR, REMOVE_BOOKMARK_DESCRIPTOR, REPORT_MESSAGE_DESCRIPTOR, SUPPRESS_EMBEDS_DESCRIPTOR, UNPIN_MESSAGE_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
 import * as SavedMessageCommands from '@app/features/messaging/commands/SavedMessageCommands';
 import {useMessageReactions as useMessageReactionsSnapshot} from '@app/features/messaging/hooks/useMessageReactionStore';
 import type {Message} from '@app/features/messaging/models/MessagingMessage';
-import MessagePollVotes from '@app/features/messaging/state/MessagePollVotes';
+// import MessagePollVotes from '@app/features/messaging/state/MessagePollVotes'; // xmppcord: unused
 import SavedMessageState from '@app/features/messaging/state/SavedMessageState';
 import SavedMessages from '@app/features/messaging/state/SavedMessages';
 import {openReportMessageModal} from '@app/features/moderation/utils/ReportActionUtils';
 import Permission from '@app/features/permissions/state/Permission';
-import {openCreateThread} from '@app/features/threads/commands/ThreadNavigation';
-import {CREATE_THREAD_DESCRIPTOR} from '@app/features/threads/utils/ThreadMessageDescriptors';
+// import {openCreateThread} from '@app/features/threads/commands/ThreadNavigation'; // xmppcord: unused
+// import {CREATE_THREAD_DESCRIPTOR} from '@app/features/threads/utils/ThreadMessageDescriptors'; // xmppcord: unused
 import {
 	AddReactionIcon,
-	BookmarkIcon,
 	CopyIdIcon,
 	CopyLinkIcon,
 	CopyMessageTextIcon,
-	CreateThreadIcon,
-	CrosspostIcon,
 	DebugMessageIcon,
 	DeleteIcon,
 	EditMessageIcon,
-	EndPollIcon,
-	ForwardIcon,
-	MarkAsUnreadIcon,
-	PinIcon,
 	RemoveAllReactionsIcon,
 	ReplyIcon,
-	ReportMessageIcon,
 	RetryIcon,
 	SpeakMessageIcon,
 	StopSpeakingIcon,
-	SuppressEmbedsIcon,
 	ViewReactionsIcon,
 } from '@app/features/ui/action_menu/ContextMenuIcons';
+// import {BookmarkIcon, CreateThreadIcon, CrosspostIcon, EndPollIcon, ForwardIcon, MarkAsUnreadIcon, PinIcon, ReportMessageIcon, SuppressEmbedsIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
 import * as ModalCommands from '@app/features/ui/commands/ModalCommands';
 import {modal} from '@app/features/ui/commands/ModalCommands';
 import {KeybindHint} from '@app/features/ui/keybind_hint/KeybindHint';
@@ -89,19 +74,19 @@ const REMOVE_ALL_REACTIONS_DESCRIPTOR = msg({
 	message: 'Remove all reactions',
 	comment: 'Destructive message context menu item for moderators that clears every reaction on a message.',
 });
-const PUBLISH_MESSAGE_DESCRIPTOR = msg({
-	message: 'Publish',
-	comment:
-		'Message context menu item in an announcement channel. Publishing sends the message to every channel that follows this channel.',
-});
-const FORWARD_DESCRIPTOR = msg({
-	message: 'Forward',
-	comment: 'Message context menu item that opens the forward-to-channel picker.',
-});
-const UNSUPPRESS_EMBEDS_DESCRIPTOR = msg({
-	message: 'Unsuppress embeds',
-	comment: 'Message context menu item that re-shows previously hidden link previews and embeds on the message.',
-});
+// const PUBLISH_MESSAGE_DESCRIPTOR = msg({
+// 	message: 'Publish',
+// 	comment:
+// 		'Message context menu item in an announcement channel. Publishing sends the message to every channel that follows this channel.',
+// }); // xmppcord: unused
+// const FORWARD_DESCRIPTOR = msg({
+// 	message: 'Forward',
+// 	comment: 'Message context menu item that opens the forward-to-channel picker.',
+// }); // xmppcord: unused
+// const UNSUPPRESS_EMBEDS_DESCRIPTOR = msg({
+// 	message: 'Unsuppress embeds',
+// 	comment: 'Message context menu item that re-shows previously hidden link previews and embeds on the message.',
+// }); // xmppcord: unused
 const COPY_MESSAGE_DESCRIPTOR = msg({
 	message: 'Copy message',
 	comment: 'Message context menu item that copies the message text content to the clipboard.',
@@ -290,17 +275,18 @@ export const useMessageActionMenuData = (
 					danger: true,
 				});
 			}
-			if (!permissions?.isPreviewing) {
-				interactionActions.push({
-					id: messageActionMenuItemIds.markUnread,
-					icon: <MarkAsUnreadIcon size={20} data-flx="channel.message-action-menu.groups.mark-as-unread-icon" />,
-					label: i18n._(MARK_AS_UNREAD_DESCRIPTOR),
-					onClick: handlers.handleMarkAsUnread,
-					shortcut: (
-						<KeybindHint action="message_mark_unread" data-flx="channel.message-action-menu.groups.keybind-hint--2" />
-					),
-				});
-			}
+			// xmppcord: no fluxer read markers, forwarding, publishing, threads, polls, pins, bookmarks, embed suppression or reports over xmpp
+			// if (!permissions?.isPreviewing) {
+			// 	interactionActions.push({
+			// 		id: messageActionMenuItemIds.markUnread,
+			// 		icon: <MarkAsUnreadIcon size={20} data-flx="channel.message-action-menu.groups.mark-as-unread-icon" />,
+			// 		label: i18n._(MARK_AS_UNREAD_DESCRIPTOR),
+			// 		onClick: handlers.handleMarkAsUnread,
+			// 		shortcut: (
+			// 			<KeybindHint action="message_mark_unread" data-flx="channel.message-action-menu.groups.keybind-hint--2" />
+			// 		),
+			// 	});
+			// }
 			if (message.isUserMessage() && supportsInteractiveActions && permissions?.canSendMessages && !hideReply) {
 				interactionActions.push({
 					id: messageActionMenuItemIds.reply,
@@ -312,33 +298,33 @@ export const useMessageActionMenuData = (
 					),
 				});
 			}
-			if (message.isUserMessage() && supportsInteractiveActions && permissions?.canForwardMessage) {
-				interactionActions.push({
-					id: messageActionMenuItemIds.forward,
-					icon: <ForwardIcon size={20} data-flx="channel.message-action-menu.groups.forward-icon" />,
-					label: i18n._(FORWARD_DESCRIPTOR),
-					onClick: handlers.handleForward,
-					shortcut: (
-						<KeybindHint action="message_forward" data-flx="channel.message-action-menu.groups.keybind-hint--4" />
-					),
-				});
-			}
-			if (supportsInteractiveActions && permissions?.canCrosspostMessage && !message.isCrossposted) {
-				interactionActions.push({
-					id: messageActionMenuItemIds.crosspost,
-					icon: <CrosspostIcon size={20} data-flx="channel.message-action-menu.groups.crosspost-icon" />,
-					label: i18n._(PUBLISH_MESSAGE_DESCRIPTOR),
-					onClick: handlers.handleCrosspostMessage,
-				});
-			}
-			if (permissions?.canCreateThread) {
-				interactionActions.push({
-					id: messageActionMenuItemIds.createThread,
-					icon: <CreateThreadIcon size={20} data-flx="channel.message-action-menu.groups.create-thread-icon" />,
-					label: i18n._(CREATE_THREAD_DESCRIPTOR),
-					onClick: () => openCreateThread(permissions.channel, message.id),
-				});
-			}
+			// if (message.isUserMessage() && supportsInteractiveActions && permissions?.canForwardMessage) {
+			// 	interactionActions.push({
+			// 		id: messageActionMenuItemIds.forward,
+			// 		icon: <ForwardIcon size={20} data-flx="channel.message-action-menu.groups.forward-icon" />,
+			// 		label: i18n._(FORWARD_DESCRIPTOR),
+			// 		onClick: handlers.handleForward,
+			// 		shortcut: (
+			// 			<KeybindHint action="message_forward" data-flx="channel.message-action-menu.groups.keybind-hint--4" />
+			// 		),
+			// 	});
+			// }
+			// if (supportsInteractiveActions && permissions?.canCrosspostMessage && !message.isCrossposted) {
+			// 	interactionActions.push({
+			// 		id: messageActionMenuItemIds.crosspost,
+			// 		icon: <CrosspostIcon size={20} data-flx="channel.message-action-menu.groups.crosspost-icon" />,
+			// 		label: i18n._(PUBLISH_MESSAGE_DESCRIPTOR),
+			// 		onClick: handlers.handleCrosspostMessage,
+			// 	});
+			// }
+			// if (permissions?.canCreateThread) {
+			// 	interactionActions.push({
+			// 		id: messageActionMenuItemIds.createThread,
+			// 		icon: <CreateThreadIcon size={20} data-flx="channel.message-action-menu.groups.create-thread-icon" />,
+			// 		label: i18n._(CREATE_THREAD_DESCRIPTOR),
+			// 		onClick: () => openCreateThread(permissions.channel, message.id),
+			// 	});
+			// }
 			if (message.isCurrentUserAuthor() && message.isUserMessage() && !message.messageSnapshots && !message.poll) {
 				interactionActions.push({
 					id: messageActionMenuItemIds.edit,
@@ -348,58 +334,58 @@ export const useMessageActionMenuData = (
 					shortcut: <KeybindHint action="message_edit" data-flx="channel.message-action-menu.groups.keybind-hint--5" />,
 				});
 			}
-			if (
-				message.isCurrentUserAuthor() &&
-				message.poll &&
-				message.state === MessageStates.SENT &&
-				MessagePollVotes.isOpen(message.id, Date.now())
-			) {
-				interactionActions.push({
-					id: messageActionMenuItemIds.endPoll,
-					icon: <EndPollIcon size={20} data-flx="channel.message-action-menu.groups.end-poll-icon" />,
-					label: i18n._(END_POLL_NOW_DESCRIPTOR),
-					onClick: handlers.handleEndPoll,
-				});
-			}
-			if (message.isUserMessage() && permissions?.canPinMessage) {
-				managementActions.push({
-					id: messageActionMenuItemIds.pinMessage,
-					icon: <PinIcon size={20} data-flx="channel.message-action-menu.groups.pin-icon" />,
-					label: message.pinned ? i18n._(UNPIN_MESSAGE_DESCRIPTOR) : i18n._(PIN_MESSAGE_DESCRIPTOR),
-					onClick: handlers.handlePinMessage,
-					shortcut: <KeybindHint action="message_pin" data-flx="channel.message-action-menu.groups.keybind-hint--6" />,
-				});
-			}
-			if (canBookmark) {
-				managementActions.push({
-					id: messageActionMenuItemIds.bookmarkMessage,
-					icon: (
-						<BookmarkIcon
-							size={20}
-							filled={saved === true}
-							data-flx="channel.message-action-menu.groups.bookmark-icon"
-						/>
-					),
-					label: saved === true ? i18n._(REMOVE_BOOKMARK_DESCRIPTOR) : i18n._(BOOKMARK_MESSAGE_DESCRIPTOR),
-					onClick: handlers.handleSaveMessage(saved),
-					shortcut: (
-						<KeybindHint action="message_bookmark" data-flx="channel.message-action-menu.groups.keybind-hint--7" />
-					),
-				});
-			}
-			if (permissions?.shouldRenderSuppressEmbeds) {
-				managementActions.push({
-					id: messageActionMenuItemIds.suppressEmbeds,
-					icon: <SuppressEmbedsIcon size={20} data-flx="channel.message-action-menu.groups.suppress-embeds-icon" />,
-					label: isEmbedsSuppressed(message)
-						? i18n._(UNSUPPRESS_EMBEDS_DESCRIPTOR)
-						: i18n._(SUPPRESS_EMBEDS_DESCRIPTOR),
-					onClick: handlers.handleToggleSuppressEmbeds,
-					shortcut: (
-						<KeybindHint action="message_toggle_embeds" data-flx="channel.message-action-menu.groups.keybind-hint--8" />
-					),
-				});
-			}
+			// if (
+			// 	message.isCurrentUserAuthor() &&
+			// 	message.poll &&
+			// 	message.state === MessageStates.SENT &&
+			// 	MessagePollVotes.isOpen(message.id, Date.now())
+			// ) {
+			// 	interactionActions.push({
+			// 		id: messageActionMenuItemIds.endPoll,
+			// 		icon: <EndPollIcon size={20} data-flx="channel.message-action-menu.groups.end-poll-icon" />,
+			// 		label: i18n._(END_POLL_NOW_DESCRIPTOR),
+			// 		onClick: handlers.handleEndPoll,
+			// 	});
+			// }
+			// if (message.isUserMessage() && permissions?.canPinMessage) {
+			// 	managementActions.push({
+			// 		id: messageActionMenuItemIds.pinMessage,
+			// 		icon: <PinIcon size={20} data-flx="channel.message-action-menu.groups.pin-icon" />,
+			// 		label: message.pinned ? i18n._(UNPIN_MESSAGE_DESCRIPTOR) : i18n._(PIN_MESSAGE_DESCRIPTOR),
+			// 		onClick: handlers.handlePinMessage,
+			// 		shortcut: <KeybindHint action="message_pin" data-flx="channel.message-action-menu.groups.keybind-hint--6" />,
+			// 	});
+			// }
+			// if (canBookmark) {
+			// 	managementActions.push({
+			// 		id: messageActionMenuItemIds.bookmarkMessage,
+			// 		icon: (
+			// 			<BookmarkIcon
+			// 				size={20}
+			// 				filled={saved === true}
+			// 				data-flx="channel.message-action-menu.groups.bookmark-icon"
+			// 			/>
+			// 		),
+			// 		label: saved === true ? i18n._(REMOVE_BOOKMARK_DESCRIPTOR) : i18n._(BOOKMARK_MESSAGE_DESCRIPTOR),
+			// 		onClick: handlers.handleSaveMessage(saved),
+			// 		shortcut: (
+			// 			<KeybindHint action="message_bookmark" data-flx="channel.message-action-menu.groups.keybind-hint--7" />
+			// 		),
+			// 	});
+			// }
+			// if (permissions?.shouldRenderSuppressEmbeds) {
+			// 	managementActions.push({
+			// 		id: messageActionMenuItemIds.suppressEmbeds,
+			// 		icon: <SuppressEmbedsIcon size={20} data-flx="channel.message-action-menu.groups.suppress-embeds-icon" />,
+			// 		label: isEmbedsSuppressed(message)
+			// 			? i18n._(UNSUPPRESS_EMBEDS_DESCRIPTOR)
+			// 			: i18n._(SUPPRESS_EMBEDS_DESCRIPTOR),
+			// 		onClick: handlers.handleToggleSuppressEmbeds,
+			// 		shortcut: (
+			// 			<KeybindHint action="message_toggle_embeds" data-flx="channel.message-action-menu.groups.keybind-hint--8" />
+			// 		),
+			// 	});
+			// }
 			if (permissions?.canDeleteMessage && onDelete) {
 				managementActions.push({
 					id: messageActionMenuItemIds.deleteMessage,
@@ -494,19 +480,19 @@ export const useMessageActionMenuData = (
 			{items: managementActions},
 			{items: utilityActions},
 		];
-		if (canReportMessage(message)) {
-			groups.push({
-				items: [
-					{
-						id: messageActionMenuItemIds.reportMessage,
-						icon: <ReportMessageIcon size={20} data-flx="channel.message-action-menu.groups.report-message-icon" />,
-						label: i18n._(REPORT_MESSAGE_DESCRIPTOR),
-						onClick: handleReportMessage,
-						danger: true,
-					},
-				],
-			});
-		}
+		// if (canReportMessage(message)) {
+		// 	groups.push({
+		// 		items: [
+		// 			{
+		// 				id: messageActionMenuItemIds.reportMessage,
+		// 				icon: <ReportMessageIcon size={20} data-flx="channel.message-action-menu.groups.report-message-icon" />,
+		// 				label: i18n._(REPORT_MESSAGE_DESCRIPTOR),
+		// 				onClick: handleReportMessage,
+		// 				danger: true,
+		// 			},
+		// 		],
+		// 	});
+		// }
 		return groups;
 	}, [
 		message,

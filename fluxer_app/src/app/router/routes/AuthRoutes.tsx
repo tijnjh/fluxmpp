@@ -5,58 +5,61 @@ import * as AuthRouteRedirectPolicy from '@app/app/router/policy/AuthRouteRedire
 import * as ShortLinkRouteEnterPolicy from '@app/app/router/policy/ShortLinkRouteEnterPolicy';
 import * as ShortLinkAcceptModalOpener from '@app/app/router/ShortLinkAcceptModalOpener';
 import {AuthLayout} from '@app/features/app/components/layout/AuthLayout';
-import RuntimeConfig from '@app/features/app/state/RuntimeConfig';
+// xmppcord: unused, see the commented out routes
+// import RuntimeConfig from '@app/features/app/state/RuntimeConfig';
 import {type AuthRoutePage, createAuthRoutePage} from '@app/features/auth/flow/AuthLoadableRoutePage';
 import {createRoute, type RouteBuilder} from '@app/features/platform/components/router/RouterBuilder';
-import {NotFound, Redirect, type RouteContext} from '@app/features/platform/components/router/RouterTypes';
-import {planForCheckoutProduct, rememberPurchaseIntent} from '@app/features/premium/state/PurchaseIntent';
-import {shouldShowPremiumFeatures} from '@app/features/premium/utils/PremiumUtils';
+import {type NotFound, Redirect, type RouteContext} from '@app/features/platform/components/router/RouterTypes';
 
-const AuthorizeIPPage = createAuthRoutePage(
-	'AuthorizeIPPage',
-	() => import('@app/features/auth/components/pages/AuthorizeIPPage'),
-);
-const EmailRevertPage = createAuthRoutePage(
-	'EmailRevertPage',
-	() => import('@app/features/auth/components/pages/EmailRevertPage'),
-);
-const ForgotPasswordPage = createAuthRoutePage(
-	'ForgotPasswordPage',
-	() => import('@app/features/auth/components/pages/ForgotPasswordPage'),
-);
+// import {planForCheckoutProduct, rememberPurchaseIntent} from '@app/features/premium/state/PurchaseIntent';
+// import {shouldShowPremiumFeatures} from '@app/features/premium/utils/PremiumUtils';
+
+// xmppcord: xmpp accounts sign in with a jid and password, so the pages for the rest of fluxer's account flows are unused
+// const AuthorizeIPPage = createAuthRoutePage(
+// 	'AuthorizeIPPage',
+// 	() => import('@app/features/auth/components/pages/AuthorizeIPPage'),
+// );
+// const EmailRevertPage = createAuthRoutePage(
+// 	'EmailRevertPage',
+// 	() => import('@app/features/auth/components/pages/EmailRevertPage'),
+// );
+// const ForgotPasswordPage = createAuthRoutePage(
+// 	'ForgotPasswordPage',
+// 	() => import('@app/features/auth/components/pages/ForgotPasswordPage'),
+// );
 const LoginPage = createAuthRoutePage('LoginPage', () => import('@app/features/auth/components/pages/LoginPage'));
-const OAuthAuthorizePage = createAuthRoutePage(
-	'OAuthAuthorizePage',
-	() => import('@app/features/auth/components/pages/OAuthAuthorizePage'),
-);
-const RecoverAccountPage = createAuthRoutePage(
-	'RecoverAccountPage',
-	() => import('@app/features/auth/components/pages/RecoverAccountPage'),
-);
-const RegisterPage = createAuthRoutePage(
-	'RegisterPage',
-	() => import('@app/features/auth/components/pages/RegisterPage'),
-);
-const ResetPasswordPage = createAuthRoutePage(
-	'ResetPasswordPage',
-	() => import('@app/features/auth/components/pages/ResetPasswordPage'),
-);
-const SSOCallbackPage = createAuthRoutePage(
-	'SSOCallbackPage',
-	() => import('@app/features/auth/components/pages/SsoCallbackPage'),
-);
-const VerifyEmailPage = createAuthRoutePage(
-	'VerifyEmailPage',
-	() => import('@app/features/auth/components/pages/VerifyEmailPage'),
-);
-const GiftLoginPage = createAuthRoutePage(
-	'GiftLoginPage',
-	() => import('@app/features/expressions/components/pages/GiftLoginPage'),
-);
-const GiftRegisterPage = createAuthRoutePage(
-	'GiftRegisterPage',
-	() => import('@app/features/expressions/components/pages/GiftRegisterPage'),
-);
+// const OAuthAuthorizePage = createAuthRoutePage(
+// 	'OAuthAuthorizePage',
+// 	() => import('@app/features/auth/components/pages/OAuthAuthorizePage'),
+// );
+// const RecoverAccountPage = createAuthRoutePage(
+// 	'RecoverAccountPage',
+// 	() => import('@app/features/auth/components/pages/RecoverAccountPage'),
+// );
+// const RegisterPage = createAuthRoutePage(
+// 	'RegisterPage',
+// 	() => import('@app/features/auth/components/pages/RegisterPage'),
+// );
+// const ResetPasswordPage = createAuthRoutePage(
+// 	'ResetPasswordPage',
+// 	() => import('@app/features/auth/components/pages/ResetPasswordPage'),
+// );
+// const SSOCallbackPage = createAuthRoutePage(
+// 	'SSOCallbackPage',
+// 	() => import('@app/features/auth/components/pages/SsoCallbackPage'),
+// );
+// const VerifyEmailPage = createAuthRoutePage(
+// 	'VerifyEmailPage',
+// 	() => import('@app/features/auth/components/pages/VerifyEmailPage'),
+// );
+// const GiftLoginPage = createAuthRoutePage(
+// 	'GiftLoginPage',
+// 	() => import('@app/features/expressions/components/pages/GiftLoginPage'),
+// );
+// const GiftRegisterPage = createAuthRoutePage(
+// 	'GiftRegisterPage',
+// 	() => import('@app/features/expressions/components/pages/GiftRegisterPage'),
+// );
 const InviteLoginPage = createAuthRoutePage(
 	'InviteLoginPage',
 	() => import('@app/features/invite/components/pages/InviteLoginPage'),
@@ -65,17 +68,17 @@ const InviteRegisterPage = createAuthRoutePage(
 	'InviteRegisterPage',
 	() => import('@app/features/invite/components/pages/InviteRegisterPage'),
 );
-const ReportPage = createAuthRoutePage('ReportPage', async () => ({
-	default: (await import('@app/features/moderation/components/pages/ReportPage')).ReportPage,
-}));
-const ThemeLoginPage = createAuthRoutePage(
-	'ThemeLoginPage',
-	() => import('@app/features/theme/components/pages/ThemeLoginPage'),
-);
-const ThemeRegisterPage = createAuthRoutePage(
-	'ThemeRegisterPage',
-	() => import('@app/features/theme/components/pages/ThemeRegisterPage'),
-);
+// const ReportPage = createAuthRoutePage('ReportPage', async () => ({
+// 	default: (await import('@app/features/moderation/components/pages/ReportPage')).ReportPage,
+// }));
+// const ThemeLoginPage = createAuthRoutePage(
+// 	'ThemeLoginPage',
+// 	() => import('@app/features/theme/components/pages/ThemeLoginPage'),
+// );
+// const ThemeRegisterPage = createAuthRoutePage(
+// 	'ThemeRegisterPage',
+// 	() => import('@app/features/theme/components/pages/ThemeRegisterPage'),
+// );
 
 const authLayoutRoute = createRoute({
 	id: 'authLayout',
@@ -170,33 +173,34 @@ const inviteRouteEnterHandlers = {
 	),
 	onLoginEnter: inviteShortLinkHandlers.onLoginEnter,
 };
-const giftShortLinkHandlers = ShortLinkRouteEnterPolicy.createHandlers({
-	paramName: 'code',
-	openAcceptModal: ShortLinkAcceptModalOpener.openGift,
-});
+// xmppcord: no gifts or shared themes over xmpp
+// const giftShortLinkHandlers = ShortLinkRouteEnterPolicy.createHandlers({
+// 	paramName: 'code',
+// 	openAcceptModal: ShortLinkAcceptModalOpener.openGift,
+// });
 
-function whenGiftingAvailable(handler: AuthRouteRedirectPolicy.AuthRouteEnterHandler): AuthPageEnterHandler {
-	return (context: RouteContext): Redirect | NotFound | undefined => {
-		if (RuntimeConfig.getSnapshotOrNull() !== null && !shouldShowPremiumFeatures()) {
-			return new NotFound();
-		}
-		return handler(context);
-	};
-}
+// function whenGiftingAvailable(handler: AuthRouteRedirectPolicy.AuthRouteEnterHandler): AuthPageEnterHandler {
+// 	return (context: RouteContext): Redirect | NotFound | undefined => {
+// 		if (RuntimeConfig.getSnapshotOrNull() !== null && !shouldShowPremiumFeatures()) {
+// 			return new NotFound();
+// 		}
+// 		return handler(context);
+// 	};
+// }
 
-const giftRouteEnterHandlers = {
-	onRegisterEnter: whenGiftingAvailable(
-		AuthRouteRedirectPolicy.redirectRegisterToSignIn(
-			shortLinkSignInPath('code', Routes.giftLogin),
-			giftShortLinkHandlers.onRegisterEnter,
-		),
-	),
-	onLoginEnter: whenGiftingAvailable(giftShortLinkHandlers.onLoginEnter),
-};
-const themeRouteEnterHandlers = ShortLinkRouteEnterPolicy.createHandlers({
-	paramName: 'themeId',
-	openAcceptModal: ShortLinkAcceptModalOpener.openTheme,
-});
+// const giftRouteEnterHandlers = {
+// 	onRegisterEnter: whenGiftingAvailable(
+// 		AuthRouteRedirectPolicy.redirectRegisterToSignIn(
+// 			shortLinkSignInPath('code', Routes.giftLogin),
+// 			giftShortLinkHandlers.onRegisterEnter,
+// 		),
+// 	),
+// 	onLoginEnter: whenGiftingAvailable(giftShortLinkHandlers.onLoginEnter),
+// };
+// const themeRouteEnterHandlers = ShortLinkRouteEnterPolicy.createHandlers({
+// 	paramName: 'themeId',
+// 	openAcceptModal: ShortLinkAcceptModalOpener.openTheme,
+// });
 
 const loginRoute = createAuthPageRoute({
 	id: 'login',
@@ -205,29 +209,30 @@ const loginRoute = createAuthPageRoute({
 	dataFlx: 'app.router.auth-routes.login-page',
 	onEnter: AuthRouteRedirectPolicy.whenAuthenticated(AuthRouteRedirectPolicy.resolveAuthenticatedLoginEntry),
 });
-const ssoCallbackRoute = createAuthPageRoute({
-	id: 'ssoCallback',
-	path: Routes.SSO_CALLBACK,
-	page: SSOCallbackPage,
-	dataFlx: 'app.router.auth-routes.sso-callback-page',
-});
+// xmppcord: unused, see the commented out pages above
+// const ssoCallbackRoute = createAuthPageRoute({
+// 	id: 'ssoCallback',
+// 	path: Routes.SSO_CALLBACK,
+// 	page: SSOCallbackPage,
+// 	dataFlx: 'app.router.auth-routes.sso-callback-page',
+// });
 const inviteBaseRoute = createAuthRedirectRoute('inviteBase', '/invite');
-const giftBaseRoute = createAuthRedirectRoute('giftBase', '/gift');
-const themeBaseRoute = createAuthRedirectRoute('themeBase', '/theme');
-const registerRoute = createAuthPageRoute({
-	id: 'register',
-	path: '/register',
-	page: RegisterPage,
-	dataFlx: 'app.router.auth-routes.register-page',
-	onEnter: AuthRouteRedirectPolicy.redirectRegisterToSignIn(() => Routes.LOGIN),
-});
-const oauthAuthorizeRoute = createAuthPageRoute({
-	id: 'oauthAuthorize',
-	path: Routes.OAUTH_AUTHORIZE,
-	page: OAuthAuthorizePage,
-	dataFlx: 'app.router.auth-routes.o-auth-authorize-page',
-	onEnter: AuthRouteRedirectPolicy.requireAuthentication,
-});
+// const giftBaseRoute = createAuthRedirectRoute('giftBase', '/gift');
+// const themeBaseRoute = createAuthRedirectRoute('themeBase', '/theme');
+// const registerRoute = createAuthPageRoute({
+// 	id: 'register',
+// 	path: '/register',
+// 	page: RegisterPage,
+// 	dataFlx: 'app.router.auth-routes.register-page',
+// 	onEnter: AuthRouteRedirectPolicy.redirectRegisterToSignIn(() => Routes.LOGIN),
+// });
+// const oauthAuthorizeRoute = createAuthPageRoute({
+// 	id: 'oauthAuthorize',
+// 	path: Routes.OAUTH_AUTHORIZE,
+// 	page: OAuthAuthorizePage,
+// 	dataFlx: 'app.router.auth-routes.o-auth-authorize-page',
+// 	onEnter: AuthRouteRedirectPolicy.requireAuthentication,
+// });
 const inviteRoutes = createShortLinkAuthRoutes({
 	id: 'invite',
 	dataFlxPrefix: 'app.router.auth-routes.invite',
@@ -236,112 +241,113 @@ const inviteRoutes = createShortLinkAuthRoutes({
 	loginPage: InviteLoginPage,
 	handlers: inviteRouteEnterHandlers,
 });
-const giftRoutes = createShortLinkAuthRoutes({
-	id: 'gift',
-	dataFlxPrefix: 'app.router.auth-routes.gift',
-	paths: {register: Routes.GIFT_REGISTER, login: Routes.GIFT_LOGIN},
-	registerPage: GiftRegisterPage,
-	loginPage: GiftLoginPage,
-	handlers: giftRouteEnterHandlers,
-});
-const forgotPasswordRoute = createAuthPageRoute({
-	id: 'forgotPassword',
-	path: Routes.FORGOT_PASSWORD,
-	page: ForgotPasswordPage,
-	dataFlx: 'app.router.auth-routes.forgot-password-page',
-	onEnter: AuthRouteRedirectPolicy.resolveForgotPasswordEntry,
-});
-const recoverAccountRoute = createAuthPageRoute({
-	id: 'recoverAccount',
-	path: Routes.RECOVER_ACCOUNT,
-	page: RecoverAccountPage,
-	dataFlx: 'app.router.auth-routes.recover-account-page',
-	onEnter: AuthRouteRedirectPolicy.resolveRecoverAccountEntry,
-});
-const resetPasswordRoute = createAuthPageRoute({
-	id: 'resetPassword',
-	path: Routes.RESET_PASSWORD,
-	page: ResetPasswordPage,
-	dataFlx: 'app.router.auth-routes.reset-password-page',
-	onEnter: AuthRouteRedirectPolicy.resolvePasswordResetEntry,
-});
-const emailRevertRoute = createAuthPageRoute({
-	id: 'emailRevert',
-	path: Routes.EMAIL_REVERT,
-	page: EmailRevertPage,
-	dataFlx: 'app.router.auth-routes.email-revert-page',
-	onEnter: AuthRouteRedirectPolicy.resolveEmailFeatureEntry,
-});
-const verifyEmailRoute = createAuthPageRoute({
-	id: 'verifyEmail',
-	path: Routes.VERIFY_EMAIL,
-	page: VerifyEmailPage,
-	dataFlx: 'app.router.auth-routes.verify-email-page',
-	onEnter: AuthRouteRedirectPolicy.resolveEmailFeatureEntry,
-});
-const authorizeIPRoute = createAuthPageRoute({
-	id: 'authorizeIP',
-	path: Routes.AUTHORIZE_IP,
-	page: AuthorizeIPPage,
-	dataFlx: 'app.router.auth-routes.authorize-ip-page',
-});
-const pendingRoute = createAuthRedirectRoute('pending', Routes.PENDING);
-const checkoutRoute = createRoute({
-	getParentRoute: () => authLayoutRoute,
-	id: 'checkout',
-	path: Routes.CHECKOUT,
-	onEnter: (context) => {
-		const plan = planForCheckoutProduct(context.params['product'] ?? '');
-		if (plan === null || (RuntimeConfig.getSnapshotOrNull() !== null && !shouldShowPremiumFeatures())) {
-			return new Redirect(Routes.ME);
-		}
-		rememberPurchaseIntent(plan);
-		return new Redirect(Routes.PLUTONIUM);
-	},
-});
-const reportRoute = createAuthPageRoute({
-	id: 'report',
-	path: Routes.REPORT,
-	page: ReportPage,
-	dataFlx: 'app.router.auth-routes.report-page',
-});
-const themeRegisterRoute = createAuthPageRoute({
-	id: 'themeRegister',
-	path: Routes.THEME_REGISTER,
-	page: ThemeRegisterPage,
-	dataFlx: 'app.router.auth-routes.theme-register-page',
-	onEnter: AuthRouteRedirectPolicy.redirectRegisterToSignIn(
-		shortLinkSignInPath('themeId', Routes.themeLogin),
-		themeRouteEnterHandlers.onRegisterEnter,
-	),
-});
-const themeLoginRoute = createAuthPageRoute({
-	id: 'themeLogin',
-	path: Routes.THEME_LOGIN,
-	page: ThemeLoginPage,
-	dataFlx: 'app.router.auth-routes.theme-login-page',
-	onEnter: themeRouteEnterHandlers.onLoginEnter,
-});
+// const giftRoutes = createShortLinkAuthRoutes({
+// 	id: 'gift',
+// 	dataFlxPrefix: 'app.router.auth-routes.gift',
+// 	paths: {register: Routes.GIFT_REGISTER, login: Routes.GIFT_LOGIN},
+// 	registerPage: GiftRegisterPage,
+// 	loginPage: GiftLoginPage,
+// 	handlers: giftRouteEnterHandlers,
+// });
+// const forgotPasswordRoute = createAuthPageRoute({
+// 	id: 'forgotPassword',
+// 	path: Routes.FORGOT_PASSWORD,
+// 	page: ForgotPasswordPage,
+// 	dataFlx: 'app.router.auth-routes.forgot-password-page',
+// 	onEnter: AuthRouteRedirectPolicy.resolveForgotPasswordEntry,
+// });
+// const recoverAccountRoute = createAuthPageRoute({
+// 	id: 'recoverAccount',
+// 	path: Routes.RECOVER_ACCOUNT,
+// 	page: RecoverAccountPage,
+// 	dataFlx: 'app.router.auth-routes.recover-account-page',
+// 	onEnter: AuthRouteRedirectPolicy.resolveRecoverAccountEntry,
+// });
+// const resetPasswordRoute = createAuthPageRoute({
+// 	id: 'resetPassword',
+// 	path: Routes.RESET_PASSWORD,
+// 	page: ResetPasswordPage,
+// 	dataFlx: 'app.router.auth-routes.reset-password-page',
+// 	onEnter: AuthRouteRedirectPolicy.resolvePasswordResetEntry,
+// });
+// const emailRevertRoute = createAuthPageRoute({
+// 	id: 'emailRevert',
+// 	path: Routes.EMAIL_REVERT,
+// 	page: EmailRevertPage,
+// 	dataFlx: 'app.router.auth-routes.email-revert-page',
+// 	onEnter: AuthRouteRedirectPolicy.resolveEmailFeatureEntry,
+// });
+// const verifyEmailRoute = createAuthPageRoute({
+// 	id: 'verifyEmail',
+// 	path: Routes.VERIFY_EMAIL,
+// 	page: VerifyEmailPage,
+// 	dataFlx: 'app.router.auth-routes.verify-email-page',
+// 	onEnter: AuthRouteRedirectPolicy.resolveEmailFeatureEntry,
+// });
+// const authorizeIPRoute = createAuthPageRoute({
+// 	id: 'authorizeIP',
+// 	path: Routes.AUTHORIZE_IP,
+// 	page: AuthorizeIPPage,
+// 	dataFlx: 'app.router.auth-routes.authorize-ip-page',
+// });
+// const pendingRoute = createAuthRedirectRoute('pending', Routes.PENDING);
+// const checkoutRoute = createRoute({
+// 	getParentRoute: () => authLayoutRoute,
+// 	id: 'checkout',
+// 	path: Routes.CHECKOUT,
+// 	onEnter: (context) => {
+// 		const plan = planForCheckoutProduct(context.params['product'] ?? '');
+// 		if (plan === null || (RuntimeConfig.getSnapshotOrNull() !== null && !shouldShowPremiumFeatures())) {
+// 			return new Redirect(Routes.ME);
+// 		}
+// 		rememberPurchaseIntent(plan);
+// 		return new Redirect(Routes.PLUTONIUM);
+// 	},
+// });
+// const reportRoute = createAuthPageRoute({
+// 	id: 'report',
+// 	path: Routes.REPORT,
+// 	page: ReportPage,
+// 	dataFlx: 'app.router.auth-routes.report-page',
+// });
+// const themeRegisterRoute = createAuthPageRoute({
+// 	id: 'themeRegister',
+// 	path: Routes.THEME_REGISTER,
+// 	page: ThemeRegisterPage,
+// 	dataFlx: 'app.router.auth-routes.theme-register-page',
+// 	onEnter: AuthRouteRedirectPolicy.redirectRegisterToSignIn(
+// 		shortLinkSignInPath('themeId', Routes.themeLogin),
+// 		themeRouteEnterHandlers.onRegisterEnter,
+// 	),
+// });
+// const themeLoginRoute = createAuthPageRoute({
+// 	id: 'themeLogin',
+// 	path: Routes.THEME_LOGIN,
+// 	page: ThemeLoginPage,
+// 	dataFlx: 'app.router.auth-routes.theme-login-page',
+// 	onEnter: themeRouteEnterHandlers.onLoginEnter,
+// });
 
 export const authRouteTree = authLayoutRoute.addChildren([
 	loginRoute,
-	ssoCallbackRoute,
-	registerRoute,
-	oauthAuthorizeRoute,
+	// xmppcord: unused, see the commented out routes above
+	// ssoCallbackRoute,
+	// registerRoute,
+	// oauthAuthorizeRoute,
 	inviteBaseRoute,
-	giftBaseRoute,
-	themeBaseRoute,
+	// giftBaseRoute,
+	// themeBaseRoute,
 	...inviteRoutes,
-	...giftRoutes,
-	themeRegisterRoute,
-	themeLoginRoute,
-	forgotPasswordRoute,
-	recoverAccountRoute,
-	resetPasswordRoute,
-	emailRevertRoute,
-	verifyEmailRoute,
-	authorizeIPRoute,
-	pendingRoute,
-	checkoutRoute,
-	reportRoute,
+	// ...giftRoutes,
+	// themeRegisterRoute,
+	// themeLoginRoute,
+	// forgotPasswordRoute,
+	// recoverAccountRoute,
+	// resetPasswordRoute,
+	// emailRevertRoute,
+	// verifyEmailRoute,
+	// authorizeIPRoute,
+	// pendingRoute,
+	// checkoutRoute,
+	// reportRoute,
 ]);

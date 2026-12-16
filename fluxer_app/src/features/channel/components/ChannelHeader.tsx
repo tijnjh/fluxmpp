@@ -54,11 +54,8 @@ import {
 	isUpdaterIconVisible,
 	UpdaterIcon,
 } from '@app/features/channel/components/channel_header_components/UpdaterIcon';
-import {
-	InboxButton,
-	isStaffToolsButtonVisible,
-	StaffToolsButton,
-} from '@app/features/channel/components/channel_header_components/UtilityButtons';
+import {isStaffToolsButtonVisible} from '@app/features/channel/components/channel_header_components/UtilityButtons';
+// import {InboxButton, StaffToolsButton} from '@app/features/channel/components/channel_header_components/UtilityButtons'; // xmppcord: unused
 import {useChannelSearchState} from '@app/features/channel/components/channel_view/useChannelSearchState';
 import {MessageSearchBar} from '@app/features/channel/components/message_search_bar/MessageSearchBar';
 import {ChannelTopicModal} from '@app/features/channel/components/modals/ChannelTopicModal';
@@ -239,7 +236,9 @@ export const ChannelHeader = observer(
 		leftContent,
 		voiceCallHeaderSupplement = null,
 		showMembersToggle = false,
-		showPins = true,
+		// xmppcord: no pins over xmpp, see below
+		// showPins = true,
+		showPins: showPinsProp = true,
 		onSearchSubmit,
 		onSearchClose,
 		isSearchResultsOpen,
@@ -253,6 +252,7 @@ export const ChannelHeader = observer(
 		const headerRef = useRef<HTMLElement>(null);
 		const {isMembersOpen} = MemberList;
 		const isMobile = MobileLayout.isMobileLayout();
+		const showPins = false && showPinsProp;
 		const isCallChannelConnected = Boolean(VoiceRuntime.connected && VoiceRuntime.channelId === channel?.id);
 		const isVoiceCallActive =
 			!isMobile &&
@@ -622,10 +622,15 @@ export const ChannelHeader = observer(
 			!isBotDMRecipient &&
 			Relationships.getRelationship(recipient.id)?.type === RelationshipTypes.FRIEND;
 		const dmPickerAvailable = RuntimeConfig.dmPickerAvailable;
+		// xmppcord: no group dms over xmpp
+		// const shouldShowCreateGroupButton =
+		// 	dmPickerAvailable && !!channel && !isMobile && !isPersonalNotes && isFriendDM && !isGroupDM;
+		// const shouldShowAddFriendsButton =
+		// 	dmPickerAvailable && !!channel && !isMobile && !isPersonalNotes && isGroupDM && !isGroupDMFull;
 		const shouldShowCreateGroupButton =
-			dmPickerAvailable && !!channel && !isMobile && !isPersonalNotes && isFriendDM && !isGroupDM;
+			false && dmPickerAvailable && !!channel && !isMobile && !isPersonalNotes && isFriendDM && !isGroupDM;
 		const shouldShowAddFriendsButton =
-			dmPickerAvailable && !!channel && !isMobile && !isPersonalNotes && isGroupDM && !isGroupDMFull;
+			false && dmPickerAvailable && !!channel && !isMobile && !isPersonalNotes && isGroupDM && !isGroupDMFull;
 		const hasChannel = Boolean(channel) && !isPersonalNotes;
 		const hasCallableRecipients = hasChannel && (isDM || isGroupDM);
 		let desktopLeadingActionCount = 0;
@@ -1020,9 +1025,14 @@ export const ChannelHeader = observer(
 		} else if (isMembersToggleOpen) {
 			memberListDescriptor = HIDE_MEMBERS_DESCRIPTOR;
 		}
-		const showCallButtons = (isDM || isGroupDM) && Boolean(channel) && !isMobile && !(isDM && isBotDMRecipient);
-		const showSearch = !isMobile && Boolean(channel) && !channel?.isThreadOnly() && !isVisitingGuild;
+		// xmppcord: no calls, search or favorites over xmpp
+		// const showCallButtons = (isDM || isGroupDM) && Boolean(channel) && !isMobile && !(isDM && isBotDMRecipient);
+		// const showSearch = !isMobile && Boolean(channel) && !channel?.isThreadOnly() && !isVisitingGuild;
+		const showCallButtons =
+			false && (isDM || isGroupDM) && Boolean(channel) && !isMobile && !(isDM && isBotDMRecipient);
+		const showSearch = false && !isMobile && Boolean(channel) && !channel?.isThreadOnly() && !isVisitingGuild;
 		const showFavoriteButton =
+			false &&
 			Boolean(channel) &&
 			!isMobile &&
 			!isPersonalNotes &&
@@ -1244,7 +1254,8 @@ export const ChannelHeader = observer(
 							{isMobile && channel && (
 								<ThreadsButton channel={channel} data-flx="channel.channel-header.threads-button--mobile" />
 							)}
-							{isMobile && isGuildChannel && (
+							{/* xmppcord: no search over xmpp, see showSearch */}
+							{false && isMobile && isGuildChannel && (
 								<FocusRing offset={-2} data-flx="channel.channel-header.focus-ring--10">
 									<button
 										type="button"
@@ -1439,8 +1450,9 @@ export const ChannelHeader = observer(
 								</FocusRing>
 							)}
 							{!isMobile && <UpdaterIcon data-flx="channel.channel-header.updater-icon" />}
-							{!isMobile && <StaffToolsButton data-flx="channel.channel-header.staff-tools-button" />}
-							{!isMobile && <InboxButton data-flx="channel.channel-header.inbox-button" />}
+							{/* xmppcord: no staff tools, and no inbox of mentions and bookmarks over xmpp */}
+							{/* {!isMobile && <StaffToolsButton data-flx="channel.channel-header.staff-tools-button" />} */}
+							{/* {!isMobile && <InboxButton data-flx="channel.channel-header.inbox-button" />} */}
 							{overflowSlots.length > 0 && (
 								<span
 									className={clsx(styles.overflowMore, MORE_CLASSES[overflowRank - 1])}

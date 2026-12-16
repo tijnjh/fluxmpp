@@ -19,33 +19,33 @@ import {
 	type UserSettingsTabType,
 } from '@app/features/user/components/settings_utils/SettingsSectionRegistry';
 import {accessibilityIndex} from '@app/features/user/components/settings_utils/search_index/AccessibilityIndex';
-import {accountSecurityIndex} from '@app/features/user/components/settings_utils/search_index/AccountSecurityIndex';
+// import {accountSecurityIndex} from '@app/features/user/components/settings_utils/search_index/AccountSecurityIndex'; // xmppcord: unused
 import {advancedSettingsIndex} from '@app/features/user/components/settings_utils/search_index/AdvancedSettingsIndex';
 import {appearanceIndex} from '@app/features/user/components/settings_utils/search_index/AppearanceIndex';
-import {applicationsIndex} from '@app/features/user/components/settings_utils/search_index/ApplicationsIndex';
-import {authorizedAppsIndex} from '@app/features/user/components/settings_utils/search_index/AuthorizedAppsIndex';
-import {blockedUsersIndex} from '@app/features/user/components/settings_utils/search_index/BlockedUsersIndex';
+// import {applicationsIndex} from '@app/features/user/components/settings_utils/search_index/ApplicationsIndex'; // xmppcord: unused
+// import {authorizedAppsIndex} from '@app/features/user/components/settings_utils/search_index/AuthorizedAppsIndex'; // xmppcord: unused
+// import {blockedUsersIndex} from '@app/features/user/components/settings_utils/search_index/BlockedUsersIndex'; // xmppcord: unused
 import {chatSettingsIndex} from '@app/features/user/components/settings_utils/search_index/ChatSettingsIndex';
 import {clientDeveloperSettingsIndex} from '@app/features/user/components/settings_utils/search_index/ClientDeveloperSettingsIndex';
 import {desktopSettingsIndex} from '@app/features/user/components/settings_utils/search_index/DesktopSettingsIndex';
-import {devicesIndex} from '@app/features/user/components/settings_utils/search_index/DevicesIndex';
-import {embedDebuggerIndex} from '@app/features/user/components/settings_utils/search_index/EmbedDebuggerIndex';
-import {giftInventoryIndex} from '@app/features/user/components/settings_utils/search_index/GiftInventoryIndex';
+// import {devicesIndex} from '@app/features/user/components/settings_utils/search_index/DevicesIndex'; // xmppcord: unused
+// import {embedDebuggerIndex} from '@app/features/user/components/settings_utils/search_index/EmbedDebuggerIndex'; // xmppcord: unused
+// import {giftInventoryIndex} from '@app/features/user/components/settings_utils/search_index/GiftInventoryIndex'; // xmppcord: unused
 import {keybindsIndex} from '@app/features/user/components/settings_utils/search_index/KeybindsIndex';
 import {languageIndex} from '@app/features/user/components/settings_utils/search_index/LanguageIndex';
-import {linkedAccountsIndex} from '@app/features/user/components/settings_utils/search_index/LinkedAccountsIndex';
+// import {linkedAccountsIndex} from '@app/features/user/components/settings_utils/search_index/LinkedAccountsIndex'; // xmppcord: unused
 import {myProfileIndex} from '@app/features/user/components/settings_utils/search_index/MyProfileIndex';
 import {notificationsIndex} from '@app/features/user/components/settings_utils/search_index/NotificationsIndex';
-import {operatorPassIndex} from '@app/features/user/components/settings_utils/search_index/OperatorPassIndex';
-import {paymentsIndex} from '@app/features/user/components/settings_utils/search_index/PaymentsIndex';
-import {plutoniumIndex} from '@app/features/user/components/settings_utils/search_index/PlutoniumIndex';
+// import {operatorPassIndex} from '@app/features/user/components/settings_utils/search_index/OperatorPassIndex'; // xmppcord: unused
+// import {paymentsIndex} from '@app/features/user/components/settings_utils/search_index/PaymentsIndex'; // xmppcord: unused
+// import {plutoniumIndex} from '@app/features/user/components/settings_utils/search_index/PlutoniumIndex'; // xmppcord: unused
 import type {
 	SearchableSettingDescriptor,
 	SearchableSettingKeyword,
 } from '@app/features/user/components/settings_utils/search_index/SearchIndexTypes';
-import {subscriptionsIndex} from '@app/features/user/components/settings_utils/search_index/SubscriptionsIndex';
+// import {subscriptionsIndex} from '@app/features/user/components/settings_utils/search_index/SubscriptionsIndex'; // xmppcord: unused
 import {themesIndex} from '@app/features/user/components/settings_utils/search_index/ThemesIndex';
-import {voiceVideoIndex} from '@app/features/user/components/settings_utils/search_index/VoiceVideoIndex';
+// import {voiceVideoIndex} from '@app/features/user/components/settings_utils/search_index/VoiceVideoIndex'; // xmppcord: unused
 import type {I18n} from '@lingui/core';
 
 export interface SettingsSearchResult {
@@ -98,29 +98,30 @@ function translateSearchableDescriptor(item: SearchableSettingDescriptor, active
 
 const ADDITIONAL_SEARCHABLE_ITEMS: Array<SearchableSettingDescriptor> = [
 	...myProfileIndex,
-	...accountSecurityIndex,
-	...linkedAccountsIndex,
-	...authorizedAppsIndex,
-	...blockedUsersIndex,
-	...devicesIndex,
-	...plutoniumIndex,
-	...subscriptionsIndex,
-	...operatorPassIndex,
-	...giftInventoryIndex,
-	...paymentsIndex,
+	// xmppcord: the settings tabs these search are commented out, see SettingsConstants.tsx
+	// ...accountSecurityIndex,
+	// ...linkedAccountsIndex,
+	// ...authorizedAppsIndex,
+	// ...blockedUsersIndex,
+	// ...devicesIndex,
+	// ...plutoniumIndex,
+	// ...subscriptionsIndex,
+	// ...operatorPassIndex,
+	// ...giftInventoryIndex,
+	// ...paymentsIndex,
 	...appearanceIndex,
 	...themesIndex,
 	...notificationsIndex,
 	...chatSettingsIndex,
-	...voiceVideoIndex,
+	// ...voiceVideoIndex,
 	...accessibilityIndex,
 	...languageIndex,
 	...keybindsIndex,
 	...desktopSettingsIndex,
 	...advancedSettingsIndex,
 	...clientDeveloperSettingsIndex,
-	...applicationsIndex,
-	...embedDebuggerIndex,
+	// ...applicationsIndex,
+	// ...embedDebuggerIndex,
 ];
 
 function createSearchableItems(): Array<SearchableSettingItem> {

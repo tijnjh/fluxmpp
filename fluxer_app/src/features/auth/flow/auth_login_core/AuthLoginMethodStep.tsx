@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import {
-	SIGN_IN_WITH_A_PASSKEY_DESCRIPTOR,
-	SIGN_IN_WITH_BROWSER_DESCRIPTOR,
-	USE_A_PASSKEY_SAVED_FOR_HOST_DESCRIPTOR,
-} from '@app/features/auth/AuthMessageDescriptors';
+// import {
+// 	SIGN_IN_WITH_A_PASSKEY_DESCRIPTOR,
+// 	SIGN_IN_WITH_BROWSER_DESCRIPTOR,
+// 	USE_A_PASSKEY_SAVED_FOR_HOST_DESCRIPTOR,
+// } from '@app/features/auth/AuthMessageDescriptors'; // xmppcord: unused
 import loginStyles from '@app/features/auth/components/pages/LoginPage.module.css';
 import {
 	type AuthLoginMethodAction,
@@ -12,13 +12,15 @@ import {
 } from '@app/features/auth/flow/auth_login_core/AuthLoginMethodPicker';
 import styles from '@app/features/auth/flow/auth_login_core/AuthLoginMethodStep.module.css';
 import type {LoginIdentifierField} from '@app/features/auth/utils/AccountSignInIdentifier';
-import {CHANGE_INSTANCE_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors';
+// import {CHANGE_INSTANCE_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
 import {remFromPx} from '@app/features/theme/layout/RemFromPx';
-import {Button, ButtonVariant} from '@app/features/ui/button/Button';
-import {ArrowLeftIcon} from '@app/features/ui/icons/DirectionalIcons';
+import {ButtonVariant} from '@app/features/ui/button/Button';
+// import {Button} from '@app/features/ui/button/Button'; // xmppcord: unused
+// import {ArrowLeftIcon} from '@app/features/ui/icons/DirectionalIcons'; // xmppcord: unused
 import {msg} from '@lingui/core/macro';
 import {useLingui} from '@lingui/react/macro';
-import {BrowserIcon, EnvelopeSimpleIcon, KeyIcon, UserIcon, UserPlusIcon} from '@phosphor-icons/react';
+import {EnvelopeSimpleIcon, UserIcon, UserPlusIcon} from '@phosphor-icons/react';
+// import {BrowserIcon, KeyIcon} from '@phosphor-icons/react'; // xmppcord: unused
 import {clsx} from 'clsx';
 import {cloneElement, type ReactElement, type ReactNode} from 'react';
 
@@ -41,9 +43,10 @@ export interface AuthLoginSsoAction {
 	readonly onStart: () => void;
 }
 
-function resolveShowPasskeyAction(showPasskeyOption: boolean, passkeyAvailableForInstance: boolean): boolean {
-	return showPasskeyOption && passkeyAvailableForInstance;
-}
+// xmppcord: unused while the passkey option is commented out
+// function resolveShowPasskeyAction(showPasskeyOption: boolean, passkeyAvailableForInstance: boolean): boolean {
+// 	return showPasskeyOption && passkeyAvailableForInstance;
+// }
 
 interface AuthLoginMethodStepProps {
 	readonly disabled: boolean;
@@ -71,20 +74,20 @@ export function AuthLoginMethodStep({
 	extraTopContent,
 	identifierField,
 	leadingAction,
-	legacyPasskeyHost,
-	passkeyAvailableForInstance,
+	// legacyPasskeyHost, // xmppcord: unused
+	// passkeyAvailableForInstance, // xmppcord: unused
 	registerLink,
-	showBrowserOption,
-	showPasskeyOption,
+	// showBrowserOption, // xmppcord: unused
+	// showPasskeyOption, // xmppcord: unused
 	showTitle,
-	ssoAction,
+	// ssoAction, // xmppcord: unused
 	switchError,
 	title,
-	onBrowserLogin,
+	// onBrowserLogin, // xmppcord: unused
 	onEmailLogin,
-	onPasskeyLogin,
-	onLegacyPasskeyLogin,
-	onBackToInstance,
+	// onPasskeyLogin, // xmppcord: unused
+	// onLegacyPasskeyLogin, // xmppcord: unused
+	// onBackToInstance, // xmppcord: unused
 }: AuthLoginMethodStepProps) {
 	const {i18n} = useLingui();
 	const registerLinkProps = registerLink.props;
@@ -105,66 +108,67 @@ export function AuthLoginMethodStep({
 		),
 	});
 	const secondaryActions: Array<AuthLoginMethodAction> = [];
-	if (resolveShowPasskeyAction(showPasskeyOption, passkeyAvailableForInstance)) {
-		secondaryActions.push({
-			disabled,
-			id: 'passkey',
-			label: i18n._(SIGN_IN_WITH_A_PASSKEY_DESCRIPTOR),
-			icon: <KeyIcon size={remFromPx(16)} data-flx="auth.flow.auth-login-core.auth-login-method-step.key-icon" />,
-			variant: ButtonVariant.SECONDARY,
-			onSelect: onPasskeyLogin,
-			stepFocus: false,
-			submitting: false,
-		});
-		if (legacyPasskeyHost !== null) {
-			secondaryActions.push({
-				disabled,
-				id: 'legacy-passkey',
-				label: i18n._(USE_A_PASSKEY_SAVED_FOR_HOST_DESCRIPTOR, {host: legacyPasskeyHost}),
-				icon: (
-					<KeyIcon
-						size={remFromPx(16)}
-						data-flx="auth.flow.auth-login-core.auth-login-method-step.legacy-passkey-key-icon"
-					/>
-				),
-				variant: ButtonVariant.SECONDARY,
-				onSelect: onLegacyPasskeyLogin,
-				stepFocus: false,
-				submitting: false,
-			});
-		}
-	}
-	if (showBrowserOption) {
-		secondaryActions.push({
-			disabled,
-			id: 'browser',
-			label: i18n._(SIGN_IN_WITH_BROWSER_DESCRIPTOR),
-			icon: (
-				<BrowserIcon
-					size={remFromPx(16)}
-					data-flx="auth.flow.auth-login-core.auth-login-method-step.browser-sign-in-icon"
-				/>
-			),
-			variant: ButtonVariant.SECONDARY,
-			onSelect: onBrowserLogin,
-			stepFocus: false,
-			submitting: false,
-		});
-	}
-	if (ssoAction != null) {
-		secondaryActions.push({
-			disabled,
-			id: 'sso',
-			label: ssoAction.label,
-			icon: (
-				<BrowserIcon size={remFromPx(16)} data-flx="auth.flow.auth-login-core.auth-login-method-step.browser-icon" />
-			),
-			variant: ButtonVariant.SECONDARY,
-			onSelect: ssoAction.onStart,
-			stepFocus: false,
-			submitting: ssoAction.isStarting,
-		});
-	}
+	// xmppcord: xmpp signs in with a jid and password only, no passkey, browser or sso
+	// if (resolveShowPasskeyAction(showPasskeyOption, passkeyAvailableForInstance)) {
+	// 	secondaryActions.push({
+	// 		disabled,
+	// 		id: 'passkey',
+	// 		label: i18n._(SIGN_IN_WITH_A_PASSKEY_DESCRIPTOR),
+	// 		icon: <KeyIcon size={remFromPx(16)} data-flx="auth.flow.auth-login-core.auth-login-method-step.key-icon" />,
+	// 		variant: ButtonVariant.SECONDARY,
+	// 		onSelect: onPasskeyLogin,
+	// 		stepFocus: false,
+	// 		submitting: false,
+	// 	});
+	// 	if (legacyPasskeyHost !== null) {
+	// 		secondaryActions.push({
+	// 			disabled,
+	// 			id: 'legacy-passkey',
+	// 			label: i18n._(USE_A_PASSKEY_SAVED_FOR_HOST_DESCRIPTOR, {host: legacyPasskeyHost}),
+	// 			icon: (
+	// 				<KeyIcon
+	// 				size={remFromPx(16)}
+	// 					data-flx="auth.flow.auth-login-core.auth-login-method-step.legacy-passkey-key-icon"
+	// 				/>
+	// 			),
+	// 			variant: ButtonVariant.SECONDARY,
+	// 			onSelect: onLegacyPasskeyLogin,
+	// 			stepFocus: false,
+	// 			submitting: false,
+	// 		});
+	// 	}
+	// }
+	// if (showBrowserOption) {
+	// 	secondaryActions.push({
+	// 		disabled,
+	// 		id: 'browser',
+	// 		label: i18n._(SIGN_IN_WITH_BROWSER_DESCRIPTOR),
+	// 		icon: (
+	// 			<BrowserIcon
+	// 				size={remFromPx(16)}
+	// 				data-flx="auth.flow.auth-login-core.auth-login-method-step.browser-sign-in-icon"
+	// 				/>
+	// 			),
+	// 			variant: ButtonVariant.SECONDARY,
+	// 		onSelect: onBrowserLogin,
+	// 		stepFocus: false,
+	// 		submitting: false,
+	// 	});
+	// }
+	// if (ssoAction != null) {
+	// 	secondaryActions.push({
+	// 		disabled,
+	// 		id: 'sso',
+	// 		label: ssoAction.label,
+	// 		icon: (
+	// 			<BrowserIcon size={remFromPx(16)} data-flx="auth.flow.auth-login-core.auth-login-method-step.browser-icon" />
+	// 		),
+	// 		variant: ButtonVariant.SECONDARY,
+	// 		onSelect: ssoAction.onStart,
+	// 		stepFocus: false,
+	// 		submitting: ssoAction.isStarting,
+	// 	});
+	// }
 	const renderSwitchError = () => {
 		if (switchError == null || switchError.length === 0) {
 			return null;
@@ -180,27 +184,29 @@ export function AuthLoginMethodStep({
 		);
 	};
 	const renderFooterAction = () => {
-		if (onBackToInstance == null) {
-			return null;
-		}
-		return (
-			<Button
-				type="button"
-				variant={ButtonVariant.SECONDARY}
-				leftIcon={
-					<ArrowLeftIcon
-						size={remFromPx(16)}
-						weight="bold"
-						data-flx="auth.flow.auth-login-core.auth-login-method-step.render-footer-action.arrow-left-icon"
-					/>
-				}
-				onClick={onBackToInstance}
-				disabled={disabled}
-				data-flx="auth.flow.auth-login-core.auth-login-method-step.button.back-to-instance"
-			>
-				{i18n._(CHANGE_INSTANCE_DESCRIPTOR)}
-			</Button>
-		);
+		// xmppcord: there is no other instance to change to
+		return null;
+		// if (onBackToInstance == null) {
+		// 	return null;
+		// }
+		// return (
+		// 	<Button
+		// 		type="button"
+		// 		variant={ButtonVariant.SECONDARY}
+		// 		leftIcon={
+		// 			<ArrowLeftIcon
+		// 			size={remFromPx(16)}
+		// 				weight="bold"
+		// 				data-flx="auth.flow.auth-login-core.auth-login-method-step.render-footer-action.arrow-left-icon"
+		// 			/>
+		// 		}
+		// 		onClick={onBackToInstance}
+		// 		disabled={disabled}
+		// 		data-flx="auth.flow.auth-login-core.auth-login-method-step.button.back-to-instance"
+		// 	>
+		// 		{i18n._(CHANGE_INSTANCE_DESCRIPTOR)}
+		// 	</Button>
+		// );
 	};
 	return (
 		<flx-auth-login-method-step

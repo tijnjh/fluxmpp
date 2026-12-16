@@ -34,9 +34,10 @@ import {
 import {AddFriendSheet} from '@app/features/relationship/components/modals/AddFriendSheet';
 import Relationships from '@app/features/relationship/state/Relationships';
 import QuickSwitcher from '@app/features/search/state/QuickSwitcher';
-import {DeleteIcon, HideIcon} from '@app/features/ui/action_menu/ContextMenuIcons';
-import {MenuGroup} from '@app/features/ui/action_menu/MenuGroup';
-import {MenuItem} from '@app/features/ui/action_menu/MenuItem';
+import {DeleteIcon} from '@app/features/ui/action_menu/ContextMenuIcons';
+// import {HideIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
+// import {MenuGroup} from '@app/features/ui/action_menu/MenuGroup'; // xmppcord: unused
+// import {MenuItem} from '@app/features/ui/action_menu/MenuItem'; // xmppcord: unused
 import {PersonalNotesContextMenu} from '@app/features/ui/action_menu/PersonalNotesContextMenu';
 import * as ContextMenuCommands from '@app/features/ui/commands/ContextMenuCommands';
 import * as LayoutCommands from '@app/features/ui/commands/LayoutCommands';
@@ -274,27 +275,27 @@ export const DMList = observer(() => {
 	const showPremiumFeatures = shouldShowPremiumFeatures() && !HiddenPlutoniumButton.hidden;
 	const showMobilePlutoniumButton = showPremiumFeatures && !isMobile;
 	const personalNotesVisible = currentUserId != null && RuntimeConfig.personalNotesEnabled;
-	const handlePlutoniumContextMenu = (event: React.MouseEvent) => {
-		event.preventDefault();
-		event.stopPropagation();
-		const productName = getPremiumProductName();
-		ContextMenuCommands.openFromEvent(event, ({onClose}) => (
-			<MenuGroup data-flx="channel.direct-message.dm-list.plutonium-context-menu.menu-group">
-				<MenuItem
-					icon={<HideIcon data-flx="channel.direct-message.dm-list.plutonium-context-menu.menu-icon" />}
-					onClick={() => {
-						HiddenPlutoniumButton.hide();
-						onClose();
-					}}
-					data-flx="channel.direct-message.dm-list.plutonium-context-menu.menu-item.hide-plutonium-button"
-				>
-					<Trans comment="Context menu item on the premium button in the direct messages list. Hides the button. productName is the premium tier name the instance sets.">
-						Hide {productName} button
-					</Trans>
-				</MenuItem>
-			</MenuGroup>
-		));
-	};
+	// const handlePlutoniumContextMenu = (event: React.MouseEvent) => {
+	// 	event.preventDefault();
+	// 	event.stopPropagation();
+	// 	const productName = getPremiumProductName();
+	// 	ContextMenuCommands.openFromEvent(event, ({onClose}) => (
+	// 		<MenuGroup data-flx="channel.direct-message.dm-list.plutonium-context-menu.menu-group">
+	// 			<MenuItem
+	// 				icon={<HideIcon data-flx="channel.direct-message.dm-list.plutonium-context-menu.menu-icon" />}
+	// 				onClick={() => {
+	// 					HiddenPlutoniumButton.hide();
+	// 					onClose();
+	// 				}}
+	// 				data-flx="channel.direct-message.dm-list.plutonium-context-menu.menu-item.hide-plutonium-button"
+	// 				>
+	// 				<Trans comment="Context menu item on the premium button in the direct messages list. Hides the button. productName is the premium tier name the instance sets.">
+	// 					Hide {productName} button
+	// 				</Trans>
+	// 			</MenuItem>
+	// 		</MenuGroup>
+	// 	));
+	// }; // xmppcord: unused
 	const displayedDmChannelCount = filteredDmChannels.length;
 	const dmRowsContainerRef = useRef<HTMLDivElement | null>(null);
 	const dmChannelListRef = useMergeRefs<HTMLDivElement>([dmListNavigationRef, dmRowsContainerRef]);
@@ -643,6 +644,7 @@ export const DMList = observer(() => {
 							</div>
 						</ClickableItem>
 					)}
+					{/* xmppcord: no premium over xmpp
 					{showPremiumFeatures && (
 						<ClickableItem
 							isSelected={location.pathname === Routes.PLUTONIUM}
@@ -668,7 +670,7 @@ export const DMList = observer(() => {
 								</span>
 							</div>
 						</ClickableItem>
-					)}
+					)} */}
 					{!directMessagesDisabled && (
 						<>
 							<div

@@ -90,10 +90,11 @@ import GuildAvailability from '@app/features/guild/state/GuildAvailability';
 import GuildFolderExpanded from '@app/features/guild/state/GuildFolderExpanded';
 import GuildListState, {type OrganizedItem} from '@app/features/guild/state/GuildList';
 import GuildReadState from '@app/features/guild/state/GuildReadState';
-import HiddenGuildListButtons from '@app/features/guild/state/HiddenGuildListButtons';
+// xmppcord: unused while the guild list buttons are commented out
+// import HiddenGuildListButtons from '@app/features/guild/state/HiddenGuildListButtons';
 import {preloadMacPermissionsModal} from '@app/features/permissions/system/commands/MacPermissionsModalCommands';
 import {useLocation} from '@app/features/platform/components/router/RouterReact';
-import {Platform} from '@app/features/platform/types/Platform';
+// import {Platform} from '@app/features/platform/types/Platform';
 import {ComponentBus} from '@app/features/platform/utils/ComponentBus';
 import ReadStates from '@app/features/read_state/state/ReadStates';
 import {getRemScaleForDocument} from '@app/features/theme/layout/RemFromPx';
@@ -217,10 +218,15 @@ interface GuildNavigationVisibility {
 
 function useGuildNavigationVisibility(): GuildNavigationVisibility {
 	const communityActionsVisible = !RuntimeConfig.singleCommunityEnabled;
-	const discoveryVisible = RuntimeConfig.discoveryAvailable;
-	const favoritesVisible = Accessibility.showFavorites;
-	const downloadVisible = !Platform.isElectron && !Platform.isPWA && !HiddenGuildListButtons.downloadButtonHidden;
-	const helpVisible = !HiddenGuildListButtons.helpButtonHidden && Routes.help() != null;
+	// xmppcord: no discovery, favorites, download or help over xmpp
+	// const discoveryVisible = RuntimeConfig.discoveryAvailable;
+	// const favoritesVisible = Accessibility.showFavorites;
+	// const downloadVisible = !Platform.isElectron && !Platform.isPWA && !HiddenGuildListButtons.downloadButtonHidden;
+	// const helpVisible = !HiddenGuildListButtons.helpButtonHidden && Routes.help() != null;
+	const discoveryVisible = false;
+	const favoritesVisible = false;
+	const downloadVisible = false;
+	const helpVisible = false;
 	return useMemo(
 		() =>
 			Object.freeze({

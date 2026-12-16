@@ -55,14 +55,13 @@ import * as NicknameUtils from '@app/features/user/utils/NicknameUtils';
 import * as ProfileDisplayUtils from '@app/features/user/utils/ProfileDisplayUtils';
 import {canEditOwnProfileBadges, canOpenProfileEditor} from '@app/features/user/utils/ProfileEditAccess';
 import {createMockProfile} from '@app/features/user/utils/ProfileUtils';
-import {copyVoiceDiagnostics} from '@app/features/voice/commands/VoiceDiagnosticsCommands';
-import VoiceRuntime from '@app/features/voice/engine/VoiceRuntime';
+// import {copyVoiceDiagnostics} from '@app/features/voice/commands/VoiceDiagnosticsCommands'; // xmppcord: unused
+// import VoiceRuntime from '@app/features/voice/engine/VoiceRuntime'; // xmppcord: unused
 import {MEDIA_PROXY_PROFILE_BANNER_SIZE_POPOUT} from '@fluxer/constants/src/MediaProxyAssetSizes';
 import {StatusTypes} from '@fluxer/constants/src/StatusConstants';
 import type {MessageDescriptor} from '@lingui/core';
 import {Trans, useLingui} from '@lingui/react/macro';
 import {
-	ChartLineIcon,
 	CopyIcon,
 	IdentificationBadgeIcon,
 	InfoIcon,
@@ -70,6 +69,7 @@ import {
 	SmileyIcon,
 	UsersThreeIcon,
 } from '@phosphor-icons/react';
+// import {ChartLineIcon} from '@phosphor-icons/react'; // xmppcord: unused
 import clsx from 'clsx';
 import {observer} from 'mobx-react-lite';
 import React, {useCallback, useMemo, useRef} from 'react';
@@ -369,9 +369,9 @@ export const UserAreaPopout = observer(() => {
 				TextCopyCommands.copy(i18n, formatClientBuildInfo(info, {unknownLabel: i18n._(UNKNOWN_DESCRIPTOR)}));
 			});
 	}, [i18n]);
-	const handleCopyStats = useCallback(() => {
-		void copyVoiceDiagnostics(i18n);
-	}, [i18n]);
+	// const handleCopyStats = useCallback(() => {
+	// 	void copyVoiceDiagnostics(i18n);
+	// }, [i18n]); // xmppcord: unused
 	const handleCopyUserTag = useCallback(() => {
 		if (!currentUser) {
 			return;
@@ -612,6 +612,7 @@ export const UserAreaPopout = observer(() => {
 											onClick={handleCopyBuildInfo}
 											data-flx="app.floating.user-area-popout.action-button.copy-build-info"
 										/>
+										{/* xmppcord: no voice over xmpp
 										<div className={styles.actionDivider} data-flx="app.floating.user-area-popout.action-divider--4" />
 										<ActionButton
 											icon={
@@ -625,7 +626,7 @@ export const UserAreaPopout = observer(() => {
 											hint={VoiceRuntime.connected ? <Trans>In a call</Trans> : undefined}
 											onClick={handleCopyStats}
 											data-flx="app.floating.user-area-popout.action-button.copy-voice-diagnostics"
-										/>
+										/> */}
 									</>
 								)}
 							</div>

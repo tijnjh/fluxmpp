@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import {Routes} from '@app/app/Routes';
+// import {Routes} from '@app/app/Routes'; // xmppcord: unused
 import {GuildSettingsModal, UserSettingsModal} from '@app/features/app/components/dialogs/LoadableSettingsModals';
 import RuntimeConfig from '@app/features/app/state/RuntimeConfig';
 import Authentication from '@app/features/auth/state/Authentication';
 import {CategoryCreateModal} from '@app/features/channel/components/modals/CategoryCreateModal';
 import {ChannelCreateModal} from '@app/features/channel/components/modals/ChannelCreateModal';
 import Channels from '@app/features/channel/state/Channels';
-import {DELETE_MY_MESSAGES_DESCRIPTOR} from '@app/features/channel/utils/ChannelMessageDescriptors';
+// import {DELETE_MY_MESSAGES_DESCRIPTOR} from '@app/features/channel/utils/ChannelMessageDescriptors'; // xmppcord: unused
 import {COMMUNITY_RECORD_DESCRIPTOR, RecordDebugModal} from '@app/features/devtools/components/debug/RecordDebugModal';
 
 import {hasForumUnread} from '@app/features/forum/state/ForumReadState';
@@ -25,43 +25,34 @@ import GuildMatureContentAgree from '@app/features/guild/state/GuildMatureConten
 import {isStockCommunityGuild} from '@app/features/guild/utils/GuildCommunityUtils';
 import {
 	COPY_COMMUNITY_ID_DESCRIPTOR,
-	CREATE_CATEGORY_DESCRIPTOR,
-	CREATE_CHANNEL_DESCRIPTOR,
 	DEFAULT_UNREAD_BADGES_OPTION_DESCRIPTOR,
 	HIDE_MUTED_CHANNELS_DESCRIPTOR,
 	LEAVE_COMMUNITY_DESCRIPTOR,
 	MARK_AS_READ_DESCRIPTOR,
 	MUTE_COMMUNITY_DESCRIPTOR,
 	NOTIFICATION_SETTINGS_DESCRIPTOR,
-	PRIVACY_SETTINGS_DESCRIPTOR,
 	RESET_MATURE_CONTENT_AGREE_STATE_DESCRIPTOR,
 	UNMUTE_COMMUNITY_DESCRIPTOR,
 } from '@app/features/i18n/utils/CommonMessageDescriptors';
+// import {CREATE_CATEGORY_DESCRIPTOR, CREATE_CHANNEL_DESCRIPTOR, PRIVACY_SETTINGS_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
 import {InviteModal} from '@app/features/invite/components/modals/InviteModal';
 import * as InviteUtils from '@app/features/invite/utils/InviteUtils';
-import {REPORT_COMMUNITY_DESCRIPTOR} from '@app/features/moderation/utils/ModerationMessageDescriptors';
+// import {REPORT_COMMUNITY_DESCRIPTOR} from '@app/features/moderation/utils/ModerationMessageDescriptors'; // xmppcord: unused
 import {openReportGuildModal} from '@app/features/moderation/utils/ReportActionUtils';
-import * as RouterUtils from '@app/features/navigation/utils/RouterUtils';
+// import * as RouterUtils from '@app/features/navigation/utils/RouterUtils'; // xmppcord: unused
 import Permission from '@app/features/permissions/state/Permission';
 import * as ReadStateCommands from '@app/features/read_state/commands/ReadStateCommands';
 import ReadStates from '@app/features/read_state/state/ReadStates';
 import {getUnreadThreadIds} from '@app/features/threads/utils/ThreadViewUtils';
 import {
 	CopyIdIcon,
-	CreateCategoryIcon,
-	CreateChannelIcon,
 	DebugChannelIcon,
-	DeleteIcon,
-	EditProfileIcon,
-	InviteIcon,
 	LeaveIcon,
 	MarkAsReadIcon,
 	MuteIcon,
 	NotificationSettingsIcon,
-	PrivacySettingsIcon,
-	ReportMessageIcon,
-	SettingsIcon,
 } from '@app/features/ui/action_menu/ContextMenuIcons';
+// import {CreateCategoryIcon, CreateChannelIcon, DeleteIcon, EditProfileIcon, InviteIcon, PrivacySettingsIcon, ReportMessageIcon, SettingsIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
 import {unreadBadgesSubmenu} from '@app/features/ui/action_menu/items/UnreadBadgesMenuData';
 import * as ModalCommands from '@app/features/ui/commands/ModalCommands';
 import {modal} from '@app/features/ui/commands/ModalCommands';
@@ -74,10 +65,8 @@ import type {
 	MenuSubmenuItemType,
 } from '@app/features/ui/menu_bottom_sheet/MenuBottomSheet';
 import * as UserGuildSettingsCommands from '@app/features/user/commands/UserGuildSettingsCommands';
-import {
-	GUILD_SETTINGS_LABEL_DESCRIPTOR,
-	getGuildSettingsTabs,
-} from '@app/features/user/components/settings_utils/GuildSettingsConstants';
+import {getGuildSettingsTabs} from '@app/features/user/components/settings_utils/GuildSettingsConstants';
+// import {GUILD_SETTINGS_LABEL_DESCRIPTOR} from '@app/features/user/components/settings_utils/GuildSettingsConstants'; // xmppcord: unused
 import AdvancedSettings from '@app/features/user/state/AdvancedSettings';
 import UserGuildSettings from '@app/features/user/state/UserGuildSettings';
 import UserSettings from '@app/features/user/state/UserSettings';
@@ -95,14 +84,14 @@ const COMMUNITY_DEBUG_DESCRIPTOR = msg({
 	message: 'Community debug',
 	comment: 'Title of the developer-mode community debug modal.',
 });
-const INVITE_MEMBERS_DESCRIPTOR = msg({
-	message: 'Invite members',
-	comment: 'Action label that opens the invite flow.',
-});
-const EDIT_COMMUNITY_PROFILE_DESCRIPTOR = msg({
-	message: 'Edit community profile',
-	comment: 'Action that opens the community profile editor for the current member.',
-});
+// const INVITE_MEMBERS_DESCRIPTOR = msg({
+// 	message: 'Invite members',
+// 	comment: 'Action label that opens the invite flow.',
+// }); // xmppcord: unused
+// const EDIT_COMMUNITY_PROFILE_DESCRIPTOR = msg({
+// 	message: 'Edit community profile',
+// 	comment: 'Action that opens the community profile editor for the current member.',
+// }); // xmppcord: unused
 const DEBUG_COMMUNITY_DESCRIPTOR = msg({
 	message: 'Debug community',
 	comment: 'Developer-mode action that opens the community debug modal.',
@@ -360,62 +349,63 @@ export function useGuildMenuData(guild: Guild, options: UseGuildMenuDataOptions)
 				onClick: handlers.handleMarkAsRead,
 			});
 		}
-		if (canInvite) {
-			quickActions.push({
-				icon: <InviteIcon size={20} data-flx="ui.action-menu.items.guild-menu-data.groups.invite-icon" />,
-				label: i18n._(INVITE_MEMBERS_DESCRIPTOR),
-				onClick: handlers.handleInviteMembers,
-			});
-		}
-		if (canAccessGuildSettings) {
-			const settingsSubItems: Array<MenuItemType> = availableSettingsTabs.map((tab) => ({
-				id: tab.type,
-				label: tab.label,
-				onClick: () => {
-					if (tab.type === 'members') {
-						ModalCommands.runAfterBottomSheetClose(onClose, () =>
-							RouterUtils.transitionTo(Routes.guildMembers(guild.id)),
-						);
-						return;
-					}
-					ModalCommands.pushAfterBottomSheetClose(
-						onClose,
-						modal(
-							() => (
-								<GuildSettingsModal
-									guildId={guild.id}
-									initialTab={tab.type}
-									data-flx="ui.action-menu.items.guild-menu-data.on-click.guild-settings-modal"
-								/>
-							),
-							'guild-settings',
-						),
-					);
-				},
-			}));
-			quickActions.push({
-				icon: <SettingsIcon size={20} data-flx="ui.action-menu.items.guild-menu-data.groups.settings-icon" />,
-				label: i18n._(GUILD_SETTINGS_LABEL_DESCRIPTOR),
-				items: settingsSubItems,
-				onTriggerSelect: handlers.handleCommunitySettings,
-			});
-		}
-		if (canManageChannels) {
-			quickActions.push({
-				icon: (
-					<CreateChannelIcon size={20} data-flx="ui.action-menu.items.guild-menu-data.groups.create-channel-icon" />
-				),
-				label: i18n._(CREATE_CHANNEL_DESCRIPTOR),
-				onClick: handlers.handleCreateChannel,
-			});
-			quickActions.push({
-				icon: (
-					<CreateCategoryIcon size={20} data-flx="ui.action-menu.items.guild-menu-data.groups.create-category-icon" />
-				),
-				label: i18n._(CREATE_CATEGORY_DESCRIPTOR),
-				onClick: handlers.handleCreateCategory,
-			});
-		}
+		// xmppcord: rooms have no fluxer invites, settings, channels, per community privacy or profiles, and can't be reported
+		// if (canInvite) {
+		// 	quickActions.push({
+		// 		icon: <InviteIcon size={20} data-flx="ui.action-menu.items.guild-menu-data.groups.invite-icon" />,
+		// 		label: i18n._(INVITE_MEMBERS_DESCRIPTOR),
+		// 		onClick: handlers.handleInviteMembers,
+		// 	});
+		// }
+		// if (canAccessGuildSettings) {
+		// 	const settingsSubItems: Array<MenuItemType> = availableSettingsTabs.map((tab) => ({
+		// 		id: tab.type,
+		// 		label: tab.label,
+		// 		onClick: () => {
+		// 			if (tab.type === 'members') {
+		// 				ModalCommands.runAfterBottomSheetClose(onClose, () =>
+		// 					RouterUtils.transitionTo(Routes.guildMembers(guild.id)),
+		// 				);
+		// 				return;
+		// 			}
+		// 			ModalCommands.pushAfterBottomSheetClose(
+		// 				onClose,
+		// 				modal(
+		// 					() => (
+		// 						<GuildSettingsModal
+		// 						guildId={guild.id}
+		// 							initialTab={tab.type}
+		// 							data-flx="ui.action-menu.items.guild-menu-data.on-click.guild-settings-modal"
+		// 						/>
+		// 					),
+		// 					'guild-settings',
+		// 				),
+		// 			);
+		// 		},
+		// 	}));
+		// 	quickActions.push({
+		// 		icon: <SettingsIcon size={20} data-flx="ui.action-menu.items.guild-menu-data.groups.settings-icon" />,
+		// 		label: i18n._(GUILD_SETTINGS_LABEL_DESCRIPTOR),
+		// 		items: settingsSubItems,
+		// 		onTriggerSelect: handlers.handleCommunitySettings,
+		// 	});
+		// }
+		// if (canManageChannels) {
+		// 	quickActions.push({
+		// 		icon: (
+		// 			<CreateChannelIcon size={20} data-flx="ui.action-menu.items.guild-menu-data.groups.create-channel-icon" />
+		// 		),
+		// 		label: i18n._(CREATE_CHANNEL_DESCRIPTOR),
+		// 		onClick: handlers.handleCreateChannel,
+		// 	});
+		// 	quickActions.push({
+		// 		icon: (
+		// 			<CreateCategoryIcon size={20} data-flx="ui.action-menu.items.guild-menu-data.groups.create-category-icon" />
+		// 		),
+		// 		label: i18n._(CREATE_CATEGORY_DESCRIPTOR),
+		// 		onClick: handlers.handleCreateCategory,
+		// 	});
+		// }
 		if (quickActions.length > 0) {
 			menuGroups.push({items: quickActions});
 		}
@@ -438,22 +428,22 @@ export function useGuildMenuData(guild: Guild, options: UseGuildMenuDataOptions)
 				),
 			);
 		}
-		if (!directMessagesDisabled) {
-			settingsItems.push({
-				icon: (
-					<PrivacySettingsIcon size={20} data-flx="ui.action-menu.items.guild-menu-data.groups.privacy-settings-icon" />
-				),
-				label: i18n._(PRIVACY_SETTINGS_DESCRIPTOR),
-				onClick: handlers.handlePrivacySettings,
-			});
-		}
-		if (canEditCommunityProfile) {
-			settingsItems.push({
-				icon: <EditProfileIcon size={20} data-flx="ui.action-menu.items.guild-menu-data.groups.edit-profile-icon" />,
-				label: i18n._(EDIT_COMMUNITY_PROFILE_DESCRIPTOR),
-				onClick: handlers.handleEditCommunityProfile,
-			});
-		}
+		// if (!directMessagesDisabled) {
+		// 	settingsItems.push({
+		// 		icon: (
+		// 			<PrivacySettingsIcon size={20} data-flx="ui.action-menu.items.guild-menu-data.groups.privacy-settings-icon" />
+		// 		),
+		// 		label: i18n._(PRIVACY_SETTINGS_DESCRIPTOR),
+		// 		onClick: handlers.handlePrivacySettings,
+		// 	});
+		// }
+		// if (canEditCommunityProfile) {
+		// 	settingsItems.push({
+		// 		icon: <EditProfileIcon size={20} data-flx="ui.action-menu.items.guild-menu-data.groups.edit-profile-icon" />,
+		// 		label: i18n._(EDIT_COMMUNITY_PROFILE_DESCRIPTOR),
+		// 		onClick: handlers.handleEditCommunityProfile,
+		// 	});
+		// }
 		menuGroups.push({items: settingsItems});
 		const muteItems: Array<MenuItemType | MenuCheckboxType> = [];
 		if (onOpenMuteSheet) {
@@ -471,21 +461,22 @@ export function useGuildMenuData(guild: Guild, options: UseGuildMenuDataOptions)
 		muteItems.push(hideMutedChannelsItem);
 		menuGroups.push({items: muteItems});
 		const dangerActions: Array<MenuItemType> = [
-			{
-				icon: <DeleteIcon size={20} data-flx="ui.action-menu.items.guild-menu-data.groups.delete-icon" />,
-				label: i18n._(DELETE_MY_MESSAGES_DESCRIPTOR),
-				onClick: handlers.handleDeleteMyMessagesInCommunity,
-				danger: true,
-			},
+			// xmppcord: messages in a room can't be deleted in bulk
+			// {
+			// 	icon: <DeleteIcon size={20} data-flx="ui.action-menu.items.guild-menu-data.groups.delete-icon" />,
+			// 	label: i18n._(DELETE_MY_MESSAGES_DESCRIPTOR),
+			// 	onClick: handlers.handleDeleteMyMessagesInCommunity,
+			// 	danger: true,
+			// },
 		];
-		if (!isOwner) {
-			dangerActions.push({
-				icon: <ReportMessageIcon size={20} data-flx="ui.action-menu.items.guild-menu-data.groups.report-icon" />,
-				label: i18n._(REPORT_COMMUNITY_DESCRIPTOR),
-				onClick: handlers.handleReportCommunity,
-				danger: true,
-			});
-		}
+		// if (!isOwner) {
+		// 	dangerActions.push({
+		// 		icon: <ReportMessageIcon size={20} data-flx="ui.action-menu.items.guild-menu-data.groups.report-icon" />,
+		// 		label: i18n._(REPORT_COMMUNITY_DESCRIPTOR),
+		// 		onClick: handlers.handleReportCommunity,
+		// 		danger: true,
+		// 	});
+		// }
 		if (!isOwner && !isStockCommunityGuild(guild.id)) {
 			dangerActions.push({
 				icon: <LeaveIcon size={20} data-flx="ui.action-menu.items.guild-menu-data.groups.leave-icon" />,

@@ -4,7 +4,8 @@ import {Routes} from '@app/app/Routes';
 import {AuthRootComponent} from '@app/app/router/components/AuthRootComponent';
 import {requireAuthentication} from '@app/app/router/policy/AuthRouteRedirectPolicy';
 import {authRouteTree} from '@app/app/router/routes/AuthRoutes';
-import {connectionCallbackRoute, premiumCallbackRoute} from '@app/app/router/routes/CallbackRoutes';
+// xmppcord: no payments or linked accounts over xmpp
+// import {connectionCallbackRoute, premiumCallbackRoute} from '@app/app/router/routes/CallbackRoutes';
 import {appRoute, homeRoute, notFoundRoute} from '@app/app/router/routes/RootRoutes';
 import {createRootRoute, createRoute} from '@app/features/platform/components/router/RouterBuilder';
 import type {RouteConfig} from '@app/features/platform/components/router/RouterTypes';
@@ -30,8 +31,8 @@ const authRootRouteTree = authRootRoute.addChildren([
 	homeRoute,
 	appRoute,
 	notFoundRoute,
-	premiumCallbackRoute,
-	connectionCallbackRoute,
+	// premiumCallbackRoute,
+	// connectionCallbackRoute,
 	authRouteTree,
 	...signedInAppRoutes,
 ]);

@@ -225,7 +225,9 @@ export const ExpressionPickerPopout = observer(
 		const categories = useMemo(() => {
 			const all = createAllCategories(i18n, favoritesEnabled);
 			return all.filter(
-				(category) => visibleTabs.includes(category.type) && (category.type !== 'gifs' || RuntimeConfig.gifEnabled),
+				// xmppcord: no gifs, saved media or stickers over xmpp, only emoji
+				// (category) => visibleTabs.includes(category.type) && (category.type !== 'gifs' || RuntimeConfig.gifEnabled),
+				(category) => visibleTabs.includes(category.type) && category.type === 'emojis',
 			);
 		}, [i18n.locale, visibleTabs, RuntimeConfig.gifEnabled, favoritesEnabled]);
 

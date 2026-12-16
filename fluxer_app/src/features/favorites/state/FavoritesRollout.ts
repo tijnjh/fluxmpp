@@ -38,7 +38,9 @@ class FavoritesRolloutSelector {
 	}
 
 	get enabled(): boolean {
-		return this.enabledFor(SessionManager.userId);
+		// xmppcord: no favorites over xmpp
+		// return this.enabledFor(SessionManager.userId);
+		return false && this.enabledFor(SessionManager.userId);
 	}
 }
 

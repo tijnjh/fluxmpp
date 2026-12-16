@@ -19,7 +19,8 @@ import {useConnectedVoiceSession} from '@app/features/voice/hooks/useConnectedVo
 import StageChannels from '@app/features/voice/state/StageChannels';
 import {ChannelTypes} from '@fluxer/constants/src/ChannelConstants';
 import {Trans, useLingui} from '@lingui/react/macro';
-import {BellIcon, HouseIcon} from '@phosphor-icons/react';
+import {HouseIcon} from '@phosphor-icons/react';
+// import {BellIcon} from '@phosphor-icons/react'; // xmppcord: unused
 import {clsx} from 'clsx';
 import {observer} from 'mobx-react-lite';
 import {useCallback, useEffect, useRef, useState} from 'react';
@@ -150,6 +151,7 @@ export const MobileBottomNav = observer(({currentUser, inert}: MobileBottomNavPr
 						</span>
 					</button>
 				)}
+				{/* xmppcord: no notifications inbox over xmpp
 				<button
 					type="button"
 					onClick={() => handleNavigation(Routes.NOTIFICATIONS)}
@@ -161,7 +163,7 @@ export const MobileBottomNav = observer(({currentUser, inert}: MobileBottomNavPr
 					<span className={styles.label} data-flx="app.mobile-bottom-nav.label--3">
 						<Trans>Notifications</Trans>
 					</span>
-				</button>
+				</button> */}
 				<button
 					type="button"
 					onClick={() => handleNavigation(Routes.YOU)}
