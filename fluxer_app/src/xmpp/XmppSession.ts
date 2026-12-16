@@ -59,6 +59,19 @@ const FEATURES = [
 	`${NS.bookmarks}+notify`,
 ].toSorted();
 const FALLBACK = 'this message is encrypted with omemo, which your client does not seem to support';
+/** how many archive pages one request of fluxer may page through to fill its page */
+const ARCHIVE_PAGES = 10;
+
+/**
+ * whether an archived stanza can become a fluxer message: it has a body or an omemo payload.
+ * receipts, markers, chat states and omemo key transports are left out before paging on
+ */
+function isShownInArchive(result: Element) {
+	const message = result.getChild('forwarded', NS.forward)?.getChild('message');
+	if (!message) return false;
+	if (message.getChildText('body')) return true;
+	return Boolean(message.getChild('encrypted', OMEMO_NS)?.getChildText('payload'));
+}
 
 async function capsVer() {
 	const text = `client/web//xmppcord<${FEATURES.join('<')}<`;
@@ -636,20 +649,63 @@ export class XmppSession {
 	}
 
 	/**
-	 * messages of an archive, oldest first: the first or the last page of a time window. a room
-	 * keeps its own archive, our archive keeps our direct messages
+	 * messages of an archive, oldest first: the first or the last `max` messages of a time window.
+	 * a room keeps its own archive, our archive keeps our direct messages. the archive also keeps
+	 * receipts, markers and omemo key transports, which are no message to fluxer, and fluxer takes
+	 * a page shorter than it asked for as the start of the chat. so the archive is paged through
+	 * until there are `max` messages or nothing older (or newer) is left
 	 */
 	private async queryArchive(
 		jid: string,
 		room: boolean,
 		window: {start?: string; end?: string; last: boolean; max: number},
 	) {
+		const results: Array<Element> = [];
+		let cursor: string | null = null;
+		for (let page = 0; page < ARCHIVE_PAGES; page++) {
+			// oxlint-disable-next-line no-await-in-loop -- each page goes on from where the last one ended
+			const found = await this.queryArchivePage(jid, room, window, cursor);
+			const shown = found.results.filter(isShownInArchive);
+			if (window.last) results.unshift(...shown);
+			else results.push(...shown);
+			if (results.length >= window.max || found.complete || found.results.length === 0) break;
+			cursor = window.last ? found.first : found.last;
+			if (!cursor) break;
+		}
+		const wanted = window.last ? results.slice(-window.max) : results.slice(0, window.max);
+		// in the queue, so an archived message and its live copy are never decrypted at once
+		return this.enqueue(async () => {
+			const out = [];
+			for (const result of wanted) {
+				const forwarded = result.getChild('forwarded', NS.forward);
+				const inner = forwarded?.getChild('message');
+				const stamp = forwarded?.getChild('delay', NS.delay)?.attrs.stamp;
+				if (!inner || !stamp) continue;
+				// oxlint-disable-next-line no-await-in-loop -- in order, for the omemo ratchets
+				const message = await this.messageOf(inner, Date.parse(stamp), result.attrs.id);
+				if (message) out.push(message.wire);
+			}
+			return out;
+		});
+	}
+
+	/**
+	 * one page of an archive query, oldest first, with where it starts and ends in the archive.
+	 * `cursor` goes on before (or after) a page an earlier query gave
+	 */
+	private async queryArchivePage(
+		jid: string,
+		room: boolean,
+		window: {start?: string; end?: string; last: boolean; max: number},
+		cursor: string | null,
+	) {
 		const queryid = crypto.randomUUID();
 		const collector = {from: room ? jid : this.me, results: [] as Array<Element>};
 		this.collectors.set(queryid, collector);
 		const field = (name: string, value: string) => xml('field', {var: name}, xml('value', {}, value));
+		let fin: Element | undefined;
 		try {
-			await this.client.iqCaller.request(
+			const response = await this.client.iqCaller.request(
 				xml(
 					'iq',
 					{type: 'set', ...(room ? {to: jid} : {})},
@@ -664,28 +720,27 @@ export class XmppSession {
 							window.start ? field('start', window.start) : null,
 							window.end ? field('end', window.end) : null,
 						),
-						xml('set', {xmlns: NS.rsm}, xml('max', {}, String(window.max)), window.last ? xml('before') : null),
+						xml(
+							'set',
+							{xmlns: NS.rsm},
+							xml('max', {}, String(window.max)),
+							window.last ? (cursor ? xml('before', {}, cursor) : xml('before')) : cursor ? xml('after', {}, cursor) : null,
+						),
 					),
 				),
 				30_000,
 			);
+			fin = response.getChild('fin', NS.mam);
 		} finally {
 			this.collectors.delete(queryid);
 		}
-		// in the queue, so an archived message and its live copy are never decrypted at once
-		return this.enqueue(async () => {
-			const out = [];
-			for (const result of collector.results) {
-				const forwarded = result.getChild('forwarded', NS.forward);
-				const inner = forwarded?.getChild('message');
-				const stamp = forwarded?.getChild('delay', NS.delay)?.attrs.stamp;
-				if (!inner || !stamp) continue;
-				// oxlint-disable-next-line no-await-in-loop -- in order, for the omemo ratchets
-				const message = await this.messageOf(inner, Date.parse(stamp), result.attrs.id);
-				if (message) out.push(message.wire);
-			}
-			return out;
-		});
+		const set = fin?.getChild('set', NS.rsm);
+		return {
+			results: collector.results,
+			complete: fin?.attrs.complete === 'true',
+			first: set?.getChildText('first') || collector.results[0]?.attrs.id || null,
+			last: set?.getChildText('last') || collector.results.at(-1)?.attrs.id || null,
+		};
 	}
 
 	/** who a message to a chat is encrypted for, or null when it goes out as it is */
