@@ -5,6 +5,13 @@
 // and cheogram all speak. see https://xmpp.org/extensions/attic/xep-0384-0.3.0.html
 
 import { buffer, concat, fromBase64, fromBinaryString, toBase64, toHex } from "@app/xmpp/Bytes";
+import {
+  type Backup,
+  fetchBackup,
+  openIdentity,
+  publishBackup,
+  sealIdentity,
+} from "@app/xmpp/IdentityBackup";
 import type { Kv } from "@app/xmpp/Kv";
 import {
   KeyHelper,
@@ -25,7 +32,14 @@ const PREKEY_COUNT = 100;
 export interface Transport {
   me: () => string;
   request: (iq: Element) => Promise<Element>;
+  /** the xmpp password, which encrypts the backup of the identity key */
+  password: () => string;
 }
+
+/** a browser of ours that did not start for this long leaves the device list */
+const STALE_DEVICE_MS = 30 * 24 * 60 * 60 * 1000;
+/** how old the last seen time of this browser in the backup may get before it is written again */
+const SEEN_REFRESH_MS = 24 * 60 * 60 * 1000;
 
 export interface DeviceIdentity {
   jid: string;
@@ -61,6 +75,11 @@ interface Keys {
   identity: KeyPairType;
   signed: { id: number; pub: ArrayBuffer; signature: ArrayBuffer };
   prekeys: Array<{ id: number; pub: ArrayBuffer }>;
+}
+
+/** says which backup this browser already checked, so the slow key derivation runs only once */
+function backupStamp(backup: Backup) {
+  return `${backup.salt}:${backup.iv}`;
 }
 
 export function fingerprint(key: ArrayBuffer) {
@@ -140,19 +159,120 @@ export class Omemo {
     return this.keys?.device;
   }
 
-  /** makes our keys on the first run, and makes sure our device and bundle are published */
+  /**
+   * makes our keys on the first run, and makes sure our device and bundle are published. a new
+   * browser takes the identity key from the backup on the server, so its fingerprint is one that
+   * contacts already trust. old browsers of ours leave the device list
+   */
   async start() {
-    this.keys = (await this.kv.get<Keys>("omemo:keys")) ?? (await this.generate());
+    const backup = await fetchBackup(this.transport).catch((error: unknown) => {
+      console.warn("[Omemo] could not read the identity backup", error);
+      return undefined;
+    });
+    let keys = await this.kv.get<Keys>("omemo:keys");
+    if (!keys) {
+      const restored = backup ? await this.restore(backup) : undefined;
+      keys = await this.generate(restored);
+    }
+    const device = keys.device;
+    this.keys = keys;
     await this.publishBundle();
+    const stale =
+      backup === undefined
+        ? new Set<number>()
+        : await this.syncBackup(backup, keys).catch((error: unknown) => {
+            console.warn("[Omemo] could not update the identity backup", error);
+            return new Set<number>();
+          });
     const own = await this.fetchDevices(this.transport.me());
-    if (!own.includes(this.keys.device)) {
-      await this.publishDevices([...own, this.keys.device]);
+    const next = own.filter((id) => !stale.has(id) || id === device);
+    if (!next.includes(device)) {
+      next.push(device);
+    }
+    if (next.length !== own.length || next.some((id, index) => id !== own[index])) {
+      await this.publishDevices(next);
     }
   }
 
-  private async generate(): Promise<Keys> {
+  /** the identity key of the backup, or nothing when the password does not open it */
+  private async restore(backup: Backup) {
+    try {
+      const identity = await openIdentity(this.transport.password(), backup);
+      await this.kv.set("omemo:backup-seen", backupStamp(backup));
+      return identity;
+    } catch (error) {
+      console.warn("[Omemo] the identity backup does not open with this password, so a new key is made", error);
+      return undefined;
+    }
+  }
+
+  /**
+   * writes our identity key to the backup when there is none or when the password changed, and
+   * writes when this browser was last seen. it gives the device ids of our browsers that are stale
+   */
+  private async syncBackup(backup: Backup | null, keys: Keys) {
+    const now = Date.now();
+    const password = this.transport.password();
+    let next: Backup;
+    let changed = false;
+    if (!backup) {
+      next = { ...(await sealIdentity(password, keys.identity)), devices: {} };
+      changed = true;
+    } else if ((await this.kv.get<string>("omemo:backup-seen")) === backupStamp(backup)) {
+      next = backup;
+    } else {
+      try {
+        // another browser made the backup. keep our own key, as our sessions are built on it
+        await openIdentity(password, backup);
+        next = backup;
+      } catch {
+        // the password changed since the backup was made, so it cant be opened anymore
+        next = { ...(await sealIdentity(password, keys.identity)), devices: backup.devices };
+        changed = true;
+      }
+    }
+    const devices = { ...next.devices };
+    const stale = new Set<number>();
+    for (const [id, seen] of Object.entries(devices)) {
+      if (Number(id) !== keys.device && now - seen > STALE_DEVICE_MS) {
+        stale.add(Number(id));
+        delete devices[id];
+        changed = true;
+      }
+    }
+    if (now - (devices[keys.device] ?? 0) > SEEN_REFRESH_MS) {
+      devices[keys.device] = now;
+      changed = true;
+    }
+    next = { ...next, devices };
+    if (changed) {
+      await publishBackup(this.transport, next);
+    }
+    await this.kv.set("omemo:backup-seen", backupStamp(next));
+    return stale;
+  }
+
+  /** at logout: this browser leaves the device list and the backup, so senders stop encrypting for it */
+  async retire() {
+    const keys = this.keys;
+    if (!keys) {
+      return;
+    }
+    const own = await this.fetchDevices(this.transport.me());
+    if (own.includes(keys.device)) {
+      await this.publishDevices(own.filter((id) => id !== keys.device));
+    }
+    const backup = await fetchBackup(this.transport);
+    if (backup && String(keys.device) in backup.devices) {
+      const devices = { ...backup.devices };
+      delete devices[keys.device];
+      await publishBackup(this.transport, { ...backup, devices });
+    }
+  }
+
+  private async generate(restored?: KeyPairType): Promise<Keys> {
     const device = (crypto.getRandomValues(new Uint32Array(1))[0] ?? 1) % 0x7f_ff_ff_ff || 1;
-    const identity = await KeyHelper.generateIdentityKeyPair();
+    const identity = restored ?? (await KeyHelper.generateIdentityKeyPair());
     const signed = await KeyHelper.generateSignedPreKey(identity, 1);
     await this.kv.set("omemo:identity", identity);
     await this.kv.set("omemo:device", device);

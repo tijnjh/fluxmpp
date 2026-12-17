@@ -13,7 +13,9 @@ const sessions = new Map<string, XmppSession>();
 
 function loadAccounts(): Record<string, Account> {
 	try {
-		return (JSON.parse(getProtectedLocalStorage()?.getItem(STORAGE_KEY) ?? 'null') as Record<string, Account> | null) ?? {};
+		return (
+			(JSON.parse(getProtectedLocalStorage()?.getItem(STORAGE_KEY) ?? 'null') as Record<string, Account> | null) ?? {}
+		);
 	} catch {
 		return {};
 	}
@@ -81,7 +83,9 @@ export function discardSession(token: string | null, session: XmppSession) {
 
 export async function logout(token: string | null) {
 	if (!token) return;
-	await sessions.get(token)?.disconnect();
+	const session = sessions.get(token);
+	await session?.retire();
+	await session?.disconnect();
 	sessions.delete(token);
 	const accounts = loadAccounts();
 	delete accounts[token];

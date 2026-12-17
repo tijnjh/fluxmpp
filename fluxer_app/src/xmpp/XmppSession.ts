@@ -425,6 +425,14 @@ export class XmppSession {
 		}
 	}
 
+	/** at logout: this browser leaves the omemo device list, so senders stop encrypting for it */
+	async retire() {
+		if (!this.ready) return;
+		await this.omemo
+			?.retire()
+			.catch((error: unknown) => console.warn('[XmppSession] could not retire the omemo device', error));
+	}
+
 	async disconnect() {
 		this.lifecycle.abort();
 		clearInterval(this.heartbeat);
@@ -466,7 +474,15 @@ export class XmppSession {
 	private async startOmemo() {
 		const xmpp = this.client;
 		const omemo =
-			this.omemo ?? new Omemo({me: () => this.me, request: (iq) => xmpp.iqCaller.request(iq, 15_000)}, this.kv);
+			this.omemo ??
+			new Omemo(
+				{
+					me: () => this.me,
+					request: (iq) => xmpp.iqCaller.request(iq, 15_000),
+					password: () => this.account.password,
+				},
+				this.kv,
+			);
 		try {
 			await omemo.start();
 			this.omemo = omemo;
