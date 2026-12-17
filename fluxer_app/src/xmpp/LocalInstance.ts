@@ -7,7 +7,7 @@
  * xmpp: each token fluxer holds is a signed in xmpp session, see Accounts.ts
  */
 
-import {InvalidLoginError, login, logout, sessionFor} from '@app/xmpp/Accounts';
+import {discardSession, InvalidLoginError, login, logout, sessionFor} from '@app/xmpp/Accounts';
 import {jidOfGuild} from '@app/xmpp/Ids';
 import type {XmppSession} from '@app/xmpp/XmppSession';
 import {GatewayCloseCodes, GatewayOpcodes} from '@fluxer/constants/src/GatewayConstants';
@@ -173,7 +173,11 @@ const routes: Array<[string, RegExp, Handler]> = [
 				}
 			}
 			const body = (await request.json()) as {content?: string; nonce?: string};
-			return json(await session.sendMessage(channelId, body.content ?? '', body.nonce));
+			try {
+				return json(await session.sendMessage(channelId, body.content ?? '', body.nonce));
+			} catch (error) {
+				return json({code: 'MESSAGE_SEND_FAILED', message: reasonOf(error)}, 400);
+			}
 		}),
 	],
 	// a room is a community: making one makes a room, its address is its invite, leaving leaves it
@@ -349,7 +353,7 @@ class LocalGatewaySocket extends EventTarget {
 		}
 	}
 
-	/** READY once the xmpp session of the token is online, or a close fluxer reads as a bad token */
+	/** READY once the xmpp session of the token is online, retrying transport failures without invalidating the token */
 	private async identify(token: string | null) {
 		const session = sessionFor(token);
 		if (!session) {
@@ -360,9 +364,15 @@ class LocalGatewaySocket extends EventTarget {
 			await session.connect();
 		} catch (error) {
 			console.warn('[LocalInstance] xmpp did not come online', error);
-			this.close(GatewayCloseCodes.AUTHENTICATION_FAILED, 'Authentication failed');
+			discardSession(token, session);
+			if (error instanceof Error && 'condition' in error && error.condition === 'not-authorized') {
+				this.close(GatewayCloseCodes.AUTHENTICATION_FAILED, 'Authentication failed');
+			} else {
+				this.close(1011, 'XMPP connection failed');
+			}
 			return;
 		}
+		if (this.readyState !== 1) return;
 		this.session = session;
 		this.dispatch('READY', session.readyPayload());
 		this.unsubscribe ??= session.subscribe((event, data) => this.dispatch(event, data));

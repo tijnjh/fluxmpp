@@ -116,9 +116,17 @@ export class XmppSession {
 	/** direct message channels fluxer has heard of, so a stranger writing first gets one */
 	private readonly knownChannels = new Set<string>();
 	/** when a message was first seen, so its live copy and its archived one get the same id */
+	private readonly delivered = new Set<string>();
+	private lastResponse = 0;
 	private readonly firstSeen = new Map<string, number>();
 	/** what we sent to rooms, whose echo fluxer must not get as a second message */
 	private readonly sentToRooms = new Set<string>();
+	private readonly started = Date.now();
+	private readonly lifecycle = new AbortController();
+	private heartbeat?: ReturnType<typeof setInterval>;
+	private probe: Promise<void> | null = null;
+	private syncing = false;
+	private ready = false;
 	private onlineOnce: Promise<void> | null = null;
 	private readonly kv: Kv;
 	private omemo: Omemo | null = null;
@@ -247,12 +255,18 @@ export class XmppSession {
 
 	subscribe(listener: Listener) {
 		this.listeners.add(listener);
+		void this.catchUp();
 		return () => {
 			this.listeners.delete(listener);
 		};
 	}
 
 	private emit(event: string, data: unknown) {
+		if (event === 'MESSAGE_CREATE' && this.listeners.size) {
+			const {id} = data as {id: string};
+			if (this.delivered.has(id)) return;
+			this.delivered.add(id);
+		}
 		for (const listener of this.listeners) listener(event, data);
 	}
 
@@ -286,9 +300,31 @@ export class XmppSession {
 					FEATURES.map((feature) => xml('feature', {var: feature})),
 				),
 			);
-			xmpp.on('online', () => {
-				void this.online().then(resolve, reject);
+			xmpp.on('disconnect', () => {
+				this.ready = false;
+				this.lastResponse = 0;
 			});
+			xmpp.streamManagement.on('resumed', () => {
+				this.ready = true;
+				queueMicrotask(() => void this.catchUp());
+			});
+			xmpp.on('online', () => {
+				void this.enqueue(() => this.online()).then(() => {
+					if (xmpp.status !== 'online') return;
+					this.lastResponse = Date.now();
+					this.ready = true;
+					resolve();
+					void this.catchUp();
+				}, (error: unknown) => {
+					reject(error);
+					if (xmpp.status === 'online') void xmpp.disconnect().catch(() => {});
+				});
+			});
+			const options = {signal: this.lifecycle.signal};
+			window.addEventListener('online', this.wake, options);
+			window.addEventListener('pageshow', this.wake, options);
+			document.addEventListener('visibilitychange', this.wake, options);
+			this.heartbeat = setInterval(this.wake, 60_000);
 			xmpp.start().catch((error: unknown) => {
 				void xmpp.stop();
 				reject(error);
@@ -297,7 +333,85 @@ export class XmppSession {
 		return this.onlineOnce;
 	}
 
+	private wake = () => {
+		if (document.hidden || !this.ready) return;
+		void this.checkConnection(true).then(() => this.catchUp(), () => {});
+	};
+
+	private checkConnection(force = false) {
+		if (this.probe) return this.probe;
+		const xmpp = this.client;
+		if (!this.ready || xmpp.status !== 'online') return Promise.reject(new Error('XMPP is reconnecting'));
+		if (!force && Date.now() - this.lastResponse < 15_000) return Promise.resolve();
+		// A suspended browser can still report an open socket after the server dropped it.
+		const socket = xmpp.socket;
+		this.probe = xmpp.iqCaller.request(xml('iq', {type: 'get'}, xml('query', {xmlns: NS.discoInfo})), 8000)
+			.then(() => { this.lastResponse = Date.now(); })
+			.catch((error: unknown) => {
+				// A stanza error still proves the server is reachable.
+				if (error instanceof Error && error.name === 'StanzaError') return;
+				if (this.xmpp === xmpp && xmpp.socket === socket && xmpp.status === 'online') void xmpp.disconnect().catch(() => {});
+				throw error;
+			})
+			.finally(() => { this.probe = null; });
+		return this.probe;
+	}
+
+	private async catchUp() {
+		if (!this.ready || !this.listeners.size || this.syncing) return;
+		this.syncing = true;
+		try {
+			if (!this.omemo) await this.enqueue(() => this.startOmemo());
+			// No "with" filter on the account archive, so new correspondents are included.
+			for (const jid of ['', ...this.rooms.joinedJids()]) {
+				if (!this.ready || !this.listeners.size) return;
+				// oxlint-disable-next-line no-await-in-loop -- keep archive traffic bounded
+				await this.replay(jid).catch((error: unknown) => console.warn('[XmppSession] archive sync failed', jid, error));
+			}
+		} finally {
+			this.syncing = false;
+		}
+	}
+
+	private async replay(jid: string) {
+		const key = `archive-sync:${jid}`;
+		const previous = await this.kv.get<number>(key);
+		const end = Date.now();
+		if (previous === undefined) await this.kv.set(key, this.started);
+		const start = new Date((previous ?? this.started) - 5000).toISOString();
+		const range = {start, end: new Date(end).toISOString(), last: false, max: 100};
+		const cursors = new Set<string>();
+		let cursor: string | null = null;
+		while (this.ready && this.listeners.size) {
+			const page = await this.queryArchivePage(jid, Boolean(jid), range, cursor);
+			await this.enqueue(async () => {
+				for (const result of page.results) {
+					const forwarded = result.getChild('forwarded', NS.forward);
+					const inner = forwarded?.getChild('message');
+					const time = Date.parse(forwarded?.getChild('delay', NS.delay)?.attrs.stamp ?? '');
+					if (!inner || !Number.isFinite(time) || inner.attrs.type === 'error') continue;
+					if (Boolean(jid) !== (inner.attrs.type === 'groupchat')) continue;
+					if (jid && bare(inner.attrs.from) !== jid) continue;
+					if (!this.omemo && inner.getChild('encrypted', OMEMO_NS)) throw new Error('waiting for OMEMO');
+					await this.handleLive(inner, time, result.attrs.id);
+				}
+			});
+			if (!this.ready || !this.listeners.size) return;
+			if (page.complete || !page.results.length) {
+				await this.kv.set(key, end);
+				return;
+			}
+			if (!page.last || cursors.has(page.last)) throw new Error('archive cursor did not advance');
+			cursors.add(page.last);
+			cursor = page.last;
+		}
+	}
+
 	async disconnect() {
+		this.lifecycle.abort();
+		clearInterval(this.heartbeat);
+		this.ready = false;
+		this.xmpp?.reconnect.stop();
 		await this.xmpp?.stop().catch(() => {});
 		this.xmpp = null;
 	}
@@ -325,14 +439,19 @@ export class XmppSession {
 		// contacts with a pep avatar push it to us, the others are asked
 		for (const jid of [this.me, ...this.roster.keys()]) this.avatars.want(jid);
 		// the archive may hold omemo messages, so the keys are ready before fluxer asks for history
-		const omemo = new Omemo({me: () => this.me, request: (iq) => xmpp.iqCaller.request(iq, 15_000)}, this.kv);
+		await this.startOmemo();
+		await this.rooms.start().catch((error: unknown) => console.warn('[XmppSession] rooms did not start', error));
+	}
+
+	private async startOmemo() {
+		const xmpp = this.client;
+		const omemo = this.omemo ?? new Omemo({me: () => this.me, request: (iq) => xmpp.iqCaller.request(iq, 15_000)}, this.kv);
 		try {
 			await omemo.start();
 			this.omemo = omemo;
 		} catch (error) {
-			console.warn('[XmppSession] omemo did not start, messages go out unencrypted', error);
+			console.warn('[XmppSession] omemo initialization failed', error);
 		}
-		await this.rooms.start().catch((error: unknown) => console.warn('[XmppSession] rooms did not start', error));
 	}
 
 	// pictures
@@ -427,8 +546,8 @@ export class XmppSession {
 		return true;
 	}
 
-	private async handleLive(stanza: Element, time: number) {
-		const message = await this.messageOf(stanza, time);
+	private async handleLive(stanza: Element, time: number, archiveId?: string) {
+		const message = await this.messageOf(stanza, time, archiveId, true);
 		if (message) {
 			if (message.room) {
 				// the room echoes what we sent, which fluxer has already
@@ -473,7 +592,7 @@ export class XmppSession {
 	 * message is decrypted once and its text kept, as its key is spent after that and the archive
 	 * keeps giving the ciphertext back
 	 */
-	private async messageOf(stanza: Element, time: number, archiveId?: string) {
+	private async messageOf(stanza: Element, time: number, archiveId?: string, live = false) {
 		const encrypted = stanza.getChild('encrypted', OMEMO_NS);
 		let body = stanza.getChildText('body');
 		if (!body && !encrypted) return null;
@@ -510,6 +629,10 @@ export class XmppSession {
 			String(time);
 		const key = `${chat}/${stanzaId}`;
 		const id = this.idOf(key, time);
+		if (live && this.delivered.has(id)) {
+			this.sentToRooms.delete(key);
+			return null;
+		}
 		if (encrypted) {
 			body = sender
 				? await this.plaintextOf(key, sender, encrypted)
@@ -526,7 +649,9 @@ export class XmppSession {
 				extra.attachments = [await this.media.attachment(link, id)];
 				content = '';
 			} catch (error) {
-				content = `🔒 *could not open this file: ${error instanceof Error ? error.message : String(error)}*`;
+				if (link.startsWith('aesgcm://')) {
+					content = `🔒 *could not open this file: ${error instanceof Error ? error.message : String(error)}*`;
+				}
 			}
 		}
 		if (room) {
@@ -716,7 +841,7 @@ export class XmppSession {
 							'x',
 							{xmlns: NS.form, type: 'submit'},
 							xml('field', {var: 'FORM_TYPE', type: 'hidden'}, xml('value', {}, NS.mam)),
-							room ? null : field('with', jid),
+							room || !jid ? null : field('with', jid),
 							window.start ? field('start', window.start) : null,
 							window.end ? field('end', window.end) : null,
 						),
@@ -759,6 +884,7 @@ export class XmppSession {
 
 	async sendMessage(channelId: string, content: string, nonce?: string) {
 		const {jid, room} = this.chatOf(channelId);
+		await this.checkConnection();
 		return this.send(jid, room, content, {recipients: await this.recipientsOf(jid, room), nonce});
 	}
 
@@ -768,6 +894,7 @@ export class XmppSession {
 	 */
 	async sendFiles(channelId: string, files: Array<File>, content: string, nonce?: string) {
 		const {jid, room} = this.chatOf(channelId);
+		await this.checkConnection();
 		const recipients = await this.recipientsOf(jid, room);
 		let first = null;
 		for (const file of files) {

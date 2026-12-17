@@ -72,6 +72,13 @@ export function sessionFor(token: string | null) {
 	return session;
 }
 
+/** Drop a failed connection while retaining credentials for the next gateway attempt. */
+export function discardSession(token: string | null, session: XmppSession) {
+	if (!token || sessions.get(token) !== session) return;
+	sessions.delete(token);
+	void session.disconnect();
+}
+
 export async function logout(token: string | null) {
 	if (!token) return;
 	await sessions.get(token)?.disconnect();

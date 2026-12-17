@@ -129,6 +129,10 @@ export class Rooms {
 		return this.rooms.has(bare(jid));
 	}
 
+	joinedJids() {
+		return [...this.rooms.values()].filter((room) => room.joined).map((room) => room.jid);
+	}
+
 	// joining and leaving
 
 	/** joins the rooms the bookmarks say to, waiting a little so READY can hold them */
@@ -139,8 +143,14 @@ export class Rooms {
 			.then((result) => result.getChild('pubsub', NS.pubsub)?.getChild('items')?.getChildren('item') ?? [])
 			// no bookmarks yet
 			.catch(() => []);
-		const joins = this.applyBookmarks(items);
-		await Promise.race([Promise.allSettled(joins), new Promise((resolve) => setTimeout(resolve, START_WAIT))]);
+		// A fresh stream has lost the old room memberships.
+		const joins = this.joinedJids().map((jid) => {
+			const room = this.rooms.get(jid)!;
+			room.joined = false;
+			return this.join(jid, room.nick, room.name);
+		});
+		const bookmarks = this.applyBookmarks(items);
+		await Promise.race([Promise.allSettled([...joins, ...bookmarks]), new Promise((resolve) => setTimeout(resolve, START_WAIT))]);
 	}
 
 	/** bookmarks that were added or changed, here or by another client of ours */

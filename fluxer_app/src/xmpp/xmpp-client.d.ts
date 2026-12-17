@@ -46,8 +46,11 @@ declare module "@xmpp/client" {
   export interface Client {
     jid: JID | null;
     status: string;
+    readonly socket: unknown;
     start(): Promise<JID>;
     stop(): Promise<void>;
+    disconnect(): Promise<void>;
+    streamManagement: { on(event: "resumed", listener: () => void): void };
     send(element: Element): Promise<void>;
     on(event: "stanza", listener: (stanza: Element) => void): void;
     on(event: "online", listener: (address: JID) => void): void;
