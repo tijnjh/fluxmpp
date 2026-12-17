@@ -8,6 +8,7 @@
 
 import {buffer, fromBase64, toBase64} from '@app/xmpp/Bytes';
 import type {Kv} from '@app/xmpp/Kv';
+import XmppActivity from '@app/xmpp/XmppActivity';
 import {xml} from '@xmpp/client';
 import type {Element} from '@xmpp/xml';
 
@@ -68,6 +69,15 @@ export class HistoryBackup {
 	/** one time per browser: uploads the text this browser decrypted before the backup existed */
 	async backfill() {
 		if (await this.kv.get<boolean>('history:backfilled')) return;
+		const task = XmppActivity.begin('preparing the backup of your message history');
+		try {
+			await this.backfillOnce();
+		} finally {
+			task.end();
+		}
+	}
+
+	private async backfillOnce() {
 		const known = await this.kv.entries<string>('plain:');
 		for (const [cacheKey, text] of known) {
 			const messageKey = cacheKey.slice('plain:'.length);
@@ -87,8 +97,17 @@ export class HistoryBackup {
 		if (this.refreshing) return this.refreshing;
 		if (Date.now() - this.lastRefresh < REFRESH_INTERVAL_MS) return Promise.resolve();
 		this.lastRefresh = Date.now();
-		this.refreshing = this.download()
-			.catch((error: unknown) => console.warn('[HistoryBackup] could not download the history', error))
+		this.refreshing = XmppActivity.track('downloading the message history of your other browsers', (task) =>
+			this.download((done, total) =>
+				task.update(`downloading the message history of your other browsers (${done} of ${total})`),
+			),
+		)
+			.catch((error: unknown) => {
+				console.warn('[HistoryBackup] could not download the history', error);
+				XmppActivity.fail(
+					'could not download the message history of your other browsers, so some messages stay unreadable. it tries again in a few minutes',
+				);
+			})
 			.finally(() => {
 				this.refreshing = null;
 			});
@@ -101,15 +120,26 @@ export class HistoryBackup {
 		this.flushing = this.flushing.then(async () => {
 			const buckets = [...this.dirty];
 			this.dirty.clear();
-			for (const bucket of buckets) {
+			if (!buckets.length) return;
+			const task = XmppActivity.begin('backing up your message history to the server');
+			let failed = false;
+			for (const [index, bucket] of buckets.entries()) {
+				if (buckets.length > 1)
+					task.update(`backing up your message history to the server (${index + 1} of ${buckets.length})`);
 				try {
 					// oxlint-disable-next-line no-await-in-loop -- one publish at a time
 					await this.upload(bucket);
 				} catch (error) {
 					console.warn('[HistoryBackup] could not upload the history', bucket, error);
 					this.dirty.add(bucket);
+					failed = true;
 				}
 			}
+			task.end();
+			if (failed)
+				XmppActivity.fail(
+					'could not back up your message history, so your other browsers cant read the newest messages yet. it tries again with the next message',
+				);
 		});
 		return this.flushing;
 	}
@@ -245,7 +275,7 @@ export class HistoryBackup {
 		}
 	}
 
-	private async download() {
+	private async download(progress: (done: number, total: number) => void) {
 		let result: Element;
 		try {
 			result = await this.transport.request(
@@ -260,7 +290,8 @@ export class HistoryBackup {
 			throw error;
 		}
 		const items = result.getChild('pubsub', PUBSUB)?.getChild('items')?.getChildren('item') ?? [];
-		for (const item of items) {
+		for (const [index, item] of items.entries()) {
+			progress(index + 1, items.length);
 			let entries: Entries;
 			try {
 				// oxlint-disable-next-line no-await-in-loop -- one item at a time keeps the ui thread free

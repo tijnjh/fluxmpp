@@ -24,6 +24,7 @@ import {type Kv, kvOf} from '@app/xmpp/Kv';
 import {Media, mediaUrlOf} from '@app/xmpp/Media';
 import {DEVICELIST_NODE, OMEMO_NS, Omemo, parseDeviceList} from '@app/xmpp/Omemo';
 import {type Room, Rooms, type UserWire} from '@app/xmpp/Rooms';
+import XmppActivity from '@app/xmpp/XmppActivity';
 import {snowflakeToDate} from '@fluxer/snowflake/src/Snowflake';
 import type {Client} from '@xmpp/client';
 import {client, xml} from '@xmpp/client';
@@ -292,8 +293,10 @@ export class XmppSession {
 				resource: this.account.resource,
 			});
 			this.xmpp = xmpp;
+			XmppActivity.attach(this);
 			xmpp.on('error', (error) => {
 				if (error.condition === 'not-authorized') {
+					XmppActivity.setConnection(this, 'rejected');
 					xmpp.reconnect.stop();
 					void xmpp.stop();
 				}
@@ -311,9 +314,11 @@ export class XmppSession {
 			xmpp.on('disconnect', () => {
 				this.ready = false;
 				this.lastResponse = 0;
+				if (XmppActivity.connection !== 'rejected') XmppActivity.setConnection(this, 'offline');
 			});
 			xmpp.streamManagement.on('resumed', () => {
 				this.ready = true;
+				XmppActivity.setConnection(this, 'online');
 				queueMicrotask(() => void this.catchUp());
 			});
 			xmpp.on('online', () => {
@@ -322,6 +327,7 @@ export class XmppSession {
 						if (xmpp.status !== 'online') return;
 						this.lastResponse = Date.now();
 						this.ready = true;
+						XmppActivity.setConnection(this, 'online');
 						resolve();
 						void this.catchUp();
 					},
@@ -380,15 +386,28 @@ export class XmppSession {
 	private async catchUp() {
 		if (!this.ready || !this.listeners.size || this.syncing) return;
 		this.syncing = true;
+		const task = XmppActivity.begin('syncing the messages you missed');
 		try {
 			if (!this.omemo) await this.enqueue(() => this.startOmemo());
 			// No "with" filter on the account archive, so new correspondents are included.
-			for (const jid of ['', ...this.rooms.joinedJids()]) {
+			const chats = ['', ...this.rooms.joinedJids()];
+			const failed: Array<string> = [];
+			for (const [index, jid] of chats.entries()) {
 				if (!this.ready || !this.listeners.size) return;
+				const name = jid ? (this.rooms.get(jid)?.name ?? localOf(jid)) : 'direct messages';
+				task.update(`syncing the messages you missed: ${name} (${index + 1} of ${chats.length})`);
 				// oxlint-disable-next-line no-await-in-loop -- keep archive traffic bounded
-				await this.replay(jid).catch((error: unknown) => console.warn('[XmppSession] archive sync failed', jid, error));
+				await this.replay(jid).catch((error: unknown) => {
+					console.warn('[XmppSession] archive sync failed', jid, error);
+					failed.push(name);
+				});
 			}
+			if (failed.length)
+				XmppActivity.fail(
+					`could not sync the missed messages of ${failed.join(', ')}. they load when you open the chat, or try again by reopening the tab`,
+				);
 		} finally {
+			task.end();
 			this.syncing = false;
 		}
 	}
@@ -437,6 +456,7 @@ export class XmppSession {
 
 	async disconnect() {
 		this.lifecycle.abort();
+		XmppActivity.detach(this);
 		clearInterval(this.heartbeat);
 		this.ready = false;
 		this.xmpp?.reconnect.stop();
@@ -470,7 +490,9 @@ export class XmppSession {
 		for (const jid of [this.me, ...this.roster.keys()]) this.avatars.want(jid);
 		// the archive may hold omemo messages, so the keys are ready before fluxer asks for history
 		await this.startOmemo();
-		await this.rooms.start().catch((error: unknown) => console.warn('[XmppSession] rooms did not start', error));
+		await XmppActivity.track('joining your rooms', () => this.rooms.start()).catch((error: unknown) =>
+			console.warn('[XmppSession] rooms did not start', error),
+		);
 	}
 
 	private async startOmemo() {
@@ -486,7 +508,7 @@ export class XmppSession {
 				this.kv,
 			);
 		try {
-			await omemo.start();
+			await XmppActivity.track('starting end-to-end encryption', () => omemo.start());
 			this.omemo = omemo;
 			if (!this.history) {
 				this.history = new HistoryBackup(
@@ -503,6 +525,9 @@ export class XmppSession {
 			}
 		} catch (error) {
 			console.warn('[XmppSession] omemo initialization failed', error);
+			XmppActivity.fail(
+				'end-to-end encryption did not start, so encrypted messages cant be read or sent. reload the page to try again',
+			);
 		}
 	}
 

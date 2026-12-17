@@ -29,6 +29,7 @@ the fluxer interface does not change. an in-page fluxer instance ([LocalInstance
 - OMEMO encryption in direct messages, and in private rooms (members only, real JIDs visible). encryption is on when the contact has an OMEMO device
 - one identity key for all your browsers: an encrypted backup on your own server gives each new login the same fingerprint, so contacts do not have to trust a new key each time
 - shared history: each browser uploads the text it decrypted, encrypted, to your own server, so a new login can read messages that were sent before it existed
+- status banner: a banner at the top shows when you are offline or not connected, and what runs in the background (syncing missed messages, encryption keys, history backup). it is hidden only when everything works
 - clear notices when a message cannot be decrypted: what happened, whose side the problem is on, and what to do
 - missed messages are fetched and decrypted when you open the tab again or reconnect
 - files: HTTP upload (XEP-0363), encrypted files (`aesgcm://`, XEP-0454), and inline images

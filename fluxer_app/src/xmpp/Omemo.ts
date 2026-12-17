@@ -13,6 +13,7 @@ import {
   sealIdentity,
 } from "@app/xmpp/IdentityBackup";
 import type { Kv } from "@app/xmpp/Kv";
+import XmppActivity from "@app/xmpp/XmppActivity";
 import {
   KeyHelper,
   SessionBuilder,
@@ -165,33 +166,51 @@ export class Omemo {
    * contacts already trust. old browsers of ours leave the device list
    */
   async start() {
-    const backup = await fetchBackup(this.transport).catch((error: unknown) => {
+    const backup = await XmppActivity.track("reading your encryption key backup from the server", () =>
+      fetchBackup(this.transport),
+    ).catch((error: unknown) => {
       console.warn("[Omemo] could not read the identity backup", error);
       return undefined;
     });
     let keys = await this.kv.get<Keys>("omemo:keys");
     if (!keys) {
-      const restored = backup ? await this.restore(backup) : undefined;
-      keys = await this.generate(restored);
+      const restored = backup
+        ? await XmppActivity.track("restoring your encryption key from the server backup", () =>
+            this.restore(backup),
+          )
+        : undefined;
+      if (backup && !restored) {
+        XmppActivity.fail(
+          "your encryption key backup does not open with this password, so this browser has a new key. your contacts must trust it before they can send you encrypted messages",
+        );
+      }
+      keys = await XmppActivity.track(
+        restored ? "setting up encryption with your restored key" : "making encryption keys for this browser",
+        () => this.generate(restored),
+      );
     }
     const device = keys.device;
     this.keys = keys;
-    await this.publishBundle();
+    await XmppActivity.track("publishing the encryption keys of this browser", () => this.publishBundle());
     const stale =
       backup === undefined
         ? new Set<number>()
-        : await this.syncBackup(backup, keys).catch((error: unknown) => {
+        : await XmppActivity.track("updating your encryption key backup", () =>
+            this.syncBackup(backup, keys),
+          ).catch((error: unknown) => {
             console.warn("[Omemo] could not update the identity backup", error);
             return new Set<number>();
           });
-    const own = await this.fetchDevices(this.transport.me());
-    const next = own.filter((id) => !stale.has(id) || id === device);
-    if (!next.includes(device)) {
-      next.push(device);
-    }
-    if (next.length !== own.length || next.some((id, index) => id !== own[index])) {
-      await this.publishDevices(next);
-    }
+    await XmppActivity.track("updating the list of your encrypted devices", async () => {
+      const own = await this.fetchDevices(this.transport.me());
+      const next = own.filter((id) => !stale.has(id) || id === device);
+      if (!next.includes(device)) {
+        next.push(device);
+      }
+      if (next.length !== own.length || next.some((id, index) => id !== own[index])) {
+        await this.publishDevices(next);
+      }
+    });
   }
 
   /** the identity key of the backup, or nothing when the password does not open it */
@@ -346,6 +365,7 @@ export class Omemo {
   }
 
   async fetchDevices(jid: string) {
+    const task = XmppActivity.begin(`fetching the encrypted devices of ${jid}`);
     try {
       const result = await this.transport.request(pubsubItems(jid, DEVICELIST_NODE));
       const list = result
@@ -359,6 +379,8 @@ export class Omemo {
       return ids;
     } catch {
       return [];
+    } finally {
+      task.end();
     }
   }
 
@@ -372,7 +394,9 @@ export class Omemo {
   }
 
   private async startSession(jid: string, device: number) {
-    const result = await this.transport.request(pubsubItems(jid, `${BUNDLE_NODE}${device}`));
+    const result = await XmppActivity.track(`fetching the encryption keys of ${jid}`, () =>
+      this.transport.request(pubsubItems(jid, `${BUNDLE_NODE}${device}`)),
+    );
     const bundle = result
       .getChild("pubsub", PUBSUB)
       ?.getChild("items")

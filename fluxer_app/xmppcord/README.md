@@ -38,6 +38,8 @@ ask a Fluxer server is answered inside the page.
   key from the XMPP password, so each new browser gets its own device id but the same fingerprint.
   Browsers that did not start for 30 days leave the device list. `src/xmpp/EncryptionNotice.ts`
   is the text shown when a message or file cannot be decrypted.
+- `src/xmpp/XmppActivity.ts` holds the connection state and the background work of the session.
+  `XmppStatusNagbar` shows it in the nagbar at the top, and hides only when all is well.
 - `xmppcord/discover-middleware.mjs` finds the WebSocket of a server (XEP-0156) in the dev server,
   since most servers publish it without CORS headers.
 

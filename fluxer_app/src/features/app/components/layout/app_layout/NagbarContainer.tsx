@@ -24,6 +24,7 @@ import {TermsAcceptanceNagbar} from '@app/features/app/components/layout/app_lay
 import {UnclaimedAccountNagbar} from '@app/features/app/components/layout/app_layout/nagbars/UnclaimedAccountNagbar';
 import {VisionaryMfaNagbar} from '@app/features/app/components/layout/app_layout/nagbars/VisionaryMfaNagbar';
 import {VoiceSessionRestoreNagbar} from '@app/features/app/components/layout/app_layout/nagbars/VoiceSessionRestoreNagbar';
+import {XmppStatusNagbar} from '@app/features/app/components/layout/app_layout/nagbars/XmppStatusNagbar';
 import {shouldShowPremiumFeatures} from '@app/features/premium/utils/PremiumUtils';
 import MobileLayout from '@app/features/ui/state/MobileLayout';
 import {SoftwareEncoderNagbar} from '@app/features/voice/components/SoftwareEncoderNagbar';
@@ -87,6 +88,7 @@ const NAGBARS: Record<NagbarType, NagbarEntry> = {
 	[NagbarType.STREAMER_MODE]: {Component: StreamerModeNagbar},
 	[NagbarType.DOMAIN_MOVED]: {Component: DomainMovedNagbar},
 	[NagbarType.CUSTOM_CSS_OFF]: {Component: CustomCssOffNagbar},
+	[NagbarType.XMPP_STATUS]: {Component: XmppStatusNagbar},
 };
 
 export const NagbarContainer: React.FC<NagbarContainerProps> = observer(({nagbars}) => {
