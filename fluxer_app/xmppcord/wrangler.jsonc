@@ -7,7 +7,7 @@
 	"main": "worker.mjs",
 	"name": "fluxmpp",
 	"observability": {
-		"enabled": true
+		"enabled": false
 	},
 	"routes": [
 		{
