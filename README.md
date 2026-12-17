@@ -28,6 +28,7 @@ the fluxer interface does not change. an in-page fluxer instance ([LocalInstance
 - group chats: join a room with its address as the invite code, create rooms, and keep them in your bookmarks (XEP-0045, XEP-0402)
 - OMEMO encryption in direct messages, and in private rooms (members only, real JIDs visible). encryption is on when the contact has an OMEMO device
 - one identity key for all your browsers: an encrypted backup on your own server gives each new login the same fingerprint, so contacts do not have to trust a new key each time
+- shared history: each browser uploads the text it decrypted, encrypted, to your own server, so a new login can read messages that were sent before it existed
 - clear notices when a message cannot be decrypted: what happened, whose side the problem is on, and what to do
 - missed messages are fetched and decrypted when you open the tab again or reconnect
 - files: HTTP upload (XEP-0363), encrypted files (`aesgcm://`, XEP-0454), and inline images
@@ -42,7 +43,7 @@ the fluxer interface does not change. an in-page fluxer instance ([LocalInstance
 
 ## privacy
 
-your XMPP password is kept in the local storage of your browser, so that a reload signs you in again. OMEMO keys and decrypted messages are kept in IndexedDB in your browser. the backup of your identity key is stored in a private node on your XMPP server. a key from your password encrypts it, so a person with your password and access to your server can open it
+your XMPP password is kept in the local storage of your browser, so that a reload signs you in again. OMEMO keys and decrypted messages are kept in IndexedDB in your browser. the backup of your identity key and the shared history are stored in private nodes on your XMPP server. a key from your password encrypts them, so a person with your password and access to your server can read them. servers can limit how many items a node keeps, so the oldest shared history can be lost
 
 ## run it yourself
 

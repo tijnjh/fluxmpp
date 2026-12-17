@@ -12,6 +12,8 @@ export interface Kv {
 	get<T>(key: string): Promise<T | undefined>;
 	set(key: string, value: unknown): Promise<void>;
 	delete(key: string): Promise<void>;
+	/** every key and value whose key starts with `prefix` */
+	entries<T>(prefix: string): Promise<Array<[string, T]>>;
 }
 
 const STORE = 'kv';
@@ -49,6 +51,25 @@ export function kvOf(jid: string): Kv {
 		},
 		async delete(key) {
 			await request((store) => store.delete(key), await opened, 'readwrite');
+		},
+		async entries<T>(prefix: string) {
+			const database = await opened;
+			// every key that starts with prefix sorts between prefix and prefix followed by the last character
+			const range = IDBKeyRange.bound(prefix, `${prefix}\uffff`);
+			return new Promise<Array<[string, T]>>((resolve, reject) => {
+				const out: Array<[string, T]> = [];
+				const transaction = database.transaction(STORE, 'readonly');
+				const cursor = transaction.objectStore(STORE).openCursor(range);
+				cursor.addEventListener('success', () => {
+					const current = cursor.result;
+					if (!current) return;
+					out.push([String(current.key), current.value as T]);
+					current.continue();
+				});
+				transaction.addEventListener('complete', () => resolve(out));
+				transaction.addEventListener('error', () => reject(transaction.error));
+				transaction.addEventListener('abort', () => reject(transaction.error));
+			});
 		},
 	};
 }

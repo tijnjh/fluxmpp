@@ -17,6 +17,7 @@ import {
 	omemoNotRunningNotice,
 	roomSenderUnknownNotice,
 } from '@app/xmpp/EncryptionNotice';
+import {HistoryBackup} from '@app/xmpp/HistoryBackup';
 import {channelIdOf, guildIdOf, jidOfChannel, messageIdOf, userIdOf} from '@app/xmpp/Ids';
 import {bare, domainOf, localOf, resourceOf, type Status, statusOfShow} from '@app/xmpp/Jid';
 import {type Kv, kvOf} from '@app/xmpp/Kv';
@@ -136,6 +137,7 @@ export class XmppSession {
 	private onlineOnce: Promise<void> | null = null;
 	private readonly kv: Kv;
 	private omemo: Omemo | null = null;
+	private history: HistoryBackup | null = null;
 	/** incoming stanzas, one at a time: omemo ratchets must move in the order messages came */
 	private queue: Promise<unknown> = Promise.resolve();
 
@@ -486,6 +488,19 @@ export class XmppSession {
 		try {
 			await omemo.start();
 			this.omemo = omemo;
+			if (!this.history) {
+				this.history = new HistoryBackup(
+					{
+						me: () => this.me,
+						request: (iq) => xmpp.iqCaller.request(iq, 30_000),
+						password: () => this.account.password,
+					},
+					this.kv,
+				);
+				void this.history
+					.backfill()
+					.catch((error: unknown) => console.warn('[XmppSession] could not back up the history', error));
+			}
 		} catch (error) {
 			console.warn('[XmppSession] omemo initialization failed', error);
 		}
@@ -678,7 +693,7 @@ export class XmppSession {
 		if (encrypted) {
 			// before the stanza-id of the room came first, an archived room message was kept by its own id
 			const legacyKey = roomStanzaId && stanza.attrs.id ? `${chat}/${stanza.attrs.id}` : undefined;
-			body = sender ? await this.plaintextOf(key, sender, encrypted, legacyKey) : roomSenderUnknownNotice();
+			body = sender ? await this.plaintextOf(key, sender, encrypted, time, legacyKey) : roomSenderUnknownNotice();
 			// a key transport message, which only sets up the session
 			if (body === null) return null;
 		}
@@ -709,30 +724,49 @@ export class XmppSession {
 		return {chat, key, room, wire: this.wireMessage(id, channelIdOf(chat), this.userOf(author), content, time, extra)};
 	}
 
-	private async plaintextOf(key: string, from: string, encrypted: Element, legacyKey?: string) {
-		for (const cacheKey of legacyKey ? [key, legacyKey] : [key]) {
-			// oxlint-disable-next-line no-await-in-loop -- the second key is only read when the first is missing
-			const known = await this.kv.get<string>(`plain:${cacheKey}`).catch((error: unknown) => {
-				console.warn('[XmppSession] could not read cached plaintext', error);
-				return undefined;
-			});
-			if (known !== undefined) return known;
-		}
+	private async plaintextOf(key: string, from: string, encrypted: Element, time: number, legacyKey?: string) {
+		const cached = () => this.cachedPlaintext(legacyKey ? [key, legacyKey] : [key]);
+		const known = await cached();
+		if (known !== undefined) return known;
 		if (!this.omemo) return omemoNotRunningNotice();
 		try {
 			const text = await this.omemo.decrypt(from, encrypted);
-			if (text !== null) {
-				await this.kv.set(`plain:${key}`, text).catch((error: unknown) => {
-					console.warn('[XmppSession] could not cache plaintext', error);
-				});
-			}
+			if (text !== null) await this.rememberPlaintext(key, text, time);
 			return text;
 		} catch (error) {
 			// a key transport (an omemo message with no payload) only moves the session on. it is not
 			// cached, so when the archive gives it again after it was used, its key is spent. hide it
 			if (!encrypted.getChildText('payload')) return null;
+			// another browser of ours may have decrypted it, for example one that existed when it was sent
+			if (this.history) {
+				await this.history.refresh();
+				const shared = await cached();
+				if (shared !== undefined) return shared;
+			}
 			return decryptFailedNotice(error, from === this.me);
 		}
+	}
+
+	private async cachedPlaintext(keys: Array<string>) {
+		for (const key of keys) {
+			// oxlint-disable-next-line no-await-in-loop -- the second key is only read when the first is missing
+			const known = await this.kv.get<string>(`plain:${key}`).catch((error: unknown) => {
+				console.warn('[XmppSession] could not read cached plaintext', error);
+				return undefined;
+			});
+			if (known !== undefined) return known;
+		}
+		return undefined;
+	}
+
+	/** keeps the text of an encrypted message, here and in the history backup of the account */
+	private async rememberPlaintext(key: string, text: string, time: number) {
+		await this.kv.set(`plain:${key}`, text).catch((error: unknown) => {
+			console.warn('[XmppSession] could not cache plaintext', error);
+		});
+		await this.history?.record(key, text, time).catch((error: unknown) => {
+			console.warn('[XmppSession] could not add to the history backup', error);
+		});
 	}
 
 	private wireMessage(
@@ -1003,9 +1037,7 @@ export class XmppSession {
 				xml('body', {}, FALLBACK),
 			);
 			// our own copy is not encrypted for this device, so its text is kept for the archive
-			await this.kv.set(`plain:${key}`, body).catch((error: unknown) => {
-				console.warn('[XmppSession] could not cache sent plaintext', error);
-			});
+			await this.rememberPlaintext(key, body, time);
 		} else {
 			children.push(xml('body', {}, body));
 			// the link of a file, said again so clients know to show it
