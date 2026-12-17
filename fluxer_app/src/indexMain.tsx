@@ -14,6 +14,7 @@ import {startAppStorage} from '@app/features/platform/state/AppStorageBootstrap'
 import {installBrowserStorageAccessProtection} from '@app/features/platform/state/ProtectedWebStorage';
 import {Logger} from '@app/features/platform/utils/AppLogger';
 import {installChunkIntegrityRecovery} from '@app/features/platform/utils/ChunkIntegrityRecovery';
+import {installIosKeyboardViewport} from '@app/features/platform/utils/IosKeyboardViewport';
 import {loadLazyModule} from '@app/features/platform/utils/LazyModuleLoader';
 import {installUnhandledRejectionReporter} from '@app/features/platform/utils/UnhandledRejectionReporter';
 import {captureCustomCssOffFromLocation} from '@app/features/theme_settings/state/CustomCssOff';
@@ -38,6 +39,7 @@ async function bootstrap(): Promise<void> {
 
 	installRuntimeConfigEffects();
 	installImageRetention(document);
+	installIosKeyboardViewport();
 	const passkeyBridgeSide =
 		window.location.pathname === PASSKEY_BRIDGE_PATH ? await loadDocumentDomainMigrationSide() : null;
 	if (passkeyBridgeSide !== null) {

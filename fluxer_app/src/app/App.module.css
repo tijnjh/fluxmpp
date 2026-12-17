@@ -1,8 +1,9 @@
 /* SPDX-License-Identifier: AGPL-3.0-or-later */
 
 :global(html:not(.auth-page)) :local(.appContainer) {
-	height: 100svh;
-	min-height: 100svh;
+	/* --visual-viewport-height is set on ios only, see IosKeyboardViewport.ts */
+	height: min(100svh, var(--visual-viewport-height, 100svh));
+	min-height: min(100svh, var(--visual-viewport-height, 100svh));
 	box-sizing: border-box;
 	background: var(--background-primary);
 	padding-top: 0;
