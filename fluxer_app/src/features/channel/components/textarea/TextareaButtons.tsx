@@ -218,6 +218,8 @@ export const TextareaButtons = React.forwardRef<HTMLDivElement, TextareaButtonsP
 								>
 									<TextareaButton
 										ref={sendHapticRef}
+										className={textareaButtonsStyles.mobileSend}
+										onPointerDown={(event) => event.preventDefault()}
 										disabled={mobileSendDisabled}
 										icon={PaperPlaneRightIcon}
 										label={i18n._(SEND_MESSAGE_DESCRIPTOR)}

@@ -11,7 +11,7 @@
 .mobileRightButtonContainer {
 	position: relative;
 	flex-shrink: 0;
-	width: var(--textarea-button-height);
+	width: max(52px, 3.25rem);
 	height: var(--textarea-button-height);
 }
 
@@ -21,4 +21,12 @@
 	display: flex;
 	align-items: center;
 	justify-content: center;
+}
+
+.mobileRightButtonSlot .mobileSend {
+	align-self: center;
+	width: 100%;
+	height: max(48px, var(--composer-mobile-box-height));
+	--textarea-button-icon-size: max(26px, 1.625rem);
+	touch-action: manipulation;
 }
