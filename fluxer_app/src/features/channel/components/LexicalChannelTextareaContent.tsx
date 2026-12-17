@@ -32,6 +32,7 @@ import {
 	getMentionTitle,
 	MentionEveryonePopout,
 } from '@app/features/channel/components/MentionEveryonePopout';
+import {getMessagePermissions} from '@app/features/channel/components/MessageActionUtils';
 import {MessageCharacterCounter} from '@app/features/channel/components/MessageCharacterCounter';
 import {SlashCommandParamBar} from '@app/features/channel/components/SlashCommandParamBar';
 import {SlowmodeIndicator} from '@app/features/channel/components/SlowmodeIndicator';
@@ -402,8 +403,7 @@ export const LexicalChannelTextareaContent = observer(
 			(emoji: FlatEmoji, shiftKey?: boolean): boolean => {
 				const didInsert = insertComposerEmoji(handleRef.current, emoji, {reactionShorthand: true});
 				if (didInsert && !shiftKey) {
-					ExpressionPicker.close();
-					PopoutCommands.close(`expression-picker-${channel.id}`);
+					ExpressionPicker.closeFor(channel.id);
 				}
 				return didInsert;
 			},
@@ -773,7 +773,7 @@ export const LexicalChannelTextareaContent = observer(
 			enabled: !textareaInputDisabled,
 			channelId: draftChannelId ?? channel.id,
 		});
-		const {expressionPickerOpen, closeExpressionPicker, handleExpressionPickerTabToggle, selectedTab} =
+		const {expressionPickerOpen, closeExpressionPicker, toggleExpressionPicker, selectedTab} =
 			useTextareaExpressionPicker({
 				channelId: channel.id,
 				onEmojiSelect: handleEmojiSelect,
@@ -1015,7 +1015,7 @@ export const LexicalChannelTextareaContent = observer(
 				return false;
 			}
 			const message = Messages.getLastEditableMessage(channel.id);
-			if (!message) {
+			if (!message || !getMessagePermissions(message, channel)?.canEditMessage) {
 				return false;
 			}
 			MessageCommands.startEdit(channel.id, message.id, message.content);
@@ -1532,7 +1532,7 @@ export const LexicalChannelTextareaContent = observer(
 									hasAttachments={uploadAttachments.length > 0}
 									expressionPickerTriggerRef={expressionPickerTriggerRef}
 									invisibleExpressionPickerTriggerRef={invisibleExpressionPickerTriggerRef}
-									onExpressionPickerToggle={handleExpressionPickerTabToggle}
+									onExpressionPickerToggle={toggleExpressionPicker}
 									onSubmit={handleSubmit}
 									channelId={channel.id}
 									data-flx="channel.lexical-channel-textarea-content.textarea-buttons.submit"

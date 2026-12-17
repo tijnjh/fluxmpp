@@ -1245,6 +1245,11 @@ msgstr "{count, plural, =0 {∞ কোনো সীমা নেই} one {#জ�
 msgid "{count, plural, =0 {Matches nothing in the app right now} one {Matches # element in the app right now} other {Matches # elements in the app right now}}"
 msgstr "{count, plural, =0 {এই মুহূর্তে অ্যাপের কোনো কিছুর সঙ্গে মেলে না} one {এই মুহূর্তে অ্যাপের #টি এলিমেন্টের সঙ্গে মেলে} other {এই মুহূর্তে অ্যাপের #টি এলিমেন্টের সঙ্গে মেলে}}"
 
+#. Shown next to the Links label while typing, with how many web addresses were found in the text.
+#: src/features/favorites/components/AddFavoriteLinksModal.tsx
+msgid "{count, plural, =0 {No links found} one {# link} other {# links}}"
+msgstr ""
+
 #. Number of people listening in a stage channel. Shown under the stage topic, on the stage card at the top of the channel list and in the channel list. In very large stages that you have not opened, the server rounds it, so it can be a round figure like 1,200.
 #: src/features/voice/utils/StageMessageDescriptors.ts
 msgid "{count, plural, =0 {Nobody is listening yet} one {# listening} other {# listening}}"
@@ -1443,6 +1448,11 @@ msgstr ""
 #. Title of the gift send dialog after several gift links were made at once. The links are listed under it.
 #: src/features/gift/components/GiftSendModal.tsx
 msgid "{count, plural, one {# link ready} other {# links ready}}"
+msgstr ""
+
+#. Toast after adding several links to Favorites where some of them were favorites already.
+#: src/features/favorites/commands/FavoritesLinkCommands.tsx
+msgid "{count, plural, one {# link was already in your Favorites} other {# links were already in your Favorites}}"
 msgstr ""
 
 #. Status under the forum search box once results are in.
@@ -1650,6 +1660,11 @@ msgstr "{count, plural, one {আরও +#টি ব্যাজ, সব দে�
 msgid "{count, plural, one {Added # file to Favorites} other {Added # files to Favorites}}"
 msgstr "{count, plural, one {#টি ফাইল ফেভারিটে যোগ হয়েছে} other {#টি ফাইল ফেভারিটে যোগ হয়েছে}}"
 
+#. Toast after several links were added to Favorites.
+#: src/features/favorites/commands/FavoritesLinkCommands.tsx
+msgid "{count, plural, one {Added # link to Favorites} other {Added # links to Favorites}}"
+msgstr ""
+
 #. Checkout button in the gift purchase dialog when more than one gift is chosen. count is 2 or more and total is the formatted price of all of them.
 #: src/features/premium/components/modals/GiftPlutoniumModal.tsx
 msgid "{count, plural, one {Buy # gift for {total}} other {Buy # gifts for {total}}}"
@@ -1782,6 +1797,11 @@ msgstr "{count, plural, one {আমন্ত্রণটি #বার ব্য
 #: src/features/favorites/components/FavoritesSettings.tsx
 msgid "{count, plural, one {The original file of # favorite is no longer available. You can restore it from the copy on this computer.} other {The original files of # favorites are no longer available. You can restore them from the copies on this computer.}}"
 msgstr "{count, plural, one {# টি ফেভারিটের মূল ফাইল আর পাওয়া যাচ্ছে না। এই কম্পিউটারের কপি থেকে আপনি এটি ফিরিয়ে আনতে পারেন।} other {# টি ফেভারিটের মূল ফাইল আর পাওয়া যাচ্ছে না। এই কম্পিউটারের কপিগুলো থেকে আপনি সেগুলো ফিরিয়ে আনতে পারেন।}}"
+
+#. Shown above the list of links that failed when the dialog for adding links to Favorites opens again.
+#: src/features/favorites/components/AddFavoriteLinksModal.tsx
+msgid "{count, plural, one {This link couldn't be added. Fix it or remove it, then try again.} other {These links couldn't be added. Fix them or remove them, then try again.}}"
+msgstr ""
 
 #. Body text of the emoji upload progress modal. {count} is the number of emojis being uploaded.
 #: src/features/emoji/components/modals/EmojiUploadModal.tsx
@@ -4080,10 +4100,10 @@ msgstr "আসল সাইজ"
 #. Action label for adding the current selection.
 #. Button label in the sticker or favorite media editor that adds the typed tag to the tag list.
 #. Button or menu action label in the add custom search engine modal. Keep it concise.
-#. Submit button in the dialog that adds a link to Favorites.
+#. Submit button in the dialog that adds links to Favorites.
 #: src/features/expressions/components/modals/AddFavoriteChannelModal.tsx
 #: src/features/expressions/components/modals/TagListField.tsx
-#: src/features/favorites/components/AddFavoriteLinkModal.tsx
+#: src/features/favorites/components/AddFavoriteLinksModal.tsx
 #: src/features/guild/components/modals/guild_tabs/GuildDiscoveryTab.tsx
 #: src/features/relationship/components/modals/AddFriendsToGroupModal.tsx
 #: src/features/user/components/modals/tabs/chat_settings_tab/AddCustomSearchEngineModal.tsx
@@ -4596,10 +4616,10 @@ msgstr "বন্ধু যোগ করুন"
 msgid "Add friends to group"
 msgstr "গ্রুপে বন্ধু যোগ করুন"
 
-#. Menu item, button and dialog title for adding a web link to Favorites.
+#. Menu item, button and dialog title for adding web links to Favorites. People can paste one link or many at once.
 #: src/features/favorites/components/FavoritesMessages.ts
-msgid "Add from link"
-msgstr "লিঙ্ক থেকে যোগ করুন"
+msgid "Add from links"
+msgstr ""
 
 #. Accessible label of the attach button in the new post composer.
 #: src/features/forum/utils/ForumMessageDescriptors.ts
@@ -4917,6 +4937,16 @@ msgstr "ফেভারিটে যোগ হয়েছে"
 #: src/features/expressions/commands/FavoriteMemeCommands.tsx
 msgid "Added to saved media"
 msgstr "সেভ করা মিডিয়ায় যোগ করা হয়েছে"
+
+#. Progress toast while several links are added to Favorites one after another. Followed by a Cancel action.
+#: src/features/favorites/commands/FavoritesLinkCommands.tsx
+msgid "Adding link {done, number} of {total, number}"
+msgstr ""
+
+#. Read out by screen readers when adding several links to Favorites starts, in place of the changing progress.
+#: src/features/favorites/commands/FavoritesLinkCommands.tsx
+msgid "Adding links to Favorites"
+msgstr ""
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/SharedDescriptors.ts
@@ -6054,6 +6084,11 @@ msgstr "Linux-এ এখন অ্যাপের অডিও পাওয়�
 #: src/features/voice/components/modals/screen_share_picker_modal/PerWindowAudioNotice.tsx
 msgid "App audio isn't available right now on Windows."
 msgstr "Windows-এ এখন অ্যাপের অডিও পাওয়া যাচ্ছে না।"
+
+#. Settings section label for choosing the font used for text across the app. Also used as a search synonym in the settings search bar.
+#: src/features/user/utils/UserMessageDescriptors.ts
+msgid "App font"
+msgstr ""
 
 #. Label for the icon branding image in the setup wizard.
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
@@ -7260,10 +7295,6 @@ msgstr "যিনি ব্যান করেছেন"
 msgid "Banned on"
 msgstr "ব্যানের তারিখ"
 
-#: src/features/guild/components/modals/guild_tabs/GuildBansTab.tsx
-msgid "Banned users"
-msgstr "ব্যান করা ব্যবহারকারী"
-
 #. Button or menu action label in the guild banner upload field. Keep it concise. Keep the tone plain and specific.
 #. Settings search entry label. Also used as a search synonym in the settings search bar.
 #: src/features/guild/components/modals/guild_tabs/guild_overview_tab/fields/GuildBannerUploadField.tsx
@@ -7500,6 +7531,11 @@ msgstr "ব্লক করা"
 msgctxt "report-flow-blocked-button"
 msgid "Blocked"
 msgstr "ব্লক করা হয়েছে"
+
+#. Reason under a link that could not be added to Favorites because the safety systems flagged it.
+#: src/features/favorites/components/AddFavoriteLinksModal.tsx
+msgid "Blocked by our safety systems."
+msgstr ""
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/AdvancedSettingsIndex.ts
@@ -15725,6 +15761,11 @@ msgstr "ফেভারিটে যোগ করতে ফাইলগুলো
 msgid "Drop item"
 msgstr "আইটেম ছেড়ে দিন"
 
+#. Shown over Favorites while someone drags links or text with links in it over it.
+#: src/features/favorites/components/FavoritesMessages.ts
+msgid "Drop links to add them to Favorites"
+msgstr ""
+
 #: src/features/theme/components/modals/BackgroundImageGalleryModal.tsx
 msgid "Drop to upload background"
 msgstr "ব্যাকগ্রাউন্ড আপলোড করতে এখানে ছেড়ে দিন"
@@ -16806,8 +16847,8 @@ msgstr "ABCD-1234 ফরম্যাটে একটি কোড লিখু�
 msgid "Enter a community name between 1 and 100 characters."
 msgstr "১ থেকে ১০০ অক্ষরের মধ্যে কমিউনিটির একটি নাম লিখুন।"
 
-#. Error under the link field when the text is not a web address.
-#: src/features/favorites/components/AddFavoriteLinkModal.tsx
+#. Error under the links field when the text has no web address.
+#: src/features/favorites/components/AddFavoriteLinksModal.tsx
 msgid "Enter a link that starts with http:// or https://."
 msgstr "http:// বা https:// দিয়ে শুরু হওয়া একটি লিঙ্ক লিখুন।"
 
@@ -17508,7 +17549,6 @@ msgstr "অশ্লীল কনটেন্ট ফিল্টারের স
 #. Short label in the Explore page header.
 #: src/features/app/components/layout/DiscoveryGuildHeader.tsx
 #: src/features/channel/components/guild_members_page/MemberTableRow.tsx
-#: src/features/guild/components/modals/guild_tabs/GuildDiscoveryTab.tsx
 #: src/features/navigation/utils/AppPageLinks.ts
 msgid "Explore"
 msgstr "এক্সপ্লোর"
@@ -18450,6 +18490,11 @@ msgstr "আপনার ব্রাউজার এই সাইন-ইন অ�
 #: src/features/auth/utils/PasskeyErrorMessages.ts
 msgid "Fluxer couldn't find a security key on this computer. Connect your security key and try again, or open Fluxer in your web browser and use your passkey there."
 msgstr "Fluxer এই কম্পিউটারে কোনো সিকিউরিটি কী খুঁজে পায়নি। আপনার সিকিউরিটি কী সংযুক্ত করে আবার চেষ্টা করুন, অথবা ওয়েব ব্রাউজারে Fluxer খুলে সেখানে আপনার পাসকি ব্যবহার করুন।"
+
+#. Reason under a link that could not be added to Favorites because the media behind it could not be loaded.
+#: src/features/favorites/components/AddFavoriteLinksModal.tsx
+msgid "Fluxer couldn't open this link."
+msgstr ""
 
 #. Instance selector error shown when the instance certificate failed verification and no details about it are available. Domain is interpolated.
 #: src/features/auth/flow/instance_selector/InstanceDiscoveryFailure.ts
@@ -22068,7 +22113,6 @@ msgstr "আমন্ত্রণকারী:"
 
 #. Generic section / tab label for the invites list.
 #: src/features/channel/components/modals/channel_tabs/ChannelInvitesTab.tsx
-#: src/features/guild/components/modals/guild_tabs/GuildInvitesTab.tsx
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 msgid "Invites"
 msgstr "আমন্ত্রণ"
@@ -23254,12 +23298,10 @@ msgstr "লিঙ্ক"
 #. Channel type option in the create channel modal.
 #. Column heading in the downloaded spreadsheet of gift links. The gift link.
 #. Fallback name of a new favorite link.
-#. Form field label for the address of a link to add to Favorites.
 #. Label for the has:link option in the mobile content-type filter sheet.
 #. Type of a favorite, shown in its details line.
 #: src/features/channel/utils/ChannelCreateModalUtils.ts
 #: src/features/channel/utils/ChannelUtils.tsx
-#: src/features/favorites/components/AddFavoriteLinkModal.tsx
 #: src/features/favorites/components/FavoritesMessages.ts
 #: src/features/favorites/utils/FavoriteAutofill.ts
 #: src/features/gift/utils/GiftLinkExport.ts
@@ -23435,11 +23477,18 @@ msgid "Linked to a file"
 msgstr "একটি ফাইলের সঙ্গে লিঙ্ক করা"
 
 #. Filter that shows only link favorites.
+#. Form field label for the web addresses to add to Favorites. People can paste one link or many.
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
+#: src/features/favorites/components/AddFavoriteLinksModal.tsx
 #: src/features/favorites/components/FavoritesMessages.ts
 #: src/features/user/utils/UserMessageDescriptors.ts
 msgid "Links"
 msgstr "লিঙ্ক"
+
+#. Accessible label of the list of links that failed to be added to Favorites.
+#: src/features/favorites/components/AddFavoriteLinksModal.tsx
+msgid "Links that couldn't be added"
+msgstr ""
 
 #. User settings tab label shown on Linux desktop builds.
 #: src/features/user/components/settings_utils/SettingsConstants.tsx
@@ -29203,6 +29252,11 @@ msgstr "পেস্ট করুন ও স্টাইল মেলান"
 msgid "Paste GIF URLs below, one per line."
 msgstr "নিচে GIF URL পেস্ট করুন, প্রতি লাইনে একটি।"
 
+#. Placeholder of the field where people paste links to add to Favorites. Links can be on separate lines or separated by spaces or commas.
+#: src/features/favorites/components/AddFavoriteLinksModal.tsx
+msgid "Paste one or more links"
+msgstr ""
+
 #. Accessible label for the paste-template-JSON form element. Used by assistive tech only.
 #: src/features/guild/components/modals/add_guild_modal/shared.ts
 msgid "Paste template JSON form"
@@ -30069,11 +30123,6 @@ msgstr "পোল শেষ হয়েছে: {question}"
 #: src/features/messaging/utils/PollUtils.ts
 msgid "Poll: {question}"
 msgstr "পোল: {question}"
-
-#. Shown when the server refuses to send a poll because polls are not turned on for this account.
-#: src/features/messaging/state/PollsRollout.ts
-msgid "Polls aren't available for your account."
-msgstr "আপনার অ্যাকাউন্টে পোল পাওয়া যাচ্ছে না।"
 
 #. Button label in a popped-out voice window titlebar that restores the content into the main app window.
 #: src/features/voice/utils/VoiceSharedMessageDescriptors.ts
@@ -34653,11 +34702,6 @@ msgstr "যে চ্যানেলে “মডারেটররা বেন
 msgid "Seek preview"
 msgstr "সিক প্রিভিউ"
 
-#. Settings search synonym. Segoe UI is the name of the Windows system font and must not be translated.
-#: src/features/user/components/settings_utils/search_index/AdvancedSettingsIndex.ts
-msgid "Segoe UI"
-msgstr "Segoe UI"
-
 #. Button that turns on selecting several favorites at once.
 #. Hover action on a device card that selects the device without starting the stream.
 #: src/features/favorites/components/FavoritesLibrary.tsx
@@ -36573,11 +36617,6 @@ msgstr "এমবেড লুকানোর বাটন দেখান"
 msgid "Show system tray icon"
 msgstr "সিস্টেম ট্রে আইকন দেখান"
 
-#. Settings search entry description. One-line summary of what the setting controls. Fluxer Sans is a font name and must not be translated.
-#: src/features/user/components/settings_utils/search_index/AdvancedSettingsIndex.ts
-msgid "Show text in Fluxer Sans, the previous default font, instead of the Windows system font"
-msgstr "Windows-এর সিস্টেম ফন্টের বদলে আগের ডিফল্ট ফন্ট Fluxer Sans-এ টেক্সট দেখান"
-
 #. Desktop setting description under the colored tray icon toggle on Windows and Linux.
 #: src/features/user/components/modals/tabs/DesktopSettingsTab.tsx
 msgid "Show the full-color {productName} icon instead of a monochrome one that matches your taskbar."
@@ -37506,7 +37545,9 @@ msgid "Something went wrong. Try again later."
 msgstr "কিছু একটা সমস্যা হয়েছে। পরে আবার চেষ্টা করুন।"
 
 #. Inline error in the web deep-link prompt when opening the desktop app fails.
+#. Reason under a link that could not be added to Favorites because of an error, such as a network problem.
 #: src/features/auth/flow/DesktopDeepLinkPrompt.tsx
+#: src/features/favorites/components/AddFavoriteLinksModal.tsx
 msgid "Something went wrong. Try again."
 msgstr "কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।"
 
@@ -38509,6 +38550,11 @@ msgstr "এই ফোল্ডারে নজর রাখা বন্ধ ক�
 msgid "Stop."
 msgstr "থামুন।"
 
+#. Toast after someone cancelled adding several links to Favorites.
+#: src/features/favorites/commands/FavoritesLinkCommands.tsx
+msgid "Stopped adding links"
+msgstr ""
+
 #. Activity log detail line under a community settings update, shown when the setting that allows flexible text channel names, such as capital letters and spaces, was turned off. It continues the entry summary, so it has no subject. It is a past tense record of a change the actor in the summary already made, never an instruction to the reader. Do not write it as a command, a button label or in first or second person.
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogGuildMessages.ts
 msgid "Stopped allowing flexible text channel names"
@@ -38851,11 +38897,6 @@ msgstr "অ্যাকাউন্ট বদলান"
 msgid "Switch accounts"
 msgstr "অ্যাকাউন্ট বদলান"
 
-#. Nagbar button that opens the setting for switching the app font back to Fluxer Sans. Fluxer Sans is a font name and must not be translated.
-#: src/features/app/components/layout/app_layout/nagbars/WindowsFontNagbar.tsx
-msgid "Switch back to Fluxer Sans"
-msgstr "আবার Fluxer Sans-এ ফিরে যান"
-
 #. Keyboard shortcut action label shown in the shortcuts list and keybind editor. Keep short, sentence case.
 #: src/features/input/state/input_keybind/shared.ts
 msgid "Switch back to the last account"
@@ -39132,6 +39173,11 @@ msgstr "সিস্টেম DM-এ ভিডিও কল করা যায�
 #: src/features/channel/components/channel_header_components/CallButtons.tsx
 msgid "System DMs cannot host voice calls"
 msgstr "সিস্টেম DM-এ ভয়েস কল করা যায় না"
+
+#. Settings search synonym. Used to match this term when the user types it in the settings search bar.
+#: src/features/user/components/settings_utils/section_registry/AppearanceSections.ts
+msgid "System font"
+msgstr ""
 
 #. Regional format option that uses the date, time and number settings of the device or browser. Keep it concise.
 #: src/features/user/components/modals/tabs/LanguageTab.tsx
@@ -39434,11 +39480,6 @@ msgstr "টেক্সট ফরম্যাটিং"
 #: src/features/theme_settings/components/DesktopWindowSection.tsx
 msgid "Text is rendered with grayscale antialiasing instead of ClearType while transparency is enabled, so it will look softer."
 msgstr "স্বচ্ছতা চালু থাকলে টেক্সট ClearType-এর বদলে গ্রেস্কেল অ্যান্টিঅ্যালিয়াসিং দিয়ে রেন্ডার হয়, তাই একটু ঝাপসা দেখাবে।"
-
-#. Nagbar message shown once to existing Windows users after the default app font changed to the Windows system font. Fluxer Sans is a font name and must not be translated.
-#: src/features/app/components/layout/app_layout/nagbars/WindowsFontNagbar.tsx
-msgid "Text on Windows now uses the system font. You can switch back to Fluxer Sans in settings."
-msgstr "Windows-এ টেক্সট এখন সিস্টেম ফন্ট ব্যবহার করে। সেটিংসে গিয়ে আবার Fluxer Sans-এ ফিরে যেতে পারবেন।"
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/SharedDescriptors.ts
@@ -40257,6 +40298,11 @@ msgstr "আমন্ত্রণ তৈরি করার মতো কোন�
 #: src/features/favorites/commands/FavoritesTransferCommands.tsx
 msgid "There are no favorites to export yet"
 msgstr "এক্সপোর্ট করার মতো এখনও কোনো ফেভারিট নেই"
+
+#. Toast when someone drops text on Favorites that has no web address in it.
+#: src/features/favorites/hooks/useFavoritesDrop.ts
+msgid "There are no links in that text"
+msgstr ""
 
 #. Title of the empty state in a forum channel without posts.
 #: src/features/forum/utils/ForumMessageDescriptors.ts
@@ -41077,6 +41123,11 @@ msgstr "মেসেজ এভাবে দেখায়"
 msgid "This is how other people will see you."
 msgstr "অন্যরা আপনাকে এভাবে দেখবেন।"
 
+#. Reason under a link that could not be added to Favorites because the address is not valid.
+#: src/features/favorites/components/AddFavoriteLinksModal.tsx
+msgid "This is not a valid link."
+msgstr ""
+
 #: src/features/channel/components/ChannelLayout.tsx
 msgid "This is not the channel you're looking for."
 msgstr "আপনি যে চ্যানেল খুঁজছেন, এটি সেটি নয়।"
@@ -41342,6 +41393,16 @@ msgstr "এই পোল শেষ হয়ে গেছে।"
 msgid "This poll only allows one answer."
 msgstr "এই পোলে শুধু একটি উত্তর বেছে নেওয়া যায়।"
 
+#. Tooltip on the disabled Edit message action, and error toast, when the user tries to edit a message in a closed forum post. A post is a topic thread in a forum channel.
+#: src/features/threads/utils/ThreadMessageDescriptors.ts
+msgid "This post is closed. Reopen it to edit messages."
+msgstr ""
+
+#. Tooltip on the disabled Edit message action, and error toast, when the user tries to edit a message in a forum post that moderators locked. A post is a topic thread in a forum channel.
+#: src/features/threads/utils/ThreadMessageDescriptors.ts
+msgid "This post is locked."
+msgstr ""
+
 #: src/features/app/components/dialogs/components/plutonium/RefundsSection.tsx
 msgid "This purchase is not eligible for a refund."
 msgstr "এই কেনাকাটা রিফান্ডের যোগ্য নয়।"
@@ -41535,10 +41596,20 @@ msgstr "এই থিম এমন সাইট থেকে ছবি লোড
 msgid "This theme may have been removed or the link is invalid."
 msgstr "এই থিমটি হয়তো সরিয়ে ফেলা হয়েছে বা লিঙ্কটি সঠিক নয়।"
 
+#. Tooltip on the disabled Edit message action, and error toast, when the user tries to edit a message in a closed thread.
+#: src/features/threads/utils/ThreadMessageDescriptors.ts
+msgid "This thread is closed. Reopen it to edit messages."
+msgstr ""
+
 #. Notice above the composer of an archived thread.
 #: src/features/threads/utils/ThreadMessageDescriptors.ts
 msgid "This thread is closed. Sending a message will open it again."
 msgstr "এই থ্রেডটি বন্ধ। মেসেজ পাঠালে এটি আবার খুলে যাবে।"
+
+#. Tooltip on the disabled Edit message action, and error toast, when the user tries to edit a message in a thread that moderators locked.
+#: src/features/threads/utils/ThreadMessageDescriptors.ts
+msgid "This thread is locked."
+msgstr ""
 
 #. Barrier shown instead of the composer in a locked thread.
 #: src/features/threads/utils/ThreadMessageDescriptors.ts
@@ -42852,6 +42923,11 @@ msgid "Typed URL in the message text"
 msgstr "মেসেজের টেক্সটে লেখা URL"
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
+#: src/features/user/components/settings_utils/section_registry/AppearanceSections.ts
+msgid "Typeface"
+msgstr ""
+
+#. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/SharedDescriptors.ts
 msgid "Typing"
 msgstr "টাইপিং"
@@ -43941,13 +44017,16 @@ msgid "Upload emoji"
 msgstr "ইমোজি আপলোড করুন"
 
 #. Button or menu action label in the channel and chat mobile textarea plus bottom sheet. Keep it concise.
-#. Menu item and button that adds images, GIFs, videos or audio files from this device to Favorites.
 #. Plus menu item that opens the system file picker to attach a file.
 #: src/features/channel/components/textarea/MobileTextareaPlusBottomSheet.tsx
 #: src/features/channel/components/textarea/TextareaPlusMenu.tsx
-#: src/features/favorites/components/FavoritesMessages.ts
 msgid "Upload file"
 msgstr "ফাইল আপলোড করুন"
+
+#. Menu item and button that adds one or more images, GIFs, videos or audio files from this device to Favorites.
+#: src/features/favorites/components/FavoritesMessages.ts
+msgid "Upload files"
+msgstr ""
 
 #. Permission description in the role/permission editor for the Attach Files permission at community scope.
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
@@ -44339,11 +44418,6 @@ msgstr "বাইরের স্টিকার ব্যবহার করু
 msgid "Use filters or enter keywords to find messages"
 msgstr "মেসেজ খুঁজতে ফিল্টার ব্যবহার করুন বা কিওয়ার্ড লিখুন"
 
-#. Toggle label and settings search entry for showing app text in the Fluxer Sans font instead of the Windows system font. Fluxer Sans is a font name and must not be translated.
-#: src/features/user/components/settings_utils/section_registry/SharedDescriptors.ts
-msgid "Use Fluxer Sans on Windows"
-msgstr "Windows-এ Fluxer Sans ব্যবহার করুন"
-
 #. Short label in the banner uploader. Keep it concise. Keep the tone plain and specific.
 #: src/features/user/utils/UserMessageDescriptors.ts
 msgid "Use global profile"
@@ -44404,6 +44478,11 @@ msgstr "{premiumProductName} দিয়ে অন্য কমিউনিট�
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
 msgid "Use stickers from other communities."
 msgstr "অন্য কমিউনিটির স্টিকার ব্যবহার করুন।"
+
+#. Switch label in the App font settings section. When on, app text uses the device's own interface font, such as Segoe UI on Windows or San Francisco on macOS.
+#: src/features/user/utils/UserMessageDescriptors.ts
+msgid "Use system font"
+msgstr ""
 
 #. Switch label in Settings > Themes on the desktop app, also used as its settings search entry. When on, the account uses the theme shared by every account in the desktop app.
 #: src/features/theme_settings/utils/ThemeSettingsMessageDescriptors.ts
@@ -44705,6 +44784,11 @@ msgstr "ব্যবহার"
 #: src/features/user/components/modals/tabs/notifications_tab/Notifications.tsx
 msgid "Uses the OS notification center. For per-channel/per-community controls, right-click a community icon and open notification settings."
 msgstr "অপারেটিং সিস্টেমের নোটিফিকেশন সেন্টার ব্যবহার করে। চ্যানেল বা কমিউনিটি অনুযায়ী নিয়ন্ত্রণের জন্য কোনো কমিউনিটির আইকনে রাইট-ক্লিক করে নোটিফিকেশন সেটিংস খুলুন।"
+
+#. Description under the Use system font switch. Also the settings search description for the App font section. Fluxer Sans is a font name and must not be translated.
+#: src/features/user/utils/UserMessageDescriptors.ts
+msgid "Uses your device's interface font instead of Fluxer Sans."
+msgstr ""
 
 #: src/features/invite/components/InviteListItem.tsx
 msgid "Uses:"
@@ -46153,7 +46237,6 @@ msgid "Webhook URL"
 msgstr "ওয়েবহুক URL"
 
 #: src/features/channel/components/modals/channel_tabs/ChannelWebhooksTab.tsx
-#: src/features/guild/components/modals/guild_tabs/GuildWebhooksTab.tsx
 msgid "Webhooks"
 msgstr "ওয়েবহুক"
 
@@ -46995,6 +47078,11 @@ msgstr "আপলোডের আগে কমেন্ট যোগ করত�
 #: src/features/channel/components/direct_message/AddFriendView.tsx
 msgid "You can add friends with their username."
 msgstr "ইউজারনেম দিয়ে বন্ধু যোগ করতে পারবেন।"
+
+#. Error under the links field when more links were pasted than can be added in one go. max is 100.
+#: src/features/favorites/components/AddFavoriteLinksModal.tsx
+msgid "You can add up to {max, number} links at a time. Remove some and try again."
+msgstr ""
 
 #: src/features/user/components/modals/tabs/privacy_safety_tab/ConnectionsTab.tsx
 msgid "You can also change this setting per-community by right-clicking the community name and selecting privacy settings."
