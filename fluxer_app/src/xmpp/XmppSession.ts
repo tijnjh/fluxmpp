@@ -18,8 +18,8 @@ import {Media, mediaUrlOf} from '@app/xmpp/Media';
 import {DEVICELIST_NODE, OMEMO_NS, Omemo, parseDeviceList} from '@app/xmpp/Omemo';
 import {type Room, Rooms, type UserWire} from '@app/xmpp/Rooms';
 import {snowflakeToDate} from '@fluxer/snowflake/src/Snowflake';
-import {client, xml} from '@xmpp/client';
 import type {Client} from '@xmpp/client';
+import {client, xml} from '@xmpp/client';
 import type {Element} from '@xmpp/xml';
 
 const NS = {
@@ -309,16 +309,19 @@ export class XmppSession {
 				queueMicrotask(() => void this.catchUp());
 			});
 			xmpp.on('online', () => {
-				void this.enqueue(() => this.online()).then(() => {
-					if (xmpp.status !== 'online') return;
-					this.lastResponse = Date.now();
-					this.ready = true;
-					resolve();
-					void this.catchUp();
-				}, (error: unknown) => {
-					reject(error);
-					if (xmpp.status === 'online') void xmpp.disconnect().catch(() => {});
-				});
+				void this.enqueue(() => this.online()).then(
+					() => {
+						if (xmpp.status !== 'online') return;
+						this.lastResponse = Date.now();
+						this.ready = true;
+						resolve();
+						void this.catchUp();
+					},
+					(error: unknown) => {
+						reject(error);
+						if (xmpp.status === 'online') void xmpp.disconnect().catch(() => {});
+					},
+				);
 			});
 			const options = {signal: this.lifecycle.signal};
 			window.addEventListener('online', this.wake, options);
@@ -335,7 +338,10 @@ export class XmppSession {
 
 	private wake = () => {
 		if (document.hidden || !this.ready) return;
-		void this.checkConnection(true).then(() => this.catchUp(), () => {});
+		void this.checkConnection(true).then(
+			() => this.catchUp(),
+			() => {},
+		);
 	};
 
 	private checkConnection(force = false) {
@@ -345,15 +351,21 @@ export class XmppSession {
 		if (!force && Date.now() - this.lastResponse < 15_000) return Promise.resolve();
 		// A suspended browser can still report an open socket after the server dropped it.
 		const socket = xmpp.socket;
-		this.probe = xmpp.iqCaller.request(xml('iq', {type: 'get'}, xml('query', {xmlns: NS.discoInfo})), 8000)
-			.then(() => { this.lastResponse = Date.now(); })
+		this.probe = xmpp.iqCaller
+			.request(xml('iq', {type: 'get'}, xml('query', {xmlns: NS.discoInfo})), 8000)
+			.then(() => {
+				this.lastResponse = Date.now();
+			})
 			.catch((error: unknown) => {
 				// A stanza error still proves the server is reachable.
 				if (error instanceof Error && error.name === 'StanzaError') return;
-				if (this.xmpp === xmpp && xmpp.socket === socket && xmpp.status === 'online') void xmpp.disconnect().catch(() => {});
+				if (this.xmpp === xmpp && xmpp.socket === socket && xmpp.status === 'online')
+					void xmpp.disconnect().catch(() => {});
 				throw error;
 			})
-			.finally(() => { this.probe = null; });
+			.finally(() => {
+				this.probe = null;
+			});
 		return this.probe;
 	}
 
@@ -434,7 +446,9 @@ export class XmppSession {
 			if (!jid) continue;
 			this.roster.set(jid, {name: item.attrs.name ?? null, subscription: item.attrs.subscription ?? 'none'});
 		}
-		await xmpp.send(xml('presence', {}, xml('c', {xmlns: NS.caps, hash: 'sha-1', node: CAPS_NODE, ver: await capsVer()})));
+		await xmpp.send(
+			xml('presence', {}, xml('c', {xmlns: NS.caps, hash: 'sha-1', node: CAPS_NODE, ver: await capsVer()})),
+		);
 		await restored;
 		// contacts with a pep avatar push it to us, the others are asked
 		for (const jid of [this.me, ...this.roster.keys()]) this.avatars.want(jid);
@@ -445,7 +459,8 @@ export class XmppSession {
 
 	private async startOmemo() {
 		const xmpp = this.client;
-		const omemo = this.omemo ?? new Omemo({me: () => this.me, request: (iq) => xmpp.iqCaller.request(iq, 15_000)}, this.kv);
+		const omemo =
+			this.omemo ?? new Omemo({me: () => this.me, request: (iq) => xmpp.iqCaller.request(iq, 15_000)}, this.kv);
 		try {
 			await omemo.start();
 			this.omemo = omemo;
@@ -612,7 +627,7 @@ export class XmppSession {
 			sender =
 				nick === room.nick
 					? this.me
-					: (bare(stanza.getChild('x', NS.mucUser)?.getChild('item')?.attrs.jid) || this.rooms.realJidOf(chat, nick));
+					: bare(stanza.getChild('x', NS.mucUser)?.getChild('item')?.attrs.jid) || this.rooms.realJidOf(chat, nick);
 		} else {
 			const outgoing = from === this.me;
 			chat = outgoing ? bare(stanza.attrs.to) : from;
@@ -620,9 +635,14 @@ export class XmppSession {
 			sender = from;
 		}
 
+		// a room archive keeps a message without the stanza-id of the room, but the id of the archive
+		// result is that stanza-id. so a live message and its archived copy get the same key
+		const roomStanzaId = groupchat
+			? (stanza.getChildren('stanza-id', NS.sid).find((sid) => bare(sid.attrs.by) === chat)?.attrs.id ?? archiveId)
+			: undefined;
 		const stanzaId =
 			stanza.getChild('origin-id', NS.sid)?.attrs.id ??
-			(groupchat ? stanza.getChildren('stanza-id', NS.sid).find((sid) => bare(sid.attrs.by) === chat)?.attrs.id : undefined) ??
+			roomStanzaId ??
 			stanza.attrs.id ??
 			stanza.getChildren('stanza-id', NS.sid)[0]?.attrs.id ??
 			archiveId ??
@@ -634,8 +654,10 @@ export class XmppSession {
 			return null;
 		}
 		if (encrypted) {
+			// before the stanza-id of the room came first, an archived room message was kept by its own id
+			const legacyKey = roomStanzaId && stanza.attrs.id ? `${chat}/${stanza.attrs.id}` : undefined;
 			body = sender
-				? await this.plaintextOf(key, sender, encrypted)
+				? await this.plaintextOf(key, sender, encrypted, legacyKey)
 				: '🔒 *encrypted, and the room does not say who sent it, so it cant be decrypted*';
 			// a key transport message, which only sets up the session
 			if (body === null) return null;
@@ -667,12 +689,15 @@ export class XmppSession {
 		return {chat, key, room, wire: this.wireMessage(id, channelIdOf(chat), this.userOf(author), content, time, extra)};
 	}
 
-	private async plaintextOf(key: string, from: string, encrypted: Element) {
-		const known = await this.kv.get<string>(`plain:${key}`).catch((error: unknown) => {
-			console.warn('[XmppSession] could not read cached plaintext', error);
-			return undefined;
-		});
-		if (known !== undefined) return known;
+	private async plaintextOf(key: string, from: string, encrypted: Element, legacyKey?: string) {
+		for (const cacheKey of legacyKey ? [key, legacyKey] : [key]) {
+			// oxlint-disable-next-line no-await-in-loop -- the second key is only read when the first is missing
+			const known = await this.kv.get<string>(`plain:${cacheKey}`).catch((error: unknown) => {
+				console.warn('[XmppSession] could not read cached plaintext', error);
+				return undefined;
+			});
+			if (known !== undefined) return known;
+		}
 		if (!this.omemo) return '🔒 *encrypted message, omemo is not running*';
 		try {
 			const text = await this.omemo.decrypt(from, encrypted);
@@ -683,6 +708,9 @@ export class XmppSession {
 			}
 			return text;
 		} catch (error) {
+			// a key transport (an omemo message with no payload) only moves the session on. it is not
+			// cached, so when the archive gives it again after it was used, its key is spent. hide it
+			if (!encrypted.getChildText('payload')) return null;
 			return `🔒 *could not decrypt: ${error instanceof Error ? error.message : String(error)}*`;
 		}
 	}
@@ -741,7 +769,10 @@ export class XmppSession {
 	 * snowflake holds the time it was made, so before, after and around become time windows of the
 	 * archive, cut to the exact message at their edge
 	 */
-	async listMessages(channelId: string, page: {before: string | null; after: string | null; around: string | null; limit: number}) {
+	async listMessages(
+		channelId: string,
+		page: {before: string | null; after: string | null; around: string | null; limit: number},
+	) {
 		const jid = jidOfChannel(channelId);
 		if (!jid) return [];
 		const room = this.rooms.has(jid);
@@ -760,7 +791,10 @@ export class XmppSession {
 		if (page.after) {
 			const after = page.after;
 			const later = await this.queryArchive(jid, room, {start: timeOf(after), last: false, max: limit + 1});
-			return later.filter((message) => newer(message, after)).slice(0, limit).reverse();
+			return later
+				.filter((message) => newer(message, after))
+				.slice(0, limit)
+				.reverse();
 		}
 		const before = page.before;
 		const older = await this.queryArchive(
@@ -849,7 +883,13 @@ export class XmppSession {
 							'set',
 							{xmlns: NS.rsm},
 							xml('max', {}, String(window.max)),
-							window.last ? (cursor ? xml('before', {}, cursor) : xml('before')) : cursor ? xml('after', {}, cursor) : null,
+							window.last
+								? cursor
+									? xml('before', {}, cursor)
+									: xml('before')
+								: cursor
+									? xml('after', {}, cursor)
+									: null,
 						),
 					),
 				),
