@@ -41,7 +41,13 @@ const DISCOVERY = {
 		emails_enabled: false,
 	},
 	gif: {provider: 'klipy', display_name: 'Klipy', attribution_required: false},
-	sso: {enabled: false, enforced: false, display_name: null, button_label: null, redirect_uri: `${ORIGIN}/sso/callback`},
+	sso: {
+		enabled: false,
+		enforced: false,
+		display_name: null,
+		button_label: null,
+		redirect_uri: `${ORIGIN}/sso/callback`,
+	},
 	registration: {mode: 'closed', admin_registration_urls_enabled: false},
 	community: {single_community: false, single_community_guild_id: null, direct_messages_disabled: false},
 	services: {gif_enabled: false, youtube_enabled: false, bluesky_enabled: false, connection_providers: []},
@@ -81,7 +87,9 @@ const sessionOf = (request: Request) => sessionFor(request.headers.get('authoriz
 
 /** a route that needs a signed in, connected session */
 const authed =
-	(handler: (session: XmppSession, request: Request, match: RegExpMatchArray) => Promise<Response> | Response): Handler =>
+	(
+		handler: (session: XmppSession, request: Request, match: RegExpMatchArray) => Promise<Response> | Response,
+	): Handler =>
 	async (request, match) => {
 		const session = sessionOf(request);
 		if (!session) return json({code: 'UNAUTHORIZED', message: '401: Unauthorized'}, 401);
@@ -90,6 +98,25 @@ const authed =
 	};
 
 const routes: Array<[string, RegExp, Handler]> = [
+	...['PUT', 'DELETE', 'GET'].map((method): [string, RegExp, Handler] => [
+		method,
+		method === 'GET'
+			? /^\/api\/channels\/(\d+)\/messages\/(\d+)\/reactions\/([^/]+)\/users$/
+			: /^\/api\/channels\/(\d+)\/messages\/(\d+)\/reactions\/([^/]+)\/(?:@|%40)me$/,
+		authed(async (session, _request, [, channel = '', message = '', encoded = '']) => {
+			try {
+				const name = decodeURIComponent(encoded);
+				if (method === 'GET')
+					return json({items: session.interactions.users(channel, message, name), has_more: false, next_after: null});
+				if (/:\d+$/.test(name)) throw new Error('XMPP reactions require Unicode emoji');
+				await session.react(channel, message, name, method === 'PUT');
+				return new Response(null, {status: 204});
+			} catch (error) {
+				return json({code: 'REACTION_FAILED', message: reasonOf(error)}, 400);
+			}
+		}),
+	]),
+
 	['GET', /^\/(api\/)?\.well-known\/fluxer$/, () => json(DISCOVERY)],
 	['GET', /^\/api\/ip$/, () => json({ip: '127.0.0.1'})],
 	[
@@ -162,19 +189,42 @@ const routes: Array<[string, RegExp, Handler]> = [
 			// files come as multipart: the message in payload_json and each file as files[n]
 			if (request.headers.get('content-type')?.includes('multipart/form-data')) {
 				const form = await request.formData();
-				const payload = JSON.parse(String(form.get('payload_json') ?? '{}')) as {content?: string; nonce?: string};
+				const payload = JSON.parse(String(form.get('payload_json') ?? '{}')) as {
+					content?: string;
+					nonce?: string;
+					message_reference?: {message_id?: string; type?: number};
+				};
 				const files = [...form.entries()].flatMap(([name, value]) =>
 					name.startsWith('files[') && value instanceof File ? [value] : [],
 				);
 				try {
-					return json(await session.sendFiles(channelId, files, payload.content ?? '', payload.nonce));
+					return json(
+						await session.sendFiles(
+							channelId,
+							files,
+							payload.content ?? '',
+							payload.nonce,
+							payload.message_reference?.type === 1 ? undefined : payload.message_reference?.message_id,
+						),
+					);
 				} catch (error) {
 					return json({code: 'FILE_UPLOAD_FAILED', message: reasonOf(error)}, 400);
 				}
 			}
-			const body = (await request.json()) as {content?: string; nonce?: string};
+			const body = (await request.json()) as {
+				content?: string;
+				nonce?: string;
+				message_reference?: {message_id?: string; type?: number};
+			};
 			try {
-				return json(await session.sendMessage(channelId, body.content ?? '', body.nonce));
+				return json(
+					await session.sendMessage(
+						channelId,
+						body.content ?? '',
+						body.nonce,
+						body.message_reference?.type === 1 ? undefined : body.message_reference?.message_id,
+					),
+				);
 			} catch (error) {
 				return json({code: 'MESSAGE_SEND_FAILED', message: reasonOf(error)}, 400);
 			}

@@ -18,6 +18,7 @@ import {
 	roomSenderUnknownNotice,
 } from '@app/xmpp/EncryptionNotice';
 import {HistoryBackup} from '@app/xmpp/HistoryBackup';
+import {Interactions, REACTIONS, REPLY} from './Interactions';
 import {channelIdOf, guildIdOf, jidOfChannel, messageIdOf, userIdOf} from '@app/xmpp/Ids';
 import {bare, domainOf, localOf, resourceOf, type Status, statusOfShow} from '@app/xmpp/Jid';
 import {type Kv, kvOf} from '@app/xmpp/Kv';
@@ -672,7 +673,8 @@ export class XmppSession {
 	private async messageOf(stanza: Element, time: number, archiveId?: string, live = false) {
 		const encrypted = stanza.getChild('encrypted', OMEMO_NS);
 		let body = stanza.getChildText('body');
-		if (!body && !encrypted) return null;
+		const reactions = stanza.getChild('reactions', REACTIONS);
+		if (!body && !encrypted && !reactions) return null;
 		const groupchat = stanza.attrs.type === 'groupchat';
 		const from = groupchat ? (stanza.attrs.from ?? '') : bare(stanza.attrs.from ?? this.me);
 
@@ -697,6 +699,25 @@ export class XmppSession {
 			sender = from;
 		}
 
+		const channel = channelIdOf(chat);
+		if (reactions?.attrs.id) {
+			const user = room ? this.rooms.memberOf(room, {nick}).user : this.userOf(from);
+			const names = new Set(
+				reactions
+					.getChildren('reaction')
+					.map((child) => child.getText())
+					.filter(Boolean),
+			);
+			this.interactions.replace(
+				channel,
+				reactions.attrs.id,
+				user,
+				names,
+				time,
+				live ? (event, data) => this.emit(event, data) : undefined,
+			);
+			return null;
+		}
 		// a room archive keeps a message without the stanza-id of the room, but the id of the archive
 		// result is that stanza-id. so a live message and its archived copy get the same key
 		const roomStanzaId = groupchat
@@ -711,7 +732,10 @@ export class XmppSession {
 			String(time);
 		const key = `${chat}/${stanzaId}`;
 		const id = this.idOf(key, time);
+		const referenceId = roomStanzaId ?? stanza.attrs.id ?? stanzaId;
 		if (live && this.delivered.has(id)) {
+			// The room assigns its stable ID only when it echoes our outgoing message.
+			if (room && roomStanzaId && nick === room.nick) this.interactions.roomEcho(id, roomStanzaId);
 			this.sentToRooms.delete(key);
 			return null;
 		}
@@ -724,7 +748,20 @@ export class XmppSession {
 		}
 		// a message that is only a file link shows the file
 		let content = body ?? '';
-		const extra: Record<string, unknown> = {};
+		const reply = stanza.getChild('reply', REPLY)?.attrs.id;
+		if (reply && !encrypted) {
+			const fallback = stanza
+				.getChildren('fallback', 'urn:xmpp:fallback:0')
+				.find((child) => child.attrs.for === REPLY)
+				?.getChild('body');
+			if (fallback?.attrs.start === '0' && fallback.attrs.end && /^\d+$/.test(fallback.attrs.end)) {
+				content = Array.from(content).slice(Number(fallback.attrs.end)).join('');
+			}
+		}
+		const extra: Record<string, unknown> = {
+			reactions: this.interactions.summary(channel, referenceId, userIdOf(this.me)),
+			...(reply ? this.interactions.reply(channel, reply) : {}),
+		};
 		const link = mediaUrlOf(stanza, content);
 		if (link) {
 			try {
@@ -743,10 +780,13 @@ export class XmppSession {
 				guild_id: guildIdOf(chat),
 				member,
 			});
+			this.interactions.remember(wire, from, referenceId);
 			return {chat, key, room, wire};
 		}
 		const author = from === this.me ? this.me : chat;
-		return {chat, key, room, wire: this.wireMessage(id, channelIdOf(chat), this.userOf(author), content, time, extra)};
+		const wire = this.wireMessage(id, channel, this.userOf(author), content, time, extra);
+		this.interactions.remember(wire, from, referenceId);
+		return {chat, key, room, wire};
 	}
 
 	private async plaintextOf(key: string, from: string, encrypted: Element, time: number, legacyKey?: string) {
@@ -903,6 +943,13 @@ export class XmppSession {
 		for (let page = 0; page < ARCHIVE_PAGES; page++) {
 			// oxlint-disable-next-line no-await-in-loop -- each page goes on from where the last one ended
 			const found = await this.queryArchivePage(jid, room, window, cursor);
+			for (const result of found.results) {
+				const forwarded = result.getChild('forwarded', NS.forward);
+				const inner = forwarded?.getChild('message');
+				const stamp = forwarded?.getChild('delay', NS.delay)?.attrs.stamp;
+				if (inner?.getChild('reactions', REACTIONS)?.attrs.id && stamp)
+					await this.messageOf(inner, Date.parse(stamp), result.attrs.id);
+			}
 			const shown = found.results.filter(isShownInArchive);
 			if (window.last) results.unshift(...shown);
 			else results.push(...shown);
@@ -1001,17 +1048,40 @@ export class XmppSession {
 		return {jid, room: this.rooms.get(jid)};
 	}
 
-	async sendMessage(channelId: string, content: string, nonce?: string) {
+	readonly interactions = new Interactions();
+
+	async react(channel: string, message: string, name: string, add: boolean) {
+		const {jid, room} = this.chatOf(channel);
+		await this.checkConnection();
+		return this.enqueue(async () => {
+			const {id} = this.interactions.target(channel, message);
+			const user = this.userOf(this.me);
+			const names = this.interactions.names(channel, id, user.id);
+			if (add) names.add(name);
+			else names.delete(name);
+			await this.client.send(
+				xml(
+					'message',
+					{to: jid, type: room ? 'groupchat' : 'chat', id: crypto.randomUUID()},
+					xml('reactions', {xmlns: REACTIONS, id}, ...[...names].map((value) => xml('reaction', {}, value))),
+					xml('store', {xmlns: NS.hints}),
+				),
+			);
+			this.interactions.replace(channel, id, user, names, Date.now(), (event, data) => this.emit(event, data));
+		});
+	}
+
+	async sendMessage(channelId: string, content: string, nonce?: string, reply?: string) {
 		const {jid, room} = this.chatOf(channelId);
 		await this.checkConnection();
-		return this.send(jid, room, content, {recipients: await this.recipientsOf(jid, room), nonce});
+		return this.send(jid, room, content, {recipients: await this.recipientsOf(jid, room), nonce, reply});
 	}
 
 	/**
 	 * files, each as a message that is only its link as every xmpp client sends them, then the
 	 * text. fluxer shows its pending message where the first file lands, so they go in that order
 	 */
-	async sendFiles(channelId: string, files: Array<File>, content: string, nonce?: string) {
+	async sendFiles(channelId: string, files: Array<File>, content: string, nonce?: string, reply?: string) {
 		const {jid, room} = this.chatOf(channelId);
 		await this.checkConnection();
 		const recipients = await this.recipientsOf(jid, room);
@@ -1026,12 +1096,17 @@ export class XmppSession {
 				stanzaId,
 				oob: upload.oob,
 				shown: {content: '', attachments: [upload.attachment]},
+				reply: first ? undefined : reply,
 				nonce: first ? undefined : nonce,
 			});
 			first ??= message;
 		}
 		if (content.trim()) {
-			const text = await this.send(jid, room, content, {recipients, nonce: first ? undefined : nonce});
+			const text = await this.send(jid, room, content, {
+				recipients,
+				reply: first ? undefined : reply,
+				nonce: first ? undefined : nonce,
+			});
 			first ??= text;
 		}
 		return first;
@@ -1044,6 +1119,7 @@ export class XmppSession {
 		options: {
 			recipients: Array<string> | null;
 			nonce?: string | undefined;
+			reply?: string | undefined;
 			stanzaId?: string;
 			oob?: string | null;
 			/** what fluxer shows, when it is not the body */
@@ -1054,6 +1130,8 @@ export class XmppSession {
 		const key = `${jid}/${stanzaId}`;
 		const time = Date.now();
 		const children = [xml('origin-id', {xmlns: NS.sid, id: stanzaId}), xml('active', {xmlns: NS.chatStates})];
+		const target = options.reply ? this.interactions.target(channelIdOf(jid), options.reply) : undefined;
+		if (target) children.push(xml('reply', {xmlns: REPLY, id: target.id, to: target.to}));
 		if (this.omemo && options.recipients) {
 			children.push(
 				await this.omemo.encrypt(options.recipients, body),
@@ -1073,6 +1151,7 @@ export class XmppSession {
 		const id = this.idOf(key, time);
 		const content = options.shown?.content ?? body;
 		const extra: Record<string, unknown> = {
+			...(target ? this.interactions.reply(channelIdOf(jid), target.id) : {}),
 			...(options.nonce ? {nonce: options.nonce} : {}),
 			...(options.shown ? {attachments: options.shown.attachments} : {}),
 		};
@@ -1084,10 +1163,12 @@ export class XmppSession {
 				guild_id: guildIdOf(jid),
 				member,
 			});
+			this.interactions.remember(message, jid + '/' + room.nick, stanzaId);
 			this.emit('MESSAGE_CREATE', message);
 			return message;
 		}
 		const message = this.wireMessage(id, channelId, this.userOf(this.me), content, time, extra);
+		this.interactions.remember(message, this.me, stanzaId);
 		this.emit('MESSAGE_CREATE', message);
 		return message;
 	}
