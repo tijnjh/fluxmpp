@@ -961,6 +961,11 @@ export default () => {
 						to: DIST_DIR,
 						noErrorOnMissing: true,
 					},
+					// xmppcord serves the static CDN from the app origin.
+					{
+						from: path.join(MONOREPO_ROOT, 'fluxer_static', 'emoji'),
+						to: path.join(DIST_DIR, 'emoji'),
+					},
 					...(isDesktopRenderer
 						? [
 								{
