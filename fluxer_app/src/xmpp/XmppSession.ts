@@ -11,6 +11,12 @@
 
 import {AVATAR_METADATA, Avatars, photoOf} from '@app/xmpp/Avatars';
 import {toBase64} from '@app/xmpp/Bytes';
+import {
+	decryptFailedNotice,
+	fileFailedNotice,
+	omemoNotRunningNotice,
+	roomSenderUnknownNotice,
+} from '@app/xmpp/EncryptionNotice';
 import {channelIdOf, guildIdOf, jidOfChannel, messageIdOf, userIdOf} from '@app/xmpp/Ids';
 import {bare, domainOf, localOf, resourceOf, type Status, statusOfShow} from '@app/xmpp/Jid';
 import {type Kv, kvOf} from '@app/xmpp/Kv';
@@ -656,9 +662,7 @@ export class XmppSession {
 		if (encrypted) {
 			// before the stanza-id of the room came first, an archived room message was kept by its own id
 			const legacyKey = roomStanzaId && stanza.attrs.id ? `${chat}/${stanza.attrs.id}` : undefined;
-			body = sender
-				? await this.plaintextOf(key, sender, encrypted, legacyKey)
-				: '🔒 *encrypted, and the room does not say who sent it, so it cant be decrypted*';
+			body = sender ? await this.plaintextOf(key, sender, encrypted, legacyKey) : roomSenderUnknownNotice();
 			// a key transport message, which only sets up the session
 			if (body === null) return null;
 		}
@@ -672,7 +676,7 @@ export class XmppSession {
 				content = '';
 			} catch (error) {
 				if (link.startsWith('aesgcm://')) {
-					content = `🔒 *could not open this file: ${error instanceof Error ? error.message : String(error)}*`;
+					content = fileFailedNotice(error);
 				}
 			}
 		}
@@ -698,7 +702,7 @@ export class XmppSession {
 			});
 			if (known !== undefined) return known;
 		}
-		if (!this.omemo) return '🔒 *encrypted message, omemo is not running*';
+		if (!this.omemo) return omemoNotRunningNotice();
 		try {
 			const text = await this.omemo.decrypt(from, encrypted);
 			if (text !== null) {
@@ -711,7 +715,7 @@ export class XmppSession {
 			// a key transport (an omemo message with no payload) only moves the session on. it is not
 			// cached, so when the archive gives it again after it was used, its key is spent. hide it
 			if (!encrypted.getChildText('payload')) return null;
-			return `🔒 *could not decrypt: ${error instanceof Error ? error.message : String(error)}*`;
+			return decryptFailedNotice(error, from === this.me);
 		}
 	}
 
