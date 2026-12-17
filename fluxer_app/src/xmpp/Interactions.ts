@@ -26,9 +26,13 @@ export class Interactions {
 		const target = this.targets.get(message);
 		if (target) this.remember(target.wire, target.to, id);
 	}
-	target(channel: string, message: string) {
+	find(channel: string, message: string) {
 		const target = this.targets.get(message);
-		if (!target || target.wire.channel_id !== channel) throw new Error('Message unavailable in this chat');
+		return target?.wire.channel_id === channel ? target : undefined;
+	}
+	target(channel: string, message: string) {
+		const target = this.find(channel, message);
+		if (!target) throw new Error('Message unavailable in this chat');
 		return target;
 	}
 	reply(channel: string, id: string) {

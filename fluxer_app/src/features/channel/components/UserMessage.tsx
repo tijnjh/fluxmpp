@@ -9,6 +9,7 @@ import {EditingMessageInput} from '@app/features/channel/components/EditingMessa
 import {isMediaOnlyEmbed} from '@app/features/channel/components/embeds/EmbedRenderUtils';
 import {MessageAttachments} from '@app/features/channel/components/MessageAttachments';
 import {MessageAuthorInfo} from '@app/features/channel/components/MessageAuthorInfo';
+import {SeenBy} from './SeenBy';
 import {MessageAvatar} from '@app/features/channel/components/MessageAvatar';
 import {MessageTimeoutIndicator} from '@app/features/channel/components/MessageTimeoutIndicator';
 import {MessageUsername} from '@app/features/channel/components/MessageUsername';
@@ -122,6 +123,7 @@ export const UserMessage = observer(() => {
 	const isEditing = MessageEdit.isEditing(message.channelId, message.id);
 	const userAuthor = Users.getUser(message.author.id);
 	const author = message.webhookId != null ? message.author : (userAuthor ?? message.author);
+	const seenBy = !previewContext && <SeenBy channelId={message.channelId} messageId={message.id} />;
 	const formattedDate = DateUtils.getRelativeDateString(message.timestamp, i18n);
 	const jumpHeadingLabel = useMemo(() => {
 		const displayName = previewOverrides?.displayName ?? NicknameUtils.getDisplayName(message.author);
@@ -444,6 +446,7 @@ export const UserMessage = observer(() => {
 								</span>
 								{formattedDate}
 							</TimestampWithTooltip>
+							{seenBy}
 						</span>
 					</AuthorHeading>
 					<div className={styles.messageText} data-flx="channel.user-message.message-text">
@@ -561,6 +564,7 @@ export const UserMessage = observer(() => {
 					</span>
 					{formattedDate}
 				</TimestampWithTooltip>
+				{seenBy}
 			</span>
 			{(message.flags & MessageFlags.SUPPRESS_NOTIFICATIONS) !== 0 && (
 				<Tooltip
@@ -602,6 +606,7 @@ export const UserMessage = observer(() => {
 								{...compactMarkdownProps()}
 							>
 								{showMetadata && compactAuthorPrefix}
+								{seenBy}
 								<EditingMessageInput
 									channel={channel}
 									message={message}
@@ -618,6 +623,7 @@ export const UserMessage = observer(() => {
 								{...compactMarkdownProps()}
 							>
 								{showMetadata && compactAuthorPrefix}
+								{seenBy}
 								{!shouldHideContent && (
 									<span className={styles.compactMessageText} data-flx="channel.user-message.compact-message-text">
 										<SafeMarkdown
@@ -715,6 +721,7 @@ export const UserMessage = observer(() => {
 				</>
 			)}
 			<div className={styles.container} data-flx="channel.user-message.container--3">
+				{shouldGroup && seenBy}
 				{((!message.content && !isEditing) || (shouldHideContent && !isEditing)) && !shouldGroup && jumpHeading}
 				{((!message.content && !isEditing) || (shouldHideContent && !isEditing)) && !shouldGroup && authorHeading}
 				{shouldHideContent &&

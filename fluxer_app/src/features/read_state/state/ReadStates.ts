@@ -660,7 +660,8 @@ class ReadStates {
 				const result = this.applyAck(state, {messageId: action.message.id, preserveStickyUnread: true});
 				if (result.acked && result.messageId != null) {
 					this.queueAppliedAck(action.channelId, result, {
-						immediate: false,
+						// A quick outgoing message cancels deferred acknowledgements.
+						immediate: true,
 					});
 				}
 				this.notifyChange(action.channelId);

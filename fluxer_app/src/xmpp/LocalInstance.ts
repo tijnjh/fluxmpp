@@ -7,6 +7,8 @@
  * xmpp: each token fluxer holds is a signed in xmpp session, see Accounts.ts
  */
 
+import {activeReceipts, showReceipts} from './ReadReceipts';
+import type {ReadStateAckRequestEntry} from '@app/features/read_state/state/read_states/shared';
 import {discardSession, InvalidLoginError, login, logout, sessionFor} from '@app/xmpp/Accounts';
 import {jidOfGuild} from '@app/xmpp/Ids';
 import type {XmppSession} from '@app/xmpp/XmppSession';
@@ -98,6 +100,29 @@ const authed =
 	};
 
 const routes: Array<[string, RegExp, Handler]> = [
+	[
+		'POST',
+		/^\/api\/read-states\/ack$/,
+		authed(async (session, request) => {
+			const {read_states: entries} = (await request.json()) as {read_states: ReadStateAckRequestEntry[]};
+			const {default: Relationships} = await import('@app/features/relationship/state/Relationships');
+			await Promise.all(
+				entries.map((entry) =>
+					entry.manual
+						? undefined
+						: session.markDisplayed(entry.channel_id, entry.message_id, (id) => Relationships.isBlocked(id)),
+				),
+			);
+			return json({
+				read_states: entries.map((entry) => ({
+					id: entry.channel_id,
+					last_message_id: entry.message_id,
+					mention_count: entry.mention_count ?? 0,
+				})),
+			});
+		}),
+	],
+
 	...['PUT', 'DELETE', 'GET'].map((method): [string, RegExp, Handler] => [
 		method,
 		method === 'GET'
@@ -424,6 +449,7 @@ class LocalGatewaySocket extends EventTarget {
 		}
 		if (this.readyState !== 1) return;
 		this.session = session;
+		showReceipts(session.receipts);
 		this.dispatch('READY', session.readyPayload());
 		this.unsubscribe ??= session.subscribe((event, data) => this.dispatch(event, data));
 	}
@@ -431,6 +457,7 @@ class LocalGatewaySocket extends EventTarget {
 	close(code = 1000, reason = '') {
 		if (this.readyState >= 2) return;
 		this.readyState = 3;
+		if (this.session?.receipts === activeReceipts.get()) showReceipts(null);
 		this.unsubscribe?.();
 		this.unsubscribe = null;
 		this.fire(new CloseEvent('close', {code, reason, wasClean: true}));

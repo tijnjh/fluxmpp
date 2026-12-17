@@ -27,6 +27,7 @@ import {DEVICELIST_NODE, OMEMO_NS, Omemo, parseDeviceList} from '@app/xmpp/Omemo
 import {type Room, Rooms, type UserWire} from '@app/xmpp/Rooms';
 import XmppActivity from '@app/xmpp/XmppActivity';
 import {snowflakeToDate} from '@fluxer/snowflake/src/Snowflake';
+import {MARKERS, ReadReceipts} from './ReadReceipts';
 import type {Client} from '@xmpp/client';
 import {client, xml} from '@xmpp/client';
 import type {Element} from '@xmpp/xml';
@@ -60,6 +61,7 @@ const FEATURES = [
 	NS.caps,
 	NS.carbons,
 	NS.chatStates,
+	MARKERS,
 	NS.muc,
 	NS.conference,
 	NS.oob,
@@ -674,7 +676,8 @@ export class XmppSession {
 		const encrypted = stanza.getChild('encrypted', OMEMO_NS);
 		let body = stanza.getChildText('body');
 		const reactions = stanza.getChild('reactions', REACTIONS);
-		if (!body && !encrypted && !reactions) return null;
+		const displayed = stanza.getChild('displayed', MARKERS)?.attrs.id;
+		if (!body && !encrypted && !reactions && !displayed) return null;
 		const groupchat = stanza.attrs.type === 'groupchat';
 		const from = groupchat ? (stanza.attrs.from ?? '') : bare(stanza.attrs.from ?? this.me);
 
@@ -700,6 +703,11 @@ export class XmppSession {
 		}
 
 		const channel = channelIdOf(chat);
+		if (displayed) {
+			const reader = room ? this.rooms.userOfOccupant(room, nick, sender) : this.userOf(from);
+			if (reader.id !== userIdOf(this.me)) this.receipts.displayed(channel, displayed, reader.id, time);
+			if (!body && !encrypted) return null;
+		}
 		if (reactions?.attrs.id) {
 			const user = room ? this.rooms.memberOf(room, {nick}).user : this.userOf(from);
 			const names = new Set(
@@ -733,6 +741,7 @@ export class XmppSession {
 		const key = `${chat}/${stanzaId}`;
 		const id = this.idOf(key, time);
 		const referenceId = roomStanzaId ?? stanza.attrs.id ?? stanzaId;
+		this.receipts.remember(channel, referenceId, id);
 		if (live && this.delivered.has(id)) {
 			// The room assigns its stable ID only when it echoes our outgoing message.
 			if (room && roomStanzaId && nick === room.nick) this.interactions.roomEcho(id, roomStanzaId);
@@ -780,11 +789,13 @@ export class XmppSession {
 				guild_id: guildIdOf(chat),
 				member,
 			});
+			this.receipts.setAudience(id, this.audience(chat, room, wire.author.id));
 			this.interactions.remember(wire, from, referenceId);
 			return {chat, key, room, wire};
 		}
 		const author = from === this.me ? this.me : chat;
 		const wire = this.wireMessage(id, channel, this.userOf(author), content, time, extra);
+		this.receipts.setAudience(id, this.audience(chat, room, wire.author.id));
 		this.interactions.remember(wire, from, referenceId);
 		return {chat, key, room, wire};
 	}
@@ -947,7 +958,9 @@ export class XmppSession {
 				const forwarded = result.getChild('forwarded', NS.forward);
 				const inner = forwarded?.getChild('message');
 				const stamp = forwarded?.getChild('delay', NS.delay)?.attrs.stamp;
-				if (inner?.getChild('reactions', REACTIONS)?.attrs.id && stamp)
+				if (inner && stamp && inner.getChild('displayed', MARKERS) && !isShownInArchive(result))
+					await this.messageOf(inner, Date.parse(stamp), result.attrs.id);
+				else if (inner?.getChild('reactions', REACTIONS)?.attrs.id && stamp)
 					await this.messageOf(inner, Date.parse(stamp), result.attrs.id);
 			}
 			const shown = found.results.filter(isShownInArchive);
@@ -1049,6 +1062,37 @@ export class XmppSession {
 	}
 
 	readonly interactions = new Interactions();
+	readonly receipts = new ReadReceipts();
+	private audience(jid: string, room: Room | undefined, author: string, recipients?: string[] | null) {
+		if (!room) return [userIdOf(jid)];
+		const occupants = [...room.occupants.values()].map(({nick, jid}) => this.rooms.userOfOccupant(room, nick, jid).id);
+		return [...occupants, ...(recipients ?? []).map(userIdOf)].filter(
+			(id) => id !== author && id !== userIdOf(this.me),
+		);
+	}
+	private sentMarkers = new Map<string, string>();
+
+	async markDisplayed(channel: string, message: string, blocked: (id: string) => boolean) {
+		const target = this.interactions.find(channel, message);
+		if (!target || target.wire.author.id === userIdOf(this.me) || blocked(target.wire.author.id)) return;
+		const {jid, room} = this.chatOf(channel);
+		const previous = this.sentMarkers.get(channel);
+		if (previous && BigInt(previous) >= BigInt(message)) return;
+		this.sentMarkers.set(channel, message);
+		try {
+			await this.client.send(
+				xml(
+					'message',
+					{to: jid, type: room ? 'groupchat' : 'chat', id: crypto.randomUUID()},
+					xml('displayed', {xmlns: MARKERS, id: target.id}),
+					xml('store', {xmlns: NS.hints}),
+				),
+			);
+		} catch (error) {
+			if (this.sentMarkers.get(channel) === message) this.sentMarkers.delete(channel);
+			throw error;
+		}
+	}
 
 	async react(channel: string, message: string, name: string, add: boolean) {
 		const {jid, room} = this.chatOf(channel);
@@ -1129,7 +1173,11 @@ export class XmppSession {
 		const stanzaId = options.stanzaId ?? crypto.randomUUID();
 		const key = `${jid}/${stanzaId}`;
 		const time = Date.now();
-		const children = [xml('origin-id', {xmlns: NS.sid, id: stanzaId}), xml('active', {xmlns: NS.chatStates})];
+		const children = [
+			xml('markable', {xmlns: MARKERS}),
+			xml('origin-id', {xmlns: NS.sid, id: stanzaId}),
+			xml('active', {xmlns: NS.chatStates}),
+		];
 		const target = options.reply ? this.interactions.target(channelIdOf(jid), options.reply) : undefined;
 		if (target) children.push(xml('reply', {xmlns: REPLY, id: target.id, to: target.to}));
 		if (this.omemo && options.recipients) {
@@ -1149,6 +1197,8 @@ export class XmppSession {
 		if (room) this.sentToRooms.add(key);
 		await this.client.send(xml('message', {to: jid, type: room ? 'groupchat' : 'chat', id: stanzaId}, ...children));
 		const id = this.idOf(key, time);
+		this.receipts.remember(channelIdOf(jid), stanzaId, id);
+		this.receipts.setAudience(id, this.audience(jid, room, userIdOf(this.me), options.recipients));
 		const content = options.shown?.content ?? body;
 		const extra: Record<string, unknown> = {
 			...(target ? this.interactions.reply(channelIdOf(jid), target.id) : {}),

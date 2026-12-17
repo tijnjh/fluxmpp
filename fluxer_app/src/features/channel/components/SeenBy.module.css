@@ -1,0 +1,30 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+.row {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3rem;
+	margin-inline: 0.35rem;
+	vertical-align: middle;
+	color: var(--message-timestamp-color);
+	font-size: var(--message-timestamp-font-size);
+	font-weight: 400;
+	line-height: 1;
+	white-space: nowrap;
+	user-select: none;
+}
+.faces,
+.face {
+	display: inline-flex;
+	align-items: center;
+}
+.face {
+	justify-content: center;
+	inline-size: 16px;
+	block-size: 16px;
+	border-radius: 50%;
+	overflow: hidden;
+	background: var(--background-secondary);
+}
+.face + .face {
+	margin-inline-start: -2px;
+}
