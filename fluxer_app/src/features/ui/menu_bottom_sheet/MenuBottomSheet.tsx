@@ -6,6 +6,7 @@ import {GO_BACK_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescript
 import {remFromPx} from '@app/features/theme/layout/RemFromPx';
 import {BottomSheet} from '@app/features/ui/bottom_sheet/BottomSheet';
 import {Slider} from '@app/features/ui/components/Slider';
+import {useHapticTrigger} from '@app/features/ui/hooks/useHapticTrigger';
 import {CaretLeftIcon, CaretRightIcon} from '@app/features/ui/icons/DirectionalIcons';
 import styles from '@app/features/ui/menu_bottom_sheet/MenuBottomSheet.module.css';
 import {useLingui} from '@lingui/react/macro';
@@ -91,10 +92,12 @@ export interface MenuBottomSheetProps {
 
 const MenuCheckboxItem: React.FC<{item: MenuCheckboxType; isLast: boolean}> = observer(({item, isLast}) => {
 	const {isPressed, pressableProps} = usePressable(item.disabled);
+	const hapticTriggerRef = useHapticTrigger<HTMLButtonElement>(!item.disabled);
 	return (
 		<>
 			<button
 				type="button"
+				ref={hapticTriggerRef}
 				role="checkbox"
 				aria-checked={item.checked}
 				aria-label={item.label}
@@ -174,10 +177,12 @@ const MenuCheckboxItem: React.FC<{item: MenuCheckboxType; isLast: boolean}> = ob
 });
 const MenuRadioItem: React.FC<{item: MenuRadioType; isLast: boolean}> = observer(({item, isLast}) => {
 	const {isPressed, pressableProps} = usePressable(item.disabled);
+	const hapticTriggerRef = useHapticTrigger<HTMLButtonElement>(!item.disabled);
 	return (
 		<>
 			<button
 				type="button"
+				ref={hapticTriggerRef}
 				role="radio"
 				aria-checked={item.selected}
 				aria-label={item.label}

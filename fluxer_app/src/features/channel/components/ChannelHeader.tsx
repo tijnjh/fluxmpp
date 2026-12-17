@@ -126,6 +126,7 @@ import * as ToastCommands from '@app/features/ui/commands/ToastCommands';
 import {StatusAwareAvatar} from '@app/features/ui/components/StatusAwareAvatar';
 import FocusRing from '@app/features/ui/focus_ring/FocusRing';
 import {useContextMenuTrigger} from '@app/features/ui/hooks/useContextMenuTrigger';
+import {hapticRef} from '@app/features/ui/hooks/useHapticTrigger';
 import {useTextOverflow} from '@app/features/ui/hooks/useTextOverflow';
 import {ArrowLeftIcon, CaretRightIcon} from '@app/features/ui/icons/DirectionalIcons';
 import ContextMenuState, {isContextMenuNodeTarget} from '@app/features/ui/state/ContextMenu';
@@ -816,6 +817,7 @@ export const ChannelHeader = observer(
 				headerTitle = (
 					<FocusRing offset={-2} data-flx="channel.channel-header.focus-ring--3">
 						<button
+							ref={hapticRef}
 							type="button"
 							className={styles.mobileButton}
 							aria-label={channelDetailsLabel}

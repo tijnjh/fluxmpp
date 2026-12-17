@@ -3,6 +3,7 @@
 import Accessibility from '@app/features/accessibility/state/Accessibility';
 import {LongPressable} from '@app/features/app/components/LongPressable';
 import {useHover} from '@app/features/app/hooks/useHover';
+import {useMergeRefs} from '@app/features/app/hooks/useMergeRefs';
 import {
 	createMessageActionHandlers,
 	isClientSystemMessage,
@@ -27,6 +28,7 @@ import {remFromPx} from '@app/features/theme/layout/RemFromPx';
 import {EmojiContextMenuItems} from '@app/features/ui/action_menu/items/EmojiContextMenuItems';
 import * as ContextMenuCommands from '@app/features/ui/commands/ContextMenuCommands';
 import FocusRing from '@app/features/ui/focus_ring/FocusRing';
+import {hapticRef} from '@app/features/ui/hooks/useHapticTrigger';
 import {Popout} from '@app/features/ui/popover/PopoverPopout';
 import KeyboardMode from '@app/features/ui/state/KeyboardMode';
 import MobileLayout from '@app/features/ui/state/MobileLayout';
@@ -159,6 +161,7 @@ const MessageReactionItem = observer(
 		const buttonContent = (
 			<FocusRing offset={-2} data-flx="channel.message-reactions.message-reaction-item.focus-ring">
 				<button
+					ref={isDisabled ? undefined : hapticRef}
 					type="button"
 					className={clsx(styles.reactionButton, isDisabled && styles.reactionButtonDisabled)}
 					aria-label={ariaLabel}
@@ -271,6 +274,7 @@ export const MessageReactions = observer(
 		const {i18n} = useLingui();
 		const [emojiPickerOpen, setEmojiPickerOpen] = useState(false);
 		const addReactionButtonRef = useRef<HTMLButtonElement>(null);
+		const mobileAddReactionButtonRef = useMergeRefs([addReactionButtonRef, hapticRef]);
 		const reactionPickerReturnFocusRef = useMemo(() => createEnclosingMessageReturnFocusRef(addReactionButtonRef), []);
 		const permissions = useMessagePermissions(message);
 		const handlers = createMessageActionHandlers(message, {i18n, channel: permissions?.channel});
@@ -327,7 +331,7 @@ export const MessageReactions = observer(
 						<>
 							<FocusRing offset={-2} data-flx="channel.message-reactions.focus-ring">
 								<button
-									ref={addReactionButtonRef}
+									ref={mobileAddReactionButtonRef}
 									type="button"
 									className={clsx(styles.reactionPickerButton, emojiPickerOpen && styles.reactionPickerButtonActive)}
 									aria-label={i18n._(ADD_REACTION_DESCRIPTOR)}

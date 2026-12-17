@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import {LongPressable} from '@app/features/app/components/LongPressable';
+import {useMergeRefs} from '@app/features/app/hooks/useMergeRefs';
 import Authentication from '@app/features/auth/state/Authentication';
 import {GuildMemberActionsSheet} from '@app/features/guild/components/modals/guild_tabs/GuildMemberActionsSheet';
 import type {GuildMember} from '@app/features/member/models/GuildMember';
@@ -11,6 +12,7 @@ import {GuildMemberContextMenu} from '@app/features/ui/action_menu/GuildMemberCo
 import {UserContextMenu} from '@app/features/ui/action_menu/UserContextMenu';
 import {WebhookContextMenu} from '@app/features/ui/action_menu/WebhookContextMenu';
 import * as ContextMenuCommands from '@app/features/ui/commands/ContextMenuCommands';
+import {useHapticTrigger} from '@app/features/ui/hooks/useHapticTrigger';
 import type {PopoutAnimationType, PopoutPosition} from '@app/features/ui/popover';
 import {Popout} from '@app/features/ui/popover/PopoverPopout';
 import MobileLayout from '@app/features/ui/state/MobileLayout';
@@ -76,6 +78,8 @@ export const PreloadableUserPopout = React.forwardRef<
 			guildId,
 			enabled: !isWebhook && !mobileLayout.enabled,
 		});
+		const profileHapticRef = useHapticTrigger<HTMLElement>(!isWebhook);
+		const mobileRef = useMergeRefs([ref, profileHapticRef]);
 		const handleMobileClick = useCallback(() => {
 			if (isWebhook) return;
 			UserProfileCommands.openUserProfile(user.id, guildId);
@@ -147,7 +151,7 @@ export const PreloadableUserPopout = React.forwardRef<
 		if (mobileLayout.enabled) {
 			const {onClick: originalOnClick, onContextMenu: originalOnContextMenu} = child.props;
 			const clonedChild = React.cloneElement(child, {
-				ref,
+				ref: mobileRef,
 				onClick: (event: React.MouseEvent<HTMLElement>) => {
 					if (originalOnClick) {
 						(originalOnClick as React.MouseEventHandler<HTMLElement>)(event);

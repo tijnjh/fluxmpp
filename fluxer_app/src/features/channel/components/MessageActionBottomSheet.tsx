@@ -19,6 +19,7 @@ import {getEmojiNameWithColons, toReactionEmoji} from '@app/features/messaging/u
 import {remFromPx} from '@app/features/theme/layout/RemFromPx';
 import {CopyLinkIcon, OpenLinkIcon} from '@app/features/ui/action_menu/ContextMenuIcons';
 import * as TextCopyCommands from '@app/features/ui/commands/TextCopyCommands';
+import {hapticRef} from '@app/features/ui/hooks/useHapticTrigger';
 import type {MenuGroupType} from '@app/features/ui/menu_bottom_sheet/MenuBottomSheet';
 import {MenuBottomSheet} from '@app/features/ui/menu_bottom_sheet/MenuBottomSheet';
 import {openExternalUrl} from '@app/features/ui/utils/NativeUtils';
@@ -124,6 +125,7 @@ export const MessageActionBottomSheet: React.FC<MessageActionBottomSheetProps> =
 						return (
 							<button
 								key={emoji.name}
+								ref={hapticRef}
 								type="button"
 								onClick={() => {
 									handlers.handleEmojiSelect(emoji);
@@ -138,6 +140,7 @@ export const MessageActionBottomSheet: React.FC<MessageActionBottomSheetProps> =
 						);
 					})}
 					<button
+						ref={hapticRef}
 						type="button"
 						onClick={handleAddReaction}
 						aria-label={i18n._(ADD_ANOTHER_REACTION_DESCRIPTOR)}

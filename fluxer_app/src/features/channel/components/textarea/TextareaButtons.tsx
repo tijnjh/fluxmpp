@@ -15,6 +15,7 @@ import {
 	MEDIA_DESCRIPTOR,
 	STICKERS_DESCRIPTOR,
 } from '@app/features/i18n/utils/CommonMessageDescriptors';
+import {useHapticTrigger} from '@app/features/ui/hooks/useHapticTrigger';
 import {getReducedMotionProps, type MotionAnimation} from '@app/features/ui/utils/ReducedMotionAnimation';
 import {msg} from '@lingui/core/macro';
 import {useLingui} from '@lingui/react/macro';
@@ -126,6 +127,7 @@ export const TextareaButtons = React.forwardRef<HTMLDivElement, TextareaButtonsP
 		const desktopSendDisabled = isSlowmodeActive || isOverLimit || (!hasContent && !hasAttachments);
 		const shouldShowVoiceButton = buttonModel.visibleButton === 'voice';
 		const mobileSendDisabled = buttonModel.sendButton.disabled;
+		const sendHapticRef = useHapticTrigger<HTMLButtonElement>(!mobileSendDisabled);
 		return (
 			<div
 				className={clsx(styles.buttonContainerDense, styles.sideButtonPadding)}
@@ -215,6 +217,7 @@ export const TextareaButtons = React.forwardRef<HTMLDivElement, TextareaButtonsP
 									{...buttonSwapMotion}
 								>
 									<TextareaButton
+										ref={sendHapticRef}
 										disabled={mobileSendDisabled}
 										icon={PaperPlaneRightIcon}
 										label={i18n._(SEND_MESSAGE_DESCRIPTOR)}

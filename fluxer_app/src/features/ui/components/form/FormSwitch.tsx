@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import {useMergeRefs} from '@app/features/app/hooks/useMergeRefs';
 import styles from '@app/features/ui/components/form/FormSwitch.module.css';
 import FocusRing from '@app/features/ui/focus_ring/FocusRing';
+import {useHapticTrigger} from '@app/features/ui/hooks/useHapticTrigger';
 import * as SwitchPrimitive from '@radix-ui/react-switch';
 import {clsx} from 'clsx';
 import {observer} from 'mobx-react-lite';
@@ -45,6 +47,8 @@ export const Switch = observer(
 		const resolvedLabelledBy = hasLabel ? labelId : ariaLabelledBy;
 		const resolvedDescribedBy = [hasDescription ? descriptionId : null, ariaDescribedBy].filter(Boolean).join(' ');
 		const rootRef = useRef<React.ComponentRef<typeof SwitchPrimitive.Root>>(null);
+		const hapticTriggerRef = useHapticTrigger<HTMLButtonElement>(!disabled);
+		const mergedRootRef = useMergeRefs([rootRef, hapticTriggerRef]);
 		const valueChange = useCallback(
 			(next: boolean) => {
 				if (disabled) return;
@@ -83,7 +87,7 @@ export const Switch = observer(
 				)}
 				<FocusRing focusTarget={rootRef} ringTarget={rootRef} offset={-2} data-flx="ui.form.switch.focus-ring">
 					<SwitchPrimitive.Root
-						ref={rootRef}
+						ref={mergedRootRef}
 						id={switchId}
 						checked={value}
 						onCheckedChange={valueChange}

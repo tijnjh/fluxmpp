@@ -5,6 +5,7 @@ import styles from '@app/features/app/components/layout/GuildHeader.module.css';
 import {useMergeRefs} from '@app/features/app/hooks/useMergeRefs';
 import {isKeyboardActivationKey} from '@app/features/input/utils/KeyboardUtils';
 import FocusRing from '@app/features/ui/focus_ring/FocusRing';
+import {hapticRef} from '@app/features/ui/hooks/useHapticTrigger';
 import {Popout} from '@app/features/ui/popover/PopoverPopout';
 import PopoutState from '@app/features/ui/state/Popout';
 import {isMobileExperienceEnabled} from '@app/features/ui/utils/MobileExperience';
@@ -62,6 +63,7 @@ export const GuildHeaderShell = observer(
 		const isMobile = isMobileExperienceEnabled();
 		const internalRef = useRef<HTMLDivElement | null>(null);
 		const mergedRef = useMergeRefs([internalRef, triggerRef]);
+		const mobileMergedRef = useMergeRefs([internalRef, triggerRef, hapticRef]);
 		const handleOpenBottomSheet = useCallback(() => {
 			setBottomSheetOpen(true);
 		}, []);
@@ -106,7 +108,7 @@ export const GuildHeaderShell = observer(
 							aria-haspopup="dialog"
 							aria-expanded={bottomSheetOpen}
 							tabIndex={0}
-							ref={mergedRef}
+							ref={mobileMergedRef}
 							data-flx="app.guild-header-shell.button.open-bottom-sheet"
 						>
 							{typeof children === 'function' ? children(bottomSheetOpen) : children}

@@ -13,6 +13,7 @@ import * as RouterUtils from '@app/features/navigation/utils/RouterUtils';
 import {createNamedLoadableComponent} from '@app/features/platform/components/loadable/LoadableComponent';
 import {useLocation} from '@app/features/platform/components/router/RouterReact';
 import {StatusAwareAvatar} from '@app/features/ui/components/StatusAwareAvatar';
+import {hapticRef} from '@app/features/ui/hooks/useHapticTrigger';
 import {useClearedOnInput} from '@app/features/ui/hooks/useLayoutHeldUntilInput';
 import type {User} from '@app/features/user/models/User';
 import {useConnectedVoiceSession} from '@app/features/voice/hooks/useConnectedVoiceSession';
@@ -113,6 +114,7 @@ export const MobileBottomNav = observer(({currentUser, inert}: MobileBottomNavPr
 				data-flx="app.mobile-bottom-nav.container"
 			>
 				<button
+					ref={hapticRef}
 					type="button"
 					onClick={handleHomeNavigation}
 					className={clsx(styles.navButton, isHomeActive ? styles.navButtonActive : styles.navButtonInactive)}
@@ -165,6 +167,7 @@ export const MobileBottomNav = observer(({currentUser, inert}: MobileBottomNavPr
 					</span>
 				</button> */}
 				<button
+					ref={hapticRef}
 					type="button"
 					onClick={() => handleNavigation(Routes.YOU)}
 					className={clsx(styles.navButton, isYouActive ? styles.navButtonActive : styles.navButtonInactive)}

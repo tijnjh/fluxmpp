@@ -240,6 +240,9 @@ catalogs:
     ioredis:
       specifier: 6.1.1
       version: 6.1.1
+    ios-haptics:
+      specifier: 3.3.0
+      version: 3.3.0
     itty-time:
       specifier: 2.0.2
       version: 2.0.2
@@ -1512,6 +1515,9 @@ importers:
       gifuct-js:
         specifier: ^2.1.2
         version: 2.1.2(patch_hash=ea6e8ed3084100883f9206acf5b9031ef6aeaf25236ff59a9cb3dbea3b77ed10)
+      ios-haptics:
+        specifier: 'catalog:'
+        version: 3.3.0
       katex:
         specifier: 'catalog:'
         version: 0.19.1
@@ -8827,6 +8833,9 @@ packages:
   ioredis@6.1.1:
     resolution: {integrity: sha512-aLLXoW/hhTysX3B2DFhVRZSaJ2J58xWDh7Z96Eyvph8sYQI7TBTzQ2emR7dqdHO+2+JpfVJut5zaXHYFJQRhVQ==}
     engines: {node: '>=20.0.0'}
+
+  ios-haptics@3.3.0:
+    resolution: {integrity: sha512-iaRiaiLml/l3TvuTzGRPHVEo5gj2xV+CdTLs61cxAa/CCtRumALebwTMgUTloO4Xz/SHsZFSzOYZG2sbQzyQlg==}
 
   ipaddr.js@2.5.0:
     resolution: {integrity: sha512-aq+t5NAc+cS6rZQQVWC2x98CPqGtKKTMDd4Gaodv0wShnItdKg/51djkGJ1hqH+Oy0ivDftCbSLCQob8zso01w==}
@@ -18799,6 +18808,8 @@ snapshots:
       standard-as-callback: 2.1.0
     transitivePeerDependencies:
       - supports-color
+
+  ios-haptics@3.3.0: {}
 
   ipaddr.js@2.5.0: {}
 
