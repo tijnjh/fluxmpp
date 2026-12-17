@@ -181,7 +181,7 @@ export const EmojiRenderer = observer(function EmojiRenderer({
 		[buildEmojiForMenu, emojiData.id, emojiRecord, isCustomEmoji, channelId, messageId, i18n],
 	);
 	const hasFailed = emojiUrl != null && failedUrl === emojiUrl;
-	const accessibleName = hasFailed
+	const accessibleName = hasFailed && isCustomEmoji
 		? i18n._(EMOJI_FAILED_TO_LOAD_DESCRIPTOR, {emojiName: emojiData.label})
 		: emojiData.label;
 	const emojiIdentityAttributes = {
@@ -195,7 +195,7 @@ export const EmojiRenderer = observer(function EmojiRenderer({
 			? `<${node.kind.animated ? 'a' : ''}:${node.kind.name}:${node.kind.id}>`
 			: node.kind.raw;
 	const renderEmojiElement = (contextMenu: boolean, dataFlx: string) =>
-		emojiUrl ? (
+		emojiUrl && (!hasFailed || isCustomEmoji) ? (
 			<img
 				draggable={false}
 				className={className}

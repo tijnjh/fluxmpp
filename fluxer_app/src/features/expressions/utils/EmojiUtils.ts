@@ -5,7 +5,7 @@ import {convertToCodePoints} from '@app/features/expressions/utils/EmojiCodepoin
 import {resolveDesktopDisplayResourceURL} from '@app/features/messaging/utils/DesktopResourceUrl';
 import {MODE} from '@app/features/platform/types/Env';
 
-const TWEMOJI_VERSION = '2';
+const TWEMOJI_VERSION = '3';
 const TWEMOJI_URL_CACHE_LIMIT = 8192;
 
 const TWEMOJI_URL_CACHE = new Map<string, string>();

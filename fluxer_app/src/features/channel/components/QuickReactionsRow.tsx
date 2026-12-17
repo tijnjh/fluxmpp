@@ -9,7 +9,7 @@ import {getEmojiDisplayData} from '@app/features/expressions/utils/SkinToneUtils
 import {ReactionImage} from '@app/features/messaging/components/ReactionImage';
 import {msg} from '@lingui/core/macro';
 import type React from 'react';
-import {useMemo} from 'react';
+import {useMemo, useState} from 'react';
 
 export const REACT_WITH_EMOJI_DESCRIPTOR = msg({
 	message: 'React with {emojiShortcode}',
@@ -19,9 +19,18 @@ export const REACT_WITH_EMOJI_DESCRIPTOR = msg({
 
 export const QuickReactionEmoji: React.FC<{emoji: FlatEmoji; 'data-flx'?: string}> = ({emoji, 'data-flx': dataFlx}) => {
 	const emojiSrc = useReactionMenuEmojiSrc(emoji);
+	const [failedSrc, setFailedSrc] = useState<string | null>(null);
+	if (!emoji.id && (!emojiSrc || failedSrc === emojiSrc)) {
+		return (
+			<span aria-hidden={true} className={styles.nativeEmoji} data-flx={dataFlx}>
+				{getEmojiDisplayData(emoji).surrogates || emoji.name}
+			</span>
+		);
+	}
 	return (
 		<ReactionImage
 			src={emojiSrc}
+			onError={emoji.id ? undefined : () => setFailedSrc(emojiSrc)}
 			alt={emoji.name}
 			aria-hidden={true}
 			draggable={false}
