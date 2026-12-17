@@ -45,7 +45,7 @@ import {
 	DeleteIcon,
 	EditMessageIcon,
 	RemoveAllReactionsIcon,
-	ReplyIcon,
+	QuoteIcon,
 	RetryIcon,
 	SpeakMessageIcon,
 	StopSpeakingIcon,
@@ -291,7 +291,7 @@ export const useMessageActionMenuData = (
 			if (message.isUserMessage() && supportsInteractiveActions && permissions?.canSendMessages && !hideReply) {
 				interactionActions.push({
 					id: messageActionMenuItemIds.reply,
-					icon: <ReplyIcon size={20} data-flx="channel.message-action-menu.groups.reply-icon" />,
+					icon: <QuoteIcon size={20} data-flx="channel.message-action-menu.groups.reply-icon" />,
 					label: i18n._(REPLY_DESCRIPTOR),
 					onClick: handlers.handleReply,
 					shortcut: (

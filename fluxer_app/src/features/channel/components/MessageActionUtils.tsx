@@ -30,7 +30,6 @@ import {refreshAttachmentUrlsInText} from '@app/features/messaging/utils/Message
 import {buildMessageJumpLink} from '@app/features/messaging/utils/MessageLinkUtils';
 import {retryFailedMessage} from '@app/features/messaging/utils/MessageRetryUtils';
 import {type ReactionEmoji, toReactionEmoji} from '@app/features/messaging/utils/ReactionUtils';
-import {getDefaultReplyMention} from '@app/features/notification/utils/MentionReplyPreferenceUtils';
 import Permission from '@app/features/permissions/state/Permission';
 import {ComponentBus} from '@app/features/platform/utils/ComponentBus';
 import * as ReadStateCommands from '@app/features/read_state/commands/ReadStateCommands';
@@ -432,9 +431,8 @@ export function createMessageActionHandlers(
 		requestToggleSuppressEmbeds(message, i18n);
 		onClose?.();
 	};
-	const handleReply = (event?: React.MouseEvent | React.KeyboardEvent) => {
+	const handleReply = () => {
 		requestMessageReply(message, {
-			suppressMention: Boolean(event?.shiftKey),
 			sourceChannel,
 		});
 		onClose?.();
@@ -604,7 +602,6 @@ function requestRemoveAllReactions(message: Message, i18n: I18n): void {
 }
 
 interface RequestMessageReplyOptions {
-	suppressMention?: boolean;
 	sourceChannel?: Channel | null;
 }
 
@@ -614,16 +611,10 @@ export function requestMessageReply(message: Message, options?: RequestMessageRe
 	}
 	const channel = options?.sourceChannel ?? Channels.getChannel(message.channelId);
 	if (!channel) return;
-	const startReply = (mentioning: boolean) => {
-		MessageCommands.startReply(message.channelId, message.id, mentioning);
-	};
-	const shouldMention = getDefaultReplyMention({
-		authorId: message.author.id,
-		isOwnMessage: message.isCurrentUserAuthor(),
-		guildId: channel.guildId,
-		suppressMention: options?.suppressMention === true,
-	});
-	startReply(shouldMention);
+	const content = message.content || message.attachments.map((file) => file.filename).join(', ') || '[Attachment]';
+	const author = message.author.displayName.replace(/[\r\n]+/g, ' ');
+	const text = [author + ':', ...content.split(/\r\n?|\n/)].map((line) => '> ' + line).join('\n') + '\n\n';
+	ComponentBus.dispatch('INSERT_QUOTE', {channelId: message.channelId, text});
 }
 
 type MessageStepDirection = -1 | 1;

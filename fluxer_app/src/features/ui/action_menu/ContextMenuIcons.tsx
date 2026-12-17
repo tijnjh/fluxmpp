@@ -4,7 +4,6 @@ import {ChannelIcon} from '@app/features/channel/components/ChannelIcon';
 import FavoritesRollout from '@app/features/favorites/state/FavoritesRollout';
 import {remFromPx} from '@app/features/theme/layout/RemFromPx';
 import {
-	ArrowBendUpLeftIcon,
 	ArrowBendUpRightIcon,
 	ArrowLeftIcon,
 	ArrowRightIcon,
@@ -14,6 +13,7 @@ import {
 import {ChannelTypes} from '@fluxer/constants/src/ChannelConstants';
 import {
 	ArrowSquareOutIcon,
+	QuotesIcon,
 	ArrowsClockwiseIcon,
 	AtIcon,
 	BellIcon,
@@ -98,8 +98,8 @@ interface IconProps {
 	className?: string;
 }
 
-export const ReplyIcon: React.FC<IconProps> = observer(({size = 16}) => (
-	<ArrowBendUpLeftIcon
+export const QuoteIcon: React.FC<IconProps> = observer(({size = 16}) => (
+	<QuotesIcon
 		size={remFromPx(size)}
 		weight="fill"
 		data-flx="ui.action-menu.context-menu-icons.reply-icon.arrow-bend-up-left-icon"

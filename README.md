@@ -32,7 +32,8 @@ the fluxer interface does not change. an in-page fluxer instance ([LocalInstance
 - status banner: a banner at the top shows when you are offline or not connected, and what runs in the background (syncing missed messages, encryption keys, history backup). it is hidden only when everything works
 - clear notices when a message cannot be decrypted: what happened, whose side the problem is on, and what to do
 - missed messages are fetched and decrypted when you open the tab again or reconnect
-- Unicode reactions (XEP-0444) and replies (XEP-0461). Reaction emoji and reply IDs travel outside OMEMO encryption.
+- Editable plain-text quotes and incoming replies (XEP-0461)
+- Unicode reactions (XEP-0444). Reaction emoji travel outside OMEMO encryption.
 - files: HTTP upload (XEP-0363), encrypted files (`aesgcm://`, XEP-0454), and inline images
 - profile pictures (XEP-0084, XEP-0153)
 - on iOS: haptic feedback on taps, and a layout that fits the keyboard

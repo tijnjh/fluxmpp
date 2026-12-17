@@ -23,11 +23,11 @@ export const ADD_REACTION_DESCRIPTOR = msg({
 	comment: 'Keyboard shortcut action label shown in the shortcuts list and keybind editor. Keep short, sentence case.',
 });
 export const REPLY_TO_MESSAGE_DESCRIPTOR = msg({
-	message: 'Reply to message',
+	message: 'Quote message',
 	comment: 'Keyboard shortcut action label shown in the shortcuts list and keybind editor. Keep short, sentence case.',
 });
 export const REPLY_TO_MESSAGES_ABOVE_OR_BELOW_DESCRIPTOR = msg({
-	message: 'Reply to messages above or below',
+	message: 'Quote messages above or below',
 	comment: 'Keyboard shortcut action label shown in the shortcuts list and keybind editor. Keep short, sentence case.',
 });
 export const FORWARD_MESSAGE_DESCRIPTOR = msg({

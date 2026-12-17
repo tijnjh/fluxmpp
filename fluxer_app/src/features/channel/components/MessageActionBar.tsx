@@ -52,7 +52,7 @@ import {
 	MarkAsUnreadIcon,
 	MoreIcon,
 	PinIcon,
-	ReplyIcon,
+	QuoteIcon,
 	RetryIcon,
 } from '@app/features/ui/action_menu/ContextMenuIcons';
 import {MessageContextMenu} from '@app/features/ui/action_menu/MessageContextMenu';
@@ -577,7 +577,7 @@ const MessageActionBarCore: React.FC<MessageActionBarCoreProps> = observer(
 										{showsEditInTail && supportsInteractiveActions && canSendMessages && (
 											<MessageActionBarButton
 												icon={
-													<ReplyIcon
+													<QuoteIcon
 														size={20}
 														data-flx="channel.message-action-bar.message-action-bar-core.reply-icon--2"
 													/>
@@ -644,7 +644,7 @@ const MessageActionBarCore: React.FC<MessageActionBarCoreProps> = observer(
 								{message.isUserMessage() && supportsInteractiveActions && canSendMessages && !showsEditInTail && (
 									<MessageActionBarButton
 										icon={
-											<ReplyIcon size={20} data-flx="channel.message-action-bar.message-action-bar-core.reply-icon" />
+											<QuoteIcon size={20} data-flx="channel.message-action-bar.message-action-bar-core.reply-icon" />
 										}
 										label={i18n._(REPLY_DESCRIPTOR)}
 										onClick={handlers.handleReply}

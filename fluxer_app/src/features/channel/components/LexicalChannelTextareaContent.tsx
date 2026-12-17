@@ -1057,6 +1057,16 @@ export const LexicalChannelTextareaContent = observer(
 		}
 		useEffect(() => ActiveComposer.register(draftChannelId ?? channel.id), [channel.id, draftChannelId]);
 		useEffect(() => {
+			return ComponentBus.subscribe('INSERT_QUOTE', (payload?: unknown) => {
+				const {channelId, text} = (payload ?? {}) as {channelId?: string; text?: string};
+				if (channelId !== composerKey || !text || textareaInputDisabled || editingMessageId) return;
+				const handle = handleRef.current;
+				if (!handle) return;
+				handle.focus();
+				handle.replaceRange(0, 0, {kind: 'text', text});
+			});
+		}, [composerKey, editingMessageId, textareaInputDisabled]);
+		useEffect(() => {
 			const unsubscribe = ComponentBus.subscribe('FOCUS_TEXTAREA', (payload?: unknown) => {
 				const payloadValue = payload === null || payload === undefined ? {} : payload;
 				const {channelId, enterKeyboardMode} = payloadValue as {

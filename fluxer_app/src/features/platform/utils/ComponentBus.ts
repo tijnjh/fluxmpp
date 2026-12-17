@@ -22,6 +22,7 @@ export type ComponentActionType =
 	| 'GIF_SELECT'
 	| 'INBOX_OPEN'
 	| 'INSERT_MENTION'
+	| 'INSERT_QUOTE'
 	| 'LAYOUT_RESIZED'
 	| 'MESSAGE_REVEAL'
 	| 'MESSAGE_SEARCH_OPEN'
