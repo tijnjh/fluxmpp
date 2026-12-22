@@ -8,7 +8,7 @@ import {
 	selectChannelMessagesLoadRestoresTrust,
 } from '@app/features/messaging/state/ChannelMessagesLoadStateMachine';
 import MessageReactions from '@app/features/messaging/state/MessageReactions';
-import {mergeAscendingById} from '@app/features/messaging/utils/MessagePaginationUtils';
+import {mergeAscendingById, mergeBySentTime, sentAt} from '@app/features/messaging/utils/MessagePaginationUtils';
 import SelectedChannel from '@app/features/navigation/state/SelectedChannel';
 import type {JumpType} from '@fluxer/constants/src/JumpConstants';
 import {JumpTypes} from '@fluxer/constants/src/JumpConstants';
@@ -565,6 +565,17 @@ export class ChannelMessages {
 		}, true);
 	}
 
+	private mergeBySentTime(records: Array<Message>): ChannelMessages {
+		return this.cloneAnd((draft) => {
+			draft.mergeInto(records);
+			// the new ones are at the end now
+			draft.messageList = mergeBySentTime(
+				draft.messageList.slice(0, this.length),
+				draft.messageList.slice(this.length),
+			);
+		}, true);
+	}
+
 	reset(records: Array<Message>): ChannelMessages {
 		return this.cloneAnd((draft) => {
 			draft.messageList = records;
@@ -728,7 +739,12 @@ export class ChannelMessages {
 	}
 
 	private appendIncomingMessage(message: MessageInput, truncateFromTop: boolean): ChannelMessages {
-		const merged = this.merge([hydrateMessage(this, message, 'preserve')]);
+		const first = this.first();
+		// a missed message from the archive that is above this window, scrolling up loads it
+		if (first !== undefined && this.hasMoreBefore && sentAt(message.id) < sentAt(first.id)) return this;
+		// our own message goes at the end, as its id has the time of this device
+		const records = [hydrateMessage(this, message, 'preserve')];
+		const merged = message.nonce == null ? this.mergeBySentTime(records) : this.merge(records);
 		if (truncateFromTop) {
 			return merged.trimOldest(IS_MOBILE_CLIENT ? MAX_MESSAGES_PER_CHANNEL : TRUNCATED_MESSAGE_VIEW_SIZE, false);
 		}
@@ -813,6 +829,32 @@ export class ChannelMessages {
 			error: false,
 		});
 		return next;
+	}
+
+	/**
+	 * adds what is new of a page that still loads, from its oldest message on. when the page does not
+	 * join on to this window, it takes its place if `canReplace`, or it waits until it is whole
+	 */
+	appendStreamed(messages: ReadonlyArray<WireMessage>, after: string | null, canReplace: boolean): ChannelMessages {
+		const first = this.first();
+		const newest = this.messageList.findLast((message) => !message.isSending && !message.hasFailed);
+		const start = after ?? messages[0]?.id;
+		if (start === undefined) return this;
+		if (this.hasMoreAfter || (newest !== undefined && sentAt(start) > sentAt(newest.id))) {
+			return canReplace ? this.startStreamed(messages) : this;
+		}
+		const added = messages.filter(
+			({id}) => !this.has(id, false) && (first === undefined || sentAt(id) >= sentAt(first.id)),
+		);
+		if (added.length === 0) return this;
+		return this.mergeBySentTime(added.map((message) => hydrateMessage(this, message, 'empty')));
+	}
+
+	/** a new window with the first messages of a page that still loads, oldest first */
+	startStreamed(messages: ReadonlyArray<WireMessage>): ChannelMessages {
+		return this.applyLoadedWindow({windowMessages: [...messages].reverse(), hasMoreBefore: true}).withPatch({
+			loadingMore: true,
+		});
 	}
 
 	mergeSeededNewer(windowMessages: Array<WireMessage>, hasGap: boolean): ChannelMessages {

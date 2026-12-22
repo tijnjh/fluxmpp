@@ -80,3 +80,19 @@ export function mergeAscendingById<T extends {id: string}>(existing: Array<T>, i
 	}
 	return merged;
 }
+
+/** when the message of a snowflake was sent, in a form to compare. the low bits have no order */
+export const sentAt = (id: string) => BigInt(id) >> 22n;
+
+/**
+ * puts messages between the loaded ones by when they were sent. two of the same moment stay in the
+ * order they came in, as a server can round the time of a message to a second
+ */
+export function mergeBySentTime<T extends {id: string}>(existing: Array<T>, incoming: Array<T>): Array<T> {
+	const merged = [...existing];
+	for (const message of incoming) {
+		const time = sentAt(message.id);
+		merged.splice(merged.findLastIndex((other) => sentAt(other.id) <= time) + 1, 0, message);
+	}
+	return merged;
+}

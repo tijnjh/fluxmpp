@@ -74,6 +74,7 @@ import {modal} from '@app/features/ui/commands/ModalCommands';
 import * as ToastCommands from '@app/features/ui/commands/ToastCommands';
 import {Switch} from '@app/features/ui/components/form/FormSwitch';
 import {blockIfAccountLimited, handleAccountLimitedError} from '@app/features/user/utils/AccountLimitUtils';
+import {openHistoryStream} from '@app/xmpp/HistoryStream';
 import {APIErrorCodes} from '@fluxer/constants/src/ApiErrorCodes';
 import {MessageFlags, Permissions} from '@fluxer/constants/src/ChannelConstants';
 import type {JumpType} from '@fluxer/constants/src/JumpConstants';
@@ -295,10 +296,11 @@ async function requestChannelMessages(
 	after: string | null,
 	limit: number,
 	around: string | null,
+	stream: string | undefined,
 ): Promise<Array<WireMessage>> {
 	const asOf = SavedMessageState.beginRead();
 	const response = await http.get<Array<WireMessage>>(Endpoints.CHANNEL_MESSAGES(channelId), {
-		query: {before, after, limit, around, ...SavedMessageState.readQuery},
+		query: {before, after, limit, around, stream, ...SavedMessageState.readQuery},
 		retries: 2,
 	});
 	const messages = SavedMessageState.takeMessages(asOf, response.body ?? []);
@@ -573,11 +575,24 @@ export async function fetchMessages(
 		}
 		const connectedAtRequest = GatewaySessions.foregroundConnection.isConnected;
 		const epochAtRequest = GatewaySessions.foregroundConnection.connectionEpoch;
+		const around = jump?.messageId ?? options?.reconcileSeeded?.around ?? null;
+		const loadGeneration = Messages.getMessages(channelId).loadGeneration;
+		const canReplace = after === null && options?.reconcileSeeded === undefined;
+		let streamed = false;
+		// only a page that runs up to the present grows at its end, where you look
+		const stream =
+			before === null && around === null && jump === undefined
+				? openHistoryStream((messages) => {
+						if (generation !== Messages.cacheGeneration || AccountScopedWork.isSuspended) return;
+						if (isSupersededSeededReconcile(channelId, options)) return;
+						if (Messages.getMessages(channelId).loadGeneration !== loadGeneration) return;
+						streamed = Messages.handleStreamedMessages({channelId, after, canReplace, messages}) || streamed;
+					})
+				: null;
 		try {
 			const timeStart = Date.now();
 			logger.debug(`Fetching messages for channel ${channelId}`);
-			const around = jump?.messageId ?? options?.reconcileSeeded?.around ?? null;
-			const messages = await requestChannelMessages(channelId, before, after, limit, around);
+			const messages = await requestChannelMessages(channelId, before, after, limit, around, stream?.id);
 			const cached = resolveMessageFetchWindowCached({
 				connectedAtRequest,
 				connectedAtResponse: GatewaySessions.foregroundConnection.isConnected,
@@ -594,6 +609,9 @@ export async function fetchMessages(
 				);
 			}
 			if (!canCommit() || isSupersededSeededReconcile(channelId, options)) return [];
+			// a deferred commit waits for the pages after this one, and those must join on to this one
+			if (options?.deferCommit !== undefined) stream?.flush();
+			stream?.close();
 			const commit = () => {
 				if (!canCommit() || isSupersededSeededReconcile(channelId, options)) return;
 				if (
@@ -624,12 +642,14 @@ export async function fetchMessages(
 			if (isAccountTransitionAbortError(error)) {
 				Messages.handleLoadMessagesBlocked({channelId});
 			} else {
-				Messages.handleLoadMessagesFailure({channelId});
+				Messages.handleLoadMessagesFailure({channelId, streamed});
 			}
 			if (options?.throwOnError) {
 				throw error;
 			}
 			return [];
+		} finally {
+			stream?.close();
 		}
 	})();
 	pendingFetchPromises.set(key, promise);

@@ -10,6 +10,7 @@
 import {activeReceipts, showReceipts} from './ReadReceipts';
 import type {ReadStateAckRequestEntry} from '@app/features/read_state/state/read_states/shared';
 import {discardSession, InvalidLoginError, login, logout, sessionFor} from '@app/xmpp/Accounts';
+import {historyStreamOf} from '@app/xmpp/HistoryStream';
 import {jidOfGuild} from '@app/xmpp/Ids';
 import type {XmppSession} from '@app/xmpp/XmppSession';
 import {GatewayCloseCodes, GatewayOpcodes} from '@fluxer/constants/src/GatewayConstants';
@@ -204,7 +205,7 @@ const routes: Array<[string, RegExp, Handler]> = [
 				around: query.get('around'),
 				limit: Number(query.get('limit')) || 50,
 			};
-			return json(await session.listMessages(channelId, page));
+			return json(await session.listMessages(channelId, page, historyStreamOf(query.get('stream'))));
 		}),
 	],
 	[

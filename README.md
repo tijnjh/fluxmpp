@@ -32,6 +32,7 @@ the fluxer interface does not change. an in-page fluxer instance ([LocalInstance
 - status banner: a banner at the top shows when you are offline or not connected, and what runs in the background (syncing missed messages, encryption keys, history backup). it is hidden only when everything works
 - clear notices when a message cannot be decrypted: what happened, whose side the problem is on, and what to do
 - missed messages are fetched and decrypted when you open the tab again or reconnect
+- history shows while it loads: messages come in one by one, from the oldest to the newest
 - Read receipts (XEP-0333) in direct chats and rooms. Marking a chat read shares the message ID with the chat outside OMEMO encryption.
 - plain-text quotes that you can edit before you send them. in a room, the quote says who wrote it
 - Unicode reactions (XEP-0444). Reaction emoji travel outside OMEMO encryption.

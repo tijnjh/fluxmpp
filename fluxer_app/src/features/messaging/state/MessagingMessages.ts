@@ -973,6 +973,33 @@ class Messages {
 		return false;
 	}
 
+	/**
+	 * shows the first messages of a page that still loads, oldest first. the whole page takes their
+	 * place when it is there, together with what came in live since. `canReplace` is for a page that
+	 * replaces the window in the end too. says if it showed anything
+	 */
+	handleStreamedMessages(action: {
+		channelId: string;
+		after: string | null;
+		canReplace: boolean;
+		messages: ReadonlyArray<WireMessage>;
+	}): boolean {
+		const {channelId, after, canReplace, messages} = action;
+		if (SelectedChannel.currentChannelId !== channelId) return false;
+		const existing = ChannelMessages.getOrCreate(channelId);
+		if (existing.ready) {
+			const grown = existing.appendStreamed(messages, after, canReplace);
+			if (grown === existing) return false;
+			this.commitMessages(grown);
+		} else {
+			if (after !== null) return false;
+			this.holdIncomingMessages(channelId);
+			this.commitMessages(existing.startStreamed(messages));
+		}
+		this.notifyChange();
+		return true;
+	}
+
 	private refetchStaleWindow(channelId: string, request: StaleWindowRefetch): boolean {
 		if (!GatewaySessions.foregroundConnection.isConnected || SelectedChannel.currentChannelId !== channelId) {
 			return false;
@@ -1074,11 +1101,25 @@ class Messages {
 		this.notifyChange();
 	}
 
-	handleLoadMessagesFailure(action: {channelId: string}): boolean {
+	handleLoadMessagesFailure(action: {channelId: string; streamed?: boolean}): boolean {
 		const messages = ChannelMessages.getOrCreate(action.channelId);
-		this.commitMessages(messages.withPatch({loadingMore: false, error: true}));
+		this.commitMessages(
+			messages.withPatch({
+				loadingMore: false,
+				error: true,
+				// the rest of the page is missing, scrolling down loads it
+				...(action.streamed ? {hasMoreAfter: true} : {}),
+			}),
+		);
+		this.endStream(action.channelId);
 		this.notifyChange();
 		return false;
+	}
+
+	/** lets the live messages through again when a stream stops without its whole page */
+	private endStream(channelId: string): void {
+		if (this.bootRequests.has(channelId) || this.reconcilingChannelIds.has(channelId)) return;
+		this.releaseHeldMessages(channelId);
 	}
 
 	handleLoadMessagesBlocked(action: {channelId: string}): boolean {
@@ -1087,6 +1128,7 @@ class Messages {
 			return false;
 		}
 		this.commitMessages(messages.withPatch({loadingMore: false, error: false}));
+		this.endStream(action.channelId);
 		this.notifyChange();
 		return true;
 	}
@@ -1096,11 +1138,13 @@ class Messages {
 		const existing = ChannelMessages.get(action.channelId);
 		const held = this.heldIncoming.get(action.channelId);
 		const confirmsPending = action.message.nonce != null && existing?.has(action.message.nonce) === true;
-		if (held !== undefined && !confirmsPending) {
+		// what you send shows at once, also in a chat that still loads
+		const isPending = action.message.state === MessageStates.SENDING && existing?.ready === true;
+		if (held !== undefined && !isPending) {
 			held.push(action.message);
-			return false;
+			if (!confirmsPending) return false;
 		}
-		if (!existing?.ready || (this.seededAnchors.has(action.channelId) && !confirmsPending)) {
+		if (!existing?.ready || (this.seededAnchors.has(action.channelId) && !confirmsPending && !isPending)) {
 			return false;
 		}
 		const updated = existing.applyIncomingMessage(action.message, Dimension.channelPinnedToEnd(action.channelId));

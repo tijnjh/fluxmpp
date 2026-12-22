@@ -9,6 +9,7 @@
  * room is private. ported from session.ts of xmppcord
  */
 
+import {mergeBySentTime, sentAt} from '@app/features/messaging/utils/MessagePaginationUtils';
 import {AVATAR_METADATA, Avatars, photoOf} from '@app/xmpp/Avatars';
 import {toBase64} from '@app/xmpp/Bytes';
 import {
@@ -72,6 +73,8 @@ const FEATURES = [
 const FALLBACK = 'this message is encrypted with omemo, which your client does not seem to support';
 /** how many archive pages one request of fluxer may page through to fill its page */
 const ARCHIVE_PAGES = 10;
+/** how far the clock of this device and of the server can be apart at the edge of a page */
+const CLOCK_SLACK_MS = 5000;
 
 /**
  * whether an archived stanza can become a fluxer message: it has a body or an omemo payload.
@@ -128,6 +131,8 @@ export class XmppSession {
 	private readonly knownChannels = new Set<string>();
 	/** when a message was first seen, so its live copy and its archived one get the same id */
 	private readonly delivered = new Set<string>();
+	/** the pages up to the present that are in the making, with the live messages since they were asked for */
+	private readonly openPages = new Set<{channelId: string; live: Array<{id: string}>}>();
 	private lastResponse = 0;
 	private readonly firstSeen = new Map<string, number>();
 	/** what we sent to rooms, whose echo fluxer must not get as a second message */
@@ -279,6 +284,10 @@ export class XmppSession {
 			if (this.delivered.has(id)) return;
 			this.delivered.add(id);
 		}
+		if (event === 'MESSAGE_CREATE') {
+			const message = data as {id: string; channel_id: string};
+			for (const page of this.openPages) if (page.channelId === message.channel_id) page.live.push(message);
+		}
 		for (const listener of this.listeners) listener(event, data);
 	}
 
@@ -426,18 +435,18 @@ export class XmppSession {
 		let cursor: string | null = null;
 		while (this.ready && this.listeners.size) {
 			const page = await this.queryArchivePage(jid, Boolean(jid), range, cursor);
-			await this.enqueue(async () => {
-				for (const result of page.results) {
-					const forwarded = result.getChild('forwarded', NS.forward);
-					const inner = forwarded?.getChild('message');
-					const time = Date.parse(forwarded?.getChild('delay', NS.delay)?.attrs.stamp ?? '');
-					if (!inner || !Number.isFinite(time) || inner.attrs.type === 'error') continue;
-					if (Boolean(jid) !== (inner.attrs.type === 'groupchat')) continue;
-					if (jid && bare(inner.attrs.from) !== jid) continue;
-					if (!this.omemo && inner.getChild('encrypted', OMEMO_NS)) throw new Error('waiting for OMEMO');
-					await this.handleLive(inner, time, result.attrs.id);
-				}
-			});
+			for (const result of page.results) {
+				const forwarded = result.getChild('forwarded', NS.forward);
+				const inner = forwarded?.getChild('message');
+				const time = Date.parse(forwarded?.getChild('delay', NS.delay)?.attrs.stamp ?? '');
+				if (!inner || !Number.isFinite(time) || inner.attrs.type === 'error') continue;
+				if (Boolean(jid) !== (inner.attrs.type === 'groupchat')) continue;
+				if (jid && bare(inner.attrs.from) !== jid) continue;
+				if (!this.omemo && inner.getChild('encrypted', OMEMO_NS)) throw new Error('waiting for OMEMO');
+				// one by one, so the chat you open does not wait for all of them
+				// oxlint-disable-next-line no-await-in-loop -- in order, for the omemo ratchets
+				await this.enqueue(() => this.handleLive(inner, time, result.attrs.id));
+			}
 			if (!this.ready || !this.listeners.size) return;
 			if (page.complete || !page.results.length) {
 				await this.kv.set(key, end);
@@ -569,10 +578,12 @@ export class XmppSession {
 			if (collector && collector.from === from) collector.results.push(result);
 			return;
 		}
-		void this.enqueue(() => this.handleMessageStanza(stanza, from));
+		// the queue can be busy for seconds, and what we send in the meantime must stay below this
+		const arrived = Date.now();
+		void this.enqueue(() => this.handleMessageStanza(stanza, from, arrived));
 	}
 
-	private async handleMessageStanza(stanza: Element, from: string) {
+	private async handleMessageStanza(stanza: Element, from: string, arrived: number) {
 		const event = stanza.getChild('event', NS.pubsubEvent);
 		if (event) {
 			const items = event.getChild('items');
@@ -595,7 +606,7 @@ export class XmppSession {
 			if (!carbon) continue;
 			if (from !== this.me) return;
 			const inner = carbon.getChild('forwarded', NS.forward)?.getChild('message');
-			if (inner) await this.handleLive(inner, Date.now());
+			if (inner) await this.handleLive(inner, arrived);
 			return;
 		}
 
@@ -608,7 +619,7 @@ export class XmppSession {
 			}
 		}
 		const delay = stanza.getChild('delay', NS.delay)?.attrs.stamp;
-		await this.handleLive(stanza, delay ? Date.parse(delay) : Date.now());
+		await this.handleLive(stanza, delay ? Date.parse(delay) : arrived);
 	}
 
 	/** an invitation to a room from a contact, which we join as xmppcord did */
@@ -665,6 +676,22 @@ export class XmppSession {
 		const first = this.firstSeen.get(key) ?? time;
 		this.firstSeen.set(key, first);
 		return messageIdOf(key, first);
+	}
+
+	/**
+	 * keeps when a live message was first seen. that is the time of this device, and the archive has
+	 * the time of the server, so without this the message would get another id after a reload
+	 */
+	private rememberSeen(key: string) {
+		void this.kv.set(`seen:${key}`, this.firstSeen.get(key)).catch((error: unknown) => {
+			console.warn('[XmppSession] could not keep when a message came in', error);
+		});
+	}
+
+	private async recallSeen(key: string) {
+		if (this.firstSeen.has(key)) return;
+		const time = await this.kv.get<number>(`seen:${key}`).catch(() => undefined);
+		if (time !== undefined) this.firstSeen.set(key, time);
 	}
 
 	/**
@@ -739,7 +766,9 @@ export class XmppSession {
 			archiveId ??
 			String(time);
 		const key = `${chat}/${stanzaId}`;
+		if (archiveId) await this.recallSeen(key);
 		const id = this.idOf(key, time);
+		if (!archiveId) this.rememberSeen(key);
 		const referenceId = roomStanzaId ?? stanza.attrs.id ?? stanzaId;
 		this.receipts.remember(channel, referenceId, id);
 		if (live && this.delivered.has(id)) {
@@ -886,11 +915,14 @@ export class XmppSession {
 	/**
 	 * a page of the history of a chat or room, newest first, like GET /channels/:id/messages. a
 	 * snowflake holds the time it was made, so before, after and around become time windows of the
-	 * archive, cut to the exact message at their edge
+	 * archive, cut to the exact message at their edge. a page that runs up to the present also has
+	 * the live messages since the archive gave its answer, as fluxer drops what a page does not
+	 * have. `onMessage` gets the messages of such a page one by one, oldest first, once each is ready
 	 */
 	async listMessages(
 		channelId: string,
 		page: {before: string | null; after: string | null; around: string | null; limit: number},
+		onMessage?: (message: {id: string}) => void,
 	) {
 		const jid = jidOfChannel(channelId);
 		if (!jid) return [];
@@ -907,23 +939,44 @@ export class XmppSession {
 			const byId = new Map([...older, ...later].map((message) => [message.id, message]));
 			return [...byId.values()].toSorted((a, b) => (newer(a, b.id) ? -1 : 1));
 		}
-		if (page.after) {
-			const after = page.after;
-			const later = await this.queryArchive(jid, room, {start: timeOf(after), last: false, max: limit + 1});
-			return later
-				.filter((message) => newer(message, after))
-				.slice(0, limit)
-				.reverse();
+		if (page.before) {
+			const before = page.before;
+			// the id of a live message has the time of this device, and the archive has it a bit later
+			const end = new Date(snowflakeToDate(BigInt(before)).getTime() + CLOCK_SLACK_MS).toISOString();
+			for (let max = limit + 10; ; max *= 2) {
+				// oxlint-disable-next-line no-await-in-loop -- only goes on when the slack held most of the page
+				const found = await this.queryArchive(jid, room, {end, last: true, max});
+				const older = found.filter((message) => newer({id: before}, message.id));
+				if (older.length >= limit || found.length < max) return older.slice(-limit).reverse();
+			}
 		}
-		const before = page.before;
-		const older = await this.queryArchive(
-			jid,
-			room,
-			before ? {end: timeOf(before), last: true, max: limit + 1} : {last: true, max: limit},
-		);
-		return (before ? older.filter((message) => !newer(message, before) && message.id !== before) : older)
-			.slice(-limit)
-			.reverse();
+		const open = {channelId, live: [] as Array<{id: string}>};
+		this.openPages.add(open);
+		try {
+			const after = page.after;
+			if (!after) {
+				const latest = await this.queryArchive(jid, room, {last: true, max: limit}, onMessage);
+				const [oldest] = latest;
+				const live = open.live.filter(({id}) => !oldest || latest.length < limit || sentAt(id) >= sentAt(oldest.id));
+				return withLive(latest, live).slice(-limit).reverse();
+			}
+			let shown = 0;
+			const found = await this.queryArchive(
+				jid,
+				room,
+				{start: timeOf(after), last: false, max: limit + 1},
+				(message) => {
+					if (newer(message, after) && shown++ < limit) onMessage?.(message);
+				},
+			);
+			const later = found.filter((message) => newer(message, after));
+			// a full page ends before the present
+			if (later.length >= limit) return later.slice(0, limit).reverse();
+			const live = open.live.filter((message) => newer(message, after));
+			return withLive(later, live).slice(0, limit).reverse();
+		} finally {
+			this.openPages.delete(open);
+		}
 	}
 
 	/**
@@ -931,12 +984,14 @@ export class XmppSession {
 	 * a room keeps its own archive, our archive keeps our direct messages. the archive also keeps
 	 * receipts, markers and omemo key transports, which are no message to fluxer, and fluxer takes
 	 * a page shorter than it asked for as the start of the chat. so the archive is paged through
-	 * until there are `max` messages or nothing older (or newer) is left
+	 * until there are `max` messages or nothing older (or newer) is left. the slow part is turning
+	 * them into messages (decrypting them and their files), so `onMessage` gets each one after that
 	 */
 	private async queryArchive(
 		jid: string,
 		room: boolean,
 		window: {start?: string; end?: string; last: boolean; max: number},
+		onMessage?: (message: {id: string}) => void,
 	) {
 		const results: Array<Element> = [];
 		let cursor: string | null = null;
@@ -970,7 +1025,9 @@ export class XmppSession {
 				if (!inner || !stamp) continue;
 				// oxlint-disable-next-line no-await-in-loop -- in order, for the omemo ratchets
 				const message = await this.messageOf(inner, Date.parse(stamp), result.attrs.id);
-				if (message) out.push(message.wire);
+				if (!message) continue;
+				out.push(message.wire);
+				onMessage?.(message.wire);
 			}
 			return out;
 		});
@@ -1178,6 +1235,7 @@ export class XmppSession {
 		if (room) this.sentToRooms.add(key);
 		await this.client.send(xml('message', {to: jid, type: room ? 'groupchat' : 'chat', id: stanzaId}, ...children));
 		const id = this.idOf(key, time);
+		this.rememberSeen(key);
 		this.receipts.remember(channelIdOf(jid), stanzaId, id);
 		this.receipts.setAudience(id, this.audience(jid, room, userIdOf(this.me), options.recipients));
 		const content = options.shown?.content ?? body;
@@ -1216,6 +1274,15 @@ export class XmppSession {
 			),
 		);
 	}
+}
+
+/** the messages of a page with the live ones it does not have yet, oldest first */
+function withLive(page: Array<{id: string}>, live: Array<{id: string}>) {
+	const known = new Set(page.map((message) => message.id));
+	return mergeBySentTime(
+		page,
+		live.filter((message) => !known.has(message.id)),
+	);
 }
 
 export const serverOf = domainOf;
