@@ -14,7 +14,8 @@ import {StatusAwareAvatar} from '@app/features/ui/components/StatusAwareAvatar';
 import {openProfileBadgeSettings, openUserSettingsModal} from '@app/features/user/commands/UserSettingsModalCommands';
 import {NoteEditSheet} from '@app/features/user/components/modals/NoteEditSheet';
 import {UserProfileBadges} from '@app/features/user/components/popouts/UserProfileBadges';
-import {UserProfileBio, UserProfileMembershipInfo} from '@app/features/user/components/popouts/UserProfileShared';
+// import {UserProfileMembershipInfo} from '@app/features/user/components/popouts/UserProfileShared'; // xmppcord: unused
+import {UserProfileBio} from '@app/features/user/components/popouts/UserProfileShared';
 import {USER_SETTINGS_PRIVACY_REVIEW_NEEDED_DESCRIPTOR} from '@app/features/user/components/settings_utils/SettingsConstants';
 import {useOwnProfileBadges} from '@app/features/user/hooks/useOwnProfileBadges';
 import {normalizeCustomStatus} from '@app/features/user/state/CustomStatus';
@@ -27,7 +28,8 @@ import {canEditOwnProfileBadges, canOpenProfileEditor} from '@app/features/user/
 import {createMockProfile} from '@app/features/user/utils/ProfileUtils';
 import {msg} from '@lingui/core/macro';
 import {Trans, useLingui} from '@lingui/react/macro';
-import {GearIcon, NotePencilIcon, PencilIcon} from '@phosphor-icons/react';
+// import {NotePencilIcon} from '@phosphor-icons/react'; // xmppcord: unused
+import {GearIcon, PencilIcon} from '@phosphor-icons/react';
 import {clsx} from 'clsx';
 import {observer} from 'mobx-react-lite';
 import {useMemo, useState} from 'react';
@@ -179,7 +181,7 @@ export const YouPage = observer(({onAvatarClick}: YouPageProps) => {
 										</span>
 									</button>
 								)}
-								{(profile?.userProfile.bio || profile) && (
+								{profile?.userProfile.bio && (
 									<div className={styles.section} data-flx="app.you-page.section">
 										{profile?.userProfile.bio && (
 											<div className={styles.sectionHeader} data-flx="app.you-page.section-header">
@@ -189,13 +191,15 @@ export const YouPage = observer(({onAvatarClick}: YouPageProps) => {
 												<UserProfileBio profile={profile} data-flx="app.you-page.user-profile-bio" />
 											</div>
 										)}
+										{/* xmppcord: nobody knows when an account was made, the date was not true
 										<UserProfileMembershipInfo
 											profile={profile}
 											user={user}
 											data-flx="app.you-page.user-profile-membership-info"
-										/>
+										/> */}
 									</div>
 								)}
+								{/* xmppcord: no notes over xmpp
 								<button
 									type="button"
 									onClick={() => setNoteSheetOpen(true)}
@@ -218,7 +222,7 @@ export const YouPage = observer(({onAvatarClick}: YouPageProps) => {
 									<div className={styles.noteIconWrapper} data-flx="app.you-page.note-icon-wrapper">
 										<NotePencilIcon className={styles.noteIcon} data-flx="app.you-page.note-icon" />
 									</div>
-								</button>
+								</button> */}
 							</div>
 						</div>
 					</div>

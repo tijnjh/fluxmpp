@@ -4,34 +4,32 @@ import {UserSettingsModal} from '@app/features/app/components/dialogs/LoadableSe
 import * as Modal from '@app/features/app/components/dialogs/Modal';
 import RuntimeConfig from '@app/features/app/state/RuntimeConfig';
 import Authentication from '@app/features/auth/state/Authentication';
+import * as PrivateChannelCommands from '@app/features/channel/commands/PrivateChannelCommands';
 import DeveloperOptions from '@app/features/devtools/state/DeveloperOptions';
 import {EncryptionKeysMenuItem} from '@app/features/encryption/EncryptionKeysMenuItem';
-import {
-	COPY_USER_ID_DESCRIPTOR,
-	COPY_USERNAME_DESCRIPTOR,
-	OPEN_DM_DESCRIPTOR,
-	START_VIDEO_CALL_DESCRIPTOR,
-	START_VOICE_CALL_DESCRIPTOR,
-} from '@app/features/i18n/utils/CommonMessageDescriptors';
+// import {COPY_USER_ID_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
+// import {START_VIDEO_CALL_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
+// import {START_VOICE_CALL_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
+import {COPY_USERNAME_DESCRIPTOR, OPEN_DM_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors';
 import GuildMembers from '@app/features/member/state/GuildMembers';
-import {
-	BLOCK_DESCRIPTOR,
-	REPORT_USER_PROFILE_DESCRIPTOR,
-} from '@app/features/moderation/utils/ModerationMessageDescriptors';
-import {openReportUserProfileModal} from '@app/features/moderation/utils/ReportActionUtils';
+// import {REPORT_USER_PROFILE_DESCRIPTOR} from '@app/features/moderation/utils/ModerationMessageDescriptors'; // xmppcord: unused
+// import {
+// 	BLOCK_DESCRIPTOR,
+// } from '@app/features/moderation/utils/ModerationMessageDescriptors'; // xmppcord: unused
+// import {openReportUserProfileModal} from '@app/features/moderation/utils/ReportActionUtils'; // xmppcord: unused
 import {Logger} from '@app/features/platform/utils/AppLogger';
 import MemberPresenceSubscription from '@app/features/presence/state/MemberPresenceSubscription';
 import Relationships from '@app/features/relationship/state/Relationships';
 import * as RelationshipActionUtils from '@app/features/relationship/utils/RelationshipActionUtils';
+// import {UNBLOCK_USER_ACTION_DESCRIPTOR} from '@app/features/relationship/utils/RelationshipMessageDescriptors'; // xmppcord: unused
 import {
 	ACCEPT_FRIEND_REQUEST_DESCRIPTOR,
 	ADD_FRIEND_DESCRIPTOR,
 	CANCEL_FRIEND_REQUEST_DESCRIPTOR,
 	REMOVE_FRIEND_DESCRIPTOR,
-	UNBLOCK_USER_ACTION_DESCRIPTOR,
 } from '@app/features/relationship/utils/RelationshipMessageDescriptors';
 import {getUserAccentColor} from '@app/features/theme/utils/AccentColorUtils';
-import type {ContextMenuActionEvent} from '@app/features/ui/action_menu/ContextMenu';
+// import type {ContextMenuActionEvent} from '@app/features/ui/action_menu/ContextMenu'; // xmppcord: unused
 import {OpenUserInAdminPanelMenuItem} from '@app/features/ui/action_menu/items/AdminPanelMenuItems';
 import {
 	getUserMenuAvatarUrl,
@@ -76,27 +74,27 @@ import {
 	VIEW_GLOBAL_PROFILE_DESCRIPTOR,
 	YOU_CAN_T_MESSAGE_YOURSELF_DESCRIPTOR,
 } from '@app/features/user/utils/UserMessageDescriptors';
-import * as CallUtils from '@app/features/voice/utils/CallUtils';
-import {hasActiveDirectCallWithUser} from '@app/features/voice/utils/PrivateCallMenuUtils';
+// import * as CallUtils from '@app/features/voice/utils/CallUtils'; // xmppcord: unused
+// import {hasActiveDirectCallWithUser} from '@app/features/voice/utils/PrivateCallMenuUtils'; // xmppcord: unused
 import {TierGatedActions} from '@fluxer/constants/src/AccountTierConstants';
 import {PublicUserFlags, RelationshipTypes} from '@fluxer/constants/src/UserConstants';
 import {msg} from '@lingui/core/macro';
 import {Trans, useLingui} from '@lingui/react/macro';
+// import {FlagIcon} from '@phosphor-icons/react'; // xmppcord: unused
+// import {IdentificationCardIcon} from '@phosphor-icons/react'; // xmppcord: unused
+// import {PhoneIcon} from '@phosphor-icons/react'; // xmppcord: unused
+// import {VideoCameraIcon} from '@phosphor-icons/react'; // xmppcord: unused
 import {
 	ChatTeardropIcon,
 	CheckCircleIcon,
 	ClockCounterClockwiseIcon,
 	CopyIcon,
 	DotsThreeIcon,
-	FlagIcon,
 	GlobeIcon,
-	IdentificationCardIcon,
 	PencilIcon,
-	PhoneIcon,
 	ProhibitIcon,
 	UserMinusIcon,
 	UserPlusIcon,
-	VideoCameraIcon,
 } from '@phosphor-icons/react';
 import {observer} from 'mobx-react-lite';
 import type React from 'react';
@@ -165,7 +163,7 @@ export const UserProfileModal: UserProfileModalComponent = observer(
 		const relationship = Relationships.getRelationship(userId);
 		const relationshipType = relationship?.type;
 		const isBlocked = relationshipType === RelationshipTypes.BLOCKED;
-		const hasActiveDirectCall = hasActiveDirectCallWithUser(userId);
+		// const hasActiveDirectCall = hasActiveDirectCallWithUser(userId); // xmppcord: unused
 		const isUserBot = user?.bot ?? false;
 		const isFriendlyBot =
 			isUserBot && (displayUser.flags & PublicUserFlags.FRIENDLY_BOT) === PublicUserFlags.FRIENDLY_BOT;
@@ -284,12 +282,12 @@ export const UserProfileModal: UserProfileModalComponent = observer(
 				showShiftBypassConfirmationTip: true,
 			});
 		};
-		const handleBlockUser = (event?: {shiftKey?: boolean}) => {
-			RelationshipActionUtils.showBlockUserConfirmation(i18n, displayUser, {
-				bypassConfirm: RelationshipActionUtils.shouldBypassRelationshipConfirmation(event),
-				showShiftBypassConfirmationTip: true,
-			});
-		};
+		// const handleBlockUser = (event?: {shiftKey?: boolean}) => {
+		// 	RelationshipActionUtils.showBlockUserConfirmation(i18n, displayUser, {
+		// 		bypassConfirm: RelationshipActionUtils.shouldBypassRelationshipConfirmation(event),
+		// 		showShiftBypassConfirmationTip: true,
+		// 	});
+		// }; // xmppcord: unused
 		const handleUnblockUser = (event?: {shiftKey?: boolean}) => {
 			RelationshipActionUtils.showUnblockUserConfirmation(i18n, displayUser, {
 				bypassConfirm: RelationshipActionUtils.shouldBypassRelationshipConfirmation(event),
@@ -299,21 +297,21 @@ export const UserProfileModal: UserProfileModalComponent = observer(
 		const handleCancelFriendRequest = () => {
 			RelationshipActionUtils.cancelFriendRequest(i18n, userId);
 		};
-		const handleStartVoiceCall = async (event?: ContextMenuActionEvent) => {
-			await CallUtils.startCallWithUser(i18n, userId, CallUtils.getCallStartRequestOptions(event, {kind: 'voice'}));
-		};
-		const handleStartVideoCall = async (event?: ContextMenuActionEvent) => {
-			await CallUtils.startCallWithUser(i18n, userId, CallUtils.getCallStartRequestOptions(event, {kind: 'video'}));
-		};
-		const handleReportUserProfile = () => {
-			openReportUserProfileModal({user: displayUser, guildId});
-		};
+		// const handleStartVoiceCall = async (event?: ContextMenuActionEvent) => {
+		// 	await CallUtils.startCallWithUser(i18n, userId, CallUtils.getCallStartRequestOptions(event, {kind: 'voice'}));
+		// }; // xmppcord: unused
+		// const handleStartVideoCall = async (event?: ContextMenuActionEvent) => {
+		// 	await CallUtils.startCallWithUser(i18n, userId, CallUtils.getCallStartRequestOptions(event, {kind: 'video'}));
+		// }; // xmppcord: unused
+		// const handleReportUserProfile = () => {
+		// 	openReportUserProfileModal({user: displayUser, guildId});
+		// }; // xmppcord: unused
 		const handleCopyFluxerTag = () => {
 			TextCopyCommands.copy(i18n, displayUser.tag, true);
 		};
-		const handleCopyUserId = () => {
-			TextCopyCommands.copy(i18n, displayUser.id, true);
-		};
+		// const handleCopyUserId = () => {
+		// 	TextCopyCommands.copy(i18n, displayUser.id, true);
+		// }; // xmppcord: unused
 		const handleMoreOptionsPointerDown = (event: React.PointerEvent) => {
 			const contextMenu = ContextMenu.contextMenu;
 			const isOpen = !!contextMenu && contextMenu.target.target === moreOptionsButtonRef.current;
@@ -323,37 +321,37 @@ export const UserProfileModal: UserProfileModalComponent = observer(
 				ContextMenuCommands.close();
 			}
 		};
-		const renderBlockMenuItem = (onClose: () => void) => {
-			switch (relationshipType) {
-				case RelationshipTypes.BLOCKED:
-					return (
-						<MenuItem
-							icon={<ProhibitIcon data-flx="user.user-profile-modal.render-block-menu-item.prohibit-icon" />}
-							onClick={(event) => {
-								handleUnblockUser(event);
-								onClose();
-							}}
-							data-flx="user.user-profile-modal.render-block-menu-item.menu-item.unblock-user"
-						>
-							{i18n._(UNBLOCK_USER_ACTION_DESCRIPTOR)}
-						</MenuItem>
-					);
-				default:
-					return (
-						<MenuItem
-							icon={<ProhibitIcon data-flx="user.user-profile-modal.render-block-menu-item.prohibit-icon--2" />}
-							onClick={(event) => {
-								handleBlockUser(event);
-								onClose();
-							}}
-							danger
-							data-flx="user.user-profile-modal.render-block-menu-item.menu-item.block-user"
-						>
-							{i18n._(BLOCK_DESCRIPTOR)}
-						</MenuItem>
-					);
-			}
-		};
+		// const renderBlockMenuItem = (onClose: () => void) => {
+		// 	switch (relationshipType) {
+		// 		case RelationshipTypes.BLOCKED:
+		// 			return (
+		// 				<MenuItem
+		// 					icon={<ProhibitIcon data-flx="user.user-profile-modal.render-block-menu-item.prohibit-icon" />}
+		// 					onClick={(event) => {
+		// 						handleUnblockUser(event);
+		// 						onClose();
+		// 					}}
+		// 					data-flx="user.user-profile-modal.render-block-menu-item.menu-item.unblock-user"
+		// 				>
+		// 					{i18n._(UNBLOCK_USER_ACTION_DESCRIPTOR)}
+		// 				</MenuItem>
+		// 			);
+		// 		default:
+		// 			return (
+		// 				<MenuItem
+		// 					icon={<ProhibitIcon data-flx="user.user-profile-modal.render-block-menu-item.prohibit-icon--2" />}
+		// 					onClick={(event) => {
+		// 						handleBlockUser(event);
+		// 						onClose();
+		// 					}}
+		// 					danger
+		// 					data-flx="user.user-profile-modal.render-block-menu-item.menu-item.block-user"
+		// 				>
+		// 					{i18n._(BLOCK_DESCRIPTOR)}
+		// 				</MenuItem>
+		// 			);
+		// 	}
+		// }; // xmppcord: unused
 		const openMoreOptionsMenu = (event: React.MouseEvent<HTMLButtonElement>) => {
 			const contextMenu = ContextMenu.contextMenu;
 			const isOpen = !!contextMenu && contextMenu.target.target === event.currentTarget;
@@ -376,6 +374,7 @@ export const UserProfileModal: UserProfileModalComponent = observer(
 							</MenuItem>
 						</MenuGroup>
 					)}
+					{/* xmppcord: no calls over xmpp
 					{!isCurrentUser &&
 						!isUserBot &&
 						relationshipType === RelationshipTypes.FRIEND &&
@@ -403,7 +402,7 @@ export const UserProfileModal: UserProfileModalComponent = observer(
 									{i18n._(START_VIDEO_CALL_DESCRIPTOR)}
 								</MenuItem>
 							</MenuGroup>
-						)}
+						)} */}
 					<MenuGroup data-flx="user.user-profile-modal.open-more-options-menu.menu-group--3">
 						<MenuItem
 							icon={<CopyIcon data-flx="user.user-profile-modal.open-more-options-menu.copy-icon" />}
@@ -415,6 +414,7 @@ export const UserProfileModal: UserProfileModalComponent = observer(
 						>
 							{i18n._(COPY_USERNAME_DESCRIPTOR)}
 						</MenuItem>
+						{/* xmppcord: ids mean nothing to others
 						<MenuItem
 							icon={
 								<IdentificationCardIcon data-flx="user.user-profile-modal.open-more-options-menu.identification-card-icon" />
@@ -426,7 +426,7 @@ export const UserProfileModal: UserProfileModalComponent = observer(
 							data-flx="user.user-profile-modal.open-more-options-menu.menu-item.copy-user-id"
 						>
 							{i18n._(COPY_USER_ID_DESCRIPTOR)}
-						</MenuItem>
+						</MenuItem> */}
 						<EncryptionKeysMenuItem
 							user={displayUser}
 							onClose={props.onClose}
@@ -459,6 +459,7 @@ export const UserProfileModal: UserProfileModalComponent = observer(
 							</MenuItem>
 						</MenuGroup>
 					)}
+					{/* xmppcord: contacts can not be blocked here yet, and there is nobody to report to
 					{!isCurrentUser && !displayUser.system && (
 						<MenuGroup data-flx="user.user-profile-modal.open-more-options-menu.menu-group--5">
 							<MenuItem
@@ -474,7 +475,7 @@ export const UserProfileModal: UserProfileModalComponent = observer(
 							</MenuItem>
 							{renderBlockMenuItem(props.onClose)}
 						</MenuGroup>
-					)}
+					)} */}
 					{hasImageMenuItems && (
 						<UserImageMenuItems
 							user={displayUser}
@@ -732,7 +733,7 @@ export const UserProfileModal: UserProfileModalComponent = observer(
 					className={userProfileModalStyles.actionButtons}
 					data-flx="user.user-profile-modal.render-action-buttons.div--5"
 				>
-					{!RuntimeConfig.directMessagesDisabled && (
+					{!RuntimeConfig.directMessagesDisabled && PrivateChannelCommands.canOpenDM(displayUser.id) && (
 						<Button
 							small={true}
 							leftIcon={

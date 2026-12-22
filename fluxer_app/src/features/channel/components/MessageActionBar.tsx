@@ -20,13 +20,13 @@ import {EmojiPickerPopout} from '@app/features/emoji/components/popouts/EmojiPic
 import type {FlatEmoji} from '@app/features/emoji/types/EmojiTypes';
 import {buildCustomEmojiURL} from '@app/features/expressions/utils/CustomEmojiImageUrl';
 import {getEmojiDisplayData} from '@app/features/expressions/utils/SkinToneUtils';
+// import {COPY_MESSAGE_ID_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
+// import {COPY_MESSAGE_LINK_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
+// import {MARK_AS_UNREAD_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
 import {
 	ADD_REACTION_DESCRIPTOR,
-	COPY_MESSAGE_ID_DESCRIPTOR,
-	COPY_MESSAGE_LINK_DESCRIPTOR,
 	DELETE_MESSAGE_DESCRIPTOR,
 	EDIT_MESSAGE_DESCRIPTOR,
-	MARK_AS_UNREAD_DESCRIPTOR,
 	MORE_DESCRIPTOR,
 	PIN_MESSAGE_DESCRIPTOR,
 	REPLY_DESCRIPTOR,
@@ -39,17 +39,17 @@ import {getEmojiNameWithColons, toReactionEmoji} from '@app/features/messaging/u
 import {ComponentBus} from '@app/features/platform/utils/ComponentBus';
 import {openCreateThread} from '@app/features/threads/commands/ThreadNavigation';
 import {CREATE_THREAD_DESCRIPTOR} from '@app/features/threads/utils/ThreadMessageDescriptors';
+// import {CopyIdIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
+// import {CopyLinkIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
+// import {MarkAsUnreadIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
 import {
 	AddReactionIcon,
-	CopyIdIcon,
-	CopyLinkIcon,
 	CreateThreadIcon,
 	CrosspostIcon,
 	DebugMessageIcon,
 	DeleteIcon,
 	EditMessageIcon,
 	ForwardIcon,
-	MarkAsUnreadIcon,
 	MoreIcon,
 	PinIcon,
 	QuoteIcon,
@@ -527,6 +527,7 @@ const MessageActionBarCore: React.FC<MessageActionBarCoreProps> = observer(
 												data-flx="channel.message-action-bar.message-action-bar-core.message-action-bar-button.debug-click"
 											/>
 										)}
+										{/* xmppcord: ids mean nothing to others
 										<MessageActionBarButton
 											icon={
 												<CopyIdIcon
@@ -537,7 +538,8 @@ const MessageActionBarCore: React.FC<MessageActionBarCoreProps> = observer(
 											label={i18n._(COPY_MESSAGE_ID_DESCRIPTOR)}
 											onClick={handlers.handleCopyMessageId}
 											data-flx="channel.message-action-bar.message-action-bar-core.message-action-bar-button.copy-message-id"
-										/>
+										/> */}
+										{/* xmppcord: a link to a message only works in this browser
 										{supportsInteractiveActions && (
 											<MessageActionBarButton
 												icon={
@@ -550,7 +552,8 @@ const MessageActionBarCore: React.FC<MessageActionBarCoreProps> = observer(
 												onClick={handlers.handleCopyMessageLink}
 												data-flx="channel.message-action-bar.message-action-bar-core.message-action-bar-button.copy-message-link"
 											/>
-										)}
+										)} */}
+										{/* xmppcord: no read markers of fluxer over xmpp
 										{!permissions.isPreviewing && (
 											<MessageActionBarButton
 												icon={
@@ -563,7 +566,7 @@ const MessageActionBarCore: React.FC<MessageActionBarCoreProps> = observer(
 												onClick={handlers.handleMarkAsUnread}
 												data-flx="channel.message-action-bar.message-action-bar-core.message-action-bar-button.mark-as-unread"
 											/>
-										)}
+										)} */}
 										{message.isUserMessage() && canPinMessage && (
 											<MessageActionBarButton
 												icon={

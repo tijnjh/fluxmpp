@@ -139,9 +139,12 @@ export function useMediaFavorite({
 					saveAsSavedMedia: useSavedMediaForGifFavorites,
 				})
 			: hasSavedMediaFavorite;
-	const canFavorite = favoritesEnabled
-		? favoriteTarget !== null
-		: !!(channelId && messageId && (attachmentId || embedIndex !== undefined));
+	// xmppcord: no favorites over xmpp
+	const canFavorite =
+		false &&
+		(favoritesEnabled
+			? favoriteTarget !== null
+			: !!(channelId && messageId && (attachmentId || embedIndex !== undefined)));
 	const toggleFavorite = useCallback(
 		async (e?: React.MouseEvent) => {
 			e?.stopPropagation();

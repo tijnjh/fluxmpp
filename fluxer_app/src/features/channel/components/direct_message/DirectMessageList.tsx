@@ -31,7 +31,7 @@ import {
 	shouldShowFluxerPremiumIcon,
 	shouldShowPremiumFeatures,
 } from '@app/features/premium/utils/PremiumUtils';
-import {AddFriendSheet} from '@app/features/relationship/components/modals/AddFriendSheet';
+// import {AddFriendSheet} from '@app/features/relationship/components/modals/AddFriendSheet'; // xmppcord: unused
 import Relationships from '@app/features/relationship/state/Relationships';
 import QuickSwitcher from '@app/features/search/state/QuickSwitcher';
 import {DeleteIcon} from '@app/features/ui/action_menu/ContextMenuIcons';
@@ -60,6 +60,7 @@ import {ME} from '@fluxer/constants/src/AppConstants';
 import {RelationshipTypes} from '@fluxer/constants/src/UserConstants';
 import {msg} from '@lingui/core/macro';
 import {Trans, useLingui} from '@lingui/react/macro';
+// import {UserPlusIcon} from '@phosphor-icons/react'; // xmppcord: unused
 import {
 	AtomIcon,
 	CrownIcon,
@@ -67,7 +68,6 @@ import {
 	NotePencilIcon,
 	PaperPlaneIcon,
 	PlusIcon,
-	UserPlusIcon,
 	UsersThreeIcon,
 } from '@phosphor-icons/react';
 import {observer} from 'mobx-react-lite';
@@ -150,7 +150,7 @@ export const DMList = observer(() => {
 	const dmChannels = Channels.dmChannels;
 	const location = useLocation();
 	const isFriendsTab = location.pathname === Routes.ME;
-	const friendsDisabled = RuntimeConfig.friendsDisabled;
+	const friendsDisabled = false; // RuntimeConfig.friendsDisabled; // xmppcord: the list of contacts stays, only the requests are gone
 	const dmPickerAvailable = RuntimeConfig.dmPickerAvailable;
 	const currentUser = Users.currentUser;
 	const createDmRestriction = getCreateDmRestriction(currentUser);
@@ -158,7 +158,7 @@ export const DMList = observer(() => {
 	const isMobile = MobileLayout.isMobileLayout();
 	const relationships = Relationships.getRelationships();
 	const pendingCount = relationships.filter((relation) => relation.type === RelationshipTypes.INCOMING_REQUEST).length;
-	const [addFriendSheetOpen, setAddFriendSheetOpen] = useState(false);
+	// const [addFriendSheetOpen, setAddFriendSheetOpen] = useState(false); // xmppcord: unused
 	const [newMessageSheetOpen, setNewMessageSheetOpen] = useState(false);
 	const [personalNotesSheetOpen, setPersonalNotesSheetOpen] = useState(false);
 	const selectedChannelId = SelectedChannel.selectedChannelIds.get(ME);
@@ -376,6 +376,7 @@ export const DMList = observer(() => {
 								/>
 							</button>
 						</FocusRing>
+						{/* xmppcord: contacts can not be added here yet
 						{!friendsDisabled && (
 							<FocusRing offset={-2} data-flx="channel.direct-message.dm-list.focus-ring--2">
 								<button
@@ -402,7 +403,7 @@ export const DMList = observer(() => {
 									)}
 								</button>
 							</FocusRing>
-						)}
+						)} */}
 					</div>
 				</div>
 				<Scroller
@@ -532,11 +533,12 @@ export const DMList = observer(() => {
 						</button>
 					</FocusRing>
 				)}
+				{/* xmppcord: contacts can not be added here yet
 				<AddFriendSheet
 					isOpen={addFriendSheetOpen}
 					onClose={() => setAddFriendSheetOpen(false)}
 					data-flx="channel.direct-message.dm-list.add-friend-sheet"
-				/>
+				/> */}
 				{dmPickerAvailable && (
 					<CreateDMBottomSheet
 						isOpen={newMessageSheetOpen}

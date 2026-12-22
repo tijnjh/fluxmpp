@@ -41,6 +41,7 @@ import {openThread} from '@app/features/threads/commands/ThreadNavigation';
 import {
 	copyMediaLinkToClipboard,
 	copyMediaToClipboard,
+	hasAddress,
 	useMediaMenuData,
 } from '@app/features/ui/action_menu/items/MediaMenuData';
 import {MediaContextMenu} from '@app/features/ui/action_menu/MediaContextMenu';
@@ -727,7 +728,9 @@ const MediaViewerModalComponent: FC = observer(() => {
 		);
 	};
 	const downloadHidden = isMediaDownloadHidden(channelId ?? message?.channelId, currentItem.type);
+	// xmppcord: no favorites over xmpp
 	const canFavoriteCurrentItem =
+		false &&
 		Boolean(channelId) &&
 		Boolean(messageId) &&
 		(currentItem.type === 'image' ||
@@ -753,8 +756,12 @@ const MediaViewerModalComponent: FC = observer(() => {
 				onFavorite={canFavoriteCurrentItem ? handleFavoriteClick : undefined}
 				onDownload={downloadHidden ? undefined : handleDownload}
 				onOpenInBrowser={downloadHidden ? undefined : handleOpenInBrowser}
-				onCopyLink={downloadHidden ? undefined : handleCopyLink}
-				onCopyMedia={downloadHidden ? undefined : handleCopyMedia}
+				onCopyLink={downloadHidden || !hasAddress(currentItem.originalSrc) ? undefined : handleCopyLink}
+				onCopyMedia={
+					downloadHidden || (currentItem.type !== 'image' && !hasAddress(currentItem.originalSrc))
+						? undefined
+						: handleCopyMedia
+				}
 				onDeleteAttachment={deletableAttachmentId ? handleDeleteAttachment : undefined}
 				onReply={!sourcePost && permissions?.canSendMessages ? handleQuote : undefined}
 				onForward={canForwardCurrentMedia ? handleForward : undefined}

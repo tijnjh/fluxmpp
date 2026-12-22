@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import RuntimeConfig from '@app/features/app/state/RuntimeConfig';
-import FavoritesRollout from '@app/features/favorites/state/FavoritesRollout';
-import {BAN_DELETE_MESSAGE_OPTIONS} from '@app/features/moderation/constants/BanDeleteMessageOptions';
-import {Permissions} from '@fluxer/constants/src/ChannelConstants';
+// import FavoritesRollout from '@app/features/favorites/state/FavoritesRollout'; // xmppcord: unused
+// import {BAN_DELETE_MESSAGE_OPTIONS} from '@app/features/moderation/constants/BanDeleteMessageOptions'; // xmppcord: unused
+// import {Permissions} from '@fluxer/constants/src/ChannelConstants'; // xmppcord: unused
 import {msg} from '@lingui/core/macro';
 import {useLingui} from '@lingui/react/macro';
 import {useMemo} from 'react';
@@ -29,67 +29,67 @@ const SEND_A_SPOILER_MESSAGE_WRAPS_IN_SPOILER_TAGS_DESCRIPTOR = msg({
 	comment:
 		'Slash-command description for /spoiler. Wraps the message in spoiler tags so recipients must click to reveal.',
 });
-const SEND_A_TEXT_TO_SPEECH_MESSAGE_DESCRIPTOR = msg({
-	message: 'Send a text-to-speech message.',
-	comment:
-		'Slash-command description for /tts. Sends a text-to-speech message played aloud for users with TTS enabled.',
-});
-const CHANGE_YOUR_NICKNAME_IN_THIS_COMMUNITY_DESCRIPTOR = msg({
-	message: 'Change your nickname in this community.',
-	comment: "Slash-command description for /nick. Changes the user's nickname in the current community.",
-});
-const KICK_A_MEMBER_FROM_THIS_COMMUNITY_DESCRIPTOR = msg({
-	message: 'Kick a member from this community.',
-	comment: 'Slash-command description for /kick. Removes a member from the current community (moderation action).',
-});
-const BAN_A_MEMBER_FROM_THIS_COMMUNITY_DESCRIPTOR = msg({
-	message: 'Ban a member from this community.',
-	comment: 'Slash-command description for /ban. Bans a member from the current community (moderation action).',
-});
+// const SEND_A_TEXT_TO_SPEECH_MESSAGE_DESCRIPTOR = msg({
+// 	message: 'Send a text-to-speech message.',
+// 	comment:
+// 		'Slash-command description for /tts. Sends a text-to-speech message played aloud for users with TTS enabled.',
+// }); // xmppcord: unused
+// const CHANGE_YOUR_NICKNAME_IN_THIS_COMMUNITY_DESCRIPTOR = msg({
+// 	message: 'Change your nickname in this community.',
+// 	comment: "Slash-command description for /nick. Changes the user's nickname in the current community.",
+// }); // xmppcord: unused
+// const KICK_A_MEMBER_FROM_THIS_COMMUNITY_DESCRIPTOR = msg({
+// 	message: 'Kick a member from this community.',
+// 	comment: 'Slash-command description for /kick. Removes a member from the current community (moderation action).',
+// }); // xmppcord: unused
+// const BAN_A_MEMBER_FROM_THIS_COMMUNITY_DESCRIPTOR = msg({
+// 	message: 'Ban a member from this community.',
+// 	comment: 'Slash-command description for /ban. Bans a member from the current community (moderation action).',
+// }); // xmppcord: unused
 const SEND_A_DIRECT_MESSAGE_TO_A_USER_DESCRIPTOR = msg({
 	message: 'Send a direct message to a user.',
 	comment: 'Slash-command description for /dm. Sends a direct message to a user.',
 });
-const SEND_A_SAVED_MEDIA_ITEM_DESCRIPTOR = msg({
-	message: 'Send a saved media item.',
-	comment: 'Slash-command description for /favorites. Sends a saved / favorited media item.',
-});
-const SEND_A_FAVORITE_DESCRIPTOR = msg({
-	message: 'Send a favorite.',
-	comment: 'Slash-command description for /favorites. Sends an image, GIF, video, sticker or link from Favorites.',
-});
-const SEND_A_STICKER_DESCRIPTOR = msg({
-	message: 'Send a sticker.',
-	comment: 'Slash-command description for /sticker. Sends a sticker.',
-});
-const SEARCH_FOR_AND_SEND_A_GIF_DESCRIPTOR = msg({
-	message: 'Search for and send a GIF.',
-	comment: 'Slash-command description for /gif. Searches for and sends a GIF.',
-});
+// const SEND_A_SAVED_MEDIA_ITEM_DESCRIPTOR = msg({
+// 	message: 'Send a saved media item.',
+// 	comment: 'Slash-command description for /favorites. Sends a saved / favorited media item.',
+// }); // xmppcord: unused
+// const SEND_A_FAVORITE_DESCRIPTOR = msg({
+// 	message: 'Send a favorite.',
+// 	comment: 'Slash-command description for /favorites. Sends an image, GIF, video, sticker or link from Favorites.',
+// }); // xmppcord: unused
+// const SEND_A_STICKER_DESCRIPTOR = msg({
+// 	message: 'Send a sticker.',
+// 	comment: 'Slash-command description for /sticker. Sends a sticker.',
+// }); // xmppcord: unused
+// const SEARCH_FOR_AND_SEND_A_GIF_DESCRIPTOR = msg({
+// 	message: 'Search for and send a GIF.',
+// 	comment: 'Slash-command description for /gif. Searches for and sends a GIF.',
+// }); // xmppcord: unused
 const COMMAND_MEMBER_OPTION_DESCRIPTOR = msg({
 	message: 'The member to target.',
 	comment: 'Description for the member option of a moderation slash command.',
 });
-const COMMAND_REASON_OPTION_DESCRIPTOR = msg({
-	message: 'Reason (optional).',
-	comment: 'Description for an optional moderation slash-command reason.',
-});
+// const COMMAND_REASON_OPTION_DESCRIPTOR = msg({
+// 	message: 'Reason (optional).',
+// 	comment: 'Description for an optional moderation slash-command reason.',
+// }); // xmppcord: unused
 const COMMAND_MESSAGE_OPTION_DESCRIPTOR = msg({
 	message: 'The message to send.',
 	comment: 'Description for a required message option in a slash command.',
 });
-const COMMAND_QUERY_OPTION_DESCRIPTOR = msg({
-	message: 'What to search for.',
-	comment: 'Description for a media search slash-command query.',
-});
-const COMMAND_NICKNAME_OPTION_DESCRIPTOR = msg({
-	message: 'Your new nickname, or leave blank to reset it.',
-	comment: 'Description for the /nick nickname option.',
-});
-const COMMAND_DELETE_MESSAGES_OPTION_DESCRIPTOR = msg({
-	message: "How much of the member's recent message history to delete.",
-	comment: 'Description for the /ban delete_messages option.',
-});
+// const COMMAND_QUERY_OPTION_DESCRIPTOR = msg({
+// 	message: 'What to search for.',
+// 	comment: 'Description for a media search slash-command query.',
+// }); // xmppcord: unused
+// const COMMAND_NICKNAME_OPTION_DESCRIPTOR = msg({
+// 	message: 'Your new nickname, or leave blank to reset it.',
+// 	comment: 'Description for the /nick nickname option.',
+// }); // xmppcord: unused
+// const COMMAND_DELETE_MESSAGES_OPTION_DESCRIPTOR = msg({
+// 	message: "How much of the member's recent message history to delete.",
+// 	comment: 'Description for the /ban delete_messages option.',
+// }); // xmppcord: unused
 interface SimpleCommand {
 	type: 'simple';
 	name: string;
@@ -122,7 +122,7 @@ export type Command = SimpleCommand | ActionCommand;
 export function useCommands(): Array<Command> {
 	const {i18n} = useLingui();
 	const directMessagesDisabled = RuntimeConfig.directMessagesDisabled;
-	const favoritesEnabled = FavoritesRollout.enabled;
+	// const favoritesEnabled = FavoritesRollout.enabled; // xmppcord: unused
 	return useMemo(() => {
 		const commands: Array<Command> = [
 			{type: 'simple', name: '/shrug', content: '¯\\_(ツ)_/¯', description: i18n._(APPENDS_TO_YOUR_MESSAGE_DESCRIPTOR)},
@@ -168,100 +168,101 @@ export function useCommands(): Array<Command> {
 					},
 				],
 			},
-			{
-				type: 'action',
-				name: '/tts',
-				description: i18n._(SEND_A_TEXT_TO_SPEECH_MESSAGE_DESCRIPTOR),
-				permission: Permissions.SEND_TTS_MESSAGES,
-				options: [
-					{
-						name: 'message',
-						description: i18n._(COMMAND_MESSAGE_OPTION_DESCRIPTOR),
-						type: 'string',
-						required: true,
-						allowEmpty: false,
-						choices: EMPTY_COMMAND_CHOICES,
-					},
-				],
-			},
-			{
-				type: 'action',
-				name: '/nick',
-				description: i18n._(CHANGE_YOUR_NICKNAME_IN_THIS_COMMUNITY_DESCRIPTOR),
-				permission: Permissions.CHANGE_NICKNAME,
-				requiresGuild: true,
-				options: [
-					{
-						name: 'nickname',
-						description: i18n._(COMMAND_NICKNAME_OPTION_DESCRIPTOR),
-						type: 'string',
-						required: true,
-						allowEmpty: true,
-						choices: EMPTY_COMMAND_CHOICES,
-					},
-				],
-			},
-			{
-				type: 'action',
-				name: '/kick',
-				description: i18n._(KICK_A_MEMBER_FROM_THIS_COMMUNITY_DESCRIPTOR),
-				permission: Permissions.KICK_MEMBERS,
-				requiresGuild: true,
-				options: [
-					{
-						name: 'user',
-						description: i18n._(COMMAND_MEMBER_OPTION_DESCRIPTOR),
-						type: 'user',
-						required: true,
-						allowEmpty: false,
-						choices: EMPTY_COMMAND_CHOICES,
-					},
-					{
-						name: 'reason',
-						description: i18n._(COMMAND_REASON_OPTION_DESCRIPTOR),
-						type: 'string',
-						required: false,
-						allowEmpty: false,
-						choices: EMPTY_COMMAND_CHOICES,
-					},
-				],
-			},
-			{
-				type: 'action',
-				name: '/ban',
-				description: i18n._(BAN_A_MEMBER_FROM_THIS_COMMUNITY_DESCRIPTOR),
-				permission: Permissions.BAN_MEMBERS,
-				requiresGuild: true,
-				options: [
-					{
-						name: 'user',
-						description: i18n._(COMMAND_MEMBER_OPTION_DESCRIPTOR),
-						type: 'user',
-						required: true,
-						allowEmpty: false,
-						choices: EMPTY_COMMAND_CHOICES,
-					},
-					{
-						name: 'delete_messages',
-						description: i18n._(COMMAND_DELETE_MESSAGES_OPTION_DESCRIPTOR),
-						type: 'choice',
-						required: true,
-						allowEmpty: false,
-						choices: BAN_DELETE_MESSAGE_OPTIONS.map((option) => ({
-							name: i18n._(option.label),
-							value: String(option.seconds),
-						})),
-					},
-					{
-						name: 'reason',
-						description: i18n._(COMMAND_REASON_OPTION_DESCRIPTOR),
-						type: 'string',
-						required: false,
-						allowEmpty: false,
-						choices: EMPTY_COMMAND_CHOICES,
-					},
-				],
-			},
+			// xmppcord: not over xmpp
+			// {
+			// 	type: 'action',
+			// 	name: '/tts',
+			// 	description: i18n._(SEND_A_TEXT_TO_SPEECH_MESSAGE_DESCRIPTOR),
+			// 	permission: Permissions.SEND_TTS_MESSAGES,
+			// 	options: [
+			// 		{
+			// 			name: 'message',
+			// 			description: i18n._(COMMAND_MESSAGE_OPTION_DESCRIPTOR),
+			// 			type: 'string',
+			// 			required: true,
+			// 			allowEmpty: false,
+			// 			choices: EMPTY_COMMAND_CHOICES,
+			// 		},
+			// 	],
+			// },
+			// {
+			// 	type: 'action',
+			// 	name: '/nick',
+			// 	description: i18n._(CHANGE_YOUR_NICKNAME_IN_THIS_COMMUNITY_DESCRIPTOR),
+			// 	permission: Permissions.CHANGE_NICKNAME,
+			// 	requiresGuild: true,
+			// 	options: [
+			// 		{
+			// 			name: 'nickname',
+			// 			description: i18n._(COMMAND_NICKNAME_OPTION_DESCRIPTOR),
+			// 			type: 'string',
+			// 			required: true,
+			// 			allowEmpty: true,
+			// 			choices: EMPTY_COMMAND_CHOICES,
+			// 		},
+			// 	],
+			// },
+			// {
+			// 	type: 'action',
+			// 	name: '/kick',
+			// 	description: i18n._(KICK_A_MEMBER_FROM_THIS_COMMUNITY_DESCRIPTOR),
+			// 	permission: Permissions.KICK_MEMBERS,
+			// 	requiresGuild: true,
+			// 	options: [
+			// 		{
+			// 			name: 'user',
+			// 			description: i18n._(COMMAND_MEMBER_OPTION_DESCRIPTOR),
+			// 			type: 'user',
+			// 			required: true,
+			// 			allowEmpty: false,
+			// 			choices: EMPTY_COMMAND_CHOICES,
+			// 		},
+			// 		{
+			// 			name: 'reason',
+			// 			description: i18n._(COMMAND_REASON_OPTION_DESCRIPTOR),
+			// 			type: 'string',
+			// 			required: false,
+			// 			allowEmpty: false,
+			// 			choices: EMPTY_COMMAND_CHOICES,
+			// 		},
+			// 	],
+			// },
+			// {
+			// 	type: 'action',
+			// 	name: '/ban',
+			// 	description: i18n._(BAN_A_MEMBER_FROM_THIS_COMMUNITY_DESCRIPTOR),
+			// 	permission: Permissions.BAN_MEMBERS,
+			// 	requiresGuild: true,
+			// 	options: [
+			// 		{
+			// 			name: 'user',
+			// 			description: i18n._(COMMAND_MEMBER_OPTION_DESCRIPTOR),
+			// 			type: 'user',
+			// 			required: true,
+			// 			allowEmpty: false,
+			// 			choices: EMPTY_COMMAND_CHOICES,
+			// 		},
+			// 		{
+			// 			name: 'delete_messages',
+			// 			description: i18n._(COMMAND_DELETE_MESSAGES_OPTION_DESCRIPTOR),
+			// 			type: 'choice',
+			// 			required: true,
+			// 			allowEmpty: false,
+			// 			choices: BAN_DELETE_MESSAGE_OPTIONS.map((option) => ({
+			// 				name: i18n._(option.label),
+			// 				value: String(option.seconds),
+			// 			})),
+			// 		},
+			// 		{
+			// 			name: 'reason',
+			// 			description: i18n._(COMMAND_REASON_OPTION_DESCRIPTOR),
+			// 			type: 'string',
+			// 			required: false,
+			// 			allowEmpty: false,
+			// 			choices: EMPTY_COMMAND_CHOICES,
+			// 		},
+			// 	],
+			// },
 			{
 				type: 'action',
 				name: '/msg',
@@ -285,52 +286,53 @@ export function useCommands(): Array<Command> {
 					},
 				],
 			},
-			{
-				type: 'action',
-				name: favoritesEnabled ? '/favorites' : '/saved',
-				description: i18n._(favoritesEnabled ? SEND_A_FAVORITE_DESCRIPTOR : SEND_A_SAVED_MEDIA_ITEM_DESCRIPTOR),
-				options: [
-					{
-						name: 'query',
-						description: i18n._(COMMAND_QUERY_OPTION_DESCRIPTOR),
-						type: 'string',
-						required: true,
-						allowEmpty: false,
-						choices: EMPTY_COMMAND_CHOICES,
-					},
-				],
-			},
-			{
-				type: 'action',
-				name: '/sticker',
-				description: i18n._(SEND_A_STICKER_DESCRIPTOR),
-				options: [
-					{
-						name: 'query',
-						description: i18n._(COMMAND_QUERY_OPTION_DESCRIPTOR),
-						type: 'string',
-						required: true,
-						allowEmpty: false,
-						choices: EMPTY_COMMAND_CHOICES,
-					},
-				],
-			},
-			{
-				type: 'action',
-				name: '/gif',
-				description: i18n._(SEARCH_FOR_AND_SEND_A_GIF_DESCRIPTOR),
-				options: [
-					{
-						name: 'query',
-						description: i18n._(COMMAND_QUERY_OPTION_DESCRIPTOR),
-						type: 'string',
-						required: true,
-						allowEmpty: false,
-						choices: EMPTY_COMMAND_CHOICES,
-					},
-				],
-			},
+			// xmppcord: no saved media, stickers or gifs
+			// {
+			// 	type: 'action',
+			// 	name: favoritesEnabled ? '/favorites' : '/saved',
+			// 	description: i18n._(favoritesEnabled ? SEND_A_FAVORITE_DESCRIPTOR : SEND_A_SAVED_MEDIA_ITEM_DESCRIPTOR),
+			// 	options: [
+			// 		{
+			// 			name: 'query',
+			// 			description: i18n._(COMMAND_QUERY_OPTION_DESCRIPTOR),
+			// 			type: 'string',
+			// 			required: true,
+			// 			allowEmpty: false,
+			// 			choices: EMPTY_COMMAND_CHOICES,
+			// 		},
+			// 	],
+			// },
+			// {
+			// 	type: 'action',
+			// 	name: '/sticker',
+			// 	description: i18n._(SEND_A_STICKER_DESCRIPTOR),
+			// 	options: [
+			// 		{
+			// 			name: 'query',
+			// 			description: i18n._(COMMAND_QUERY_OPTION_DESCRIPTOR),
+			// 			type: 'string',
+			// 			required: true,
+			// 			allowEmpty: false,
+			// 			choices: EMPTY_COMMAND_CHOICES,
+			// 		},
+			// 	],
+			// },
+			// {
+			// 	type: 'action',
+			// 	name: '/gif',
+			// 	description: i18n._(SEARCH_FOR_AND_SEND_A_GIF_DESCRIPTOR),
+			// 	options: [
+			// 		{
+			// 			name: 'query',
+			// 			description: i18n._(COMMAND_QUERY_OPTION_DESCRIPTOR),
+			// 			type: 'string',
+			// 			required: true,
+			// 			allowEmpty: false,
+			// 			choices: EMPTY_COMMAND_CHOICES,
+			// 		},
+			// 	],
+			// },
 		];
 		return directMessagesDisabled ? commands.filter((command) => command.name !== '/msg') : commands;
-	}, [i18n.locale, directMessagesDisabled, favoritesEnabled]);
+	}, [i18n.locale, directMessagesDisabled]);
 }

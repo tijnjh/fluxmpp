@@ -12,11 +12,12 @@ import {isInsecureBrowserContext} from '@app/features/platform/utils/SecureConte
 import * as NotificationCommands from '@app/features/ui/commands/NotificationCommands';
 import {Switch} from '@app/features/ui/components/form/FormSwitch';
 import {isDesktop} from '@app/features/ui/utils/NativeUtils';
-import {isInstalledPwa, isPwaOnMobileOrTablet} from '@app/features/ui/utils/PwaUtils';
-import * as UserSettingsCommands from '@app/features/user/commands/UserSettingsCommands';
+// import {isPwaOnMobileOrTablet} from '@app/features/ui/utils/PwaUtils'; // xmppcord: unused
+import {isInstalledPwa} from '@app/features/ui/utils/PwaUtils';
+// import * as UserSettingsCommands from '@app/features/user/commands/UserSettingsCommands'; // xmppcord: unused
 import styles from '@app/features/user/components/modals/tabs/notifications_tab/Notifications.module.css';
-import {PushSettings} from '@app/features/user/components/modals/tabs/notifications_tab/PushSettings';
-import UserSettings from '@app/features/user/state/UserSettings';
+// import {PushSettings} from '@app/features/user/components/modals/tabs/notifications_tab/PushSettings'; // xmppcord: unused
+// import UserSettings from '@app/features/user/state/UserSettings'; // xmppcord: unused
 import {
 	ENABLE_UNREAD_MESSAGE_BADGE_DESCRIPTOR,
 	UNKNOWN_DEVICE_DESCRIPTOR,
@@ -90,7 +91,7 @@ export const Notifications: FC<NotificationsProps> = observer(
 	({browserNotificationsEnabled, unreadMessageBadgeEnabled}) => {
 		const {i18n} = useLingui();
 		const isPwa = isInstalledPwa();
-		const isPwaMobile = isPwaOnMobileOrTablet();
+		const isPwaMobile = false; // isPwaOnMobileOrTablet(); xmppcord: no push messages
 		const {subscriptions, loading, refresh} = usePushSubscriptions(isPwaMobile);
 		const handleToggleNotifications = (value: boolean) => {
 			if (!value) {
@@ -115,11 +116,11 @@ export const Notifications: FC<NotificationsProps> = observer(
 		const handleToggleUnreadBadge = (value: boolean) => {
 			NotificationCommands.toggleUnreadMessageBadge(value);
 		};
-		const handleAfkTimeoutChange = async (value: number) => {
-			try {
-				await UserSettingsCommands.update({afkTimeout: value * 60});
-			} catch {}
-		};
+		// const handleAfkTimeoutChange = async (value: number) => {
+		// 	try {
+		// 		await UserSettingsCommands.update({afkTimeout: value * 60});
+		// 	} catch {}
+		// }; // xmppcord: unused
 		const handleRegisterPushSubscription = () => {
 			if (typeof Notification === 'undefined') return;
 			const permissionPromise: Promise<NotificationPermission> =
@@ -186,11 +187,12 @@ export const Notifications: FC<NotificationsProps> = observer(
 						data-flx="user.notifications-tab.notifications.switch.toggle-unread-badge"
 					/>
 				</div>
+				{/* xmppcord: no push messages
 				<PushSettings
 					afkTimeout={UserSettings.afkTimeout}
 					onAfkTimeoutChange={handleAfkTimeoutChange}
 					data-flx="user.notifications-tab.notifications.push-settings"
-				/>
+				/> */}
 				{isPwaMobile && (
 					<div className={styles.pushSection} data-flx="user.notifications-tab.notifications.push-section">
 						<div data-flx="user.notifications-tab.notifications.div">

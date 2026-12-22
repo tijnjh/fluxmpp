@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import {EVERYONE_MENTION, HERE_MENTION} from '@app/features/app/config/I18nDisplayConstants';
-import RuntimeConfig from '@app/features/app/state/RuntimeConfig';
+// import {EVERYONE_MENTION, HERE_MENTION} from '@app/features/app/config/I18nDisplayConstants'; // xmppcord: unused
+// import RuntimeConfig from '@app/features/app/state/RuntimeConfig'; // xmppcord: unused
 import {createMuteConfig, getMuteDurationOptions} from '@app/features/channel/components/MuteOptions';
 import type {Channel} from '@app/features/channel/models/Channel';
 import type {Guild} from '@app/features/guild/models/Guild';
@@ -20,11 +20,11 @@ import type {
 	UserGuildSettingsUpdate,
 } from '@app/features/user/commands/UserGuildSettingsCommands';
 import * as UserGuildSettingsCommands from '@app/features/user/commands/UserGuildSettingsCommands';
-import type {UserSettingsPatch} from '@app/features/user/commands/UserSettingsCommands';
-import * as UserSettingsCommands from '@app/features/user/commands/UserSettingsCommands';
-import UserSettings from '@app/features/user/state/UserSettings';
+// import type {UserSettingsPatch} from '@app/features/user/commands/UserSettingsCommands'; // xmppcord: unused
+// import * as UserSettingsCommands from '@app/features/user/commands/UserSettingsCommands'; // xmppcord: unused
+// import UserSettings from '@app/features/user/state/UserSettings'; // xmppcord: unused
 import {MessageNotifications} from '@fluxer/constants/src/NotificationConstants';
-import {GroupDmAddPermissionFlags, IncomingCallFlags} from '@fluxer/constants/src/UserConstants';
+// import {GroupDmAddPermissionFlags, IncomingCallFlags} from '@fluxer/constants/src/UserConstants'; // xmppcord: unused
 import {msg} from '@lingui/core/macro';
 import {useLingui} from '@lingui/react/macro';
 import {observer} from 'mobx-react-lite';
@@ -43,50 +43,50 @@ const SHOW_MUTED_CHANNELS_DESCRIPTOR = msg({
 	message: 'Show muted channels',
 	comment: 'Toggle label that shows muted channels in the channel list.',
 });
-const SUPPRESS_AND_DESCRIPTOR = msg({
-	message: 'Suppress {everyoneMention} and {hereMention}',
-	comment: 'Toggle label that suppresses @everyone and @here mentions; placeholders are the localized mention tags.',
-});
-const ALLOW_AND_DESCRIPTOR = msg({
-	message: 'Allow {everyoneMention} and {hereMention}',
-	comment: 'Toggle label that allows @everyone and @here mentions; placeholders are the localized mention tags.',
-});
-const SUPPRESS_ROLE_MENTIONS_DESCRIPTOR = msg({
-	message: 'Suppress role mentions',
-	comment: 'Toggle label that suppresses role mentions in notifications.',
-});
-const ALLOW_ROLE_MENTIONS_DESCRIPTOR = msg({
-	message: 'Allow role mentions',
-	comment: 'Toggle label that allows role mentions in notifications.',
-});
-const ENABLE_MOBILE_PUSH_NOTIFICATIONS_DESCRIPTOR = msg({
-	message: 'Enable mobile push notifications',
-	comment: 'Action that enables push notifications on the current mobile device.',
-});
-const DISABLE_MOBILE_PUSH_NOTIFICATIONS_DESCRIPTOR = msg({
-	message: 'Disable mobile push notifications',
-	comment: 'Action that disables push notifications on the current mobile device.',
-});
-const COMMUNITY_PRIVACY_SETTINGS_DESCRIPTOR = msg({
-	message: 'Community privacy settings',
-	comment: 'Submenu label that groups privacy options for the community.',
-});
-const ALLOW_DIRECT_MESSAGES_DESCRIPTOR = msg({
-	message: 'Allow direct messages',
-	comment: 'Toggle label that allows DMs from members of this community.',
-});
-const BLOCK_DIRECT_MESSAGES_DESCRIPTOR = msg({
-	message: 'Block direct messages',
-	comment: 'Toggle label that blocks DMs from members of this community.',
-});
-const ALLOW_BOT_DIRECT_MESSAGES_DESCRIPTOR = msg({
-	message: 'Allow bot direct messages',
-	comment: 'Toggle label that allows DMs from bots in this community.',
-});
-const BLOCK_BOT_DIRECT_MESSAGES_DESCRIPTOR = msg({
-	message: 'Block bot direct messages',
-	comment: 'Toggle label that blocks DMs from bots in this community.',
-});
+// const SUPPRESS_AND_DESCRIPTOR = msg({
+// 	message: 'Suppress {everyoneMention} and {hereMention}',
+// 	comment: 'Toggle label that suppresses @everyone and @here mentions; placeholders are the localized mention tags.',
+// }); // xmppcord: unused
+// const ALLOW_AND_DESCRIPTOR = msg({
+// 	message: 'Allow {everyoneMention} and {hereMention}',
+// 	comment: 'Toggle label that allows @everyone and @here mentions; placeholders are the localized mention tags.',
+// }); // xmppcord: unused
+// const SUPPRESS_ROLE_MENTIONS_DESCRIPTOR = msg({
+// 	message: 'Suppress role mentions',
+// 	comment: 'Toggle label that suppresses role mentions in notifications.',
+// }); // xmppcord: unused
+// const ALLOW_ROLE_MENTIONS_DESCRIPTOR = msg({
+// 	message: 'Allow role mentions',
+// 	comment: 'Toggle label that allows role mentions in notifications.',
+// }); // xmppcord: unused
+// const ENABLE_MOBILE_PUSH_NOTIFICATIONS_DESCRIPTOR = msg({
+// 	message: 'Enable mobile push notifications',
+// 	comment: 'Action that enables push notifications on the current mobile device.',
+// }); // xmppcord: unused
+// const DISABLE_MOBILE_PUSH_NOTIFICATIONS_DESCRIPTOR = msg({
+// 	message: 'Disable mobile push notifications',
+// 	comment: 'Action that disables push notifications on the current mobile device.',
+// }); // xmppcord: unused
+// const COMMUNITY_PRIVACY_SETTINGS_DESCRIPTOR = msg({
+// 	message: 'Community privacy settings',
+// 	comment: 'Submenu label that groups privacy options for the community.',
+// }); // xmppcord: unused
+// const ALLOW_DIRECT_MESSAGES_DESCRIPTOR = msg({
+// 	message: 'Allow direct messages',
+// 	comment: 'Toggle label that allows DMs from members of this community.',
+// }); // xmppcord: unused
+// const BLOCK_DIRECT_MESSAGES_DESCRIPTOR = msg({
+// 	message: 'Block direct messages',
+// 	comment: 'Toggle label that blocks DMs from members of this community.',
+// }); // xmppcord: unused
+// const ALLOW_BOT_DIRECT_MESSAGES_DESCRIPTOR = msg({
+// 	message: 'Allow bot direct messages',
+// 	comment: 'Toggle label that allows DMs from bots in this community.',
+// }); // xmppcord: unused
+// const BLOCK_BOT_DIRECT_MESSAGES_DESCRIPTOR = msg({
+// 	message: 'Block bot direct messages',
+// 	comment: 'Toggle label that blocks DMs from bots in this community.',
+// }); // xmppcord: unused
 const MUTE_DMS_DESCRIPTOR = msg({
 	message: 'Mute DMs',
 	comment: 'Action that mutes notifications for all direct messages.',
@@ -99,34 +99,34 @@ const DM_NOTIFICATION_SETTINGS_DESCRIPTOR = msg({
 	message: 'DM notification settings',
 	comment: 'Submenu label that groups DM notification options.',
 });
-const DM_PRIVACY_SETTINGS_DESCRIPTOR = msg({
-	message: 'DM privacy settings',
-	comment: 'Submenu label that groups DM privacy options.',
-});
-const INCOMING_CALLS_NOBODY_DESCRIPTOR = msg({
-	message: 'Incoming calls: nobody',
-	comment: 'Option label for an incoming call privacy setting that allows nobody.',
-});
-const INCOMING_CALLS_FRIENDS_ONLY_DESCRIPTOR = msg({
-	message: 'Incoming calls: friends only',
-	comment: 'Option label for an incoming call privacy setting that allows friends only.',
-});
-const INCOMING_CALLS_EVERYONE_DESCRIPTOR = msg({
-	message: 'Incoming calls: everyone',
-	comment: 'Option label for an incoming call privacy setting that allows everyone.',
-});
-const GROUP_CHAT_ADDS_NOBODY_DESCRIPTOR = msg({
-	message: 'Group chat adds: nobody',
-	comment: 'Option label for who can add the current user to group DMs (nobody).',
-});
-const GROUP_CHAT_ADDS_FRIENDS_ONLY_DESCRIPTOR = msg({
-	message: 'Group chat adds: friends only',
-	comment: 'Option label for who can add the current user to group DMs (friends only).',
-});
-const GROUP_CHAT_ADDS_EVERYONE_DESCRIPTOR = msg({
-	message: 'Group chat adds: everyone',
-	comment: 'Option label for who can add the current user to group DMs (everyone).',
-});
+// const DM_PRIVACY_SETTINGS_DESCRIPTOR = msg({
+// 	message: 'DM privacy settings',
+// 	comment: 'Submenu label that groups DM privacy options.',
+// }); // xmppcord: unused
+// const INCOMING_CALLS_NOBODY_DESCRIPTOR = msg({
+// 	message: 'Incoming calls: nobody',
+// 	comment: 'Option label for an incoming call privacy setting that allows nobody.',
+// }); // xmppcord: unused
+// const INCOMING_CALLS_FRIENDS_ONLY_DESCRIPTOR = msg({
+// 	message: 'Incoming calls: friends only',
+// 	comment: 'Option label for an incoming call privacy setting that allows friends only.',
+// }); // xmppcord: unused
+// const INCOMING_CALLS_EVERYONE_DESCRIPTOR = msg({
+// 	message: 'Incoming calls: everyone',
+// 	comment: 'Option label for an incoming call privacy setting that allows everyone.',
+// }); // xmppcord: unused
+// const GROUP_CHAT_ADDS_NOBODY_DESCRIPTOR = msg({
+// 	message: 'Group chat adds: nobody',
+// 	comment: 'Option label for who can add the current user to group DMs (nobody).',
+// }); // xmppcord: unused
+// const GROUP_CHAT_ADDS_FRIENDS_ONLY_DESCRIPTOR = msg({
+// 	message: 'Group chat adds: friends only',
+// 	comment: 'Option label for who can add the current user to group DMs (friends only).',
+// }); // xmppcord: unused
+// const GROUP_CHAT_ADDS_EVERYONE_DESCRIPTOR = msg({
+// 	message: 'Group chat adds: everyone',
+// 	comment: 'Option label for who can add the current user to group DMs (everyone).',
+// }); // xmppcord: unused
 
 interface BulkGuildSettingsMenuItemsProps {
 	guilds: ReadonlyArray<Guild>;
@@ -171,26 +171,26 @@ export const BulkGuildSettingsMenuItems: React.FC<BulkGuildSettingsMenuItemsProp
 		},
 		[handleUpdateGuildSettings],
 	);
-	const handleGuildPrivacy = useCallback(
-		(kind: 'user' | 'bot', allow: boolean) => {
-			const currentRestrictedGuilds = kind === 'bot' ? UserSettings.botRestrictedGuilds : UserSettings.restrictedGuilds;
-			const nextRestrictedGuilds = new Set(currentRestrictedGuilds);
-			for (const guildId of guildIds) {
-				if (allow) {
-					nextRestrictedGuilds.delete(guildId);
-				} else {
-					nextRestrictedGuilds.add(guildId);
-				}
-			}
-			if (kind === 'bot') {
-				void UserSettingsCommands.update({botRestrictedGuilds: Array.from(nextRestrictedGuilds)});
-			} else {
-				void UserSettingsCommands.update({restrictedGuilds: Array.from(nextRestrictedGuilds)});
-			}
-			onClose();
-		},
-		[guildIds, onClose],
-	);
+	// const handleGuildPrivacy = useCallback(
+	// 	(kind: 'user' | 'bot', allow: boolean) => {
+	// 		const currentRestrictedGuilds = kind === 'bot' ? UserSettings.botRestrictedGuilds : UserSettings.restrictedGuilds;
+	// 		const nextRestrictedGuilds = new Set(currentRestrictedGuilds);
+	// 		for (const guildId of guildIds) {
+	// 			if (allow) {
+	// 				nextRestrictedGuilds.delete(guildId);
+	// 			} else {
+	// 				nextRestrictedGuilds.add(guildId);
+	// 			}
+	// 		}
+	// 		if (kind === 'bot') {
+	// 			void UserSettingsCommands.update({botRestrictedGuilds: Array.from(nextRestrictedGuilds)});
+	// 		} else {
+	// 			void UserSettingsCommands.update({restrictedGuilds: Array.from(nextRestrictedGuilds)});
+	// 		}
+	// 		onClose();
+	// 	},
+	// 	[guildIds, onClose],
+	// ); // xmppcord: unused
 	return (
 		<>
 			<MenuItemSubmenu
@@ -260,6 +260,7 @@ export const BulkGuildSettingsMenuItems: React.FC<BulkGuildSettingsMenuItemsProp
 								{i18n._(NOTIFICATION_LEVEL_NOTHING_DESCRIPTOR)}
 							</MenuItem>
 						</MenuGroup>
+						{/* xmppcord: no @everyone, @here or roles over xmpp
 						<MenuGroup data-flx="ui.action-menu.items.bulk-settings-menu-items.bulk-guild-settings-menu-items.menu-group--5">
 							<MenuItem
 								onClick={() => handleUpdateGuildSettings({suppress_everyone: true})}
@@ -285,7 +286,8 @@ export const BulkGuildSettingsMenuItems: React.FC<BulkGuildSettingsMenuItemsProp
 							>
 								{i18n._(ALLOW_ROLE_MENTIONS_DESCRIPTOR)}
 							</MenuItem>
-						</MenuGroup>
+						</MenuGroup> */}
+						{/* xmppcord: no push notifications over xmpp
 						<MenuGroup data-flx="ui.action-menu.items.bulk-settings-menu-items.bulk-guild-settings-menu-items.menu-group--6">
 							<MenuItem
 								onClick={() => handleUpdateGuildSettings({mobile_push: true})}
@@ -299,11 +301,12 @@ export const BulkGuildSettingsMenuItems: React.FC<BulkGuildSettingsMenuItemsProp
 							>
 								{i18n._(DISABLE_MOBILE_PUSH_NOTIFICATIONS_DESCRIPTOR)}
 							</MenuItem>
-						</MenuGroup>
+						</MenuGroup> */}
 					</>
 				)}
 				data-flx="ui.action-menu.items.bulk-settings-menu-items.bulk-guild-settings-menu-items.menu-item-submenu--2"
 			/>
+			{/* xmppcord: no privacy settings over xmpp
 			{!RuntimeConfig.directMessagesDisabled && (
 				<MenuItemSubmenu
 					label={i18n._(COMMUNITY_PRIVACY_SETTINGS_DESCRIPTOR)}
@@ -342,7 +345,7 @@ export const BulkGuildSettingsMenuItems: React.FC<BulkGuildSettingsMenuItemsProp
 					)}
 					data-flx="ui.action-menu.items.bulk-settings-menu-items.bulk-guild-settings-menu-items.menu-item-submenu--3"
 				/>
-			)}
+			)} */}
 		</>
 	);
 });
@@ -379,13 +382,13 @@ export const BulkDMSettingsMenuItems: React.FC<BulkDMSettingsMenuItemsProps> = o
 		},
 		[handleUpdateDMOverrides],
 	);
-	const handlePrivacySetting = useCallback(
-		(updates: UserSettingsPatch) => {
-			void UserSettingsCommands.update(updates);
-			onClose();
-		},
-		[onClose],
-	);
+	// const handlePrivacySetting = useCallback(
+	// 	(updates: UserSettingsPatch) => {
+	// 		void UserSettingsCommands.update(updates);
+	// 		onClose();
+	// 	},
+	// 	[onClose],
+	// ); // xmppcord: unused
 	return (
 		<>
 			<MenuItemSubmenu
@@ -443,6 +446,7 @@ export const BulkDMSettingsMenuItems: React.FC<BulkDMSettingsMenuItemsProps> = o
 				)}
 				data-flx="ui.action-menu.items.bulk-settings-menu-items.bulk-dm-settings-menu-items.menu-item-submenu--2"
 			/>
+			{/* xmppcord: no privacy settings over xmpp
 			<MenuItemSubmenu
 				label={i18n._(DM_PRIVACY_SETTINGS_DESCRIPTOR)}
 				render={() => (
@@ -492,7 +496,7 @@ export const BulkDMSettingsMenuItems: React.FC<BulkDMSettingsMenuItemsProps> = o
 					</>
 				)}
 				data-flx="ui.action-menu.items.bulk-settings-menu-items.bulk-dm-settings-menu-items.menu-item-submenu--3"
-			/>
+			/> */}
 		</>
 	);
 });

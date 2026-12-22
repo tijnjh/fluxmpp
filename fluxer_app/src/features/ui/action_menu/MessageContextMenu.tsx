@@ -39,7 +39,7 @@ import {isApplePlatform as isMacPlatform} from '@app/features/platform/utils/Pla
 import {SubMenu as MenuItemSubmenu, useContextMenuClose} from '@app/features/ui/action_menu/ContextMenu';
 import contextMenuStyles from '@app/features/ui/action_menu/ContextMenu.module.css';
 import {CopyIdIcon, CopyLinkIcon, CopyTextIcon, OpenLinkIcon} from '@app/features/ui/action_menu/ContextMenuIcons';
-import type {MediaMenuHandlers} from '@app/features/ui/action_menu/items/MediaMenuData';
+import {hasAddress, type MediaMenuHandlers} from '@app/features/ui/action_menu/items/MediaMenuData';
 import {TranslateMenuItems} from '@app/features/ui/action_menu/items/TranslateMenuItems';
 import {WebSearchMenuItems} from '@app/features/ui/action_menu/items/WebSearchMenuItems';
 import {MenuGroup} from '@app/features/ui/action_menu/MenuGroup';
@@ -799,14 +799,16 @@ export const MessageContextMenu: React.FC<MessageContextMenuProps> = observer(
 					)}
 					{mediaHandlers && (
 						<MenuGroup data-flx="ui.action-menu.message-context-menu.render-media-inline-groups.menu-group--2">
-							<MenuItem
-								onClick={() => {
-									void mediaHandlers.handleCopyLink();
-								}}
-								data-flx="ui.action-menu.message-context-menu.render-media-inline-groups.menu-item"
-							>
-								{mediaHandlers.copyLinkLabel}
-							</MenuItem>
+							{mediaHandlers.canCopyLink && (
+								<MenuItem
+									onClick={() => {
+										void mediaHandlers.handleCopyLink();
+									}}
+									data-flx="ui.action-menu.message-context-menu.render-media-inline-groups.menu-item"
+								>
+									{mediaHandlers.copyLinkLabel}
+								</MenuItem>
+							)}
 							<MenuItem
 								onClick={mediaHandlers.handleOpenLink}
 								data-flx="ui.action-menu.message-context-menu.render-media-inline-groups.menu-item.open-link"
@@ -860,18 +862,20 @@ export const MessageContextMenu: React.FC<MessageContextMenuProps> = observer(
 					>
 						{i18n._(OPEN_LINK_DESCRIPTOR)}
 					</MenuItem>
-					<MenuItem
-						icon={
-							<CopyLinkIcon
-								size={20}
-								data-flx="ui.action-menu.message-context-menu.render-embedded-link-group.copy-link-icon"
-							/>
-						}
-						onClick={handleCopyLink}
-						data-flx="ui.action-menu.message-context-menu.render-embedded-link-group.menu-item.copy-link"
-					>
-						{i18n._(COPY_LINK_DESCRIPTOR)}
-					</MenuItem>
+					{hasAddress(linkUrl) && (
+						<MenuItem
+							icon={
+								<CopyLinkIcon
+									size={20}
+									data-flx="ui.action-menu.message-context-menu.render-embedded-link-group.copy-link-icon"
+								/>
+							}
+							onClick={handleCopyLink}
+							data-flx="ui.action-menu.message-context-menu.render-embedded-link-group.menu-item.copy-link"
+						>
+							{i18n._(COPY_LINK_DESCRIPTOR)}
+						</MenuItem>
+					)}
 				</MenuGroup>
 			);
 		};

@@ -1,18 +1,18 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import RuntimeConfig from '@app/features/app/state/RuntimeConfig';
-import {canReportMessage} from '@app/features/channel/components/MessageActionUtils';
+// import {canReportMessage} from '@app/features/channel/components/MessageActionUtils'; // xmppcord: unused
 import {encryptionKeysItems} from '@app/features/encryption/EncryptionKeysUtils';
 import {
 	resolveGuildScopedModerationActionKeys,
 	useGuildMemberModerationCapabilities,
 } from '@app/features/guild/utils/GuildModerationCapabilityUtils';
+// import {COPY_USER_ID_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
+// import {REPORT_MESSAGE_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
 import {
 	CHANGE_NICKNAME_DESCRIPTOR,
-	COPY_USER_ID_DESCRIPTOR,
 	COPY_USERNAME_DESCRIPTOR,
 	OPEN_IN_ADMIN_PANEL_DESCRIPTOR,
-	REPORT_MESSAGE_DESCRIPTOR,
 } from '@app/features/i18n/utils/CommonMessageDescriptors';
 import type {GuildMember} from '@app/features/member/models/GuildMember';
 import GuildMembers from '@app/features/member/state/GuildMembers';
@@ -21,20 +21,18 @@ import {BanMemberModal} from '@app/features/moderation/components/modals/BanMemb
 import {KickMemberModal} from '@app/features/moderation/components/modals/KickMemberModal';
 import {RemoveTimeoutModal} from '@app/features/moderation/components/modals/RemoveTimeoutModal';
 import {TimeoutMemberSheet} from '@app/features/moderation/components/modals/TimeoutMemberSheet';
+// import {BLOCK_DESCRIPTOR} from '@app/features/moderation/utils/ModerationMessageDescriptors'; // xmppcord: unused
+// import {REPORT_USER_PROFILE_DESCRIPTOR} from '@app/features/moderation/utils/ModerationMessageDescriptors'; // xmppcord: unused
 import {
 	BAN_ACTION_DESCRIPTOR,
-	BLOCK_DESCRIPTOR,
 	REMOVE_TIMEOUT_DESCRIPTOR,
-	REPORT_USER_PROFILE_DESCRIPTOR,
 	TIMEOUT_DESCRIPTOR,
 } from '@app/features/moderation/utils/ModerationMessageDescriptors';
-import {openReportMessageModal, openReportUserProfileModal} from '@app/features/moderation/utils/ReportActionUtils';
+// import {openReportMessageModal, openReportUserProfileModal} from '@app/features/moderation/utils/ReportActionUtils'; // xmppcord: unused
 import Relationships from '@app/features/relationship/state/Relationships';
 import * as RelationshipActionUtils from '@app/features/relationship/utils/RelationshipActionUtils';
-import {
-	REMOVE_FRIEND_DESCRIPTOR,
-	UNBLOCK_USER_ACTION_DESCRIPTOR,
-} from '@app/features/relationship/utils/RelationshipMessageDescriptors';
+// import {UNBLOCK_USER_ACTION_DESCRIPTOR} from '@app/features/relationship/utils/RelationshipMessageDescriptors'; // xmppcord: unused
+import {REMOVE_FRIEND_DESCRIPTOR} from '@app/features/relationship/utils/RelationshipMessageDescriptors';
 import {canOpenUsersInAdminPanel, openUserInAdminPanel} from '@app/features/ui/action_menu/items/AdminPanelMenuItems';
 import * as ModalCommands from '@app/features/ui/commands/ModalCommands';
 import {modal} from '@app/features/ui/commands/ModalCommands';
@@ -50,16 +48,16 @@ import {
 import {RelationshipTypes} from '@fluxer/constants/src/UserConstants';
 import {msg} from '@lingui/core/macro';
 import {useLingui} from '@lingui/react/macro';
+// import {FlagIcon} from '@phosphor-icons/react'; // xmppcord: unused
+// import {IdentificationCardIcon} from '@phosphor-icons/react'; // xmppcord: unused
+// import {ProhibitIcon} from '@phosphor-icons/react'; // xmppcord: unused
 import {
 	ArrowSquareOutIcon,
 	ClockIcon,
 	CopyIcon,
-	FlagIcon,
 	GavelIcon,
 	GlobeIcon,
-	IdentificationCardIcon,
 	PencilIcon,
-	ProhibitIcon,
 	SignOutIcon,
 	UserMinusIcon,
 } from '@phosphor-icons/react';
@@ -96,8 +94,8 @@ export const UserProfileActionsSheet: React.FC<UserProfileActionsSheetProps> = o
 		onToggleProfileView,
 		guildId,
 		guildMember,
-		message,
-		showReportUserProfile = false,
+		// message, // xmppcord: unused
+		// showReportUserProfile = false, // xmppcord: unused
 	}) => {
 		const {i18n} = useLingui();
 		const relationshipType = Relationships.getRelationship(user.id)?.type;
@@ -116,10 +114,10 @@ export const UserProfileActionsSheet: React.FC<UserProfileActionsSheetProps> = o
 			TextCopyCommands.copy(i18n, user.tag, true);
 			onClose();
 		};
-		const handleCopyUserId = () => {
-			TextCopyCommands.copy(i18n, user.id, true);
-			onClose();
-		};
+		// const handleCopyUserId = () => {
+		// 	TextCopyCommands.copy(i18n, user.id, true);
+		// 	onClose();
+		// }; // xmppcord: unused
 		const handleOpenInAdminPanel = () => {
 			onClose();
 			openUserInAdminPanel(user.id);
@@ -129,16 +127,16 @@ export const UserProfileActionsSheet: React.FC<UserProfileActionsSheetProps> = o
 				RelationshipActionUtils.showRemoveFriendConfirmation(i18n, user),
 			);
 		};
-		const handleBlockUser = () => {
-			ModalCommands.runAfterBottomSheetClose(onClose, () =>
-				RelationshipActionUtils.showBlockUserConfirmation(i18n, user),
-			);
-		};
-		const handleUnblockUser = () => {
-			ModalCommands.runAfterBottomSheetClose(onClose, () =>
-				RelationshipActionUtils.showUnblockUserConfirmation(i18n, user),
-			);
-		};
+		// const handleBlockUser = () => {
+		// 	ModalCommands.runAfterBottomSheetClose(onClose, () =>
+		// 		RelationshipActionUtils.showBlockUserConfirmation(i18n, user),
+		// 	);
+		// }; // xmppcord: unused
+		// const handleUnblockUser = () => {
+		// 	ModalCommands.runAfterBottomSheetClose(onClose, () =>
+		// 		RelationshipActionUtils.showUnblockUserConfirmation(i18n, user),
+		// 	);
+		// }; // xmppcord: unused
 		const handleChangeNickname = () => {
 			if (!guildId || !member) return;
 			ModalCommands.pushAfterBottomSheetClose(
@@ -208,15 +206,15 @@ export const UserProfileActionsSheet: React.FC<UserProfileActionsSheetProps> = o
 				)),
 			);
 		};
-		const handleReportUserProfile = () => {
-			ModalCommands.runAfterBottomSheetClose(onClose, () => openReportUserProfileModal({user, guildId}));
-		};
-		const handleReportMessage = () => {
-			if (!message || !canReportMessage(message)) {
-				return;
-			}
-			ModalCommands.runAfterBottomSheetClose(onClose, () => openReportMessageModal(message));
-		};
+		// const handleReportUserProfile = () => {
+		// 	ModalCommands.runAfterBottomSheetClose(onClose, () => openReportUserProfileModal({user, guildId}));
+		// }; // xmppcord: unused
+		// const handleReportMessage = () => {
+		// 	if (!message || !canReportMessage(message)) {
+		// 		return;
+		// 	}
+		// 	ModalCommands.runAfterBottomSheetClose(onClose, () => openReportMessageModal(message));
+		// }; // xmppcord: unused
 		const menuGroups: Array<MenuGroupType> = [];
 		if (hasGuildProfile && onToggleProfileView) {
 			menuGroups.push({
@@ -241,11 +239,12 @@ export const UserProfileActionsSheet: React.FC<UserProfileActionsSheetProps> = o
 					label: i18n._(COPY_USERNAME_DESCRIPTOR),
 					onClick: handleCopyFluxerTag,
 				},
-				{
-					icon: <IdentificationCardIcon className={styles.icon} data-flx="user.user-profile-actions-sheet.icon--3" />,
-					label: i18n._(COPY_USER_ID_DESCRIPTOR),
-					onClick: handleCopyUserId,
-				},
+				// xmppcord: ids mean nothing to others
+				// {
+				// 	icon: <IdentificationCardIcon className={styles.icon} data-flx="user.user-profile-actions-sheet.icon--3" />,
+				// 	label: i18n._(COPY_USER_ID_DESCRIPTOR),
+				// 	onClick: handleCopyUserId,
+				// },
 				...encryptionKeysItems(i18n, user.id, onClose),
 				...(canOpenUsersInAdminPanel()
 					? [
@@ -336,48 +335,51 @@ export const UserProfileActionsSheet: React.FC<UserProfileActionsSheetProps> = o
 					],
 				});
 			}
-			const reportBlockItems = [
-				...(message && canReportMessage(message)
-					? [
-							{
-								icon: <FlagIcon className={styles.icon} data-flx="user.user-profile-actions-sheet.icon--11" />,
-								label: i18n._(REPORT_MESSAGE_DESCRIPTOR),
-								onClick: handleReportMessage,
-								danger: true,
-							},
-						]
-					: []),
-				...(showReportUserProfile && !user.system
-					? [
-							{
-								icon: <FlagIcon className={styles.icon} data-flx="user.user-profile-actions-sheet.icon--12" />,
-								label: i18n._(REPORT_USER_PROFILE_DESCRIPTOR),
-								onClick: handleReportUserProfile,
-								danger: true,
-							},
-						]
-					: []),
-			];
-			if (!user.system) {
-				if (relationshipType !== RelationshipTypes.BLOCKED) {
-					reportBlockItems.push({
-						icon: <ProhibitIcon className={styles.icon} data-flx="user.user-profile-actions-sheet.icon--13" />,
-						label: i18n._(BLOCK_DESCRIPTOR),
-						onClick: handleBlockUser,
-						danger: true,
-					});
-				} else {
-					reportBlockItems.push({
-						icon: <ProhibitIcon className={styles.icon} data-flx="user.user-profile-actions-sheet.icon--14" />,
-						label: i18n._(UNBLOCK_USER_ACTION_DESCRIPTOR),
-						onClick: handleUnblockUser,
-						danger: false,
-					});
-				}
-			}
-			if (reportBlockItems.length > 0) {
-				menuGroups.push({items: reportBlockItems});
-			}
+			// xmppcord: contacts can not be blocked here yet, and there is nobody to report to
+			// const reportBlockItems = [
+			// 	...(message && canReportMessage(message)
+			// 		? [
+			// 				{
+			// 					icon: <FlagIcon className={styles.icon} data-flx="user.user-profile-actions-sheet.icon--11" />,
+			// 					label: i18n._(REPORT_MESSAGE_DESCRIPTOR),
+			// 					onClick: handleReportMessage,
+			// 					danger: true,
+			// 				},
+			// 			]
+			// 		: []),
+			// 	...(showReportUserProfile && !user.system
+			// 		? [
+			// 				{
+			// 					icon: <FlagIcon className={styles.icon} data-flx="user.user-profile-actions-sheet.icon--12" />,
+			// 					label: i18n._(REPORT_USER_PROFILE_DESCRIPTOR),
+			// 					onClick: handleReportUserProfile,
+			// 					danger: true,
+			// 				},
+			// 			]
+			// 		: []),
+			// ];
+			// xmppcord: contacts can not be blocked here yet, and there is nobody to report to
+			// if (!user.system) {
+			// 	if (relationshipType !== RelationshipTypes.BLOCKED) {
+			// 		reportBlockItems.push({
+			// 			icon: <ProhibitIcon className={styles.icon} data-flx="user.user-profile-actions-sheet.icon--13" />,
+			// 			label: i18n._(BLOCK_DESCRIPTOR),
+			// 			onClick: handleBlockUser,
+			// 			danger: true,
+			// 		});
+			// 	} else {
+			// 		reportBlockItems.push({
+			// 			icon: <ProhibitIcon className={styles.icon} data-flx="user.user-profile-actions-sheet.icon--14" />,
+			// 			label: i18n._(UNBLOCK_USER_ACTION_DESCRIPTOR),
+			// 			onClick: handleUnblockUser,
+			// 			danger: false,
+			// 		});
+			// 	}
+			// }
+			// xmppcord: contacts can not be blocked here yet, and there is nobody to report to
+			// if (reportBlockItems.length > 0) {
+			// 	menuGroups.push({items: reportBlockItems});
+			// }
 		}
 		return (
 			<MenuBottomSheet

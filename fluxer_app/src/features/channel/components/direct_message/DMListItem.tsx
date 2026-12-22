@@ -36,7 +36,7 @@ import FocusRing from '@app/features/ui/focus_ring/FocusRing';
 import {useTextOverflow} from '@app/features/ui/hooks/useTextOverflow';
 import type {MenuGroupType} from '@app/features/ui/menu_bottom_sheet/MenuBottomSheet';
 import {MenuBottomSheet} from '@app/features/ui/menu_bottom_sheet/MenuBottomSheet';
-import KeyboardMode from '@app/features/ui/state/KeyboardMode';
+// import KeyboardMode from '@app/features/ui/state/KeyboardMode'; // xmppcord: unused
 import MobileLayout from '@app/features/ui/state/MobileLayout';
 import {Tooltip} from '@app/features/ui/tooltip/Tooltip';
 import {formatShortRelativeTime} from '@app/features/ui/utils/ShortRelativeTimeLabels';
@@ -48,7 +48,8 @@ import {ChannelTypes, MessageTypes} from '@fluxer/constants/src/ChannelConstants
 import {extractTimestamp} from '@fluxer/snowflake/src/SnowflakeUtils';
 import {msg, plural} from '@lingui/core/macro';
 import {useLingui} from '@lingui/react/macro';
-import {PushPinIcon, XIcon} from '@phosphor-icons/react';
+// import {XIcon} from '@phosphor-icons/react'; // xmppcord: unused
+import {PushPinIcon} from '@phosphor-icons/react';
 import {clsx} from 'clsx';
 import {AnimatePresence, motion} from 'framer-motion';
 import {observer} from 'mobx-react-lite';
@@ -84,10 +85,10 @@ const PINNED_DESCRIPTOR = msg({
 	message: 'pinned',
 	comment: 'Screen-reader fragment announcing that the DM list row is pinned. Lowercase fragment.',
 });
-const CLOSE_DIRECT_MESSAGE_WITH_DESCRIPTOR = msg({
-	message: 'Close direct message with {displayName}',
-	comment: 'Accessible label and tooltip for the close-DM button on a DM list row.',
-});
+// const CLOSE_DIRECT_MESSAGE_WITH_DESCRIPTOR = msg({
+// 	message: 'Close direct message with {displayName}',
+// 	comment: 'Accessible label and tooltip for the close-DM button on a DM list row.',
+// }); // xmppcord: unused
 
 interface DMListItemProps {
 	channel: Channel;
@@ -148,8 +149,8 @@ const ResolvedDMListItem = observer(function ResolvedDMListItem({
 	const currentUser = Users.getCurrentUser();
 	const lastMessage = Messages.getCachedMessages(channel.id)?.newest();
 	const leaveGroup = useLeaveGroup();
-	const {keyboardModeEnabled} = KeyboardMode;
-	const [isFocused, setIsFocused] = useState(false);
+	// const {keyboardModeEnabled} = KeyboardMode; // xmppcord: unused
+	const [, setIsFocused] = useState(false);
 	const scrollTargetRef = useRef<HTMLElement | null>(null);
 	const setDesktopRef = useCallback((node: HTMLDivElement | null) => {
 		scrollTargetRef.current = node;
@@ -606,6 +607,7 @@ const ResolvedDMListItem = observer(function ResolvedDMListItem({
 							</span>
 						)}
 					</div>
+					{/* xmppcord: the list is the roster, a chat cannot be closed
 					<FocusRing offset={-2} data-flx="channel.direct-message.dm-list-item.focus-ring--3">
 						<button
 							type="button"
@@ -622,7 +624,7 @@ const ResolvedDMListItem = observer(function ResolvedDMListItem({
 								data-flx="channel.direct-message.dm-list-item.icon-size4"
 							/>
 						</button>
-					</FocusRing>
+					</FocusRing> */}
 				</div>
 			</div>
 		</FocusRing>

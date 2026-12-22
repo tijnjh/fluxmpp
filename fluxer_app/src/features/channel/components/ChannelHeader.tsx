@@ -633,7 +633,7 @@ export const ChannelHeader = observer(
 		const shouldShowAddFriendsButton =
 			false && dmPickerAvailable && !!channel && !isMobile && !isPersonalNotes && isGroupDM && !isGroupDMFull;
 		const hasChannel = Boolean(channel) && !isPersonalNotes;
-		const hasCallableRecipients = hasChannel && (isDM || isGroupDM);
+		const hasCallableRecipients = false && hasChannel && (isDM || isGroupDM); // xmppcord: no calls over xmpp
 		let desktopLeadingActionCount = 0;
 		if (hasChannel && isGuildChannel) {
 			desktopLeadingActionCount += 1;
@@ -1204,7 +1204,8 @@ export const ChannelHeader = observer(
 										</button>
 									</FocusRing>
 								)}
-							{isMobile && (isDM || isGroupDM) && !isPersonalNotes && (
+							{/* xmppcord: no calls over xmpp */}
+							{false && isMobile && (isDM || isGroupDM) && !isPersonalNotes && (
 								<>
 									<FocusRing offset={-2} data-flx="channel.channel-header.focus-ring--8">
 										<button

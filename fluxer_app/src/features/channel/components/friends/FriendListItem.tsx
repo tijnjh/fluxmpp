@@ -7,7 +7,8 @@ import RuntimeConfig from '@app/features/app/state/RuntimeConfig';
 import * as PrivateChannelCommands from '@app/features/channel/commands/PrivateChannelCommands';
 import {ActionButton} from '@app/features/channel/components/friends/ActionButton';
 import styles from '@app/features/channel/components/friends/FriendListItem.module.css';
-import {CANCEL_DESCRIPTOR, MORE_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors';
+// import {MORE_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
+import {CANCEL_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors';
 import {isKeyboardActivationKey, stopPropagationOnEnterSpace} from '@app/features/input/utils/KeyboardUtils';
 import {Logger} from '@app/features/platform/utils/AppLogger';
 import {usePresenceCustomStatus} from '@app/features/presence/hooks/usePresenceCustomStatus';
@@ -23,16 +24,16 @@ import {
 	OUTGOING_FRIEND_REQUEST_STATUS_DESCRIPTOR,
 } from '@app/features/relationship/utils/RelationshipMessageDescriptors';
 import {remFromPx} from '@app/features/theme/layout/RemFromPx';
-import {StartVideoCallMenuItem, StartVoiceCallMenuItem} from '@app/features/ui/action_menu/items/CallMenuItems';
-import {RemoveFriendMenuItem} from '@app/features/ui/action_menu/items/RelationshipMenuItems';
-import {MenuGroup} from '@app/features/ui/action_menu/MenuGroup';
+// import {StartVideoCallMenuItem, StartVoiceCallMenuItem} from '@app/features/ui/action_menu/items/CallMenuItems'; // xmppcord: unused
+// import {RemoveFriendMenuItem} from '@app/features/ui/action_menu/items/RelationshipMenuItems'; // xmppcord: unused
+// import {MenuGroup} from '@app/features/ui/action_menu/MenuGroup'; // xmppcord: unused
 import {UserContextMenu} from '@app/features/ui/action_menu/UserContextMenu';
 import * as ContextMenuCommands from '@app/features/ui/commands/ContextMenuCommands';
 import * as ModalCommands from '@app/features/ui/commands/ModalCommands';
 import {modal} from '@app/features/ui/commands/ModalCommands';
 import {StatusAwareAvatar} from '@app/features/ui/components/StatusAwareAvatar';
 import FocusRing from '@app/features/ui/focus_ring/FocusRing';
-import {useContextMenuTrigger} from '@app/features/ui/hooks/useContextMenuTrigger';
+// import {useContextMenuTrigger} from '@app/features/ui/hooks/useContextMenuTrigger'; // xmppcord: unused
 import ContextMenu, {isContextMenuNodeTarget} from '@app/features/ui/state/ContextMenu';
 import Users from '@app/features/user/state/Users';
 import * as NicknameUtils from '@app/features/user/utils/NicknameUtils';
@@ -41,7 +42,8 @@ import {isOfflineStatus} from '@fluxer/constants/src/StatusConstants';
 import {RelationshipTypes} from '@fluxer/constants/src/UserConstants';
 import {msg} from '@lingui/core/macro';
 import {useLingui} from '@lingui/react/macro';
-import {ChatTeardropIcon, CheckIcon, DotsThreeVerticalIcon, XIcon} from '@phosphor-icons/react';
+// import {DotsThreeVerticalIcon} from '@phosphor-icons/react'; // xmppcord: unused
+import {ChatTeardropIcon, CheckIcon, XIcon} from '@phosphor-icons/react';
 import {clsx} from 'clsx';
 import {observer} from 'mobx-react-lite';
 import type React from 'react';
@@ -95,7 +97,7 @@ export const FriendListItem: React.FC<FriendListItemProps> = observer((props) =>
 	const contextMenuTarget = contextMenu?.target.target;
 	const contextMenuTargetElement = isContextMenuNodeTarget(contextMenuTarget) ? contextMenuTarget : null;
 	const contextMenuOpen = Boolean(contextMenuTargetElement && itemRef.current?.contains(contextMenuTargetElement));
-	const {isOpen: moreMenuOpen, withTracking} = useContextMenuTrigger();
+	// const {withTracking} = useContextMenuTrigger(); // xmppcord: unused
 	const getStatusText = useCallback(() => {
 		switch (relationshipType) {
 			case RelationshipTypes.INCOMING_REQUEST:
@@ -180,56 +182,56 @@ export const FriendListItem: React.FC<FriendListItemProps> = observer((props) =>
 		},
 		[i18n, userId],
 	);
-	const handleContextMenuClick = useCallback(
-		(e: React.MouseEvent<HTMLButtonElement>, target: HTMLButtonElement) => {
-			e.stopPropagation();
-			const user = Users.getUser(userId);
-			if (!user) return;
-			e.preventDefault();
-			const nativeEvent = e.nativeEvent;
-			const hasPointerCoords = !(
-				e.clientX === 0 &&
-				e.clientY === 0 &&
-				nativeEvent.detail === 0 &&
-				nativeEvent.button === 0
-			);
-			const point = hasPointerCoords
-				? {x: e.clientX + 2, y: e.clientY + 2}
-				: (() => {
-						const rect = target.getBoundingClientRect();
-						return {x: rect.left + rect.width / 2 + 2, y: rect.top + rect.height / 2 + 2};
-					})();
-			ContextMenuCommands.openAtPoint(
-				point,
-				({onClose}) => (
-					<>
-						<MenuGroup data-flx="channel.friends.friend-list-item.handle-context-menu-click.menu-group">
-							<StartVoiceCallMenuItem
-								user={user}
-								onClose={onClose}
-								data-flx="channel.friends.friend-list-item.handle-context-menu-click.start-voice-call-menu-item"
-							/>
-							<StartVideoCallMenuItem
-								user={user}
-								onClose={onClose}
-								data-flx="channel.friends.friend-list-item.handle-context-menu-click.start-video-call-menu-item"
-							/>
-						</MenuGroup>
-						<MenuGroup data-flx="channel.friends.friend-list-item.handle-context-menu-click.menu-group--2">
-							<RemoveFriendMenuItem
-								user={user}
-								onClose={onClose}
-								data-flx="channel.friends.friend-list-item.handle-context-menu-click.remove-friend-menu-item"
-							/>
-						</MenuGroup>
-					</>
-				),
-				withTracking(),
-				target,
-			);
-		},
-		[userId, withTracking],
-	);
+	// const handleContextMenuClick = useCallback(
+	// 	(e: React.MouseEvent<HTMLButtonElement>, target: HTMLButtonElement) => {
+	// 		e.stopPropagation();
+	// 		const user = Users.getUser(userId);
+	// 		if (!user) return;
+	// 		e.preventDefault();
+	// 		const nativeEvent = e.nativeEvent;
+	// 		const hasPointerCoords = !(
+	// 			e.clientX === 0 &&
+	// 			e.clientY === 0 &&
+	// 			nativeEvent.detail === 0 &&
+	// 			nativeEvent.button === 0
+	// 		);
+	// 		const point = hasPointerCoords
+	// 			? {x: e.clientX + 2, y: e.clientY + 2}
+	// 			: (() => {
+	// 					const rect = target.getBoundingClientRect();
+	// 					return {x: rect.left + rect.width / 2 + 2, y: rect.top + rect.height / 2 + 2};
+	// 				})();
+	// 		ContextMenuCommands.openAtPoint(
+	// 			point,
+	// 			({onClose}) => (
+	// 				<>
+	// 					<MenuGroup data-flx="channel.friends.friend-list-item.handle-context-menu-click.menu-group">
+	// 						<StartVoiceCallMenuItem
+	// 							user={user}
+	// 							onClose={onClose}
+	// 							data-flx="channel.friends.friend-list-item.handle-context-menu-click.start-voice-call-menu-item"
+	// 						/>
+	// 						<StartVideoCallMenuItem
+	// 							user={user}
+	// 							onClose={onClose}
+	// 							data-flx="channel.friends.friend-list-item.handle-context-menu-click.start-video-call-menu-item"
+	// 						/>
+	// 					</MenuGroup>
+	// 					<MenuGroup data-flx="channel.friends.friend-list-item.handle-context-menu-click.menu-group--2">
+	// 						<RemoveFriendMenuItem
+	// 							user={user}
+	// 							onClose={onClose}
+	// 							data-flx="channel.friends.friend-list-item.handle-context-menu-click.remove-friend-menu-item"
+	// 						/>
+	// 					</MenuGroup>
+	// 				</>
+	// 			),
+	// 			withTracking(),
+	// 			target,
+	// 		);
+	// 	},
+	// 	[userId, withTracking],
+	// ); // xmppcord: unused
 	const handleUserContextMenu = useCallback(
 		(e: React.MouseEvent) => {
 			e.preventDefault();
@@ -266,18 +268,19 @@ export const FriendListItem: React.FC<FriendListItemProps> = observer((props) =>
 									className: styles.actionButtonMessage,
 								},
 							]),
-					{
-						icon: (
-							<DotsThreeVerticalIcon
-								weight="bold"
-								className={styles.iconSize}
-								data-flx="channel.friends.friend-list-item.get-friend-actions.icon-size--2"
-							/>
-						),
-						tooltip: i18n._(MORE_DESCRIPTOR),
-						onClick: handleContextMenuClick,
-						className: clsx(styles.actionButtonMore, moreMenuOpen && styles.contextMenuButtonActive),
-					},
+					// xmppcord: no calls over xmpp, and contacts can not be removed here yet
+					// {
+					// 	icon: (
+					// 		<DotsThreeVerticalIcon
+					// 			weight="bold"
+					// 			className={styles.iconSize}
+					// 			data-flx="channel.friends.friend-list-item.get-friend-actions.icon-size--2"
+					// 		/>
+					// 	),
+					// 	tooltip: i18n._(MORE_DESCRIPTOR),
+					// 	onClick: handleContextMenuClick,
+					// 	className: clsx(styles.actionButtonMore, moreMenuOpen && styles.contextMenuButtonActive),
+					// },
 				];
 			case RelationshipTypes.INCOMING_REQUEST:
 				return [
@@ -327,11 +330,9 @@ export const FriendListItem: React.FC<FriendListItemProps> = observer((props) =>
 	}, [
 		relationshipType,
 		createDMChannel,
-		handleContextMenuClick,
 		acceptFriendRequest,
 		ignoreIncomingFriendRequest,
 		cancelOutgoingFriendRequest,
-		moreMenuOpen,
 		i18n,
 	]);
 	const user = Users.getUser(userId);

@@ -18,29 +18,30 @@ import {
 	TIMEOUT_DESCRIPTOR,
 } from '@app/features/moderation/utils/ModerationMessageDescriptors';
 import Permission from '@app/features/permissions/state/Permission';
-import Relationships from '@app/features/relationship/state/Relationships';
+// import Relationships from '@app/features/relationship/state/Relationships'; // xmppcord: unused
 import {getRemovableThread, RemoveFromThreadMenuItem} from '@app/features/threads/components/RemoveFromThreadMenuItem';
 import {BanMemberIcon, KickMemberIcon, TimeoutIcon} from '@app/features/ui/action_menu/ContextMenuIcons';
 import {OpenUserInAdminPanelMenuItem} from '@app/features/ui/action_menu/items/AdminPanelMenuItems';
-import {StartVoiceCallMenuItem} from '@app/features/ui/action_menu/items/CallMenuItems';
-import {CopyUserIdMenuItem} from '@app/features/ui/action_menu/items/CopyMenuItems';
+// import {StartVoiceCallMenuItem} from '@app/features/ui/action_menu/items/CallMenuItems'; // xmppcord: unused
+// import {CopyUserIdMenuItem} from '@app/features/ui/action_menu/items/CopyMenuItems'; // xmppcord: unused
 import {DebugGuildMemberMenuItem, DebugUserMenuItem} from '@app/features/ui/action_menu/items/DebugMenuItems';
-import {ChangeNicknameMenuItem, ManageRolesMenuItem} from '@app/features/ui/action_menu/items/GuildMemberMenuItems';
-import {InviteToCommunityMenuItem} from '@app/features/ui/action_menu/items/InviteMenuItems';
+// import {ChangeNicknameMenuItem} from '@app/features/ui/action_menu/items/GuildMemberMenuItems'; // xmppcord: unused
+import {ManageRolesMenuItem} from '@app/features/ui/action_menu/items/GuildMemberMenuItems';
+// import {InviteToCommunityMenuItem} from '@app/features/ui/action_menu/items/InviteMenuItems'; // xmppcord: unused
 import {MentionUserMenuItem} from '@app/features/ui/action_menu/items/MentionUserMenuItem';
 import {MessageUserMenuItem} from '@app/features/ui/action_menu/items/MessageUserMenuItem';
-import {
-	BlockUserMenuItem,
-	ChangeFriendNicknameMenuItem,
-	RelationshipActionMenuItem,
-	UnblockUserMenuItem,
-} from '@app/features/ui/action_menu/items/RelationshipMenuItems';
-import {ReportMessageMenuItem} from '@app/features/ui/action_menu/items/ReportMessageMenuItem';
-import {ReportUserProfileMenuItem} from '@app/features/ui/action_menu/items/ReportUserProfileMenuItem';
+// import {
+// 	BlockUserMenuItem,
+// 	ChangeFriendNicknameMenuItem,
+// 	RelationshipActionMenuItem,
+// 	UnblockUserMenuItem,
+// } from '@app/features/ui/action_menu/items/RelationshipMenuItems'; // xmppcord: unused
+// import {ReportMessageMenuItem} from '@app/features/ui/action_menu/items/ReportMessageMenuItem'; // xmppcord: unused
+// import {ReportUserProfileMenuItem} from '@app/features/ui/action_menu/items/ReportUserProfileMenuItem'; // xmppcord: unused
 import {shouldShowSpammerOverrideMenuItems} from '@app/features/ui/action_menu/items/SpammerOverrideMenuItems';
 import {StaffDeveloperUserControlsMenuItem} from '@app/features/ui/action_menu/items/StaffDeveloperUserControlsMenuItem';
 import {shouldShowStaffUserControlsMenuItems} from '@app/features/ui/action_menu/items/StaffUserControlsMenuItems';
-import {AddNoteMenuItem} from '@app/features/ui/action_menu/items/UserNoteMenuItems';
+// import {AddNoteMenuItem} from '@app/features/ui/action_menu/items/UserNoteMenuItems'; // xmppcord: unused
 import {UserProfileMenuItem} from '@app/features/ui/action_menu/items/UserProfileMenuItem';
 import {MenuGroup} from '@app/features/ui/action_menu/MenuGroup';
 import {MenuItem} from '@app/features/ui/action_menu/MenuItem';
@@ -50,7 +51,7 @@ import type {User} from '@app/features/user/models/User';
 import UserSettings from '@app/features/user/state/UserSettings';
 import Users from '@app/features/user/state/Users';
 import {Permissions} from '@fluxer/constants/src/ChannelConstants';
-import {RelationshipTypes} from '@fluxer/constants/src/UserConstants';
+// import {RelationshipTypes} from '@fluxer/constants/src/UserConstants'; // xmppcord: unused
 import {msg} from '@lingui/core/macro';
 import {useLingui} from '@lingui/react/macro';
 import {observer} from 'mobx-react-lite';
@@ -72,19 +73,19 @@ interface GuildMemberContextMenuProps {
 }
 
 export const GuildMemberContextMenu: React.FC<GuildMemberContextMenuProps> = observer(
-	({user, onClose, guildId, channelId, member: providedMember, message}) => {
+	({user, onClose, guildId, channelId, member: providedMember}) => {
 		const {i18n} = useLingui();
 		const channel = channelId ? Channels.getChannel(channelId) : null;
 		const canSendMessages = channel ? Permission.can(Permissions.SEND_MESSAGES, {channelId, guildId}) : true;
 		const canMention = channel !== null && canSendMessages;
 		const isCurrentUser = user.id === Authentication.currentUserId;
-		const relationship = Relationships.getRelationship(user.id);
-		const relationshipType = relationship?.type;
+		// const relationship = Relationships.getRelationship(user.id); // xmppcord: unused
+		// const relationshipType = relationship?.type; // xmppcord: unused
 
 		const member = providedMember ?? GuildMembers.getMember(guildId, user.id);
-		const isBot = user.bot;
+		// const isBot = user.bot; // xmppcord: unused
 
-		const {canKick, canBan, canTimeout, guild, canManageNicknames} = useGuildMemberModerationCapabilities(
+		const {canKick, canBan, canTimeout, guild} = useGuildMemberModerationCapabilities(
 			guildId,
 			user,
 			isCurrentUser,
@@ -181,31 +182,35 @@ export const GuildMemberContextMenu: React.FC<GuildMemberContextMenuProps> = obs
 							data-flx="ui.action-menu.guild-member-context-menu.message-user-menu-item"
 						/>
 					)}
+					{/* xmppcord: no calls over xmpp
 					{!isCurrentUser && !isBot && (
 						<StartVoiceCallMenuItem
 							user={user}
 							onClose={onClose}
 							data-flx="ui.action-menu.guild-member-context-menu.start-voice-call-menu-item"
 						/>
-					)}
+					)} */}
+					{/* xmppcord: no notes over xmpp
 					{!isCurrentUser && (
 						<AddNoteMenuItem
 							user={user}
 							onClose={onClose}
 							data-flx="ui.action-menu.guild-member-context-menu.add-note-menu-item"
 						/>
-					)}
+					)} */}
 					<EncryptionKeysMenuItem
 						user={user}
 						onClose={onClose}
 						data-flx="ui.action-menu.guild-member-context-menu.encryption-keys-menu-item"
 					/>
+					{/* xmppcord: no nicknames for contacts over xmpp
 					<ChangeFriendNicknameMenuItem
 						user={user}
 						onClose={onClose}
 						data-flx="ui.action-menu.guild-member-context-menu.change-friend-nickname-menu-item"
-					/>
+					/> */}
 				</MenuGroup>
+				{/* xmppcord: no nicknames or invites over xmpp, and contacts can not be changed or blocked here
 				<MenuGroup data-flx="ui.action-menu.guild-member-context-menu.menu-group--2">
 					{canManageNicknames && member && (
 						<ChangeNicknameMenuItem
@@ -230,7 +235,8 @@ export const GuildMemberContextMenu: React.FC<GuildMemberContextMenuProps> = obs
 							data-flx="ui.action-menu.guild-member-context-menu.relationship-action-menu-item"
 						/>
 					)}
-				</MenuGroup>
+				</MenuGroup> */}
+				{/* xmppcord: nobody to report to over xmpp, and contacts can not be changed or blocked here
 				{!isCurrentUser && (
 					<MenuGroup data-flx="ui.action-menu.guild-member-context-menu.menu-group--3">
 						{message && (
@@ -260,7 +266,7 @@ export const GuildMemberContextMenu: React.FC<GuildMemberContextMenuProps> = obs
 							/>
 						)}
 					</MenuGroup>
-				)}
+				)} */}
 				{canShowStaffDeveloperControls && (
 					<MenuGroup data-flx="ui.action-menu.guild-member-context-menu.menu-group--4">
 						<StaffDeveloperUserControlsMenuItem
@@ -340,11 +346,12 @@ export const GuildMemberContextMenu: React.FC<GuildMemberContextMenuProps> = obs
 							data-flx="ui.action-menu.guild-member-context-menu.debug-guild-member-menu-item"
 						/>
 					)}
+					{/* xmppcord: ids mean nothing to others
 					<CopyUserIdMenuItem
 						user={user}
 						onClose={onClose}
 						data-flx="ui.action-menu.guild-member-context-menu.copy-user-id-menu-item"
-					/>
+					/> */}
 					<OpenUserInAdminPanelMenuItem
 						user={user}
 						onClose={onClose}

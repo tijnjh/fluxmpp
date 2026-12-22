@@ -104,7 +104,7 @@ const USE_UP_AND_DOWN_ARROWS_TO_CHOOSE_A_DESCRIPTOR = msg({
 	comment: 'Screen-reader instructions describing keyboard navigation in the quick switcher result list.',
 });
 const TRY_A_DIFFERENT_NAME_OR_USE_PREFIXES_TO_DESCRIPTOR = msg({
-	message: 'Try a different name or use @ / # / ! / * prefixes to filter results.',
+	message: 'Try a different name or use @ / # / * prefixes to filter results.',
 	comment:
 		'Empty state hint in the quick switcher describing the @, #, !, and * prefix filters. Keep the literal prefix characters.',
 });

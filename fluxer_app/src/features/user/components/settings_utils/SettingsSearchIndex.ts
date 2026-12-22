@@ -55,7 +55,42 @@ export interface SettingsSearchResult {
 	score: number;
 }
 
+// xmppcord: these settings change nothing here
+const SETTINGS_WITHOUT_EFFECT: ReadonlySet<string> = new Set([
+	// no favorites, gifs, stickers or custom emojis
+	'appearance-enable-favorites',
+	'chat-settings-auto-send-gifs',
+	'chat-settings-save-gif-favorites',
+	'advanced-expression-clone-shortcuts',
+	// no buttons in the community list, no calls and no voice channels
+	'appearance-show-download-button',
+	'appearance-voice-channel-join-behavior',
+	'accessibility-confirm-calls',
+	'keybinds-ptt',
+	'keybinds-mute',
+	'keybinds-deafen',
+	// no blocked people, and no message can be edited
+	'advanced-hide-blocked-messages',
+	'chat-settings-keep-attachments-on-empty-edit',
+	// files go up when you send them, and there is no inbox
+	'chat-settings-preupload-attachments',
+	'chat-settings-skip-mark-all-as-read-confirmation',
+	// no push messages, and no sync between devices
+	'notifications-afk-timeout',
+	'themes-sync-custom-css',
+	// a profile has an avatar only
+	'profile-banner',
+	'profile-username',
+	'profile-display-name',
+	'profile-type',
+	'profile-community-nickname',
+	'profile-bio',
+	'profile-accent-color',
+	'profile-pronouns',
+]);
+
 function isSearchableDescriptorVisible(item: SearchableSettingDescriptor): boolean {
+	if (SETTINGS_WITHOUT_EFFECT.has(item.id)) return false;
 	return !item.isVisible || item.isVisible();
 }
 

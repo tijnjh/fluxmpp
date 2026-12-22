@@ -10,6 +10,7 @@ import {attachmentUrlMayNeedRefresh} from '@app/features/messaging/utils/Attachm
 import {SearchProviderPickerModal} from '@app/features/search/components/modals/SearchProviderPickerModal';
 import ReverseImageSearch from '@app/features/search/state/ReverseImageSearch';
 import {CopyLinkIcon, OpenMediaLinkIcon, SearchIcon} from '@app/features/ui/action_menu/ContextMenuIcons';
+import {hasAddress} from '@app/features/ui/action_menu/items/MediaMenuData';
 import {
 	buildSearchProviderSheetItems,
 	getSearchProviderMenuState,
@@ -61,7 +62,7 @@ export function buildReverseImageSearchMenuGroups(
 	imageUrl: string | null | undefined,
 	options: ReverseImageSearchMenuOptions,
 ): Array<MenuGroupType> {
-	if (!imageUrl) return [];
+	if (!imageUrl || !hasAddress(imageUrl)) return [];
 	const {i18n, onClose, includeCopyAndOpen = false} = options;
 	const defaultLabel = options.defaultLabel ?? i18n._(REVERSE_IMAGE_SEARCH_DESCRIPTOR);
 	const copyLabel = options.copyLabel ?? i18n._(COPY_IMAGE_URL_DESCRIPTOR);

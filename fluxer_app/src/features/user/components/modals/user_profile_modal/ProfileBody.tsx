@@ -85,7 +85,7 @@ function measureUnwrappedTablistWidth(tablist: HTMLElement): number {
 export const ProfileBody: React.FC<ProfileBodyProps> = observer(
 	({profile, user, userNote, autoFocusNote, noteRef, showProfileDataWarning}) => {
 		const {i18n} = useLingui();
-		const showMutualFriendsTab = !user.bot;
+		const showMutualFriendsTab = false && !user.bot; // xmppcord: nobody tells us the contacts of others
 		const [activeTab, setActiveTab] = useState<ProfileTab>('overview');
 		const handleTabChange = useCallback((tab: ProfileTab) => {
 			setActiveTab(tab);

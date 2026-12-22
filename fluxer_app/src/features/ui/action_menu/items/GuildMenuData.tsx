@@ -23,8 +23,8 @@ import {useLeaveGuild} from '@app/features/guild/hooks/useLeaveGuild';
 import type {Guild} from '@app/features/guild/models/Guild';
 import GuildMatureContentAgree from '@app/features/guild/state/GuildMatureContentAgree';
 import {isStockCommunityGuild} from '@app/features/guild/utils/GuildCommunityUtils';
+// import {COPY_COMMUNITY_ID_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
 import {
-	COPY_COMMUNITY_ID_DESCRIPTOR,
 	DEFAULT_UNREAD_BADGES_OPTION_DESCRIPTOR,
 	HIDE_MUTED_CHANNELS_DESCRIPTOR,
 	LEAVE_COMMUNITY_DESCRIPTOR,
@@ -44,8 +44,8 @@ import Permission from '@app/features/permissions/state/Permission';
 import * as ReadStateCommands from '@app/features/read_state/commands/ReadStateCommands';
 import ReadStates from '@app/features/read_state/state/ReadStates';
 import {getUnreadThreadIds} from '@app/features/threads/utils/ThreadViewUtils';
+// import {CopyIdIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
 import {
-	CopyIdIcon,
 	DebugChannelIcon,
 	LeaveIcon,
 	MarkAsReadIcon,
@@ -507,14 +507,16 @@ export function useGuildMenuData(guild: Guild, options: UseGuildMenuDataOptions)
 			}
 			menuGroups.push({items: debugItems});
 		}
-		const utilityItems: Array<MenuItemType> = [
-			{
-				icon: <CopyIdIcon size={20} data-flx="ui.action-menu.items.guild-menu-data.groups.copy-id-icon" />,
-				label: i18n._(COPY_COMMUNITY_ID_DESCRIPTOR),
-				onClick: handlers.handleCopyGuildId,
-			},
-		];
-		menuGroups.push({items: utilityItems});
+		// xmppcord: ids mean nothing to others
+		// const utilityItems: Array<MenuItemType> = [
+		// 	{
+		// 		icon: <CopyIdIcon size={20} data-flx="ui.action-menu.items.guild-menu-data.groups.copy-id-icon" />,
+		// 		label: i18n._(COPY_COMMUNITY_ID_DESCRIPTOR),
+		// 		onClick: handlers.handleCopyGuildId,
+		// 	},
+		// ];
+		// xmppcord: ids mean nothing to others
+		// menuGroups.push({items: utilityItems});
 		return menuGroups;
 	}, [
 		hasGuildUnread,

@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import * as AccessibilityCommands from '@app/features/accessibility/commands/AccessibilityCommands';
-import Accessibility from '@app/features/accessibility/state/Accessibility';
+// import * as AccessibilityCommands from '@app/features/accessibility/commands/AccessibilityCommands'; // xmppcord: unused
+// import Accessibility from '@app/features/accessibility/state/Accessibility'; // xmppcord: unused
 import {ComponentBus} from '@app/features/platform/utils/ComponentBus';
 import {remFromPx} from '@app/features/theme/layout/RemFromPx';
-import {Switch} from '@app/features/ui/components/form/FormSwitch';
+// import {Switch} from '@app/features/ui/components/form/FormSwitch'; // xmppcord: unused
 import {RadioGroup, type RadioOption} from '@app/features/ui/radio_group/RadioGroup';
 import Notification, {TTSNotificationMode} from '@app/features/ui/state/Notification';
 import styles from '@app/features/user/components/modals/tabs/notifications_tab/TextToSpeech.module.css';
@@ -38,14 +38,14 @@ const REMAIN_SILENT_UNLESS_SOMEONE_RUNS_TTS_IN_VIEWED_CHANNEL_DESCRIPTOR = msg({
 	message: "Remain silent unless someone runs /tts in the channel you're viewing.",
 	comment: 'Description text in the text to speech.',
 });
-const ENABLE_TTS_SPEECH_PLAYBACK_DESCRIPTOR = msg({
-	message: 'Enable /tts speech playback',
-	comment: 'Button or menu action label in the text to speech. Keep it concise.',
-});
-const LET_TTS_READ_YOUR_MESSAGE_ALOUD_DISABLING_THE_DESCRIPTOR = msg({
-	message: 'Let /tts read your message aloud. Disabling the setting keeps those commands as regular text.',
-	comment: 'Description text in the text to speech.',
-});
+// const ENABLE_TTS_SPEECH_PLAYBACK_DESCRIPTOR = msg({
+// 	message: 'Enable /tts speech playback',
+// 	comment: 'Button or menu action label in the text to speech. Keep it concise.',
+// }); // xmppcord: unused
+// const LET_TTS_READ_YOUR_MESSAGE_ALOUD_DISABLING_THE_DESCRIPTOR = msg({
+// 	message: 'Let /tts read your message aloud. Disabling the setting keeps those commands as regular text.',
+// 	comment: 'Description text in the text to speech.',
+// }); // xmppcord: unused
 const AUTOMATIC_MESSAGE_NARRATION_DESCRIPTOR = msg({
 	message: 'Automatic message narration',
 	comment: 'Short label in the text to speech. Keep it concise.',
@@ -60,9 +60,9 @@ const SPEAK_ALL_MESSAGES_OUT_LOUD_DESCRIPTOR = msg({
 });
 export const TextToSpeech = observer(() => {
 	const {i18n} = useLingui();
-	const handleToggleTtsCommand = useCallback((value: boolean) => {
-		AccessibilityCommands.update({enableTTSCommand: value});
-	}, []);
+	// const handleToggleTtsCommand = useCallback((value: boolean) => {
+	// 	AccessibilityCommands.update({enableTTSCommand: value});
+	// }, []); // xmppcord: unused
 	const handleAccessibilityLinkClick = useCallback(() => {
 		ComponentBus.dispatch('USER_SETTINGS_TAB_SELECT', {tab: 'accessibility', section: 'tts'});
 	}, []);
@@ -89,13 +89,14 @@ export const TextToSpeech = observer(() => {
 	}, []);
 	return (
 		<div className={styles.container} data-flx="user.notifications-tab.text-to-speech.container">
+			{/* xmppcord: no /tts over xmpp
 			<Switch
 				label={i18n._(ENABLE_TTS_SPEECH_PLAYBACK_DESCRIPTOR)}
 				description={i18n._(LET_TTS_READ_YOUR_MESSAGE_ALOUD_DISABLING_THE_DESCRIPTOR)}
 				value={Accessibility.enableTTSCommand}
 				onChange={handleToggleTtsCommand}
 				data-flx="user.notifications-tab.text-to-speech.switch.toggle-tts-command"
-			/>
+			/> */}
 			<div className={styles.helperCallout} data-flx="user.notifications-tab.text-to-speech.helper-callout">
 				<InfoIcon
 					size={remFromPx(16)}

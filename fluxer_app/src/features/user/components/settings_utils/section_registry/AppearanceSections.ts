@@ -1,26 +1,25 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import {
-	APP_ZOOM_LEVEL_DESCRIPTOR,
-	ONLINE_DESCRIPTOR,
-	VOICE_CHANNEL_DESCRIPTOR,
-} from '@app/features/i18n/utils/CommonMessageDescriptors';
+// import {ONLINE_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
+import {APP_ZOOM_LEVEL_DESCRIPTOR, VOICE_CHANNEL_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors';
 import {shouldShowHdrSettings} from '@app/features/user/components/modals/tabs/appearance_tab/AppearanceTabHdrTab';
 import {shouldShowAppZoomLevel} from '@app/features/user/components/settings_utils/AppZoomLevelUtils';
 import type {SectionDefinition} from '@app/features/user/components/settings_utils/section_registry/SectionRegistryTypes';
+// import {ACTIVE_NOW_DESCRIPTOR} from '@app/features/user/components/settings_utils/section_registry/SharedDescriptors'; // xmppcord: unused
+// import {DIRECT_MESSAGE_DESCRIPTOR} from '@app/features/user/components/settings_utils/section_registry/SharedDescriptors'; // xmppcord: unused
+// import {FRIENDS_DESCRIPTOR} from '@app/features/user/components/settings_utils/section_registry/SharedDescriptors'; // xmppcord: unused
+// import {JOIN_VOICE_DESCRIPTOR} from '@app/features/user/components/settings_utils/section_registry/SharedDescriptors'; // xmppcord: unused
+// import {VOICE_ACTIVITY_DESCRIPTOR} from '@app/features/user/components/settings_utils/section_registry/SharedDescriptors'; // xmppcord: unused
+// import {VOICE_DESCRIPTOR} from '@app/features/user/components/settings_utils/section_registry/SharedDescriptors'; // xmppcord: unused
 import {
-	ACTIVE_NOW_DESCRIPTOR,
 	CHANNEL_LIST_DESCRIPTOR,
 	CHAT_INPUT_DESCRIPTOR,
 	COLOR_DESCRIPTOR,
 	CONFIRM_VOICE_JOIN_DESCRIPTOR,
-	DIRECT_MESSAGE_DESCRIPTOR,
 	DOUBLE_CLICK_DESCRIPTOR as DOUBLE_CLICK_2_DESCRIPTOR,
 	DOUBLE_CLICK_DESCRIPTOR,
 	FONTS_DESCRIPTOR,
-	FRIENDS_DESCRIPTOR,
 	INDICATOR_DESCRIPTOR,
-	JOIN_VOICE_DESCRIPTOR,
 	KEYBINDS_DESCRIPTOR,
 	KEYBOARD_2_DESCRIPTOR,
 	KEYBOARD_SHORTCUTS_DESCRIPTOR,
@@ -40,9 +39,7 @@ import {
 	TYPING_DESCRIPTOR,
 	UNREAD_DESCRIPTOR,
 	USERS_DESCRIPTOR,
-	VOICE_ACTIVITY_DESCRIPTOR,
 	VOICE_CHANNEL_CONFIRMATION_DESCRIPTOR,
-	VOICE_DESCRIPTOR,
 } from '@app/features/user/components/settings_utils/section_registry/SharedDescriptors';
 import {
 	APP_FONT_DESCRIPTOR,
@@ -302,27 +299,27 @@ const FAVORITES_2_DESCRIPTOR = msg({
 	message: 'Favorites',
 	comment: 'Settings search synonym. Used to match this term when the user types it in the settings search bar.',
 });
-const CONTROL_HOW_ACTIVE_NOW_SURFACES_ACROSS_THE_APP_DESCRIPTOR = msg({
-	message: 'Control how active now appears across the app.',
-	comment: 'Settings section description. One-line summary of what the settings section controls.',
-});
-const ACTIVITY_DESCRIPTOR = msg({
-	message: 'Activity',
-	comment: 'Settings search synonym. Used to match this term when the user types it in the settings search bar.',
-});
-const PRESENCE_DESCRIPTOR = msg({
-	message: 'Presence',
-	comment: 'Settings search synonym. Used to match this term when the user types it in the settings search bar.',
-});
+// const CONTROL_HOW_ACTIVE_NOW_SURFACES_ACROSS_THE_APP_DESCRIPTOR = msg({
+// 	message: 'Control how active now appears across the app.',
+// 	comment: 'Settings section description. One-line summary of what the settings section controls.',
+// }); // xmppcord: unused
+// const ACTIVITY_DESCRIPTOR = msg({
+// 	message: 'Activity',
+// 	comment: 'Settings search synonym. Used to match this term when the user types it in the settings search bar.',
+// }); // xmppcord: unused
+// const PRESENCE_DESCRIPTOR = msg({
+// 	message: 'Presence',
+// 	comment: 'Settings search synonym. Used to match this term when the user types it in the settings search bar.',
+// }); // xmppcord: unused
 
-const DM_SIDEBAR_DESCRIPTOR = msg({
-	message: 'DM sidebar',
-	comment: 'Settings search synonym. Used to match this term when the user types it in the settings search bar.',
-});
-const HOME_SCREEN_DESCRIPTOR = msg({
-	message: 'Home screen',
-	comment: 'Settings search synonym. Used to match this term when the user types it in the settings search bar.',
-});
+// const DM_SIDEBAR_DESCRIPTOR = msg({
+// 	message: 'DM sidebar',
+// 	comment: 'Settings search synonym. Used to match this term when the user types it in the settings search bar.',
+// }); // xmppcord: unused
+// const HOME_SCREEN_DESCRIPTOR = msg({
+// 	message: 'Home screen',
+// 	comment: 'Settings search synonym. Used to match this term when the user types it in the settings search bar.',
+// }); // xmppcord: unused
 const THEME_DESCRIPTOR = msg({
 	message: 'Theme',
 	context: 'settings-section',
@@ -500,26 +497,27 @@ export const appearanceSections = [
 		],
 		isAdvanced: false,
 	},
-	{
-		id: 'active-now',
-		tabType: 'appearance',
-		label: ACTIVE_NOW_DESCRIPTOR,
-		description: CONTROL_HOW_ACTIVE_NOW_SURFACES_ACROSS_THE_APP_DESCRIPTOR,
-		keywords: [
-			ACTIVE_NOW_DESCRIPTOR,
-			ACTIVITY_DESCRIPTOR,
-			PRESENCE_DESCRIPTOR,
-			ONLINE_DESCRIPTOR,
-			VOICE_ACTIVITY_DESCRIPTOR,
-			VOICE_DESCRIPTOR,
-			DM_SIDEBAR_DESCRIPTOR,
-			DIRECT_MESSAGE_DESCRIPTOR,
-			FRIENDS_DESCRIPTOR,
-			JOIN_VOICE_DESCRIPTOR,
-			HOME_SCREEN_DESCRIPTOR,
-		],
-		isAdvanced: false,
-	},
+	// xmppcord: see AppearanceTab.tsx
+	// {
+	// 	id: 'active-now',
+	// 	tabType: 'appearance',
+	// 	label: ACTIVE_NOW_DESCRIPTOR,
+	// 	description: CONTROL_HOW_ACTIVE_NOW_SURFACES_ACROSS_THE_APP_DESCRIPTOR,
+	// 	keywords: [
+	// 		ACTIVE_NOW_DESCRIPTOR,
+	// 		ACTIVITY_DESCRIPTOR,
+	// 		PRESENCE_DESCRIPTOR,
+	// 		ONLINE_DESCRIPTOR,
+	// 		VOICE_ACTIVITY_DESCRIPTOR,
+	// 		VOICE_DESCRIPTOR,
+	// 		DM_SIDEBAR_DESCRIPTOR,
+	// 		DIRECT_MESSAGE_DESCRIPTOR,
+	// 		FRIENDS_DESCRIPTOR,
+	// 		JOIN_VOICE_DESCRIPTOR,
+	// 		HOME_SCREEN_DESCRIPTOR,
+	// 	],
+	// 	isAdvanced: false,
+	// },
 	{
 		id: 'streamer-mode',
 		tabType: 'appearance',

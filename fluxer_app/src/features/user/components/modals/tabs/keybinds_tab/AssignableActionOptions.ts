@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import type {KeybindCommand, KeybindConfig} from '@app/features/input/state/InputKeybind';
+import {hasEffect, type KeybindCommand, type KeybindConfig} from '@app/features/input/state/InputKeybind';
 import {
 	type ActionOption,
 	FEATURED_CUSTOM_KEYBIND_ACTIONS,
@@ -99,7 +99,7 @@ export function buildAssignableActionOptions(
 	const options: Array<ActionOption> = [{value: UNASSIGNED, label: i18n._(UNASSIGNED_DESCRIPTOR)}];
 	const includedActions = new Set<KeybindCommand>();
 	const appendAction = (action: KeybindCommand) => {
-		if (includedActions.has(action)) return;
+		if (includedActions.has(action) || !hasEffect(action)) return;
 		const label = labelByAction.get(action) ?? getCustomKeybindActionLabel(i18n, action);
 		if (!label) return;
 		options.push({value: action, label});

@@ -107,7 +107,7 @@ const USE_UP_AND_DOWN_ARROWS_TO_CHOOSE_A_DESCRIPTOR = msg({
 	comment: 'Screen-reader instructions describing keyboard navigation in the desktop quick switcher result list.',
 });
 const TRY_A_DIFFERENT_NAME_OR_USE_PREFIXES_TO_DESCRIPTOR = msg({
-	message: 'Try a different name or use @ / # / ! / * prefixes to filter results.',
+	message: 'Try a different name or use @ / # / * prefixes to filter results.',
 	comment:
 		'Empty state hint in the desktop quick switcher describing the @, #, !, and * prefix filters. Keep the literal prefix characters.',
 });
@@ -636,6 +636,7 @@ const QuickSwitcherModalComponent: React.FC = observer(() => {
 						>
 							{ph({textChannelPrefix: '#'})}
 						</PrefixHintToken>{' '}
+						{/* xmppcord: no voice channels over xmpp
 						<PrefixHintToken
 							hint={PREFIX_HINTS[2]}
 							tooltipDataFlx="search.quick-switcher.quick-switcher-modal.quick-switcher-modal-component.tooltip--3"
@@ -643,7 +644,7 @@ const QuickSwitcherModalComponent: React.FC = observer(() => {
 							data-flx="search.quick-switcher.quick-switcher-modal.quick-switcher-modal-component.prefix-hint-token--3"
 						>
 							{ph({voiceChannelPrefix: '!'})}
-						</PrefixHintToken>{' '}
+						</PrefixHintToken>{' '} */}
 						<PrefixHintToken
 							hint={PREFIX_HINTS[3]}
 							tooltipDataFlx="search.quick-switcher.quick-switcher-modal.quick-switcher-modal-component.tooltip--4"

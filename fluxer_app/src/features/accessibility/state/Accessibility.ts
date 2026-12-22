@@ -716,7 +716,7 @@ class Accessibility {
 	customThemeCss: string | null = null;
 	customThemeCssSyncAcrossDevices = false;
 	private serverCustomThemeCss: string | null = null;
-	showFavorites = true;
+	showFavorites = false; // xmppcord: no favorites over xmpp, was true
 	zoomLevel = 1.0;
 	dmMessagePreviewMode: DMMessagePreviewMode = getDefaultDmMessagePreviewMode();
 	enableTTSCommand = true;
@@ -971,7 +971,8 @@ class Accessibility {
 						persistLocalCustomThemeCss(customThemeCss);
 					}
 				}
-				if (m.showFavorites !== undefined) s.showFavorites = m.showFavorites;
+				// xmppcord: no favorites over xmpp
+				// if (m.showFavorites !== undefined) s.showFavorites = m.showFavorites;
 				s.dmMessagePreviewMode = DM_PREVIEW_FROM_PROTO[m.dmMessagePreviewMode];
 				if (m.enableTtsCommand !== undefined) s.enableTTSCommand = m.enableTtsCommand;
 				if (m.ttsRate !== undefined) s.ttsRate = m.ttsRate;
@@ -1289,7 +1290,8 @@ class Accessibility {
 		}
 		if (validated.customThemeCssSyncAcrossDevices !== undefined)
 			this.setCustomThemeCssSyncAcrossDevices(validated.customThemeCssSyncAcrossDevices);
-		if (validated.showFavorites !== undefined) this.showFavorites = validated.showFavorites;
+		// xmppcord: no favorites over xmpp
+		// if (validated.showFavorites !== undefined) this.showFavorites = validated.showFavorites;
 		if (validated.zoomLevel !== undefined) this.setZoomLevel(validated.zoomLevel);
 		if (validated.dmMessagePreviewMode !== undefined) this.dmMessagePreviewMode = validated.dmMessagePreviewMode;
 		if (validated.enableTTSCommand !== undefined) this.enableTTSCommand = validated.enableTTSCommand;
@@ -1399,7 +1401,7 @@ class Accessibility {
 				data.voiceChannelJoinRequiresDoubleClick ?? this.voiceChannelJoinRequiresDoubleClick,
 			customThemeCss: data.customThemeCss !== undefined ? data.customThemeCss : this.customThemeCss,
 			customThemeCssSyncAcrossDevices: data.customThemeCssSyncAcrossDevices ?? this.customThemeCssSyncAcrossDevices,
-			showFavorites: data.showFavorites ?? this.showFavorites,
+			showFavorites: false, // data.showFavorites ?? this.showFavorites, // xmppcord: no favorites over xmpp
 			zoomLevel: clampZoomLevel(data.zoomLevel ?? this.zoomLevel),
 			dmMessagePreviewMode: data.dmMessagePreviewMode ?? this.dmMessagePreviewMode,
 			enableTTSCommand: data.enableTTSCommand ?? this.enableTTSCommand,

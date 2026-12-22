@@ -3,7 +3,11 @@
 import type {HoldAction} from '@app/features/app/keybindings/utils/RuntimeKeybinds';
 import RuntimeConfig from '@app/features/app/state/RuntimeConfig';
 import FavoritesRollout from '@app/features/favorites/state/FavoritesRollout';
-import {COPY_TEXT_DESCRIPTOR, DELETE_MESSAGE_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors';
+import {
+	COPY_TEXT_DESCRIPTOR,
+	DELETE_MESSAGE_DESCRIPTOR,
+	REPLY_DESCRIPTOR,
+} from '@app/features/i18n/utils/CommonMessageDescriptors';
 import AccountKeybinds from '@app/features/input/state/AccountKeybinds';
 import GlobalShortcuts from '@app/features/input/state/GlobalShortcuts';
 import {HoldSources} from '@app/features/input/state/HoldSources';
@@ -74,7 +78,6 @@ import {
 	PUSH_TO_TALK_DESCRIPTOR,
 	PUSH_TO_TALK_PRIORITY_DESCRIPTOR,
 	READ_MESSAGE_ALOUD_DESCRIPTOR,
-	REPLY_TO_MESSAGE_DESCRIPTOR,
 	RESET_ZOOM_DESCRIPTOR,
 	SCROLL_CHAT_DOWN_DESCRIPTOR,
 	SCROLL_CHAT_UP_DESCRIPTOR,
@@ -294,6 +297,45 @@ function withBrowserReservedDefaultsCleared(configs: ReadonlyArray<KeybindConfig
 	});
 }
 
+// xmppcord: nothing answers these keys here
+const ACTIONS_WITHOUT_EFFECT: ReadonlySet<KeybindCommand> = new Set<KeybindCommand>([
+	'message_edit',
+	'message_delete',
+	'message_pin',
+	'message_edit_prev',
+	'message_edit_next',
+	'message_forward',
+	'message_mark_unread',
+	'message_bookmark',
+	'message_toggle_embeds',
+	'message_copy_link',
+	'message_copy_id',
+	'nav_current_call',
+	'chat_new_dm',
+	'chat_toggle_pins',
+	'chat_toggle_inbox',
+	'chat_mark_inbox_read',
+	'chat_mark_all_inbox_read',
+	'chat_toggle_gif',
+	'chat_toggle_sticker',
+	'chat_toggle_saved_media',
+	'chat_copy_channel_link',
+	'misc_help',
+	'misc_search',
+	// the other accounts are not connected
+	'system_jump_account_mention',
+	'nav_quick_switcher_accounts',
+]);
+
+/** xmppcord: false for an action that does nothing here */
+export function hasEffect(action: KeybindCommand): boolean {
+	return !action.startsWith('voice_') && !ACTIONS_WITHOUT_EFFECT.has(action);
+}
+
+// hints still ask for these, so they stay in the list without a key
+const withoutKey = (config: KeybindConfig): KeybindConfig =>
+	hasEffect(config.action) ? config : {...config, combo: {key: ''}, hideFromDefaults: true};
+
 const getDefaultKeybinds = (
 	i18n: KeybindLabelI18n,
 	keyboardShortcutsOverlayCombo: KeyCombo = DEFAULT_KEYBOARD_SHORTCUTS_OVERLAY_COMBO,
@@ -341,7 +383,7 @@ const getDefaultKeybinds = (
 		},
 		{
 			action: 'message_reply',
-			label: i18n._(REPLY_TO_MESSAGE_DESCRIPTOR),
+			label: i18n._(REPLY_DESCRIPTOR),
 			combo: {key: 'r'},
 			requiresKeyboardMode: true,
 			requiresMessageFocus: true,
@@ -968,7 +1010,7 @@ const getDefaultKeybinds = (
 			hideFromDefaults: true,
 		},
 		...getAccountKeybindConfigs(i18n),
-	]);
+	]).map(withoutKey);
 
 class Keybind {
 	customKeybinds: Array<CustomKeybindEntry> = [];

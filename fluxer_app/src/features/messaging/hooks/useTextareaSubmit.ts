@@ -474,7 +474,9 @@ export const useTextareaSubmit = ({
 		} else if (lexicalCommand.status === LexicalMessageCommandResolutionStatus.VALID_COMMAND) {
 			parsedCommand = lexicalCommand.command;
 		}
-		const replaceCommand = commandsEnabled ? ReplaceCommandUtils.parseReplaceCommand(untrimmedContent) : null;
+		// xmppcord: s/old/new/ edits your last message, and no message can be edited
+		// const replaceCommand = commandsEnabled ? ReplaceCommandUtils.parseReplaceCommand(untrimmedContent) : null;
+		const replaceCommand = false && ReplaceCommandUtils.parseReplaceCommand(untrimmedContent);
 		const reactionShorthand =
 			commandsEnabled && editingMessage === null && uploadAttachmentsLength === 0 && !hasPendingSticker
 				? parseReactionShorthand(actualContent, Channels.getChannel(channelId) ?? null, guildId, i18n)

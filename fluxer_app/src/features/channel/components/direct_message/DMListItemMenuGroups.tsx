@@ -5,14 +5,11 @@ import type {InviteCandidate} from '@app/features/channel/components/direct_mess
 import type {DMListItemHandlers} from '@app/features/channel/components/direct_message/useDMListItemHandlers';
 import {getMuteDurationOptions} from '@app/features/channel/components/MuteOptions';
 import type {Channel} from '@app/features/channel/models/Channel';
-import {
-	CLOSE_DM_DESCRIPTOR,
-	DELETE_MY_MESSAGES_DESCRIPTOR,
-	INVITE_TO_COMMUNITY_DESCRIPTOR,
-	LEAVE_GROUP_DESCRIPTOR,
-	PIN_DM_DESCRIPTOR,
-	UNPIN_DM_DESCRIPTOR,
-} from '@app/features/channel/utils/ChannelMessageDescriptors';
+// import {CLOSE_DM_DESCRIPTOR} from '@app/features/channel/utils/ChannelMessageDescriptors'; // xmppcord: unused
+// import {DELETE_MY_MESSAGES_DESCRIPTOR} from '@app/features/channel/utils/ChannelMessageDescriptors'; // xmppcord: unused
+// import {INVITE_TO_COMMUNITY_DESCRIPTOR} from '@app/features/channel/utils/ChannelMessageDescriptors'; // xmppcord: unused
+// import {LEAVE_GROUP_DESCRIPTOR} from '@app/features/channel/utils/ChannelMessageDescriptors'; // xmppcord: unused
+// import {PIN_DM_DESCRIPTOR, UNPIN_DM_DESCRIPTOR} from '@app/features/channel/utils/ChannelMessageDescriptors'; // xmppcord: unused
 import {
 	CHANNEL_RECORD_DESCRIPTOR,
 	RecordDebugModal,
@@ -20,53 +17,53 @@ import {
 } from '@app/features/devtools/components/debug/RecordDebugModal';
 
 import {encryptionKeysItems} from '@app/features/encryption/EncryptionKeysUtils';
+// import {ADD_NOTE_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
+// import {CHANGE_FRIEND_NICKNAME_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
+// import {START_VOICE_CALL_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
+// import {COPY_CHANNEL_ID_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
+// import {COPY_USER_ID_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
 import {
-	ADD_NOTE_DESCRIPTOR,
-	CHANGE_FRIEND_NICKNAME_DESCRIPTOR,
 	CHANNEL_DEBUG_DESCRIPTOR,
-	COPY_CHANNEL_ID_DESCRIPTOR,
-	COPY_USER_ID_DESCRIPTOR,
 	DEBUG_CHANNEL_DESCRIPTOR,
 	DEBUG_USER_DESCRIPTOR,
 	MARK_AS_READ_DESCRIPTOR,
-	START_VOICE_CALL_DESCRIPTOR,
 	UNCATEGORIZED_DESCRIPTOR,
 	USER_DEBUG_DESCRIPTOR,
 	VIEW_PROFILE_DESCRIPTOR,
 } from '@app/features/i18n/utils/CommonMessageDescriptors';
 import Favorites from '@app/features/messaging/state/Favorites';
-import {BLOCK_DESCRIPTOR} from '@app/features/moderation/utils/ModerationMessageDescriptors';
+// import {BLOCK_DESCRIPTOR} from '@app/features/moderation/utils/ModerationMessageDescriptors'; // xmppcord: unused
+// import {
+// 	ACCEPT_FRIEND_REQUEST_DESCRIPTOR,
+// 	ADD_FRIEND_DESCRIPTOR,
+// 	IGNORE_FRIEND_REQUEST_DESCRIPTOR,
+// 	OUTGOING_FRIEND_REQUEST_STATUS_DESCRIPTOR,
+// 	REMOVE_FRIEND_DESCRIPTOR,
+// 	UNBLOCK_USER_ACTION_DESCRIPTOR,
+// } from '@app/features/relationship/utils/RelationshipMessageDescriptors'; // xmppcord: unused
+// import StreamerMode from '@app/features/streamer_mode/state/StreamerMode'; // xmppcord: unused
+// import {AcceptFriendRequestIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
+// import {AddNoteIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
+// import {BlockUserIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
+// import {CancelFriendRequestIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
+// import {CloseDMIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
+// import {DeleteIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
+// import {EditIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
+// import {IgnoreFriendRequestIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
+// import {InviteToCommunityIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
+// import {LeaveIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
+// import {PinIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
+// import {RemoveFriendIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
+// import {SendFriendRequestIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
+// import {SendInviteToCommunityIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
+// import {CopyIdIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
+// import {VoiceCallIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
 import {
-	ACCEPT_FRIEND_REQUEST_DESCRIPTOR,
-	ADD_FRIEND_DESCRIPTOR,
-	IGNORE_FRIEND_REQUEST_DESCRIPTOR,
-	OUTGOING_FRIEND_REQUEST_STATUS_DESCRIPTOR,
-	REMOVE_FRIEND_DESCRIPTOR,
-	UNBLOCK_USER_ACTION_DESCRIPTOR,
-} from '@app/features/relationship/utils/RelationshipMessageDescriptors';
-import StreamerMode from '@app/features/streamer_mode/state/StreamerMode';
-import {
-	AcceptFriendRequestIcon,
-	AddNoteIcon,
-	BlockUserIcon,
-	CancelFriendRequestIcon,
-	CloseDMIcon,
-	CopyIdIcon,
 	DebugIcon,
-	DeleteIcon,
-	EditIcon,
 	FavoriteIcon,
-	IgnoreFriendRequestIcon,
-	InviteToCommunityIcon,
-	LeaveIcon,
 	MarkAsReadIcon,
 	MuteIcon,
-	PinIcon,
-	RemoveFriendIcon,
-	SendFriendRequestIcon,
-	SendInviteToCommunityIcon,
 	ViewProfileIcon,
-	VoiceCallIcon,
 } from '@app/features/ui/action_menu/ContextMenuIcons';
 import * as ModalCommands from '@app/features/ui/commands/ModalCommands';
 import {modal} from '@app/features/ui/commands/ModalCommands';
@@ -74,12 +71,12 @@ import type {MenuGroupType, MenuItemType} from '@app/features/ui/menu_bottom_she
 import type {User} from '@app/features/user/models/User';
 import UserGuildSettings from '@app/features/user/state/UserGuildSettings';
 import UserSettings from '@app/features/user/state/UserSettings';
-import Users from '@app/features/user/state/Users';
-import {canPerform} from '@app/features/user/utils/AccountGates';
-import {hasActiveDirectCallWithUser} from '@app/features/voice/utils/PrivateCallMenuUtils';
+// import Users from '@app/features/user/state/Users'; // xmppcord: unused
+// import {canPerform} from '@app/features/user/utils/AccountGates'; // xmppcord: unused
+// import {hasActiveDirectCallWithUser} from '@app/features/voice/utils/PrivateCallMenuUtils'; // xmppcord: unused
 import {getMutedText} from '@app/lib/overlay/OverlayContextMenu';
-import {TierGatedActions} from '@fluxer/constants/src/AccountTierConstants';
-import {PublicUserFlags, RelationshipTypes} from '@fluxer/constants/src/UserConstants';
+// import {TierGatedActions} from '@fluxer/constants/src/AccountTierConstants'; // xmppcord: unused
+// import {PublicUserFlags, RelationshipTypes} from '@fluxer/constants/src/UserConstants'; // xmppcord: unused
 import type {I18n} from '@lingui/core';
 import {msg} from '@lingui/core/macro';
 
@@ -161,25 +158,25 @@ function buildFavoriteGroups(i18n: I18n, handlers: DMListItemHandlers): Array<Me
 	];
 }
 
-function buildInviteGroups(
-	inviteCandidates: Array<InviteCandidate>,
-	handlers: DMListItemHandlers,
-): Array<MenuGroupType> {
-	return [
-		{
-			items: inviteCandidates.map((candidate) => ({
-				icon: (
-					<SendInviteToCommunityIcon
-						size={20}
-						data-flx="channel.direct-message.dm-list-item-menu-groups.build-invite-groups.send-invite-to-community-icon"
-					/>
-				),
-				label: candidate.guild.name,
-				onClick: () => handlers.handleSendInvite(candidate),
-			})),
-		},
-	];
-}
+// function buildInviteGroups(
+// 	inviteCandidates: Array<InviteCandidate>,
+// 	handlers: DMListItemHandlers,
+// ): Array<MenuGroupType> {
+// 	return [
+// 		{
+// 			items: inviteCandidates.map((candidate) => ({
+// 				icon: (
+// 					<SendInviteToCommunityIcon
+// 						size={20}
+// 						data-flx="channel.direct-message.dm-list-item-menu-groups.build-invite-groups.send-invite-to-community-icon"
+// 					/>
+// 				),
+// 				label: candidate.guild.name,
+// 				onClick: () => handlers.handleSendInvite(candidate),
+// 			})),
+// 		},
+// 	];
+// } // xmppcord: unused
 
 function buildMuteGroups(i18n: I18n, handlers: DMListItemHandlers): Array<MenuGroupType> {
 	const muteDurationOptions = getMuteDurationOptions(i18n);
@@ -196,9 +193,9 @@ function buildMuteGroups(i18n: I18n, handlers: DMListItemHandlers): Array<MenuGr
 export function buildMobileMenuGroups({
 	channel,
 	recipient,
-	relationshipType,
-	restrictRecipientActions,
-	inviteCandidates,
+	// relationshipType, // xmppcord: unused
+	// restrictRecipientActions, // xmppcord: unused
+	// inviteCandidates, // xmppcord: unused
 	hasUnreadMessages,
 	handlers,
 	openNestedSheet,
@@ -219,16 +216,17 @@ export function buildMobileMenuGroups({
 				onClick: handlers.handleMarkAsRead,
 				disabled: !hasUnreadMessages,
 			},
-			{
-				icon: (
-					<PinIcon
-						size={20}
-						data-flx="channel.direct-message.dm-list-item-menu-groups.build-mobile-menu-groups.pin-icon"
-					/>
-				),
-				label: channel.isPinned ? i18n._(UNPIN_DM_DESCRIPTOR) : i18n._(PIN_DM_DESCRIPTOR),
-				onClick: channel.isPinned ? handlers.handleUnpinChannel : handlers.handlePinChannel,
-			},
+			// xmppcord: chats can not be pinned over xmpp
+			// {
+			// 	icon: (
+			// 		<PinIcon
+			// 			size={20}
+			// 			data-flx="channel.direct-message.dm-list-item-menu-groups.build-mobile-menu-groups.pin-icon"
+			// 		/>
+			// 	),
+			// 	label: channel.isPinned ? i18n._(UNPIN_DM_DESCRIPTOR) : i18n._(PIN_DM_DESCRIPTOR),
+			// 	onClick: channel.isPinned ? handlers.handleUnpinChannel : handlers.handlePinChannel,
+			// },
 		],
 	});
 	if (Accessibility.showFavorites) {
@@ -307,264 +305,270 @@ export function buildMobileMenuGroups({
 				onClick: handlers.handleViewProfile,
 			},
 		];
-		if (!hasActiveDirectCallWithUser(recipient.id)) {
-			profileItems.push({
-				icon: (
-					<VoiceCallIcon
-						size={20}
-						data-flx="channel.direct-message.dm-list-item-menu-groups.build-mobile-menu-groups.voice-call-icon"
-					/>
-				),
-				label: i18n._(START_VOICE_CALL_DESCRIPTOR),
-				onClick: handlers.handleStartVoiceCall,
-			});
-		}
-		if (!restrictRecipientActions) {
-			if (!StreamerMode.shouldHidePersonalInformation) {
-				profileItems.push({
-					icon: (
-						<AddNoteIcon
-							size={20}
-							data-flx="channel.direct-message.dm-list-item-menu-groups.build-mobile-menu-groups.add-note-icon"
-						/>
-					),
-					label: i18n._(ADD_NOTE_DESCRIPTOR),
-					onClick: handlers.handleAddNote,
-				});
-			}
-			profileItems.push(
-				relationshipType === RelationshipTypes.FRIEND
-					? {
-							icon: (
-								<EditIcon
-									size={20}
-									data-flx="channel.direct-message.dm-list-item-menu-groups.build-mobile-menu-groups.edit-icon"
-								/>
-							),
-							label: i18n._(CHANGE_FRIEND_NICKNAME_DESCRIPTOR),
-							onClick: handlers.handleChangeFriendNickname,
-						}
-					: {
-							icon: (
-								<EditIcon
-									size={20}
-									data-flx="channel.direct-message.dm-list-item-menu-groups.build-mobile-menu-groups.edit-icon--2"
-								/>
-							),
-							label: i18n._(CHANGE_FRIEND_NICKNAME_DESCRIPTOR),
-							onClick: handlers.handleChangeFriendNickname,
-							disabled: true,
-						},
-			);
-		}
+		// xmppcord: no calls over xmpp
+		// if (!hasActiveDirectCallWithUser(recipient.id)) {
+		// 	profileItems.push({
+		// 		icon: (
+		// 			<VoiceCallIcon
+		// 				size={20}
+		// 				data-flx="channel.direct-message.dm-list-item-menu-groups.build-mobile-menu-groups.voice-call-icon"
+		// 			/>
+		// 		),
+		// 		label: i18n._(START_VOICE_CALL_DESCRIPTOR),
+		// 		onClick: handlers.handleStartVoiceCall,
+		// 	});
+		// }
+		// xmppcord: no notes or nicknames for contacts over xmpp
+		// if (!restrictRecipientActions) {
+		// 	if (!StreamerMode.shouldHidePersonalInformation) {
+		// 		profileItems.push({
+		// 			icon: (
+		// 				<AddNoteIcon
+		// 					size={20}
+		// 					data-flx="channel.direct-message.dm-list-item-menu-groups.build-mobile-menu-groups.add-note-icon"
+		// 				/>
+		// 			),
+		// 			label: i18n._(ADD_NOTE_DESCRIPTOR),
+		// 			onClick: handlers.handleAddNote,
+		// 		});
+		// 	}
+		// 	profileItems.push(
+		// 		relationshipType === RelationshipTypes.FRIEND
+		// 			? {
+		// 					icon: (
+		// 						<EditIcon
+		// 							size={20}
+		// 							data-flx="channel.direct-message.dm-list-item-menu-groups.build-mobile-menu-groups.edit-icon"
+		// 						/>
+		// 					),
+		// 					label: i18n._(CHANGE_FRIEND_NICKNAME_DESCRIPTOR),
+		// 					onClick: handlers.handleChangeFriendNickname,
+		// 				}
+		// 			: {
+		// 					icon: (
+		// 						<EditIcon
+		// 							size={20}
+		// 							data-flx="channel.direct-message.dm-list-item-menu-groups.build-mobile-menu-groups.edit-icon--2"
+		// 						/>
+		// 					),
+		// 					label: i18n._(CHANGE_FRIEND_NICKNAME_DESCRIPTOR),
+		// 					onClick: handlers.handleChangeFriendNickname,
+		// 					disabled: true,
+		// 				},
+		// 	);
+		// }
 		profileItems.push(...encryptionKeysItems(i18n, recipient.id, closeAllSheets));
 		mobileMenuGroups.push({items: profileItems});
 	}
-	mobileMenuGroups.push({
-		items: [
-			{
-				icon: (
-					<DeleteIcon
-						size={20}
-						data-flx="channel.direct-message.dm-list-item-menu-groups.build-mobile-menu-groups.delete-icon"
-					/>
-				),
-				label: i18n._(DELETE_MY_MESSAGES_DESCRIPTOR),
-				onClick: handlers.handleDeleteMyMessagesInChannel,
-				danger: true,
-			},
-			channel.isGroupDM()
-				? {
-						icon: (
-							<LeaveIcon
-								size={20}
-								data-flx="channel.direct-message.dm-list-item-menu-groups.build-mobile-menu-groups.leave-icon"
-							/>
-						),
-						label: i18n._(LEAVE_GROUP_DESCRIPTOR),
-						onClick: handlers.handleLeaveGroup,
-						danger: true,
-					}
-				: {
-						icon: (
-							<CloseDMIcon
-								size={20}
-								data-flx="channel.direct-message.dm-list-item-menu-groups.build-mobile-menu-groups.close-dm-icon"
-							/>
-						),
-						label: i18n._(CLOSE_DM_DESCRIPTOR),
-						onClick: handlers.handleCloseDm,
-						danger: true,
-					},
-		],
-	});
-	const relationshipItems: Array<MenuItemType> = [];
-	if (recipient && !restrictRecipientActions) {
-		if (inviteCandidates.length > 0) {
-			relationshipItems.push({
-				icon: (
-					<InviteToCommunityIcon
-						size={20}
-						data-flx="channel.direct-message.dm-list-item-menu-groups.build-mobile-menu-groups.invite-to-community-icon"
-					/>
-				),
-				label: i18n._(INVITE_TO_COMMUNITY_DESCRIPTOR),
-				onClick: () =>
-					openNestedSheet(i18n._(INVITE_TO_COMMUNITY_DESCRIPTOR), buildInviteGroups(inviteCandidates, handlers)),
-			});
-		}
-		if (recipient.bot && !(recipient.flags & PublicUserFlags.FRIENDLY_BOT)) {
-			if (relationshipType === RelationshipTypes.FRIEND) {
-				relationshipItems.push({
-					icon: (
-						<RemoveFriendIcon
-							size={20}
-							data-flx="channel.direct-message.dm-list-item-menu-groups.build-mobile-menu-groups.remove-friend-icon"
-						/>
-					),
-					label: i18n._(REMOVE_FRIEND_DESCRIPTOR),
-					onClick: handlers.handleRemoveFriend,
-				});
-			} else if (relationshipType === RelationshipTypes.INCOMING_REQUEST) {
-				relationshipItems.push(
-					{
-						icon: (
-							<AcceptFriendRequestIcon
-								size={20}
-								data-flx="channel.direct-message.dm-list-item-menu-groups.build-mobile-menu-groups.accept-friend-request-icon"
-							/>
-						),
-						label: i18n._(ACCEPT_FRIEND_REQUEST_DESCRIPTOR),
-						onClick: handlers.handleAcceptFriendRequest,
-					},
-					{
-						icon: (
-							<IgnoreFriendRequestIcon
-								size={20}
-								data-flx="channel.direct-message.dm-list-item-menu-groups.build-mobile-menu-groups.ignore-friend-request-icon"
-							/>
-						),
-						label: i18n._(IGNORE_FRIEND_REQUEST_DESCRIPTOR),
-						onClick: handlers.handleIgnoreFriendRequest,
-					},
-				);
-			} else if (relationshipType === RelationshipTypes.OUTGOING_REQUEST) {
-				relationshipItems.push({
-					icon: (
-						<CancelFriendRequestIcon
-							size={20}
-							data-flx="channel.direct-message.dm-list-item-menu-groups.build-mobile-menu-groups.cancel-friend-request-icon"
-						/>
-					),
-					label: i18n._(OUTGOING_FRIEND_REQUEST_STATUS_DESCRIPTOR),
-					onClick: () => undefined,
-					disabled: true,
-				});
-			} else if (canPerform(Users.currentUser, TierGatedActions.FRIEND_REQUEST).allowed) {
-				relationshipItems.push({
-					icon: (
-						<SendFriendRequestIcon
-							size={20}
-							data-flx="channel.direct-message.dm-list-item-menu-groups.build-mobile-menu-groups.send-friend-request-icon"
-						/>
-					),
-					label: i18n._(ADD_FRIEND_DESCRIPTOR),
-					onClick: handlers.handleSendFriendRequest,
-				});
-			}
-		} else {
-			switch (relationshipType) {
-				case RelationshipTypes.FRIEND:
-					relationshipItems.push({
-						icon: (
-							<RemoveFriendIcon
-								size={20}
-								data-flx="channel.direct-message.dm-list-item-menu-groups.build-mobile-menu-groups.remove-friend-icon--2"
-							/>
-						),
-						label: i18n._(REMOVE_FRIEND_DESCRIPTOR),
-						onClick: handlers.handleRemoveFriend,
-					});
-					break;
-				case RelationshipTypes.INCOMING_REQUEST:
-					relationshipItems.push(
-						{
-							icon: (
-								<AcceptFriendRequestIcon
-									size={20}
-									data-flx="channel.direct-message.dm-list-item-menu-groups.build-mobile-menu-groups.accept-friend-request-icon--2"
-								/>
-							),
-							label: i18n._(ACCEPT_FRIEND_REQUEST_DESCRIPTOR),
-							onClick: handlers.handleAcceptFriendRequest,
-						},
-						{
-							icon: (
-								<IgnoreFriendRequestIcon
-									size={20}
-									data-flx="channel.direct-message.dm-list-item-menu-groups.build-mobile-menu-groups.ignore-friend-request-icon--2"
-								/>
-							),
-							label: i18n._(IGNORE_FRIEND_REQUEST_DESCRIPTOR),
-							onClick: handlers.handleIgnoreFriendRequest,
-						},
-					);
-					break;
-				case RelationshipTypes.OUTGOING_REQUEST:
-					relationshipItems.push({
-						icon: (
-							<CancelFriendRequestIcon
-								size={20}
-								data-flx="channel.direct-message.dm-list-item-menu-groups.build-mobile-menu-groups.cancel-friend-request-icon--2"
-							/>
-						),
-						label: i18n._(OUTGOING_FRIEND_REQUEST_STATUS_DESCRIPTOR),
-						onClick: () => undefined,
-						disabled: true,
-					});
-					break;
-				default:
-					if (canPerform(Users.currentUser, TierGatedActions.FRIEND_REQUEST).allowed) {
-						relationshipItems.push({
-							icon: (
-								<SendFriendRequestIcon
-									size={20}
-									data-flx="channel.direct-message.dm-list-item-menu-groups.build-mobile-menu-groups.send-friend-request-icon--2"
-								/>
-							),
-							label: i18n._(ADD_FRIEND_DESCRIPTOR),
-							onClick: handlers.handleSendFriendRequest,
-						});
-					}
-			}
-		}
-		if (relationshipType === RelationshipTypes.BLOCKED) {
-			relationshipItems.push({
-				icon: (
-					<BlockUserIcon
-						size={20}
-						data-flx="channel.direct-message.dm-list-item-menu-groups.build-mobile-menu-groups.block-user-icon"
-					/>
-				),
-				label: i18n._(UNBLOCK_USER_ACTION_DESCRIPTOR),
-				onClick: handlers.handleUnblockUser,
-			});
-		} else {
-			relationshipItems.push({
-				icon: (
-					<BlockUserIcon
-						size={20}
-						data-flx="channel.direct-message.dm-list-item-menu-groups.build-mobile-menu-groups.block-user-icon--2"
-					/>
-				),
-				label: i18n._(BLOCK_DESCRIPTOR),
-				onClick: handlers.handleBlockUser,
-			});
-		}
-	}
-	if (relationshipItems.length > 0) {
-		mobileMenuGroups.push({items: relationshipItems});
-	}
+	// xmppcord: a sent message can not be deleted over xmpp, and a chat can not be closed over xmpp
+	// mobileMenuGroups.push({
+	// 	items: [
+	// 		{
+	// 			icon: (
+	// 				<DeleteIcon
+	// 					size={20}
+	// 					data-flx="channel.direct-message.dm-list-item-menu-groups.build-mobile-menu-groups.delete-icon"
+	// 				/>
+	// 			),
+	// 			label: i18n._(DELETE_MY_MESSAGES_DESCRIPTOR),
+	// 			onClick: handlers.handleDeleteMyMessagesInChannel,
+	// 			danger: true,
+	// 		},
+	// 		channel.isGroupDM()
+	// 			? {
+	// 					icon: (
+	// 						<LeaveIcon
+	// 							size={20}
+	// 							data-flx="channel.direct-message.dm-list-item-menu-groups.build-mobile-menu-groups.leave-icon"
+	// 						/>
+	// 					),
+	// 					label: i18n._(LEAVE_GROUP_DESCRIPTOR),
+	// 					onClick: handlers.handleLeaveGroup,
+	// 					danger: true,
+	// 				}
+	// 			: {
+	// 					icon: (
+	// 						<CloseDMIcon
+	// 							size={20}
+	// 							data-flx="channel.direct-message.dm-list-item-menu-groups.build-mobile-menu-groups.close-dm-icon"
+	// 						/>
+	// 					),
+	// 					label: i18n._(CLOSE_DM_DESCRIPTOR),
+	// 					onClick: handlers.handleCloseDm,
+	// 					danger: true,
+	// 				},
+	// 	],
+	// });
+	// xmppcord: no invites over xmpp, and contacts can not be changed or blocked here
+	// const relationshipItems: Array<MenuItemType> = [];
+	// xmppcord: no invites over xmpp, and contacts can not be changed or blocked here
+	// if (recipient && !restrictRecipientActions) {
+	// 	if (inviteCandidates.length > 0) {
+	// 		relationshipItems.push({
+	// 			icon: (
+	// 				<InviteToCommunityIcon
+	// 					size={20}
+	// 					data-flx="channel.direct-message.dm-list-item-menu-groups.build-mobile-menu-groups.invite-to-community-icon"
+	// 				/>
+	// 			),
+	// 			label: i18n._(INVITE_TO_COMMUNITY_DESCRIPTOR),
+	// 			onClick: () =>
+	// 				openNestedSheet(i18n._(INVITE_TO_COMMUNITY_DESCRIPTOR), buildInviteGroups(inviteCandidates, handlers)),
+	// 		});
+	// 	}
+	// 	if (recipient.bot && !(recipient.flags & PublicUserFlags.FRIENDLY_BOT)) {
+	// 		if (relationshipType === RelationshipTypes.FRIEND) {
+	// 			relationshipItems.push({
+	// 				icon: (
+	// 					<RemoveFriendIcon
+	// 						size={20}
+	// 						data-flx="channel.direct-message.dm-list-item-menu-groups.build-mobile-menu-groups.remove-friend-icon"
+	// 					/>
+	// 				),
+	// 				label: i18n._(REMOVE_FRIEND_DESCRIPTOR),
+	// 				onClick: handlers.handleRemoveFriend,
+	// 			});
+	// 		} else if (relationshipType === RelationshipTypes.INCOMING_REQUEST) {
+	// 			relationshipItems.push(
+	// 				{
+	// 					icon: (
+	// 						<AcceptFriendRequestIcon
+	// 							size={20}
+	// 							data-flx="channel.direct-message.dm-list-item-menu-groups.build-mobile-menu-groups.accept-friend-request-icon"
+	// 						/>
+	// 					),
+	// 					label: i18n._(ACCEPT_FRIEND_REQUEST_DESCRIPTOR),
+	// 					onClick: handlers.handleAcceptFriendRequest,
+	// 				},
+	// 				{
+	// 					icon: (
+	// 						<IgnoreFriendRequestIcon
+	// 							size={20}
+	// 							data-flx="channel.direct-message.dm-list-item-menu-groups.build-mobile-menu-groups.ignore-friend-request-icon"
+	// 						/>
+	// 					),
+	// 					label: i18n._(IGNORE_FRIEND_REQUEST_DESCRIPTOR),
+	// 					onClick: handlers.handleIgnoreFriendRequest,
+	// 				},
+	// 			);
+	// 		} else if (relationshipType === RelationshipTypes.OUTGOING_REQUEST) {
+	// 			relationshipItems.push({
+	// 				icon: (
+	// 					<CancelFriendRequestIcon
+	// 						size={20}
+	// 						data-flx="channel.direct-message.dm-list-item-menu-groups.build-mobile-menu-groups.cancel-friend-request-icon"
+	// 					/>
+	// 				),
+	// 				label: i18n._(OUTGOING_FRIEND_REQUEST_STATUS_DESCRIPTOR),
+	// 				onClick: () => undefined,
+	// 				disabled: true,
+	// 			});
+	// 		} else if (canPerform(Users.currentUser, TierGatedActions.FRIEND_REQUEST).allowed) {
+	// 			relationshipItems.push({
+	// 				icon: (
+	// 					<SendFriendRequestIcon
+	// 						size={20}
+	// 						data-flx="channel.direct-message.dm-list-item-menu-groups.build-mobile-menu-groups.send-friend-request-icon"
+	// 					/>
+	// 				),
+	// 				label: i18n._(ADD_FRIEND_DESCRIPTOR),
+	// 				onClick: handlers.handleSendFriendRequest,
+	// 			});
+	// 		}
+	// 	} else {
+	// 		switch (relationshipType) {
+	// 			case RelationshipTypes.FRIEND:
+	// 				relationshipItems.push({
+	// 					icon: (
+	// 						<RemoveFriendIcon
+	// 							size={20}
+	// 							data-flx="channel.direct-message.dm-list-item-menu-groups.build-mobile-menu-groups.remove-friend-icon--2"
+	// 						/>
+	// 					),
+	// 					label: i18n._(REMOVE_FRIEND_DESCRIPTOR),
+	// 					onClick: handlers.handleRemoveFriend,
+	// 				});
+	// 				break;
+	// 			case RelationshipTypes.INCOMING_REQUEST:
+	// 				relationshipItems.push(
+	// 					{
+	// 						icon: (
+	// 							<AcceptFriendRequestIcon
+	// 								size={20}
+	// 								data-flx="channel.direct-message.dm-list-item-menu-groups.build-mobile-menu-groups.accept-friend-request-icon--2"
+	// 							/>
+	// 						),
+	// 						label: i18n._(ACCEPT_FRIEND_REQUEST_DESCRIPTOR),
+	// 						onClick: handlers.handleAcceptFriendRequest,
+	// 					},
+	// 					{
+	// 						icon: (
+	// 							<IgnoreFriendRequestIcon
+	// 								size={20}
+	// 								data-flx="channel.direct-message.dm-list-item-menu-groups.build-mobile-menu-groups.ignore-friend-request-icon--2"
+	// 							/>
+	// 						),
+	// 						label: i18n._(IGNORE_FRIEND_REQUEST_DESCRIPTOR),
+	// 						onClick: handlers.handleIgnoreFriendRequest,
+	// 					},
+	// 				);
+	// 				break;
+	// 			case RelationshipTypes.OUTGOING_REQUEST:
+	// 				relationshipItems.push({
+	// 					icon: (
+	// 						<CancelFriendRequestIcon
+	// 							size={20}
+	// 							data-flx="channel.direct-message.dm-list-item-menu-groups.build-mobile-menu-groups.cancel-friend-request-icon--2"
+	// 						/>
+	// 					),
+	// 					label: i18n._(OUTGOING_FRIEND_REQUEST_STATUS_DESCRIPTOR),
+	// 					onClick: () => undefined,
+	// 					disabled: true,
+	// 				});
+	// 				break;
+	// 			default:
+	// 				if (canPerform(Users.currentUser, TierGatedActions.FRIEND_REQUEST).allowed) {
+	// 					relationshipItems.push({
+	// 						icon: (
+	// 							<SendFriendRequestIcon
+	// 								size={20}
+	// 								data-flx="channel.direct-message.dm-list-item-menu-groups.build-mobile-menu-groups.send-friend-request-icon--2"
+	// 							/>
+	// 						),
+	// 						label: i18n._(ADD_FRIEND_DESCRIPTOR),
+	// 						onClick: handlers.handleSendFriendRequest,
+	// 					});
+	// 				}
+	// 		}
+	// 	}
+	// 	if (relationshipType === RelationshipTypes.BLOCKED) {
+	// 		relationshipItems.push({
+	// 			icon: (
+	// 				<BlockUserIcon
+	// 					size={20}
+	// 					data-flx="channel.direct-message.dm-list-item-menu-groups.build-mobile-menu-groups.block-user-icon"
+	// 				/>
+	// 			),
+	// 			label: i18n._(UNBLOCK_USER_ACTION_DESCRIPTOR),
+	// 			onClick: handlers.handleUnblockUser,
+	// 		});
+	// 	} else {
+	// 		relationshipItems.push({
+	// 			icon: (
+	// 				<BlockUserIcon
+	// 					size={20}
+	// 					data-flx="channel.direct-message.dm-list-item-menu-groups.build-mobile-menu-groups.block-user-icon--2"
+	// 				/>
+	// 			),
+	// 			label: i18n._(BLOCK_DESCRIPTOR),
+	// 			onClick: handlers.handleBlockUser,
+	// 		});
+	// 	}
+	// }
+	// xmppcord: no invites over xmpp, and contacts can not be changed or blocked here
+	// if (relationshipItems.length > 0) {
+	// 	mobileMenuGroups.push({items: relationshipItems});
+	// }
 	const channelOverride = UserGuildSettings.getChannelOverride(null, channel.id);
 	const bottomSheetIsMuted = channelOverride?.muted ?? false;
 	const bottomSheetMutedHint = getMutedText(bottomSheetIsMuted, channelOverride?.mute_config);
@@ -651,29 +655,33 @@ export function buildMobileMenuGroups({
 		});
 		mobileMenuGroups.push({items: developerItems});
 	}
-	const copyItems: Array<MenuItemType> = [];
-	if (recipient) {
-		copyItems.push({
-			icon: (
-				<CopyIdIcon
-					size={20}
-					data-flx="channel.direct-message.dm-list-item-menu-groups.build-mobile-menu-groups.copy-id-icon"
-				/>
-			),
-			label: i18n._(COPY_USER_ID_DESCRIPTOR),
-			onClick: handlers.handleCopyUserId,
-		});
-	}
-	copyItems.push({
-		icon: (
-			<CopyIdIcon
-				size={20}
-				data-flx="channel.direct-message.dm-list-item-menu-groups.build-mobile-menu-groups.copy-id-icon--2"
-			/>
-		),
-		label: i18n._(COPY_CHANNEL_ID_DESCRIPTOR),
-		onClick: handlers.handleCopyChannelId,
-	});
-	mobileMenuGroups.push({items: copyItems});
+	// xmppcord: ids mean nothing to others
+	// const copyItems: Array<MenuItemType> = [];
+	// xmppcord: ids mean nothing to others
+	// if (recipient) {
+	// 	copyItems.push({
+	// 		icon: (
+	// 			<CopyIdIcon
+	// 				size={20}
+	// 				data-flx="channel.direct-message.dm-list-item-menu-groups.build-mobile-menu-groups.copy-id-icon"
+	// 			/>
+	// 		),
+	// 		label: i18n._(COPY_USER_ID_DESCRIPTOR),
+	// 		onClick: handlers.handleCopyUserId,
+	// 	});
+	// }
+	// xmppcord: ids mean nothing to others
+	// copyItems.push({
+	// 	icon: (
+	// 		<CopyIdIcon
+	// 			size={20}
+	// 			data-flx="channel.direct-message.dm-list-item-menu-groups.build-mobile-menu-groups.copy-id-icon--2"
+	// 		/>
+	// 	),
+	// 	label: i18n._(COPY_CHANNEL_ID_DESCRIPTOR),
+	// 	onClick: handlers.handleCopyChannelId,
+	// });
+	// xmppcord: ids mean nothing to others
+	// mobileMenuGroups.push({items: copyItems});
 	return mobileMenuGroups;
 }

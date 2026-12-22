@@ -3,23 +3,24 @@
 import {UserSettingsModal} from '@app/features/app/components/dialogs/LoadableSettingsModals';
 import {UserAreaAccountSwitchMenu} from '@app/features/app/components/floating/UserAreaAccountSwitchMenu';
 import styles from '@app/features/app/components/floating/UserAreaPopout.module.css';
-import {CustomStatusDisplay} from '@app/features/app/components/shared/custom_status_display/CustomStatusDisplay';
-import {
-	getTimeWindowPresets,
-	minutesToMs,
-	TIME_WINDOW_FOR_LABEL_MESSAGES,
-	type TimeWindowKey,
-	type TimeWindowPreset,
-} from '@app/features/app/config/TimeWindowPresets';
-import {getStatusTypeLabel, STATUS_UNTIL_I_CHANGE_IT_DESCRIPTOR} from '@app/features/app/constants/AppConstants';
+// import {CustomStatusDisplay} from '@app/features/app/components/shared/custom_status_display/CustomStatusDisplay'; // xmppcord: unused
+// import {getTimeWindowPresets} from '@app/features/app/config/TimeWindowPresets'; // xmppcord: unused
+// import {
+// 	minutesToMs,
+// 	TIME_WINDOW_FOR_LABEL_MESSAGES,
+// 	type TimeWindowKey,
+// 	type TimeWindowPreset,
+// } from '@app/features/app/config/TimeWindowPresets'; // xmppcord: unused
+// import {getStatusTypeLabel} from '@app/features/app/constants/AppConstants'; // xmppcord: unused
+// import {STATUS_UNTIL_I_CHANGE_IT_DESCRIPTOR} from '@app/features/app/constants/AppConstants'; // xmppcord: unused
 import {openAccountSwitcherModal} from '@app/features/auth/commands/AccountSwitcherModalCommands';
 import {getAccountKey} from '@app/features/auth/state/AccountStorageKey';
 import {useAccountSwitcherLogic} from '@app/features/auth/utils/AccountSwitcherModalUtils';
-import DeveloperMode from '@app/features/devtools/state/DeveloperMode';
+// import DeveloperMode from '@app/features/devtools/state/DeveloperMode'; // xmppcord: unused
 import {COPY_USERNAME_DESCRIPTOR, UNKNOWN_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors';
 import type {Account} from '@app/features/platform/state/AuthSession';
 import {formatClientBuildInfo, getClientInfo, getClientInfoSync} from '@app/features/platform/utils/ClientInfo';
-import Presence from '@app/features/presence/state/Presence';
+// import Presence from '@app/features/presence/state/Presence'; // xmppcord: unused
 import {remFromPx} from '@app/features/theme/layout/RemFromPx';
 import {getUserAccentColor} from '@app/features/theme/utils/AccentColorUtils';
 import {Button} from '@app/features/ui/button/Button';
@@ -27,14 +28,14 @@ import * as ModalCommands from '@app/features/ui/commands/ModalCommands';
 import {modal} from '@app/features/ui/commands/ModalCommands';
 import * as PopoutCommands from '@app/features/ui/commands/PopoutCommands';
 import * as TextCopyCommands from '@app/features/ui/commands/TextCopyCommands';
-import {StatusIndicator} from '@app/features/ui/components/StatusIndicator';
+// import {StatusIndicator} from '@app/features/ui/components/StatusIndicator'; // xmppcord: unused
 import FocusRing from '@app/features/ui/focus_ring/FocusRing';
 import FocusRingScope from '@app/features/ui/focus_ring/FocusRingScope';
 import {CaretRightIcon} from '@app/features/ui/icons/DirectionalIcons';
 import {Popout} from '@app/features/ui/popover/PopoverPopout';
 import {Tooltip} from '@app/features/ui/tooltip/Tooltip';
 import {openProfileBadgeSettings} from '@app/features/user/commands/UserSettingsModalCommands';
-import {CustomStatusModal} from '@app/features/user/components/modals/CustomStatusModal';
+// import {CustomStatusModal} from '@app/features/user/components/modals/CustomStatusModal'; // xmppcord: unused
 import {UserProfileModal} from '@app/features/user/components/modals/UserProfileModal';
 import {UserProfileBadges} from '@app/features/user/components/popouts/UserProfileBadges';
 import userProfilePopoutStyles from '@app/features/user/components/popouts/UserProfilePopout.module.css';
@@ -44,10 +45,10 @@ import {ProfileCardContent} from '@app/features/user/components/profile/profile_
 import {ProfileCardFooter} from '@app/features/user/components/profile/profile_card/ProfileCardFooter';
 import {ProfileCardLayout} from '@app/features/user/components/profile/profile_card/ProfileCardLayout';
 import {ProfileCardUserInfo} from '@app/features/user/components/profile/profile_card/ProfileCardUserInfo';
-import {useAutoplayExpandedProfileAnimations} from '@app/features/user/hooks/useAutoplayExpandedProfileAnimations';
+// import {useAutoplayExpandedProfileAnimations} from '@app/features/user/hooks/useAutoplayExpandedProfileAnimations'; // xmppcord: unused
 import {useOwnProfileBadges} from '@app/features/user/hooks/useOwnProfileBadges';
-import {normalizeCustomStatus} from '@app/features/user/state/CustomStatus';
-import StatusExpiry from '@app/features/user/state/StatusExpiry';
+// import {normalizeCustomStatus} from '@app/features/user/state/CustomStatus'; // xmppcord: unused
+// import StatusExpiry from '@app/features/user/state/StatusExpiry'; // xmppcord: unused
 import UserProfile from '@app/features/user/state/UserProfile';
 import UserSettings from '@app/features/user/state/UserSettings';
 import Users from '@app/features/user/state/Users';
@@ -58,174 +59,169 @@ import {createMockProfile} from '@app/features/user/utils/ProfileUtils';
 // import {copyVoiceDiagnostics} from '@app/features/voice/commands/VoiceDiagnosticsCommands'; // xmppcord: unused
 // import VoiceRuntime from '@app/features/voice/engine/VoiceRuntime'; // xmppcord: unused
 import {MEDIA_PROXY_PROFILE_BANNER_SIZE_POPOUT} from '@fluxer/constants/src/MediaProxyAssetSizes';
-import {StatusTypes} from '@fluxer/constants/src/StatusConstants';
-import type {MessageDescriptor} from '@lingui/core';
+// import {StatusTypes} from '@fluxer/constants/src/StatusConstants'; // xmppcord: unused
+// import type {MessageDescriptor} from '@lingui/core'; // xmppcord: unused
 import {Trans, useLingui} from '@lingui/react/macro';
-import {
-	CopyIcon,
-	IdentificationBadgeIcon,
-	InfoIcon,
-	PencilIcon,
-	SmileyIcon,
-	UsersThreeIcon,
-} from '@phosphor-icons/react';
+// import {IdentificationBadgeIcon} from '@phosphor-icons/react'; // xmppcord: unused
+// import {SmileyIcon} from '@phosphor-icons/react'; // xmppcord: unused
+import {CopyIcon, InfoIcon, PencilIcon, UsersThreeIcon} from '@phosphor-icons/react';
 // import {ChartLineIcon} from '@phosphor-icons/react'; // xmppcord: unused
 import clsx from 'clsx';
 import {observer} from 'mobx-react-lite';
 import React, {useCallback, useMemo, useRef} from 'react';
 
-const STATUS_ORDER = [StatusTypes.ONLINE, StatusTypes.IDLE, StatusTypes.DND, StatusTypes.INVISIBLE];
-const STATUS_EXPIRY_LABEL_MESSAGES: Record<TimeWindowKey, MessageDescriptor> = {
-	...TIME_WINDOW_FOR_LABEL_MESSAGES,
-	never: STATUS_UNTIL_I_CHANGE_IT_DESCRIPTOR,
-};
+// const STATUS_ORDER = [StatusTypes.ONLINE, StatusTypes.IDLE, StatusTypes.DND, StatusTypes.INVISIBLE]; // xmppcord: unused
+// const STATUS_EXPIRY_LABEL_MESSAGES: Record<TimeWindowKey, MessageDescriptor> = {
+// 	...TIME_WINDOW_FOR_LABEL_MESSAGES,
+// 	never: STATUS_UNTIL_I_CHANGE_IT_DESCRIPTOR,
+// }; // xmppcord: unused
 
-interface UserStatusExpiryOption {
-	id: TimeWindowKey;
-	key: TimeWindowKey;
-	label: MessageDescriptor;
-	durationMs: number | null;
-}
+// interface UserStatusExpiryOption {
+// 	id: TimeWindowKey;
+// 	key: TimeWindowKey;
+// 	label: MessageDescriptor;
+// 	durationMs: number | null;
+// } // xmppcord: unused
 
-const STATUS_DESCRIPTIONS: Record<(typeof STATUS_ORDER)[number], React.ReactNode | null> = {
-	[StatusTypes.ONLINE]: null,
-	[StatusTypes.IDLE]: null,
-	[StatusTypes.DND]: <Trans>You won't receive notifications on desktop</Trans>,
-	[StatusTypes.INVISIBLE]: <Trans>You'll appear offline</Trans>,
-};
+// const STATUS_DESCRIPTIONS: Record<(typeof STATUS_ORDER)[number], React.ReactNode | null> = {
+// 	[StatusTypes.ONLINE]: null,
+// 	[StatusTypes.IDLE]: null,
+// 	[StatusTypes.DND]: <Trans>You won't receive notifications on desktop</Trans>,
+// 	[StatusTypes.INVISIBLE]: <Trans>You'll appear offline</Trans>,
+// }; // xmppcord: unused
 
-interface StatusMenuProps {
-	onSelectStatus: (status: (typeof STATUS_ORDER)[number], durationMs: number | null) => void;
-	onClose: () => void;
-}
+// interface StatusMenuProps {
+// 	onSelectStatus: (status: (typeof STATUS_ORDER)[number], durationMs: number | null) => void;
+// 	onClose: () => void;
+// } // xmppcord: unused
 
-const StatusMenu = observer(({onSelectStatus, onClose}: StatusMenuProps) => {
-	const {i18n} = useLingui();
-	const isDeveloper = DeveloperMode.isDeveloper;
-	const statusExpiryOptions = useMemo<ReadonlyArray<UserStatusExpiryOption>>(
-		() =>
-			getTimeWindowPresets({includeDeveloperOptions: isDeveloper}).map((preset: TimeWindowPreset) => ({
-				id: preset.key,
-				key: preset.key,
-				label: STATUS_EXPIRY_LABEL_MESSAGES[preset.key],
-				durationMs: minutesToMs(preset.minutes),
-			})),
-		[isDeveloper],
-	);
-	const handleSelect = (status: (typeof STATUS_ORDER)[number], durationMs: number | null) => {
-		onSelectStatus(status, durationMs);
-		onClose();
-		PopoutCommands.close();
-	};
-	return (
-		<div className={styles.statusMenu} data-flx="app.floating.user-area-popout.status-menu.status-menu">
-			{STATUS_ORDER.map((status) => {
-				const hasExpiryOptions = status !== StatusTypes.ONLINE;
-				const description = STATUS_DESCRIPTIONS[status];
-				const rowContent = (
-					<FocusRing offset={-2} data-flx="app.floating.user-area-popout.status-menu.focus-ring">
-						<button
-							type="button"
-							className={styles.statusMenuItem}
-							onClick={() => handleSelect(status, null)}
-							data-flx="app.floating.user-area-popout.status-menu.status-menu-item.select.button"
-						>
-							<div
-								className={styles.statusMenuIcon}
-								data-flx="app.floating.user-area-popout.status-menu.status-menu-icon"
-							>
-								<StatusIndicator
-									status={status}
-									size={14}
-									monochromeColor="var(--brand-primary-fill)"
-									data-flx="app.floating.user-area-popout.status-menu.status-indicator"
-								/>
-							</div>
-							<div
-								className={styles.statusMenuText}
-								data-flx="app.floating.user-area-popout.status-menu.status-menu-text"
-							>
-								<span
-									className={styles.statusMenuLabel}
-									data-flx="app.floating.user-area-popout.status-menu.status-menu-label"
-								>
-									{getStatusTypeLabel(i18n, status)}
-								</span>
-								{description && (
-									<span
-										className={styles.statusMenuDescription}
-										data-flx="app.floating.user-area-popout.status-menu.status-menu-description"
-									>
-										{description}
-									</span>
-								)}
-							</div>
-							{hasExpiryOptions && (
-								<CaretRightIcon
-									size={14}
-									weight="bold"
-									className={styles.statusMenuChevron}
-									data-flx="app.floating.user-area-popout.status-menu.status-menu-chevron"
-								/>
-							)}
-						</button>
-					</FocusRing>
-				);
-				if (!hasExpiryOptions) {
-					return (
-						<div
-							key={status}
-							className={styles.statusMenuRow}
-							data-flx="app.floating.user-area-popout.status-menu.status-menu-row"
-						>
-							{rowContent}
-						</div>
-					);
-				}
-				return (
-					<Popout
-						key={status}
-						hoverDelay={200}
-						position="right-start"
-						preventInvert
-						offsetMainAxis={8}
-						render={({onClose: closeExpiry}) => (
-							<div className={styles.expiryPopup} data-flx="app.floating.user-area-popout.status-menu.expiry-popup">
-								{statusExpiryOptions.map((option: UserStatusExpiryOption) => (
-									<FocusRing
-										key={option.id}
-										offset={-2}
-										data-flx="app.floating.user-area-popout.status-menu.focus-ring--2"
-									>
-										<button
-											type="button"
-											className={styles.expiryItem}
-											onClick={() => {
-												handleSelect(status, option.durationMs);
-												closeExpiry();
-											}}
-											data-flx="app.floating.user-area-popout.status-menu.expiry-item.select.button"
-										>
-											<span
-												className={styles.expiryLabel}
-												data-flx="app.floating.user-area-popout.status-menu.expiry-label"
-											>
-												{i18n._(option.label)}
-											</span>
-										</button>
-									</FocusRing>
-								))}
-							</div>
-						)}
-						data-flx="app.floating.user-area-popout.status-menu.popout"
-					>
-						{rowContent}
-					</Popout>
-				);
-			})}
-		</div>
-	);
-});
+// const StatusMenu = observer(({onSelectStatus, onClose}: StatusMenuProps) => {
+// 	const {i18n} = useLingui();
+// 	const isDeveloper = DeveloperMode.isDeveloper;
+// 	const statusExpiryOptions = useMemo<ReadonlyArray<UserStatusExpiryOption>>(
+// 		() =>
+// 			getTimeWindowPresets({includeDeveloperOptions: isDeveloper}).map((preset: TimeWindowPreset) => ({
+// 				id: preset.key,
+// 				key: preset.key,
+// 				label: STATUS_EXPIRY_LABEL_MESSAGES[preset.key],
+// 				durationMs: minutesToMs(preset.minutes),
+// 			})),
+// 		[isDeveloper],
+// 	);
+// 	const handleSelect = (status: (typeof STATUS_ORDER)[number], durationMs: number | null) => {
+// 		onSelectStatus(status, durationMs);
+// 		onClose();
+// 		PopoutCommands.close();
+// 	};
+// 	return (
+// 		<div className={styles.statusMenu} data-flx="app.floating.user-area-popout.status-menu.status-menu">
+// 			{STATUS_ORDER.map((status) => {
+// 				const hasExpiryOptions = status !== StatusTypes.ONLINE;
+// 				const description = STATUS_DESCRIPTIONS[status];
+// 				const rowContent = (
+// 					<FocusRing offset={-2} data-flx="app.floating.user-area-popout.status-menu.focus-ring">
+// 						<button
+// 							type="button"
+// 							className={styles.statusMenuItem}
+// 							onClick={() => handleSelect(status, null)}
+// 							data-flx="app.floating.user-area-popout.status-menu.status-menu-item.select.button"
+// 						>
+// 							<div
+// 								className={styles.statusMenuIcon}
+// 								data-flx="app.floating.user-area-popout.status-menu.status-menu-icon"
+// 							>
+// 								<StatusIndicator
+// 									status={status}
+// 									size={14}
+// 									monochromeColor="var(--brand-primary-fill)"
+// 									data-flx="app.floating.user-area-popout.status-menu.status-indicator"
+// 								/>
+// 							</div>
+// 							<div
+// 								className={styles.statusMenuText}
+// 								data-flx="app.floating.user-area-popout.status-menu.status-menu-text"
+// 							>
+// 								<span
+// 									className={styles.statusMenuLabel}
+// 									data-flx="app.floating.user-area-popout.status-menu.status-menu-label"
+// 								>
+// 									{getStatusTypeLabel(i18n, status)}
+// 								</span>
+// 								{description && (
+// 									<span
+// 										className={styles.statusMenuDescription}
+// 										data-flx="app.floating.user-area-popout.status-menu.status-menu-description"
+// 									>
+// 										{description}
+// 									</span>
+// 								)}
+// 							</div>
+// 							{hasExpiryOptions && (
+// 								<CaretRightIcon
+// 									size={14}
+// 									weight="bold"
+// 									className={styles.statusMenuChevron}
+// 									data-flx="app.floating.user-area-popout.status-menu.status-menu-chevron"
+// 								/>
+// 							)}
+// 						</button>
+// 					</FocusRing>
+// 				);
+// 				if (!hasExpiryOptions) {
+// 					return (
+// 						<div
+// 							key={status}
+// 							className={styles.statusMenuRow}
+// 							data-flx="app.floating.user-area-popout.status-menu.status-menu-row"
+// 						>
+// 							{rowContent}
+// 						</div>
+// 					);
+// 				}
+// 				return (
+// 					<Popout
+// 						key={status}
+// 						hoverDelay={200}
+// 						position="right-start"
+// 						preventInvert
+// 						offsetMainAxis={8}
+// 						render={({onClose: closeExpiry}) => (
+// 							<div className={styles.expiryPopup} data-flx="app.floating.user-area-popout.status-menu.expiry-popup">
+// 								{statusExpiryOptions.map((option: UserStatusExpiryOption) => (
+// 									<FocusRing
+// 										key={option.id}
+// 										offset={-2}
+// 										data-flx="app.floating.user-area-popout.status-menu.focus-ring--2"
+// 									>
+// 										<button
+// 											type="button"
+// 											className={styles.expiryItem}
+// 											onClick={() => {
+// 												handleSelect(status, option.durationMs);
+// 												closeExpiry();
+// 											}}
+// 											data-flx="app.floating.user-area-popout.status-menu.expiry-item.select.button"
+// 										>
+// 											<span
+// 												className={styles.expiryLabel}
+// 												data-flx="app.floating.user-area-popout.status-menu.expiry-label"
+// 											>
+// 												{i18n._(option.label)}
+// 											</span>
+// 										</button>
+// 									</FocusRing>
+// 								))}
+// 							</div>
+// 						)}
+// 						data-flx="app.floating.user-area-popout.status-menu.popout"
+// 					>
+// 						{rowContent}
+// 					</Popout>
+// 				);
+// 			})}
+// 		</div>
+// 	);
+// }); // xmppcord: unused
 
 interface ActionButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 	icon: React.ReactNode;
@@ -309,7 +305,7 @@ export const UserAreaPopout = observer(() => {
 	});
 	const currentUser = Users.getCurrentUser();
 	const currentUserId = currentUser?.id ?? null;
-	const status = currentUserId ? Presence.getStatus(currentUserId) : StatusTypes.ONLINE;
+	// const status = currentUserId ? Presence.getStatus(currentUserId) : StatusTypes.ONLINE; // xmppcord: unused
 	const openEditProfile = useCallback(() => {
 		ModalCommands.push(
 			modal(
@@ -342,26 +338,26 @@ export const UserAreaPopout = observer(() => {
 		);
 		PopoutCommands.close();
 	}, [currentUserId]);
-	const openCustomStatus = useCallback(() => {
-		ModalCommands.push(
-			modal(() => (
-				<CustomStatusModal data-flx="app.floating.user-area-popout.open-custom-status.custom-status-modal" />
-			)),
-		);
-		PopoutCommands.close();
-	}, []);
-	const handleStatusChange = useCallback((statusType: (typeof STATUS_ORDER)[number], durationMs: number | null) => {
-		StatusExpiry.setActiveStatusExpiry({
-			status: statusType,
-			durationMs,
-		});
-	}, []);
-	const handleCopyUserId = useCallback(() => {
-		if (!currentUserId) {
-			return;
-		}
-		TextCopyCommands.copy(i18n, currentUserId);
-	}, [currentUserId, i18n]);
+	// const openCustomStatus = useCallback(() => {
+	// 	ModalCommands.push(
+	// 		modal(() => (
+	// 			<CustomStatusModal data-flx="app.floating.user-area-popout.open-custom-status.custom-status-modal" />
+	// 		)),
+	// 	);
+	// 	PopoutCommands.close();
+	// }, []); // xmppcord: unused
+	// const handleStatusChange = useCallback((statusType: (typeof STATUS_ORDER)[number], durationMs: number | null) => {
+	// 	StatusExpiry.setActiveStatusExpiry({
+	// 		status: statusType,
+	// 		durationMs,
+	// 	});
+	// }, []); // xmppcord: unused
+	// const handleCopyUserId = useCallback(() => {
+	// 	if (!currentUserId) {
+	// 		return;
+	// 	}
+	// 	TextCopyCommands.copy(i18n, currentUserId);
+	// }, [currentUserId, i18n]); // xmppcord: unused
 	const handleCopyBuildInfo = useCallback(() => {
 		void getClientInfo()
 			.catch(() => getClientInfoSync())
@@ -404,7 +400,7 @@ export const UserAreaPopout = observer(() => {
 		}
 		return ProfileDisplayUtils.getProfileAvatarUrls(profileContext);
 	}, [profileContext]);
-	const shouldAutoplayProfileAnimations = useAutoplayExpandedProfileAnimations();
+	// const shouldAutoplayProfileAnimations = useAutoplayExpandedProfileAnimations(); // xmppcord: unused
 	const {bannerUrl, hoverBannerUrl} = useMemo(() => {
 		if (!profileContext) {
 			return {bannerUrl: null, hoverBannerUrl: null};
@@ -415,8 +411,8 @@ export const UserAreaPopout = observer(() => {
 	const borderColor = accentColor;
 	const bannerColor = accentColor;
 	const displayName = currentUser ? NicknameUtils.getNickname(currentUser, null) : '';
-	const customStatus = currentUserId ? Presence.getCustomStatus(currentUserId) : null;
-	const hasCustomStatus = Boolean(normalizeCustomStatus(customStatus));
+	// const customStatus = currentUserId ? Presence.getCustomStatus(currentUserId) : null; // xmppcord: unused
+	// const hasCustomStatus = Boolean(normalizeCustomStatus(customStatus)); // xmppcord: unused
 	const popoutContainerRef = useRef<HTMLDivElement | null>(null);
 	if (!currentUser || !profile) {
 		return null;
@@ -475,6 +471,7 @@ export const UserAreaPopout = observer(() => {
 							}
 							data-flx="app.floating.user-area-popout.profile-card-user-info"
 						/>
+						{/* xmppcord: your status is not sent over xmpp yet
 						<div className={styles.customStatusRow} data-flx="app.floating.user-area-popout.custom-status-row">
 							{hasCustomStatus ? (
 								<CustomStatusDisplay
@@ -510,7 +507,7 @@ export const UserAreaPopout = observer(() => {
 									</button>
 								</FocusRing>
 							)}
-						</div>
+						</div> */}
 						<UserProfilePreviewBio
 							profile={profile}
 							profileData={profileData}
@@ -521,6 +518,7 @@ export const UserAreaPopout = observer(() => {
 					<ProfileCardFooter data-flx="app.floating.user-area-popout.profile-card-footer">
 						<div className={styles.footer} data-flx="app.floating.user-area-popout.footer">
 							<div className={styles.actionGroup} data-flx="app.floating.user-area-popout.action-group">
+								{/* xmppcord: your status is not sent over xmpp yet
 								<Popout
 									hoverDelay={0}
 									hoverCloseDelay={120}
@@ -548,8 +546,9 @@ export const UserAreaPopout = observer(() => {
 										chevron
 										data-flx="app.floating.user-area-popout.action-button"
 									/>
-								</Popout>
-								<div className={styles.actionDivider} data-flx="app.floating.user-area-popout.action-divider" />
+								</Popout> */}
+								{/*
+								<div className={styles.actionDivider} data-flx="app.floating.user-area-popout.action-divider" /> */}
 								<Popout
 									hoverDelay={0}
 									hoverCloseDelay={120}
@@ -584,7 +583,9 @@ export const UserAreaPopout = observer(() => {
 										data-flx="app.floating.user-area-popout.action-button.open-manage-accounts"
 									/>
 								</Popout>
-								<div className={styles.actionDivider} data-flx="app.floating.user-area-popout.action-divider--2" />
+								{/* xmppcord: ids are different in each browser
+								<div className={styles.actionDivider} data-flx="app.floating.user-area-popout.action-divider--2" /> */}
+								{/*
 								<ActionButton
 									icon={
 										<IdentificationBadgeIcon
@@ -596,7 +597,7 @@ export const UserAreaPopout = observer(() => {
 									label={<Trans>Copy user ID</Trans>}
 									onClick={handleCopyUserId}
 									data-flx="app.floating.user-area-popout.action-button.copy-user-id"
-								/>
+								/> */}
 								{UserSettings.developerMode && (
 									<>
 										<div className={styles.actionDivider} data-flx="app.floating.user-area-popout.action-divider--3" />

@@ -4,50 +4,49 @@ import {ConfirmModal} from '@app/features/app/components/dialogs/ConfirmModal';
 import Authentication from '@app/features/auth/state/Authentication';
 import * as ChannelCommands from '@app/features/channel/commands/ChannelCommands';
 import * as PrivateChannelCommands from '@app/features/channel/commands/PrivateChannelCommands';
-import {showCloseDMConfirmation} from '@app/features/channel/components/alerts/CloseDMConfirmation';
+// import {showCloseDMConfirmation} from '@app/features/channel/components/alerts/CloseDMConfirmation'; // xmppcord: unused
 import {ChangeGroupDMNicknameModal} from '@app/features/channel/components/modals/ChangeGroupDMNicknameModal';
 import Channels from '@app/features/channel/state/Channels';
-import {CLOSE_DM_DESCRIPTOR} from '@app/features/channel/utils/ChannelMessageDescriptors';
+// import {CLOSE_DM_DESCRIPTOR} from '@app/features/channel/utils/ChannelMessageDescriptors'; // xmppcord: unused
 import DeveloperMode from '@app/features/devtools/state/DeveloperMode';
 import {EncryptionKeysMenuItem} from '@app/features/encryption/EncryptionKeysMenuItem';
 import {TRANSFER_OWNERSHIP_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors';
 import type {Message} from '@app/features/messaging/models/MessagingMessage';
 import Permission from '@app/features/permissions/state/Permission';
-import Relationships from '@app/features/relationship/state/Relationships';
+// import Relationships from '@app/features/relationship/state/Relationships'; // xmppcord: unused
 import {CheckboxItem} from '@app/features/ui/action_menu/ContextMenu';
+// import {CloseDMIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
 import {
 	ChangeNicknameIcon,
-	CloseDMIcon,
 	PopOutIcon,
 	RemoveFromGroupIcon,
 	TransferOwnershipIcon,
 	ViewDetailsIcon,
 } from '@app/features/ui/action_menu/ContextMenuIcons';
 import {OpenUserInAdminPanelMenuItem} from '@app/features/ui/action_menu/items/AdminPanelMenuItems';
-import {RingUserMenuItem, StartVoiceCallMenuItem} from '@app/features/ui/action_menu/items/CallMenuItems';
-import {
-	CopyChannelIdMenuItem,
-	FavoriteChannelMenuItem,
-	MarkChannelAsReadMenuItem,
-} from '@app/features/ui/action_menu/items/ChannelMenuItems';
-import {CopyUserIdMenuItem} from '@app/features/ui/action_menu/items/CopyMenuItems';
+// import {StartVoiceCallMenuItem} from '@app/features/ui/action_menu/items/CallMenuItems'; // xmppcord: unused
+import {RingUserMenuItem} from '@app/features/ui/action_menu/items/CallMenuItems';
+// import {CopyChannelIdMenuItem} from '@app/features/ui/action_menu/items/ChannelMenuItems'; // xmppcord: unused
+// import {FavoriteChannelMenuItem} from '@app/features/ui/action_menu/items/ChannelMenuItems'; // xmppcord: unused
+import {MarkChannelAsReadMenuItem} from '@app/features/ui/action_menu/items/ChannelMenuItems';
+// import {CopyUserIdMenuItem} from '@app/features/ui/action_menu/items/CopyMenuItems'; // xmppcord: unused
 import {DebugUserMenuItem} from '@app/features/ui/action_menu/items/DebugMenuItems';
 import {MuteDMMenuItem} from '@app/features/ui/action_menu/items/DMMenuItems';
-import {InviteToCommunityMenuItem} from '@app/features/ui/action_menu/items/InviteMenuItems';
+// import {InviteToCommunityMenuItem} from '@app/features/ui/action_menu/items/InviteMenuItems'; // xmppcord: unused
 import {MentionUserMenuItem} from '@app/features/ui/action_menu/items/MentionUserMenuItem';
 import {MessageUserMenuItem} from '@app/features/ui/action_menu/items/MessageUserMenuItem';
-import {
-	BlockUserMenuItem,
-	ChangeFriendNicknameMenuItem,
-	RelationshipActionMenuItem,
-	UnblockUserMenuItem,
-} from '@app/features/ui/action_menu/items/RelationshipMenuItems';
-import {ReportMessageMenuItem} from '@app/features/ui/action_menu/items/ReportMessageMenuItem';
-import {ReportUserProfileMenuItem} from '@app/features/ui/action_menu/items/ReportUserProfileMenuItem';
+// import {ChangeFriendNicknameMenuItem} from '@app/features/ui/action_menu/items/RelationshipMenuItems'; // xmppcord: unused
+// import {
+// 	BlockUserMenuItem,
+// 	RelationshipActionMenuItem,
+// 	UnblockUserMenuItem,
+// } from '@app/features/ui/action_menu/items/RelationshipMenuItems'; // xmppcord: unused
+// import {ReportMessageMenuItem} from '@app/features/ui/action_menu/items/ReportMessageMenuItem'; // xmppcord: unused
+// import {ReportUserProfileMenuItem} from '@app/features/ui/action_menu/items/ReportUserProfileMenuItem'; // xmppcord: unused
 import {shouldShowSpammerOverrideMenuItems} from '@app/features/ui/action_menu/items/SpammerOverrideMenuItems';
 import {StaffDeveloperUserControlsMenuItem} from '@app/features/ui/action_menu/items/StaffDeveloperUserControlsMenuItem';
 import {shouldShowStaffUserControlsMenuItems} from '@app/features/ui/action_menu/items/StaffUserControlsMenuItems';
-import {AddNoteMenuItem} from '@app/features/ui/action_menu/items/UserNoteMenuItems';
+// import {AddNoteMenuItem} from '@app/features/ui/action_menu/items/UserNoteMenuItems'; // xmppcord: unused
 import {UserProfileMenuItem} from '@app/features/ui/action_menu/items/UserProfileMenuItem';
 import {
 	EntranceSoundListenerSubmenu,
@@ -77,11 +76,12 @@ import VoiceRuntime from '@app/features/voice/engine/VoiceRuntime';
 import CallState from '@app/features/voice/state/CallState';
 import PopoutWindowManager, {isVoicePopoutSupported} from '@app/features/voice/state/PopoutWindowManager';
 import VoiceSettings from '@app/features/voice/state/VoiceSettings';
-import {hasActiveDirectCallWithUser, isActiveCallParticipant} from '@app/features/voice/utils/PrivateCallMenuUtils';
+// import {hasActiveDirectCallWithUser} from '@app/features/voice/utils/PrivateCallMenuUtils'; // xmppcord: unused
+import {isActiveCallParticipant} from '@app/features/voice/utils/PrivateCallMenuUtils';
 import {buildVoiceParticipantIdentity} from '@app/features/voice/utils/VoiceParticipantIdentity';
 
 import {Permissions} from '@fluxer/constants/src/ChannelConstants';
-import {RelationshipTypes} from '@fluxer/constants/src/UserConstants';
+// import {RelationshipTypes} from '@fluxer/constants/src/UserConstants'; // xmppcord: unused
 import {msg} from '@lingui/core/macro';
 import {useLingui} from '@lingui/react/macro';
 import {observer} from 'mobx-react-lite';
@@ -134,7 +134,7 @@ interface UserContextMenuProps {
 }
 
 export const UserContextMenu: React.FC<UserContextMenuProps> = observer(
-	({user, onClose, guildId, channelId, isCallContext = false, privateCallContext, message}) => {
+	({user, onClose, guildId, channelId, isCallContext = false, privateCallContext}) => {
 		const {i18n} = useLingui();
 		const channel = channelId ? Channels.getChannel(channelId) : null;
 		const canSendMessages = channel
@@ -143,8 +143,8 @@ export const UserContextMenu: React.FC<UserContextMenuProps> = observer(
 		const canMention = channel !== null && canSendMessages;
 		const isCurrentUser = user.id === Authentication.currentUserId;
 		const currentUser = Users.currentUser;
-		const relationship = Relationships.getRelationship(user.id);
-		const relationshipType = relationship?.type;
+		// const relationship = Relationships.getRelationship(user.id); // xmppcord: unused
+		// const relationshipType = relationship?.type; // xmppcord: unused
 		const developerMode = UserSettings.developerMode;
 		const isDeveloper = DeveloperMode.isDeveloper;
 		const currentUserId = Authentication.currentUserId;
@@ -156,10 +156,10 @@ export const UserContextMenu: React.FC<UserContextMenuProps> = observer(
 			isCurrentUser,
 			restrictUserActions,
 		});
-		const dmPartnerId = channel?.isDM()
-			? (channel.recipientIds.find((id) => id !== currentUserId) ?? channel.recipientIds[0])
-			: null;
-		const dmPartner = dmPartnerId ? Users.getUser(dmPartnerId) : null;
+		// const dmPartnerId = channel?.isDM()
+		// 	? (channel.recipientIds.find((id) => id !== currentUserId) ?? channel.recipientIds[0])
+		// 	: null; // xmppcord: unused
+		// const dmPartner = dmPartnerId ? Users.getUser(dmPartnerId) : null; // xmppcord: unused
 		const isGroupDM = channel?.isGroupDM();
 		const isOwner = channel?.ownerId === currentUserId;
 		const isRecipient = channel?.recipientIds.includes(user.id);
@@ -168,7 +168,7 @@ export const UserContextMenu: React.FC<UserContextMenuProps> = observer(
 		const showCallItems = isCallContext && call && !isCurrentUser;
 		const showPrivateCallParticipantItems =
 			!isCurrentUser && !restrictUserActions && isActiveCallParticipant(channel, user.id);
-		const showStartVoiceCall = !isCurrentUser && !isBot && !hasActiveDirectCallWithUser(user.id);
+		// const showStartVoiceCall = !isCurrentUser && !isBot && !hasActiveDirectCallWithUser(user.id); // xmppcord: unused
 		const renderPrivateCallDisplayGroup = () => {
 			if (!privateCallContext || !channel) return null;
 			const participantIdentity = privateCallContext.connectionId
@@ -258,41 +258,41 @@ export const UserContextMenu: React.FC<UserContextMenuProps> = observer(
 				</MenuGroup>
 			);
 		};
-		const renderReportActions = (restricted: boolean) => {
-			if (restricted || isCurrentUser) {
-				return null;
-			}
-			return (
-				<MenuGroup data-flx="ui.action-menu.user-context-menu.render-report-actions.menu-group">
-					{message && (
-						<ReportMessageMenuItem
-							message={message}
-							onClose={onClose}
-							data-flx="ui.action-menu.user-context-menu.render-report-actions.report-message-menu-item"
-						/>
-					)}
-					<ReportUserProfileMenuItem
-						user={user}
-						guildId={guildId}
-						onClose={onClose}
-						data-flx="ui.action-menu.user-context-menu.render-report-actions.report-user-profile-menu-item"
-					/>
-					{relationshipType === RelationshipTypes.BLOCKED ? (
-						<UnblockUserMenuItem
-							user={user}
-							onClose={onClose}
-							data-flx="ui.action-menu.user-context-menu.render-report-actions.unblock-user-menu-item"
-						/>
-					) : (
-						<BlockUserMenuItem
-							user={user}
-							onClose={onClose}
-							data-flx="ui.action-menu.user-context-menu.render-report-actions.block-user-menu-item"
-						/>
-					)}
-				</MenuGroup>
-			);
-		};
+		// const renderReportActions = (restricted: boolean) => {
+		// 	if (restricted || isCurrentUser) {
+		// 		return null;
+		// 	}
+		// 	return (
+		// 		<MenuGroup data-flx="ui.action-menu.user-context-menu.render-report-actions.menu-group">
+		// 			{message && (
+		// 				<ReportMessageMenuItem
+		// 					message={message}
+		// 					onClose={onClose}
+		// 					data-flx="ui.action-menu.user-context-menu.render-report-actions.report-message-menu-item"
+		// 				/>
+		// 			)}
+		// 			<ReportUserProfileMenuItem
+		// 				user={user}
+		// 				guildId={guildId}
+		// 				onClose={onClose}
+		// 				data-flx="ui.action-menu.user-context-menu.render-report-actions.report-user-profile-menu-item"
+		// 			/>
+		// 			{relationshipType === RelationshipTypes.BLOCKED ? (
+		// 				<UnblockUserMenuItem
+		// 					user={user}
+		// 					onClose={onClose}
+		// 					data-flx="ui.action-menu.user-context-menu.render-report-actions.unblock-user-menu-item"
+		// 				/>
+		// 			) : (
+		// 				<BlockUserMenuItem
+		// 					user={user}
+		// 					onClose={onClose}
+		// 					data-flx="ui.action-menu.user-context-menu.render-report-actions.block-user-menu-item"
+		// 				/>
+		// 			)}
+		// 		</MenuGroup>
+		// 	);
+		// }; // xmppcord: unused
 		const handleChangeGroupNickname = useCallback(() => {
 			if (!channel) return;
 			ModalCommands.pushAfterBottomSheetClose(
@@ -342,13 +342,13 @@ export const UserContextMenu: React.FC<UserContextMenuProps> = observer(
 				)),
 			);
 		}, [channel, onClose, user.id, userDisplayName, i18n]);
-		const handleCloseDM = useCallback(() => {
-			if (!channel?.isDM()) return;
-			onClose();
-			const displayName = dmPartner ? NicknameUtils.getNickname(dmPartner) : NicknameUtils.getNickname(user);
-			showCloseDMConfirmation({i18n, channelId: channel.id, displayName});
-		}, [channel, dmPartner, i18n, onClose, user]);
-		const renderAdvancedMenuGroup = (includeChannelId = false) => (
+		// const handleCloseDM = useCallback(() => {
+		// 	if (!channel?.isDM()) return;
+		// 	onClose();
+		// 	const displayName = dmPartner ? NicknameUtils.getNickname(dmPartner) : NicknameUtils.getNickname(user);
+		// 	showCloseDMConfirmation({i18n, channelId: channel.id, displayName});
+		// }, [channel, dmPartner, i18n, onClose, user]); // xmppcord: unused
+		const renderAdvancedMenuGroup = (_includeChannelId = false) => (
 			<MenuGroup data-flx="ui.action-menu.user-context-menu.render-advanced-menu-group.menu-group">
 				{developerMode && (
 					<DebugUserMenuItem
@@ -357,18 +357,20 @@ export const UserContextMenu: React.FC<UserContextMenuProps> = observer(
 						data-flx="ui.action-menu.user-context-menu.render-advanced-menu-group.debug-user-menu-item"
 					/>
 				)}
+				{/* xmppcord: ids mean nothing to others
 				<CopyUserIdMenuItem
 					user={user}
 					onClose={onClose}
 					data-flx="ui.action-menu.user-context-menu.render-advanced-menu-group.copy-user-id-menu-item"
-				/>
+				/> */}
+				{/* xmppcord: ids mean nothing to others
 				{includeChannelId && channel && (
 					<CopyChannelIdMenuItem
 						channel={channel}
 						onClose={onClose}
 						data-flx="ui.action-menu.user-context-menu.render-advanced-menu-group.copy-channel-id-menu-item"
 					/>
-				)}
+				)} */}
 				<OpenUserInAdminPanelMenuItem
 					user={user}
 					onClose={onClose}
@@ -405,13 +407,14 @@ export const UserContextMenu: React.FC<UserContextMenuProps> = observer(
 							data-flx="ui.action-menu.user-context-menu.render-dm-self-menu.mark-dm-as-read-menu-item"
 						/>
 					</MenuGroup>
+					{/* xmppcord: no favorites over xmpp
 					<MenuGroup data-flx="ui.action-menu.user-context-menu.render-dm-self-menu.menu-group--2">
 						<FavoriteChannelMenuItem
 							channel={channel}
 							onClose={onClose}
 							data-flx="ui.action-menu.user-context-menu.render-dm-self-menu.favorite-channel-menu-item"
 						/>
-					</MenuGroup>
+					</MenuGroup> */}
 					<MenuGroup data-flx="ui.action-menu.user-context-menu.render-dm-self-menu.menu-group--3">
 						<UserProfileMenuItem
 							user={user}
@@ -419,6 +422,7 @@ export const UserContextMenu: React.FC<UserContextMenuProps> = observer(
 							onClose={onClose}
 							data-flx="ui.action-menu.user-context-menu.render-dm-self-menu.user-profile-menu-item"
 						/>
+						{/* xmppcord: a chat can not be closed over xmpp
 						{!privateCallContext && (
 							<MenuItem
 								icon={<CloseDMIcon data-flx="ui.action-menu.user-context-menu.render-dm-self-menu.close-dm-icon" />}
@@ -427,7 +431,7 @@ export const UserContextMenu: React.FC<UserContextMenuProps> = observer(
 							>
 								{i18n._(CLOSE_DM_DESCRIPTOR)}
 							</MenuItem>
-						)}
+						)} */}
 					</MenuGroup>
 					{renderSelfPrivateCallControls()}
 					{privateCallContext && (
@@ -455,13 +459,14 @@ export const UserContextMenu: React.FC<UserContextMenuProps> = observer(
 							data-flx="ui.action-menu.user-context-menu.render-dm-other-menu.mark-dm-as-read-menu-item"
 						/>
 					</MenuGroup>
+					{/* xmppcord: no favorites over xmpp
 					<MenuGroup data-flx="ui.action-menu.user-context-menu.render-dm-other-menu.menu-group--2">
 						<FavoriteChannelMenuItem
 							channel={channel}
 							onClose={onClose}
 							data-flx="ui.action-menu.user-context-menu.render-dm-other-menu.favorite-channel-menu-item"
 						/>
-					</MenuGroup>
+					</MenuGroup> */}
 					<MenuGroup data-flx="ui.action-menu.user-context-menu.render-dm-other-menu.menu-group--3">
 						<UserProfileMenuItem
 							user={user}
@@ -477,39 +482,43 @@ export const UserContextMenu: React.FC<UserContextMenuProps> = observer(
 								data-flx="ui.action-menu.user-context-menu.render-dm-other-menu.ring-user-menu-item"
 							/>
 						)}
+						{/* xmppcord: no calls over xmpp
 						{!restricted && showStartVoiceCall && (
 							<StartVoiceCallMenuItem
 								user={user}
 								onClose={onClose}
 								data-flx="ui.action-menu.user-context-menu.render-dm-other-menu.start-voice-call-menu-item"
 							/>
-						)}
+						)} */}
+						{/* xmppcord: no notes over xmpp
 						{!restricted && (
 							<AddNoteMenuItem
 								user={user}
 								onClose={onClose}
 								data-flx="ui.action-menu.user-context-menu.render-dm-other-menu.add-note-menu-item"
 							/>
-						)}
+						)} */}
 						<EncryptionKeysMenuItem
 							user={user}
 							onClose={onClose}
 							data-flx="ui.action-menu.user-context-menu.render-dm-other-menu.encryption-keys-menu-item"
 						/>
+						{/* xmppcord: no nicknames for contacts over xmpp
 						{!restricted && (
 							<ChangeFriendNicknameMenuItem
 								user={user}
 								onClose={onClose}
 								data-flx="ui.action-menu.user-context-menu.render-dm-other-menu.change-friend-nickname-menu-item"
 							/>
-						)}
+						)} */}
+						{/* xmppcord: a chat can not be closed over xmpp
 						<MenuItem
 							icon={<CloseDMIcon data-flx="ui.action-menu.user-context-menu.render-dm-other-menu.close-dm-icon" />}
 							onClick={handleCloseDM}
 							data-flx="ui.action-menu.user-context-menu.render-dm-other-menu.menu-item.close-dm"
 						>
 							{i18n._(CLOSE_DM_DESCRIPTOR)}
-						</MenuItem>
+						</MenuItem> */}
 					</MenuGroup>
 					{showPrivateCallParticipantItems && (
 						<MenuGroup data-flx="ui.action-menu.user-context-menu.render-dm-other-menu.menu-group--4">
@@ -532,6 +541,7 @@ export const UserContextMenu: React.FC<UserContextMenuProps> = observer(
 							/>
 						</MenuGroup>
 					)}
+					{/* xmppcord: no invites over xmpp, and contacts can not be changed or blocked here
 					{!restricted && (
 						<MenuGroup data-flx="ui.action-menu.user-context-menu.render-dm-other-menu.menu-group--5">
 							{!isBot && (
@@ -549,8 +559,9 @@ export const UserContextMenu: React.FC<UserContextMenuProps> = observer(
 								/>
 							)}
 						</MenuGroup>
-					)}
-					{renderReportActions(restricted)}
+					)} */}
+					{/* xmppcord: nobody to report to over xmpp, and contacts can not be changed or blocked here
+					{renderReportActions(restricted)} */}
 					{privateCallContext && (
 						<MenuGroup data-flx="ui.action-menu.user-context-menu.render-dm-other-menu.mute-dm-group">
 							<MuteDMMenuItem
@@ -625,32 +636,35 @@ export const UserContextMenu: React.FC<UserContextMenuProps> = observer(
 								data-flx="ui.action-menu.user-context-menu.render-default-menu.ring-user-menu-item"
 							/>
 						)}
+						{/* xmppcord: no calls over xmpp
 						{showStartVoiceCall && (!isCallContext || Boolean(privateCallContext)) && !restricted && (
 							<StartVoiceCallMenuItem
 								user={user}
 								onClose={onClose}
 								data-flx="ui.action-menu.user-context-menu.render-default-menu.start-voice-call-menu-item"
 							/>
-						)}
+						)} */}
+						{/* xmppcord: no notes over xmpp
 						{!isCurrentUser && !restricted && (
 							<AddNoteMenuItem
 								user={user}
 								onClose={onClose}
 								data-flx="ui.action-menu.user-context-menu.render-default-menu.add-note-menu-item"
 							/>
-						)}
+						)} */}
 						<EncryptionKeysMenuItem
 							user={user}
 							onClose={onClose}
 							data-flx="ui.action-menu.user-context-menu.render-default-menu.encryption-keys-menu-item"
 						/>
+						{/* xmppcord: no nicknames for contacts over xmpp
 						{!restricted && (
 							<ChangeFriendNicknameMenuItem
 								user={user}
 								onClose={onClose}
 								data-flx="ui.action-menu.user-context-menu.render-default-menu.change-friend-nickname-menu-item"
 							/>
-						)}
+						)} */}
 					</MenuGroup>
 					{showCallItems && !restricted && (
 						<MenuGroup data-flx="ui.action-menu.user-context-menu.render-default-menu.menu-group--2">
@@ -712,6 +726,7 @@ export const UserContextMenu: React.FC<UserContextMenuProps> = observer(
 							/>
 						</MenuGroup>
 					)}
+					{/* xmppcord: no invites over xmpp, and contacts can not be changed or blocked here
 					<MenuGroup data-flx="ui.action-menu.user-context-menu.render-default-menu.menu-group--5">
 						{!restricted && !isCurrentUser && !isBot && (
 							<InviteToCommunityMenuItem
@@ -727,8 +742,9 @@ export const UserContextMenu: React.FC<UserContextMenuProps> = observer(
 								data-flx="ui.action-menu.user-context-menu.render-default-menu.relationship-action-menu-item"
 							/>
 						)}
-					</MenuGroup>
-					{renderReportActions(restricted)}
+					</MenuGroup> */}
+					{/* xmppcord: nobody to report to over xmpp, and contacts can not be changed or blocked here
+					{renderReportActions(restricted)} */}
 					{renderStaffDeveloperControlsMenuGroup(restricted)}
 					{renderAdvancedMenuGroup()}
 				</>

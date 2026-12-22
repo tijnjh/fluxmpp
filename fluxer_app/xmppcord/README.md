@@ -63,7 +63,7 @@ cd fluxer_app && FLUXER_APP_DEV_PORT=5173 ./node_modules/.bin/rspack serve --mod
 ```
 
 Sign in with a JID in the email field. Direct messages and rooms work, with OMEMO, profile pictures
-and files. Reactions and replies are not wired up yet.
+files and reactions. To answer a message you quote it: the reply logic of Fluxer is off.
 
 ## Debug against a local server
 
@@ -77,6 +77,11 @@ one of them. Running the original xmppcord as the other one (its WebSocket field
 
 ## Cut so far
 
+- UI that needs the Fluxer server is commented out, with an `xmppcord:` comment that says why: favorites,
+  pins, search, forward, edit and delete of messages, friend requests, notes, status, saved media,
+  stickers, GIFs, group chats, calls and the settings that go with them. Long upstream lists use a
+  small set of names instead: `SETTINGS_WITHOUT_EFFECT` and `ACTIONS_WITHOUT_EFFECT`.
+- Settings and mutes are kept per account in this browser (`src/xmpp/Settings.ts`), not on a server.
 - `inline_scripts/preboot-gateway.js` is no longer included: it opens the Fluxer gateway before the
   in-page instance exists.
 - `libfluxcore` and `libfluxwebp` are stand-ins (`xmppcord/wasm-stubs`): zstd for the Fluxer

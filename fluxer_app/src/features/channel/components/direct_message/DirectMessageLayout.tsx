@@ -2,12 +2,12 @@
 
 import {Routes} from '@app/app/Routes';
 import {MobileChatPane} from '@app/features/app/components/layout/MobileChatPager';
-import RuntimeConfig from '@app/features/app/state/RuntimeConfig';
+// import RuntimeConfig from '@app/features/app/state/RuntimeConfig'; // xmppcord: unused
 import {DMChannelView} from '@app/features/channel/components/channel_view/DMChannelView';
 import styles from '@app/features/channel/components/direct_message/DirectMessageLayout.module.css';
 import {DMList} from '@app/features/channel/components/direct_message/DirectMessageList';
 import {DMFriendsView} from '@app/features/channel/components/direct_message/DMFriendsView';
-import {EmptyStateView} from '@app/features/channel/components/friends/EmptyStateView';
+// import {EmptyStateView} from '@app/features/channel/components/friends/EmptyStateView'; // xmppcord: unused
 import FavoritesRollout from '@app/features/favorites/state/FavoritesRollout';
 import {DIRECT_MESSAGES_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors';
 import {RecentMentionsPage} from '@app/features/messaging/components/pages/RecentMentionsPage';
@@ -16,22 +16,22 @@ import {useLocation, useParams} from '@app/features/platform/components/router/R
 import MobileLayout from '@app/features/ui/state/MobileLayout';
 import Users from '@app/features/user/state/Users';
 import VoiceCallFullscreen from '@app/features/voice/state/VoiceCallFullscreen';
-import {msg} from '@lingui/core/macro';
+// import {msg} from '@lingui/core/macro'; // xmppcord: unused
 import {useLingui} from '@lingui/react/macro';
 import {clsx} from 'clsx';
 import {observer} from 'mobx-react-lite';
 import type {ReactNode} from 'react';
 
-const NO_COMMUNITIES_TITLE_DESCRIPTOR = msg({
-	message: 'No communities yet',
-	comment:
-		'Heading on the home page when the instance turns off direct messages and friends and the user is in no community.',
-});
-const NO_COMMUNITIES_SUBTITLE_DESCRIPTOR = msg({
-	message: 'Open an invite link to join a community.',
-	comment:
-		'Text under the heading on the home page when the instance turns off direct messages and friends and the user is in no community.',
-});
+// const NO_COMMUNITIES_TITLE_DESCRIPTOR = msg({
+// 	message: 'No communities yet',
+// 	comment:
+// 		'Heading on the home page when the instance turns off direct messages and friends and the user is in no community.',
+// }); // xmppcord: unused
+// const NO_COMMUNITIES_SUBTITLE_DESCRIPTOR = msg({
+// 	message: 'Open an invite link to join a community.',
+// 	comment:
+// 		'Text under the heading on the home page when the instance turns off direct messages and friends and the user is in no community.',
+// }); // xmppcord: unused
 
 interface DMLayoutProps {
 	children?: ReactNode;
@@ -42,7 +42,7 @@ export const DMLayout = observer(({children}: DMLayoutProps) => {
 	const {channelId} = useParams() as {channelId?: string};
 	const location = useLocation();
 	const mobileLayout = MobileLayout;
-	const directMessagesDisabled = RuntimeConfig.directMessagesDisabled;
+	// const directMessagesDisabled = RuntimeConfig.directMessagesDisabled; // xmppcord: unused
 	const isVoiceCallFullscreenActive = VoiceCallFullscreen.isActive;
 	const viewAccountKey = Users.viewAccountKey;
 	const isInboxPage =
@@ -65,15 +65,16 @@ export const DMLayout = observer(({children}: DMLayoutProps) => {
 		if (children) {
 			return children;
 		}
-		if (RuntimeConfig.friendsDisabled) {
-			return directMessagesDisabled ? (
-				<EmptyStateView
-					title={i18n._(NO_COMMUNITIES_TITLE_DESCRIPTOR)}
-					subtitle={i18n._(NO_COMMUNITIES_SUBTITLE_DESCRIPTOR)}
-					data-flx="channel.direct-message.dm-layout.render-content.no-communities"
-				/>
-			) : null;
-		}
+		// xmppcord: the list of contacts stays, only the requests are gone
+		// if (RuntimeConfig.friendsDisabled) {
+		// 	return directMessagesDisabled ? (
+		// 		<EmptyStateView
+		// 			title={i18n._(NO_COMMUNITIES_TITLE_DESCRIPTOR)}
+		// 			subtitle={i18n._(NO_COMMUNITIES_SUBTITLE_DESCRIPTOR)}
+		// 			data-flx="channel.direct-message.dm-layout.render-content.no-communities"
+		// 		/>
+		// 	) : null;
+		// }
 		return (
 			<DMFriendsView key={viewAccountKey} data-flx="channel.direct-message.dm-layout.render-content.dm-friends-view" />
 		);

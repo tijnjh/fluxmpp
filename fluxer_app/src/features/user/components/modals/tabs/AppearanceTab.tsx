@@ -2,13 +2,10 @@
 
 import {SettingsSection} from '@app/features/app/components/dialogs/shared/SettingsSection';
 import {SettingsTabContainer, SettingsTabContent} from '@app/features/app/components/dialogs/shared/SettingsTabLayout';
-import {
-	ACTIVE_NOW_DESCRIPTOR,
-	APP_ZOOM_LEVEL_DESCRIPTOR,
-	THEME_DESCRIPTOR,
-} from '@app/features/i18n/utils/CommonMessageDescriptors';
+// import {ACTIVE_NOW_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
+import {APP_ZOOM_LEVEL_DESCRIPTOR, THEME_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors';
 import MobileLayout from '@app/features/ui/state/MobileLayout';
-import {ActiveNowTabContent} from '@app/features/user/components/modals/tabs/appearance_tab/ActiveNowTab';
+// import {ActiveNowTabContent} from '@app/features/user/components/modals/tabs/appearance_tab/ActiveNowTab'; // xmppcord: unused
 import {
 	HdrTabContent,
 	shouldShowHdrSettings,
@@ -94,6 +91,7 @@ const AppearanceSections = observer(() => {
 				<ChannelListTabContent data-flx="user.appearance-tab.channel-list-tab-content" />
 			</SettingsSection>
 
+			{/* xmppcord: no friends in calls and no activities over xmpp
 			<SettingsSection
 				id="active-now"
 				tabType="appearance"
@@ -101,7 +99,7 @@ const AppearanceSections = observer(() => {
 				data-flx="user.appearance-tab.active-now"
 			>
 				<ActiveNowTabContent data-flx="user.appearance-tab.active-now-tab-content" />
-			</SettingsSection>
+			</SettingsSection> */}
 
 			<SettingsSection
 				id="streamer-mode"

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import {hasAddress} from '@app/features/ui/action_menu/items/MediaMenuData';
 import {ReverseImageSearchMenuItems} from '@app/features/ui/action_menu/items/ReverseImageSearchMenuItems';
 import type {Profile} from '@app/features/user/models/Profile';
 import type {User} from '@app/features/user/models/User';
@@ -59,7 +60,11 @@ function getUserImageMenuProfileContext({
 }
 
 export function getUserMenuAvatarUrl(options: UserImageMenuUrlOptions): string | null {
-	return ProfileDisplayUtils.getProfileAvatarMenuUrl(getUserImageMenuProfileContext(options), options.previewOverrides);
+	const url = ProfileDisplayUtils.getProfileAvatarMenuUrl(
+		getUserImageMenuProfileContext(options),
+		options.previewOverrides,
+	);
+	return url && hasAddress(url) ? url : null;
 }
 
 export function getUserMenuBannerUrl(options: UserImageMenuUrlOptions): string | null {

@@ -18,7 +18,7 @@ import {comboMatchesQuery, normalizeQuery} from '@app/features/user/components/m
 import {
 	CUSTOM_SHORTCUTS_DESCRIPTOR,
 	RESET_TO_DEFAULTS_DESCRIPTOR,
-	SYNC_SHORTCUTS_DESCRIPTOR as SYNC_SHORTCUTS_ACROSS_DEVICES_DESCRIPTOR,
+	// SYNC_SHORTCUTS_DESCRIPTOR as SYNC_SHORTCUTS_ACROSS_DEVICES_DESCRIPTOR, // xmppcord: unused
 } from '@app/features/user/utils/UserMessageDescriptors';
 import {msg} from '@lingui/core/macro';
 import {Trans, useLingui} from '@lingui/react/macro';
@@ -64,7 +64,7 @@ export const CustomKeybindsList: React.FC<{searchQuery: string}> = observer(({se
 		() => allCustomKeybinds.filter((entry) => !isBuiltinDisableMarker(entry)),
 		[allCustomKeybinds],
 	);
-	const syncAcrossDevices = Keybind.getSyncAcrossDevices();
+	// const syncAcrossDevices = Keybind.getSyncAcrossDevices(); // xmppcord: unused
 	const disableBuiltinKeybinds = Keybind.getDisableBuiltinKeybinds();
 	const labelByAction = getCustomKeybindActionLabelMap(i18n, Keybind.getDefaults());
 	const normalized = normalizeQuery(searchQuery);
@@ -193,6 +193,7 @@ export const CustomKeybindsList: React.FC<{searchQuery: string}> = observer(({se
 					compact
 					data-flx="user.keybinds-tab.custom-keybinds-list.switch.set-disable-builtin-keybinds"
 				/>
+				{/* xmppcord: settings stay in this browser
 				<Switch
 					className={styles.shortcutOption}
 					label={i18n._(SYNC_SHORTCUTS_ACROSS_DEVICES_DESCRIPTOR)}
@@ -200,7 +201,7 @@ export const CustomKeybindsList: React.FC<{searchQuery: string}> = observer(({se
 					onChange={(value) => Keybind.setSyncAcrossDevices(value)}
 					compact
 					data-flx="user.keybinds-tab.custom-keybinds-list.switch.set-sync-across-devices"
-				/>
+				/> */}
 			</div>
 			<div className={styles.customList} data-flx="user.keybinds-tab.custom-keybinds-list.custom-list">
 				{customList}

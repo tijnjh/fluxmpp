@@ -14,9 +14,9 @@ import {useDeleteMyMessagesInChannel} from '@app/features/channel/hooks/useDelet
 import type {Channel} from '@app/features/channel/models/Channel';
 import {duplicateChannel, getDuplicateChannelDefaultValues} from '@app/features/channel/utils/ChannelCreateModalUtils';
 import {canFollowAnnouncementChannel, FOLLOW_CHANNEL_DESCRIPTOR} from '@app/features/channel/utils/ChannelFollowUtils';
+// import {DELETE_MY_MESSAGES_DESCRIPTOR} from '@app/features/channel/utils/ChannelMessageDescriptors'; // xmppcord: unused
 import {
 	DELETE_CHANNEL_DESCRIPTOR,
-	DELETE_MY_MESSAGES_DESCRIPTOR,
 	MUTE_CHANNEL_DESCRIPTOR,
 	UNMUTE_CHANNEL_DESCRIPTOR,
 } from '@app/features/channel/utils/ChannelMessageDescriptors';
@@ -32,13 +32,13 @@ import {GuildNotificationSettingsModal} from '@app/features/guild/components/mod
 
 import type {Guild} from '@app/features/guild/models/Guild';
 import GuildMatureContentAgree from '@app/features/guild/state/GuildMatureContentAgree';
+// import {COPY_CHANNEL_ID_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
 import {
 	ADDED_TO_FAVORITES_TOAST_DESCRIPTOR,
 	CATEGORY_DEFAULT_DESCRIPTOR,
 	CHANNEL_DEBUG_DESCRIPTOR,
 	CHANNEL_DELETED_DESCRIPTOR,
 	COMMUNITY_DEFAULT_DESCRIPTOR,
-	COPY_CHANNEL_ID_DESCRIPTOR,
 	COPY_LINK_DESCRIPTOR,
 	DEBUG_CHANNEL_DESCRIPTOR,
 	INVITE_PEOPLE_DESCRIPTOR,
@@ -59,9 +59,9 @@ import {Logger} from '@app/features/platform/utils/AppLogger';
 import * as ReadStateCommands from '@app/features/read_state/commands/ReadStateCommands';
 import ReadStates from '@app/features/read_state/state/ReadStates';
 import {remFromPx} from '@app/features/theme/layout/RemFromPx';
+// import {CopyIdIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
 import {
 	CopyIcon,
-	CopyIdIcon,
 	CopyLinkIcon,
 	DebugChannelIcon,
 	DeleteIcon,
@@ -117,10 +117,10 @@ const CHANNEL_ID_COPIED_DESCRIPTOR = msg({
 	message: 'Channel ID copied',
 	comment: 'Toast confirming the channel ID was copied to the clipboard.',
 });
-const COPY_CHANNEL_LINK_DESCRIPTOR = msg({
-	message: 'Copy channel link',
-	comment: 'Action that copies a deep link to the selected channel.',
-});
+// const COPY_CHANNEL_LINK_DESCRIPTOR = msg({
+// 	message: 'Copy channel link',
+// 	comment: 'Action that copies a deep link to the selected channel.',
+// }); // xmppcord: unused
 const DUPLICATE_CHANNEL_DESCRIPTOR = msg({
 	message: 'Duplicate channel',
 	comment: 'Action that creates a copy of the selected channel.',
@@ -530,12 +530,13 @@ export function useChannelMenuData(
 					onClick: handlers.handleCopyLinkChannelUrl,
 				});
 			}
-			inviteItems.push({
-				icon: <CopyLinkIcon size={20} data-flx="ui.action-menu.items.channel-menu-data.groups.copy-link-icon" />,
-				label: i18n._(COPY_CHANNEL_LINK_DESCRIPTOR),
-				onClick: handlers.handleCopyChannelLink,
-			});
-			menuGroups.push({items: inviteItems});
+			// xmppcord: a link to a channel only works in this browser
+			// inviteItems.push({
+			// 	icon: <CopyLinkIcon size={20} data-flx="ui.action-menu.items.channel-menu-data.groups.copy-link-icon" />,
+			// 	label: i18n._(COPY_CHANNEL_LINK_DESCRIPTOR),
+			// 	onClick: handlers.handleCopyChannelLink,
+			// });
+			if (inviteItems.length > 0) menuGroups.push({items: inviteItems});
 			const notificationItems: Array<MenuSheetItem> = [];
 			if (!state.isLinkChannel && !previewing) {
 				notificationItems.push({
@@ -630,12 +631,13 @@ export function useChannelMenuData(
 					});
 				}
 			}
-			debugItems.push({
-				icon: <CopyIdIcon size={20} data-flx="ui.action-menu.items.channel-menu-data.groups.copy-id-icon--3" />,
-				label: i18n._(COPY_CHANNEL_ID_DESCRIPTOR),
-				onClick: handlers.handleCopyChannelId,
-			});
-			menuGroups.push({items: debugItems});
+			// xmppcord: ids mean nothing to others
+			// debugItems.push({
+			// 	icon: <CopyIdIcon size={20} data-flx="ui.action-menu.items.channel-menu-data.groups.copy-id-icon--3" />,
+			// 	label: i18n._(COPY_CHANNEL_ID_DESCRIPTOR),
+			// 	onClick: handlers.handleCopyChannelId,
+			// });
+			if (debugItems.length > 0) menuGroups.push({items: debugItems});
 			const destructiveItems: Array<MenuItemType> = [];
 			if (state.canManageChannels) {
 				destructiveItems.push({
@@ -645,14 +647,15 @@ export function useChannelMenuData(
 					danger: true,
 				});
 			}
-			if (state.isTextChannel || state.isVoiceChannel || channel.isThreadOnly()) {
-				destructiveItems.push({
-					icon: <DeleteIcon size={20} data-flx="ui.action-menu.items.channel-menu-data.groups.delete-icon--3" />,
-					label: i18n._(DELETE_MY_MESSAGES_DESCRIPTOR),
-					onClick: handlers.handleDeleteMyMessagesInChannel,
-					danger: true,
-				});
-			}
+			// xmppcord: a sent message can not be deleted over xmpp
+			// if (state.isTextChannel || state.isVoiceChannel || channel.isThreadOnly()) {
+			// 	destructiveItems.push({
+			// 		icon: <DeleteIcon size={20} data-flx="ui.action-menu.items.channel-menu-data.groups.delete-icon--3" />,
+			// 		label: i18n._(DELETE_MY_MESSAGES_DESCRIPTOR),
+			// 		onClick: handlers.handleDeleteMyMessagesInChannel,
+			// 		danger: true,
+			// 	});
+			// }
 			if (destructiveItems.length > 0) {
 				menuGroups.push({items: destructiveItems});
 			}

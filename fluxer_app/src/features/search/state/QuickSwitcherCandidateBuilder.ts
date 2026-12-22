@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import RuntimeConfig from '@app/features/app/state/RuntimeConfig';
+import {canOpenDM} from '@app/features/channel/commands/PrivateChannelCommands';
 import type {Channel} from '@app/features/channel/models/Channel';
 import Channels from '@app/features/channel/state/Channels';
 import {UNKNOWN_CHANNEL_DESCRIPTOR} from '@app/features/channel/utils/ChannelMessageDescriptors';
@@ -272,6 +273,8 @@ export function buildCandidateSets(i18n: I18n): CandidateSets {
 		}
 		for (const user of Users.getUsers()) {
 			if (user.id === currentUserId) continue;
+			// xmppcord: a chat with someone who is not on your list cannot be opened
+			if (!canOpenDM(user.id)) continue;
 			if (!userCandidates.has(user.id)) {
 				const title = NicknameUtils.getNickname(user, null);
 				const subtitle = NicknameUtils.formatUserTagForStreamerMode(user);
@@ -293,6 +296,7 @@ export function buildCandidateSets(i18n: I18n): CandidateSets {
 			const guildMembers = GuildMembers.getMembers(selectedGuildId);
 			for (const member of guildMembers) {
 				if (member.user.id === currentUserId) continue;
+				if (!canOpenDM(member.user.id)) continue;
 				if (!userCandidates.has(member.user.id)) {
 					const title = member.nick
 						? NicknameUtils.formatNicknameForStreamerMode(member.nick)

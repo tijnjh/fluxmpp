@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import RuntimeConfig from '@app/features/app/state/RuntimeConfig';
+import {canOpenDM} from '@app/features/channel/commands/PrivateChannelCommands';
 import {OPEN_DM_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors';
 import Relationships from '@app/features/relationship/state/Relationships';
 import {MessageUserIcon} from '@app/features/ui/action_menu/ContextMenuIcons';
@@ -50,7 +51,7 @@ export const MessageUserMenuItem: React.FC<MessageUserMenuItemProps> = observer(
 			),
 		);
 	}, [onClose, openDmChannel, displayName, i18n]);
-	if (RuntimeConfig.directMessagesDisabled) {
+	if (RuntimeConfig.directMessagesDisabled || !canOpenDM(user.id)) {
 		return null;
 	}
 	return (

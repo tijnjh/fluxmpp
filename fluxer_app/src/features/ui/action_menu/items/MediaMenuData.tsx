@@ -1,30 +1,30 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import {showGenericErrorModal} from '@app/features/app/components/alerts/GenericErrorModalCommands';
-import * as FavoriteGifCommands from '@app/features/expressions/commands/FavoriteGifCommands';
-import * as FavoriteMemeCommands from '@app/features/expressions/commands/FavoriteMemeCommands';
-import {AddFavoriteMemeModal} from '@app/features/expressions/components/modals/AddFavoriteMemeModal';
+// import * as FavoriteGifCommands from '@app/features/expressions/commands/FavoriteGifCommands'; // xmppcord: unused
+// import * as FavoriteMemeCommands from '@app/features/expressions/commands/FavoriteMemeCommands'; // xmppcord: unused
+// import {AddFavoriteMemeModal} from '@app/features/expressions/components/modals/AddFavoriteMemeModal'; // xmppcord: unused
 import FavoriteGif from '@app/features/expressions/state/FavoriteGif';
 import FavoriteMemes from '@app/features/expressions/state/FavoriteMemes';
 import * as FavoriteGifUtils from '@app/features/expressions/utils/FavoriteGifUtils';
 import * as FavoriteMemeUtils from '@app/features/expressions/utils/FavoriteMemeUtils';
-import {
-	ADD_TO_FAVORITES_DESCRIPTOR as ADD_TO_FAVORITES_COLLECTION_DESCRIPTOR,
-	REMOVE_FROM_FAVORITES_DESCRIPTOR as REMOVE_FROM_FAVORITES_COLLECTION_DESCRIPTOR,
-} from '@app/features/favorites/components/FavoritesMessages';
-import {useFavoriteToggle} from '@app/features/favorites/hooks/useFavoriteToggle';
+// import {
+// 	ADD_TO_FAVORITES_DESCRIPTOR as ADD_TO_FAVORITES_COLLECTION_DESCRIPTOR,
+// 	REMOVE_FROM_FAVORITES_DESCRIPTOR as REMOVE_FROM_FAVORITES_COLLECTION_DESCRIPTOR,
+// } from '@app/features/favorites/components/FavoritesMessages'; // xmppcord: unused
+// import {useFavoriteToggle} from '@app/features/favorites/hooks/useFavoriteToggle'; // xmppcord: unused
 import FavoritesRollout from '@app/features/favorites/state/FavoritesRollout';
-import {mediaFavoriteTarget} from '@app/features/favorites/utils/FavoriteTargets';
+// import {mediaFavoriteTarget} from '@app/features/favorites/utils/FavoriteTargets'; // xmppcord: unused
 import {isMediaDownloadHidden} from '@app/features/forum/utils/MediaDownloadPolicy';
+// import {ADD_TO_FAVORITES_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
+// import {REMOVE_FROM_FAVORITES_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
 import {
-	ADD_TO_FAVORITES_DESCRIPTOR,
 	COPY_LINK_DESCRIPTOR,
 	LINK_COPIED_TO_CLIPBOARD_DESCRIPTOR,
 	OPEN_LINK_DESCRIPTOR,
-	REMOVE_FROM_FAVORITES_DESCRIPTOR,
 	SOMETHING_WENT_WRONG_DESCRIPTOR,
 } from '@app/features/i18n/utils/CommonMessageDescriptors';
-import {EditAltTextModal} from '@app/features/messaging/components/modals/EditAltTextModal';
+// import {EditAltTextModal} from '@app/features/messaging/components/modals/EditAltTextModal'; // xmppcord: unused
 import type {Message} from '@app/features/messaging/models/MessagingMessage';
 import apiAttachmentFileTokens from '@app/features/messaging/state/ApiAttachmentFileTokens';
 import {fetchApiAttachmentBlob} from '@app/features/messaging/state/ApiAttachmentMedia';
@@ -36,29 +36,29 @@ import {
 } from '@app/features/messaging/utils/DesktopResourceUrl';
 import {createDownloadHandler} from '@app/features/messaging/utils/FileDownloadUtils';
 import {buildMediaProxyURL, stripMediaProxyParams} from '@app/features/messaging/utils/MediaProxyUtils';
-import Permission from '@app/features/permissions/state/Permission';
+// import Permission from '@app/features/permissions/state/Permission'; // xmppcord: unused
 import {Logger} from '@app/features/platform/utils/AppLogger';
-import {remFromPx} from '@app/features/theme/layout/RemFromPx';
+// import {remFromPx} from '@app/features/theme/layout/RemFromPx'; // xmppcord: unused
+// import {FavoriteIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
 import {
 	CopyLinkIcon,
 	CopyMediaIcon,
 	DownloadMediaIcon,
-	FavoriteIcon,
 	OpenMediaLinkIcon,
 } from '@app/features/ui/action_menu/ContextMenuIcons';
-import * as ModalCommands from '@app/features/ui/commands/ModalCommands';
-import {modal} from '@app/features/ui/commands/ModalCommands';
+// import * as ModalCommands from '@app/features/ui/commands/ModalCommands'; // xmppcord: unused
+// import {modal} from '@app/features/ui/commands/ModalCommands'; // xmppcord: unused
 import * as TextCopyCommands from '@app/features/ui/commands/TextCopyCommands';
 import * as ToastCommands from '@app/features/ui/commands/ToastCommands';
 import type {MenuGroupType} from '@app/features/ui/menu_bottom_sheet/MenuBottomSheet';
 import {getElectronAPI, openExternalUrl} from '@app/features/ui/utils/NativeUtils';
-import Users from '@app/features/user/state/Users';
+// import Users from '@app/features/user/state/Users'; // xmppcord: unused
 import type {ClipboardWriteFileMediaType} from '@app/types/electron.d';
-import {Permissions} from '@fluxer/constants/src/ChannelConstants';
+// import {Permissions} from '@fluxer/constants/src/ChannelConstants'; // xmppcord: unused
 import type {I18n, MessageDescriptor} from '@lingui/core';
 import {msg} from '@lingui/core/macro';
 import {useLingui} from '@lingui/react/macro';
-import {PencilSimpleIcon} from '@phosphor-icons/react';
+// import {PencilSimpleIcon} from '@phosphor-icons/react'; // xmppcord: unused
 import {autorun} from 'mobx';
 import {useCallback, useMemo, useSyncExternalStore} from 'react';
 
@@ -178,26 +178,26 @@ const ATTACHMENT_ID_COPIED_TO_CLIPBOARD_DESCRIPTOR = msg({
 	message: 'Attachment ID copied to clipboard',
 	comment: 'Developer-mode toast confirming an attachment ID was copied.',
 });
-const EDIT_ALT_TEXT_DESCRIPTOR = msg({
-	message: 'Edit alt text',
-	comment: 'Action that opens the modal for editing an image or video accessibility description.',
-});
-const ADD_TO_URL_ONLY_GIF_FAVORITES_DESCRIPTOR = msg({
-	message: 'Add to URL-only GIF favorites',
-	comment: 'Media context menu action that saves a GIF favorite by URL without uploading it.',
-});
-const REMOVE_FROM_URL_ONLY_GIF_FAVORITES_DESCRIPTOR = msg({
-	message: 'Remove from URL-only GIF favorites',
-	comment: 'Media context menu action that removes a GIF favorite saved by URL.',
-});
-const ADD_TO_SAVED_MEDIA_DESCRIPTOR = msg({
-	message: 'Add to saved media',
-	comment: 'Action that adds the selected media to saved media.',
-});
-const REMOVE_FROM_SAVED_MEDIA_DESCRIPTOR = msg({
-	message: 'Remove from saved media',
-	comment: 'Action that removes the selected media from saved media.',
-});
+// const EDIT_ALT_TEXT_DESCRIPTOR = msg({
+// 	message: 'Edit alt text',
+// 	comment: 'Action that opens the modal for editing an image or video accessibility description.',
+// }); // xmppcord: unused
+// const ADD_TO_URL_ONLY_GIF_FAVORITES_DESCRIPTOR = msg({
+// 	message: 'Add to URL-only GIF favorites',
+// 	comment: 'Media context menu action that saves a GIF favorite by URL without uploading it.',
+// }); // xmppcord: unused
+// const REMOVE_FROM_URL_ONLY_GIF_FAVORITES_DESCRIPTOR = msg({
+// 	message: 'Remove from URL-only GIF favorites',
+// 	comment: 'Media context menu action that removes a GIF favorite saved by URL.',
+// }); // xmppcord: unused
+// const ADD_TO_SAVED_MEDIA_DESCRIPTOR = msg({
+// 	message: 'Add to saved media',
+// 	comment: 'Action that adds the selected media to saved media.',
+// }); // xmppcord: unused
+// const REMOVE_FROM_SAVED_MEDIA_DESCRIPTOR = msg({
+// 	message: 'Remove from saved media',
+// 	comment: 'Action that removes the selected media from saved media.',
+// }); // xmppcord: unused
 const logger = new Logger('MediaMenuData');
 
 function showMediaErrorModal(i18n: I18n, message: MessageDescriptor, dataFlx: string, defer = false): void {
@@ -286,6 +286,11 @@ async function fetchFirstPngBlob(urls: Array<string>): Promise<Blob> {
 	throw lastError ?? new Error('Failed to fetch and convert image');
 }
 
+/** xmppcord: a decrypted file only has an address in this browser, a link to it is of no use to others */
+export function hasAddress(src: string | undefined): boolean {
+	return !/^(blob|data):/.test(src ?? '');
+}
+
 function getClipboardFileMediaType(type: MediaType): ClipboardWriteFileMediaType | null {
 	switch (type) {
 		case 'gif':
@@ -330,6 +335,7 @@ export interface MediaMenuHandlers {
 	handleOpenLink: () => void;
 	handleCopyAttachmentId: () => Promise<void>;
 	canCopyAttachmentId: boolean;
+	canCopyLink: boolean;
 	copyLinkLabel: string;
 	openLinkLabel: string;
 }
@@ -547,15 +553,15 @@ export function useMediaMenuData(props: MediaMenuDataProps, options: MediaMenuDa
 		type,
 		contentHash,
 		attachmentId,
-		embedIndex,
+		// embedIndex, // xmppcord: unused
 		defaultName,
-		defaultAltText,
-		naturalWidth,
-		naturalHeight,
-		snapshotIndex,
+		// defaultAltText, // xmppcord: unused
+		// naturalWidth, // xmppcord: unused
+		// naturalHeight, // xmppcord: unused
+		// snapshotIndex, // xmppcord: unused
 	} = props;
-	const snapshotAttachments =
-		snapshotIndex !== undefined ? (message.messageSnapshots?.[snapshotIndex]?.attachments ?? []) : null;
+	// const snapshotAttachments =
+	// 	snapshotIndex !== undefined ? (message.messageSnapshots?.[snapshotIndex]?.attachments ?? []) : null; // xmppcord: unused
 	const memes = useSyncExternalStore(
 		(listener) => {
 			const dispose = autorun(listener);
@@ -586,123 +592,123 @@ export function useMediaMenuData(props: MediaMenuDataProps, options: MediaMenuDa
 			})
 		: hasSavedMediaFavorite;
 	const favoritesEnabled = FavoritesRollout.enabled;
-	const favoriteTarget = useMemo(
-		() =>
-			favoritesEnabled && type !== 'file'
-				? mediaFavoriteTarget(i18n, {
-						channelId: snapshotIndex === undefined ? message.channelId : undefined,
-						messageId: snapshotIndex === undefined ? message.id : undefined,
-						attachmentId,
-						embedIndex,
-						kind: type === 'gifv' ? 'gif' : type,
-						isGifv: type === 'gifv',
-						url: originalSrc,
-						proxyUrl: proxyURL,
-						width: naturalWidth,
-						height: naturalHeight,
-						defaultName,
-						altText: defaultAltText,
-						authorName: message.author?.displayName ?? null,
-					})
-				: null,
-		[
-			favoritesEnabled,
-			type,
-			message.channelId,
-			message.id,
-			snapshotIndex,
-			attachmentId,
-			embedIndex,
-			originalSrc,
-			proxyURL,
-			naturalWidth,
-			naturalHeight,
-			defaultName,
-			defaultAltText,
-			message.author,
-			i18n,
-		],
-	);
-	const {toggle: toggleFavoriteItem, isFavorited: favoriteIsFavorited} = useFavoriteToggle(favoriteTarget);
-	const currentUserId = Users.currentUserId;
-	const canManageMessages = Permission.can(Permissions.MANAGE_MESSAGES, {channelId: message.channelId});
-	const canEditAltText = useMemo(() => {
-		if (!attachmentId) return false;
-		if (snapshotIndex !== undefined || message.messageSnapshots) return false;
-		const attachmentSource = snapshotAttachments ?? message.attachments;
-		const attachment = attachmentSource.find((att) => att.id === attachmentId);
-		const mimeType = attachment?.content_type?.toLowerCase() ?? '';
-		const canEditMedia = mimeType.startsWith('image/') || mimeType.startsWith('video/');
-		if (!canEditMedia) return false;
-		const isMessageAuthor = currentUserId === message.author?.id;
-		return isMessageAuthor || canManageMessages;
-	}, [attachmentId, canManageMessages, currentUserId, message, snapshotAttachments, snapshotIndex]);
-	const handleAddToFavorites = useCallback(() => {
-		ModalCommands.pushAfterBottomSheetClose(
-			onClose,
-			modal(() => (
-				<AddFavoriteMemeModal
-					channelId={message.channelId}
-					messageId={message.id}
-					attachmentId={attachmentId}
-					embedIndex={embedIndex}
-					defaultName={
-						defaultName ||
-						FavoriteMemeUtils.deriveDefaultNameFromEmbedMedia(i18n, {
-							url: originalSrc,
-							proxy_url: originalSrc,
-							flags: 0,
-						})
-					}
-					defaultAltText={defaultAltText}
-					data-flx="ui.action-menu.items.media-menu-data.handle-add-to-favorites.add-favorite-meme-modal"
-				/>
-			)),
-		);
-	}, [message, attachmentId, embedIndex, defaultName, defaultAltText, originalSrc, onClose, i18n]);
-	const handleAddToUrlOnlyGifFavorites = useCallback(() => {
-		if (!originalSrc) return;
-		FavoriteGifCommands.addFavoriteGifFromMedia(i18n, {
-			url: originalSrc,
-			proxyUrl: proxyURL ?? originalSrc,
-			width: naturalWidth ?? 0,
-			height: naturalHeight ?? 0,
-			media: {},
-			placeholder: null,
-		});
-		onClose();
-	}, [i18n, naturalHeight, naturalWidth, onClose, originalSrc, proxyURL]);
-	const handleRemoveFromUrlOnlyGifFavorites = useCallback(() => {
-		if (!originalSrc) return;
-		FavoriteGifCommands.removeFavoriteGifByUrl(i18n, originalSrc);
-		onClose();
-	}, [i18n, onClose, originalSrc]);
-	const handleRemoveFromFavorites = useCallback(async () => {
-		if (!contentHash) return;
-		const meme = memes.find((m) => m.contentHash === contentHash);
-		if (!meme) return;
-		await FavoriteMemeCommands.deleteFavoriteMeme(i18n, meme.id);
-		onClose();
-	}, [contentHash, memes, onClose, i18n]);
-	const handleEditAltText = useCallback(() => {
-		if (!canEditAltText || !attachmentId) return;
-		const attachmentSource = snapshotAttachments ?? message.attachments;
-		const attachment = attachmentSource.find((att) => att.id === attachmentId);
-		const currentDescription = attachment?.description ?? null;
-		ModalCommands.pushAfterBottomSheetClose(
-			onClose,
-			modal(() => (
-				<EditAltTextModal
-					message={message}
-					attachmentId={attachmentId}
-					currentDescription={currentDescription}
-					snapshotIndex={snapshotIndex}
-					onClose={() => ModalCommands.pop()}
-					data-flx="ui.action-menu.items.media-menu-data.handle-edit-alt-text.edit-alt-text-modal"
-				/>
-			)),
-		);
-	}, [canEditAltText, message, attachmentId, onClose, snapshotAttachments, snapshotIndex]);
+	// const favoriteTarget = useMemo(
+	// 	() =>
+	// 		favoritesEnabled && type !== 'file'
+	// 			? mediaFavoriteTarget(i18n, {
+	// 					channelId: snapshotIndex === undefined ? message.channelId : undefined,
+	// 					messageId: snapshotIndex === undefined ? message.id : undefined,
+	// 					attachmentId,
+	// 					embedIndex,
+	// 					kind: type === 'gifv' ? 'gif' : type,
+	// 					isGifv: type === 'gifv',
+	// 					url: originalSrc,
+	// 					proxyUrl: proxyURL,
+	// 					width: naturalWidth,
+	// 					height: naturalHeight,
+	// 					defaultName,
+	// 					altText: defaultAltText,
+	// 					authorName: message.author?.displayName ?? null,
+	// 				})
+	// 			: null,
+	// 	[
+	// 		favoritesEnabled,
+	// 		type,
+	// 		message.channelId,
+	// 		message.id,
+	// 		snapshotIndex,
+	// 		attachmentId,
+	// 		embedIndex,
+	// 		originalSrc,
+	// 		proxyURL,
+	// 		naturalWidth,
+	// 		naturalHeight,
+	// 		defaultName,
+	// 		defaultAltText,
+	// 		message.author,
+	// 		i18n,
+	// 	],
+	// ); // xmppcord: unused
+	// const {toggle: toggleFavoriteItem, isFavorited: favoriteIsFavorited} = useFavoriteToggle(favoriteTarget); // xmppcord: unused
+	// const currentUserId = Users.currentUserId; // xmppcord: unused
+	// const canManageMessages = Permission.can(Permissions.MANAGE_MESSAGES, {channelId: message.channelId}); // xmppcord: unused
+	// const canEditAltText = useMemo(() => {
+	// 	if (!attachmentId) return false;
+	// 	if (snapshotIndex !== undefined || message.messageSnapshots) return false;
+	// 	const attachmentSource = snapshotAttachments ?? message.attachments;
+	// 	const attachment = attachmentSource.find((att) => att.id === attachmentId);
+	// 	const mimeType = attachment?.content_type?.toLowerCase() ?? '';
+	// 	const canEditMedia = mimeType.startsWith('image/') || mimeType.startsWith('video/');
+	// 	if (!canEditMedia) return false;
+	// 	const isMessageAuthor = currentUserId === message.author?.id;
+	// 	return isMessageAuthor || canManageMessages;
+	// }, [attachmentId, canManageMessages, currentUserId, message, snapshotAttachments, snapshotIndex]); // xmppcord: unused
+	// const handleAddToFavorites = useCallback(() => {
+	// 	ModalCommands.pushAfterBottomSheetClose(
+	// 		onClose,
+	// 		modal(() => (
+	// 			<AddFavoriteMemeModal
+	// 				channelId={message.channelId}
+	// 				messageId={message.id}
+	// 				attachmentId={attachmentId}
+	// 				embedIndex={embedIndex}
+	// 				defaultName={
+	// 					defaultName ||
+	// 					FavoriteMemeUtils.deriveDefaultNameFromEmbedMedia(i18n, {
+	// 						url: originalSrc,
+	// 						proxy_url: originalSrc,
+	// 						flags: 0,
+	// 					})
+	// 				}
+	// 				defaultAltText={defaultAltText}
+	// 				data-flx="ui.action-menu.items.media-menu-data.handle-add-to-favorites.add-favorite-meme-modal"
+	// 			/>
+	// 		)),
+	// 	);
+	// }, [message, attachmentId, embedIndex, defaultName, defaultAltText, originalSrc, onClose, i18n]); // xmppcord: unused
+	// const handleAddToUrlOnlyGifFavorites = useCallback(() => {
+	// 	if (!originalSrc) return;
+	// 	FavoriteGifCommands.addFavoriteGifFromMedia(i18n, {
+	// 		url: originalSrc,
+	// 		proxyUrl: proxyURL ?? originalSrc,
+	// 		width: naturalWidth ?? 0,
+	// 		height: naturalHeight ?? 0,
+	// 		media: {},
+	// 		placeholder: null,
+	// 	});
+	// 	onClose();
+	// }, [i18n, naturalHeight, naturalWidth, onClose, originalSrc, proxyURL]); // xmppcord: unused
+	// const handleRemoveFromUrlOnlyGifFavorites = useCallback(() => {
+	// 	if (!originalSrc) return;
+	// 	FavoriteGifCommands.removeFavoriteGifByUrl(i18n, originalSrc);
+	// 	onClose();
+	// }, [i18n, onClose, originalSrc]); // xmppcord: unused
+	// const handleRemoveFromFavorites = useCallback(async () => {
+	// 	if (!contentHash) return;
+	// 	const meme = memes.find((m) => m.contentHash === contentHash);
+	// 	if (!meme) return;
+	// 	await FavoriteMemeCommands.deleteFavoriteMeme(i18n, meme.id);
+	// 	onClose();
+	// }, [contentHash, memes, onClose, i18n]); // xmppcord: unused
+	// const handleEditAltText = useCallback(() => {
+	// 	if (!canEditAltText || !attachmentId) return;
+	// 	const attachmentSource = snapshotAttachments ?? message.attachments;
+	// 	const attachment = attachmentSource.find((att) => att.id === attachmentId);
+	// 	const currentDescription = attachment?.description ?? null;
+	// 	ModalCommands.pushAfterBottomSheetClose(
+	// 		onClose,
+	// 		modal(() => (
+	// 			<EditAltTextModal
+	// 				message={message}
+	// 				attachmentId={attachmentId}
+	// 				currentDescription={currentDescription}
+	// 				snapshotIndex={snapshotIndex}
+	// 				onClose={() => ModalCommands.pop()}
+	// 				data-flx="ui.action-menu.items.media-menu-data.handle-edit-alt-text.edit-alt-text-modal"
+	// 			/>
+	// 		)),
+	// 	);
+	// }, [canEditAltText, message, attachmentId, onClose, snapshotAttachments, snapshotIndex]); // xmppcord: unused
 	const handleCopyMedia = useCallback(async () => {
 		await copyMediaToClipboard({i18n, originalSrc, proxyURL, type, defaultName});
 		onClose();
@@ -766,11 +772,12 @@ export function useMediaMenuData(props: MediaMenuDataProps, options: MediaMenuDa
 			handleCopyLink,
 			handleOpenLink,
 			handleCopyAttachmentId,
-			canCopyAttachmentId: Boolean(attachmentId),
+			canCopyAttachmentId: false, // Boolean(attachmentId), // xmppcord: ids mean nothing to others
+			canCopyLink: hasAddress(originalSrc),
 			copyLinkLabel,
 			openLinkLabel,
 		}),
-		[handleCopyLink, handleOpenLink, handleCopyAttachmentId, attachmentId, copyLinkLabel, openLinkLabel],
+		[originalSrc, handleCopyLink, handleOpenLink, handleCopyAttachmentId, copyLinkLabel, openLinkLabel],
 	);
 	const state: MediaMenuState = useMemo(
 		() => ({
@@ -781,121 +788,123 @@ export function useMediaMenuData(props: MediaMenuDataProps, options: MediaMenuDa
 	);
 	const groups = useMemo(() => {
 		const result: Array<MenuGroupType> = [];
-		if (favoritesEnabled) {
-			if (favoriteTarget) {
-				result.push({
-					items: [
-						{
-							id: mediaMenuItemIds.favorite,
-							icon: <FavoriteIcon size={20} data-flx="ui.action-menu.items.media-menu-data.groups.favorite-icon" />,
-							label: i18n._(
-								favoriteIsFavorited
-									? REMOVE_FROM_FAVORITES_COLLECTION_DESCRIPTOR
-									: ADD_TO_FAVORITES_COLLECTION_DESCRIPTOR,
-							),
-							onClick: () => {
-								toggleFavoriteItem();
-								onClose();
-							},
-						},
-					],
-				});
-			}
-		} else if (isGifFavoriteMedia) {
-			result.push({
-				items: [
-					hasUrlOnlyGifFavorite
-						? {
-								id: `${mediaMenuItemIds.favorite}-url`,
-								icon: (
-									<FavoriteIcon
-										filled
-										size={20}
-										data-flx="ui.action-menu.items.media-menu-data.groups.favorite-icon.url-remove"
-									/>
-								),
-								label: i18n._(REMOVE_FROM_URL_ONLY_GIF_FAVORITES_DESCRIPTOR),
-								onClick: handleRemoveFromUrlOnlyGifFavorites,
-							}
-						: {
-								id: `${mediaMenuItemIds.favorite}-url`,
-								icon: (
-									<FavoriteIcon
-										size={20}
-										data-flx="ui.action-menu.items.media-menu-data.groups.favorite-icon.url-add"
-									/>
-								),
-								label: i18n._(ADD_TO_URL_ONLY_GIF_FAVORITES_DESCRIPTOR),
-								onClick: handleAddToUrlOnlyGifFavorites,
-							},
-					hasSavedMediaFavorite
-						? {
-								id: `${mediaMenuItemIds.favorite}-saved-media`,
-								icon: (
-									<FavoriteIcon
-										filled
-										size={20}
-										data-flx="ui.action-menu.items.media-menu-data.groups.favorite-icon.saved-media-remove"
-									/>
-								),
-								label: i18n._(REMOVE_FROM_SAVED_MEDIA_DESCRIPTOR),
-								onClick: handleRemoveFromFavorites,
-							}
-						: {
-								id: `${mediaMenuItemIds.favorite}-saved-media`,
-								icon: (
-									<FavoriteIcon
-										size={20}
-										data-flx="ui.action-menu.items.media-menu-data.groups.favorite-icon.saved-media-add"
-									/>
-								),
-								label: i18n._(ADD_TO_SAVED_MEDIA_DESCRIPTOR),
-								onClick: handleAddToFavorites,
-							},
-				],
-			});
-		} else {
-			result.push({
-				items: [
-					isFavorited
-						? {
-								id: mediaMenuItemIds.favorite,
-								icon: (
-									<FavoriteIcon filled size={20} data-flx="ui.action-menu.items.media-menu-data.groups.favorite-icon" />
-								),
-								label: i18n._(REMOVE_FROM_FAVORITES_DESCRIPTOR),
-								onClick: handleRemoveFromFavorites,
-							}
-						: {
-								id: mediaMenuItemIds.favorite,
-								icon: (
-									<FavoriteIcon size={20} data-flx="ui.action-menu.items.media-menu-data.groups.favorite-icon--2" />
-								),
-								label: i18n._(ADD_TO_FAVORITES_DESCRIPTOR),
-								onClick: handleAddToFavorites,
-							},
-				],
-			});
-		}
-		if (canEditAltText) {
-			result.push({
-				items: [
-					{
-						id: mediaMenuItemIds.editAltText,
-						icon: (
-							<PencilSimpleIcon
-								size={remFromPx(20)}
-								data-flx="ui.action-menu.items.media-menu-data.groups.pencil-simple-icon"
-							/>
-						),
-						label: i18n._(EDIT_ALT_TEXT_DESCRIPTOR),
-						onClick: handleEditAltText,
-					},
-				],
-			});
-		}
+		// xmppcord: no favorites over xmpp
+		// if (favoritesEnabled) {
+		// 	if (favoriteTarget) {
+		// 		result.push({
+		// 			items: [
+		// 				{
+		// 					id: mediaMenuItemIds.favorite,
+		// 					icon: <FavoriteIcon size={20} data-flx="ui.action-menu.items.media-menu-data.groups.favorite-icon" />,
+		// 					label: i18n._(
+		// 						favoriteIsFavorited
+		// 							? REMOVE_FROM_FAVORITES_COLLECTION_DESCRIPTOR
+		// 							: ADD_TO_FAVORITES_COLLECTION_DESCRIPTOR,
+		// 					),
+		// 					onClick: () => {
+		// 						toggleFavoriteItem();
+		// 						onClose();
+		// 					},
+		// 				},
+		// 			],
+		// 		});
+		// 	}
+		// } else if (isGifFavoriteMedia) {
+		// 	result.push({
+		// 		items: [
+		// 			hasUrlOnlyGifFavorite
+		// 				? {
+		// 						id: `${mediaMenuItemIds.favorite}-url`,
+		// 						icon: (
+		// 							<FavoriteIcon
+		// 								filled
+		// 								size={20}
+		// 								data-flx="ui.action-menu.items.media-menu-data.groups.favorite-icon.url-remove"
+		// 							/>
+		// 						),
+		// 						label: i18n._(REMOVE_FROM_URL_ONLY_GIF_FAVORITES_DESCRIPTOR),
+		// 						onClick: handleRemoveFromUrlOnlyGifFavorites,
+		// 					}
+		// 				: {
+		// 						id: `${mediaMenuItemIds.favorite}-url`,
+		// 						icon: (
+		// 							<FavoriteIcon
+		// 								size={20}
+		// 								data-flx="ui.action-menu.items.media-menu-data.groups.favorite-icon.url-add"
+		// 							/>
+		// 						),
+		// 						label: i18n._(ADD_TO_URL_ONLY_GIF_FAVORITES_DESCRIPTOR),
+		// 						onClick: handleAddToUrlOnlyGifFavorites,
+		// 					},
+		// 			hasSavedMediaFavorite
+		// 				? {
+		// 						id: `${mediaMenuItemIds.favorite}-saved-media`,
+		// 						icon: (
+		// 							<FavoriteIcon
+		// 								filled
+		// 								size={20}
+		// 								data-flx="ui.action-menu.items.media-menu-data.groups.favorite-icon.saved-media-remove"
+		// 							/>
+		// 						),
+		// 						label: i18n._(REMOVE_FROM_SAVED_MEDIA_DESCRIPTOR),
+		// 						onClick: handleRemoveFromFavorites,
+		// 					}
+		// 				: {
+		// 						id: `${mediaMenuItemIds.favorite}-saved-media`,
+		// 						icon: (
+		// 							<FavoriteIcon
+		// 								size={20}
+		// 								data-flx="ui.action-menu.items.media-menu-data.groups.favorite-icon.saved-media-add"
+		// 							/>
+		// 						),
+		// 						label: i18n._(ADD_TO_SAVED_MEDIA_DESCRIPTOR),
+		// 						onClick: handleAddToFavorites,
+		// 					},
+		// 		],
+		// 	});
+		// } else {
+		// 	result.push({
+		// 		items: [
+		// 			isFavorited
+		// 				? {
+		// 						id: mediaMenuItemIds.favorite,
+		// 						icon: (
+		// 							<FavoriteIcon filled size={20} data-flx="ui.action-menu.items.media-menu-data.groups.favorite-icon" />
+		// 						),
+		// 						label: i18n._(REMOVE_FROM_FAVORITES_DESCRIPTOR),
+		// 						onClick: handleRemoveFromFavorites,
+		// 					}
+		// 				: {
+		// 						id: mediaMenuItemIds.favorite,
+		// 						icon: (
+		// 							<FavoriteIcon size={20} data-flx="ui.action-menu.items.media-menu-data.groups.favorite-icon--2" />
+		// 						),
+		// 						label: i18n._(ADD_TO_FAVORITES_DESCRIPTOR),
+		// 						onClick: handleAddToFavorites,
+		// 					},
+		// 		],
+		// 	});
+		// }
+		// xmppcord: a sent message can not be edited over xmpp
+		// if (canEditAltText) {
+		// 	result.push({
+		// 		items: [
+		// 			{
+		// 				id: mediaMenuItemIds.editAltText,
+		// 				icon: (
+		// 					<PencilSimpleIcon
+		// 						size={remFromPx(20)}
+		// 						data-flx="ui.action-menu.items.media-menu-data.groups.pencil-simple-icon"
+		// 					/>
+		// 				),
+		// 				label: i18n._(EDIT_ALT_TEXT_DESCRIPTOR),
+		// 				onClick: handleEditAltText,
+		// 			},
+		// 		],
+		// 	});
+		// }
 		if (isMediaDownloadHidden(message.channelId, type)) return result;
-		const showCopy = !favoritesEnabled || type === 'image';
+		const showCopy = (!favoritesEnabled && hasAddress(originalSrc)) || type === 'image';
 		result.push({
 			items: [
 				...(showCopy
@@ -918,7 +927,7 @@ export function useMediaMenuData(props: MediaMenuDataProps, options: MediaMenuDa
 					label: downloadLabel,
 					onClick: handleDownloadMedia,
 				},
-				...(type === 'file'
+				...(type === 'file' || !hasAddress(originalSrc)
 					? []
 					: [
 							{
@@ -941,30 +950,18 @@ export function useMediaMenuData(props: MediaMenuDataProps, options: MediaMenuDa
 		return result;
 	}, [
 		favoritesEnabled,
-		favoriteTarget,
-		favoriteIsFavorited,
-		toggleFavoriteItem,
-		onClose,
 		isFavorited,
 		copyLabel,
 		downloadLabel,
 		copyLinkLabel,
 		openLinkLabel,
 		type,
+		originalSrc,
 		message,
-		isGifFavoriteMedia,
-		hasUrlOnlyGifFavorite,
-		hasSavedMediaFavorite,
-		handleAddToFavorites,
-		handleAddToUrlOnlyGifFavorites,
-		handleRemoveFromUrlOnlyGifFavorites,
-		handleRemoveFromFavorites,
-		handleEditAltText,
 		handleCopyMedia,
 		handleDownloadMedia,
 		handleCopyLink,
 		handleOpenLink,
-		canEditAltText,
 		i18n.locale,
 	]);
 	return {

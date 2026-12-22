@@ -69,51 +69,51 @@ const SHOW_GIF_INDICATOR_DESCRIPTOR = msg({
 	message: 'Show GIF indicator',
 	comment: 'Short label for an advanced media button preference.',
 });
-const SHOW_ATTACHMENT_EXPIRY_INDICATOR_DESCRIPTOR = msg({
-	message: 'Show attachment expiration indicator',
-	comment: 'Short label for an advanced media button preference.',
-});
-const SHOW_DELETE_BUTTON_DESCRIPTOR = msg({
-	message: 'Show delete button',
-	comment: 'Short label for an advanced media button preference.',
-});
-const SHOW_FAVORITE_BUTTON_DESCRIPTOR = msg({
-	message: 'Show favorite button',
-	comment: 'Short label for an advanced media button preference.',
-});
-const SHOW_SUPPRESS_EMBEDS_BUTTON_DESCRIPTOR = msg({
-	message: 'Show suppress embeds button',
-	comment: 'Short label for an advanced media button preference.',
-});
+// const SHOW_ATTACHMENT_EXPIRY_INDICATOR_DESCRIPTOR = msg({
+// 	message: 'Show attachment expiration indicator',
+// 	comment: 'Short label for an advanced media button preference.',
+// }); // xmppcord: unused
+// const SHOW_DELETE_BUTTON_DESCRIPTOR = msg({
+// 	message: 'Show delete button',
+// 	comment: 'Short label for an advanced media button preference.',
+// }); // xmppcord: unused
+// const SHOW_FAVORITE_BUTTON_DESCRIPTOR = msg({
+// 	message: 'Show favorite button',
+// 	comment: 'Short label for an advanced media button preference.',
+// }); // xmppcord: unused
+// const SHOW_SUPPRESS_EMBEDS_BUTTON_DESCRIPTOR = msg({
+// 	message: 'Show suppress embeds button',
+// 	comment: 'Short label for an advanced media button preference.',
+// }); // xmppcord: unused
 const SHOW_DEFAULT_EMOJIS_IN_EXPRESSION_AUTOCOMPLETE_DESCRIPTOR = msg({
 	message: 'Show default emojis in expression autocomplete',
 	comment: 'Short label for an advanced message input preference.',
 });
-const SHOW_CUSTOM_EMOJIS_IN_EXPRESSION_AUTOCOMPLETE_DESCRIPTOR = msg({
-	message: 'Show custom emojis in expression autocomplete',
-	comment: 'Short label for an advanced message input preference.',
-});
-const SHOW_STICKERS_IN_EXPRESSION_AUTOCOMPLETE_DESCRIPTOR = msg({
-	message: 'Show stickers in expression autocomplete',
-	comment: 'Short label for an advanced message input preference.',
-});
-const SHOW_SAVED_MEDIA_IN_EXPRESSION_AUTOCOMPLETE_DESCRIPTOR = msg({
-	message: 'Show saved media in expression autocomplete',
-	comment: 'Short label for an advanced message input preference.',
-});
-const SHOW_GIFS_BUTTON_DESCRIPTOR = msg({
-	message: 'Show GIFs button',
-	comment: 'Short label for an advanced message input preference.',
-});
-const SHOW_MEDIA_BUTTON_DESCRIPTOR = msg({
-	message: 'Show media button',
-	comment: 'Short label for an advanced message input preference.',
-});
+// const SHOW_CUSTOM_EMOJIS_IN_EXPRESSION_AUTOCOMPLETE_DESCRIPTOR = msg({
+// 	message: 'Show custom emojis in expression autocomplete',
+// 	comment: 'Short label for an advanced message input preference.',
+// }); // xmppcord: unused
+// const SHOW_STICKERS_IN_EXPRESSION_AUTOCOMPLETE_DESCRIPTOR = msg({
+// 	message: 'Show stickers in expression autocomplete',
+// 	comment: 'Short label for an advanced message input preference.',
+// }); // xmppcord: unused
+// const SHOW_SAVED_MEDIA_IN_EXPRESSION_AUTOCOMPLETE_DESCRIPTOR = msg({
+// 	message: 'Show saved media in expression autocomplete',
+// 	comment: 'Short label for an advanced message input preference.',
+// }); // xmppcord: unused
+// const SHOW_GIFS_BUTTON_DESCRIPTOR = msg({
+// 	message: 'Show GIFs button',
+// 	comment: 'Short label for an advanced message input preference.',
+// }); // xmppcord: unused
+// const SHOW_MEDIA_BUTTON_DESCRIPTOR = msg({
+// 	message: 'Show media button',
+// 	comment: 'Short label for an advanced message input preference.',
+// }); // xmppcord: unused
 
-const SHOW_STICKERS_BUTTON_DESCRIPTOR = msg({
-	message: 'Show stickers button',
-	comment: 'Short label for an advanced message input preference.',
-});
+// const SHOW_STICKERS_BUTTON_DESCRIPTOR = msg({
+// 	message: 'Show stickers button',
+// 	comment: 'Short label for an advanced message input preference.',
+// }); // xmppcord: unused
 const SHOW_EMOJI_BUTTON_DESCRIPTOR = msg({
 	message: 'Show emoji button',
 	comment: 'Short label for an advanced message input preference.',
@@ -124,7 +124,7 @@ const SHOW_SEND_BUTTON_DESCRIPTOR = msg({
 });
 
 const DOUBLE_CLICK_MESSAGE_ACTIONS_DESCRIPTOR = msg({
-	message: 'Double-click a message to edit or quote',
+	message: 'Double-click a message to quote it',
 	comment:
 		"Short label for an advanced preference that edits your own message or quotes someone else's when you double-click it.",
 });
@@ -222,36 +222,40 @@ const MediaButtonsContent = observer(() => {
 				onChange={(value) => AccessibilityCommands.update({showGifIndicator: value})}
 				data-flx="user.advanced-settings-tab.switch-group-item.gif-indicator"
 			/>
+			{/* xmppcord: files have no end date
 			<SwitchGroupItem
 				label={i18n._(SHOW_ATTACHMENT_EXPIRY_INDICATOR_DESCRIPTOR)}
 				value={Accessibility.showAttachmentExpiryIndicator}
 				onChange={(value) => AccessibilityCommands.update({showAttachmentExpiryIndicator: value})}
 				data-flx="user.advanced-settings-tab.switch-group-item.attachment-expiry"
-			/>
+			/> */}
+			{/* xmppcord: no message can be deleted
 			<SwitchGroupItem
 				label={i18n._(SHOW_DELETE_BUTTON_DESCRIPTOR)}
 				value={Accessibility.showMediaDeleteButton}
 				onChange={(value) => AccessibilityCommands.update({showMediaDeleteButton: value})}
 				data-flx="user.advanced-settings-tab.switch-group-item.media-delete"
-			/>
+			/> */}
 			<SwitchGroupItem
 				label={i18n._(SHOW_DOWNLOAD_BUTTON_DESCRIPTOR)}
 				value={Accessibility.showMediaDownloadButton}
 				onChange={(value) => AccessibilityCommands.update({showMediaDownloadButton: value})}
 				data-flx="user.advanced-settings-tab.switch-group-item.media-download"
 			/>
+			{/* xmppcord: no favorites
 			<SwitchGroupItem
 				label={i18n._(SHOW_FAVORITE_BUTTON_DESCRIPTOR)}
 				value={Accessibility.showMediaFavoriteButton}
 				onChange={(value) => AccessibilityCommands.update({showMediaFavoriteButton: value})}
 				data-flx="user.advanced-settings-tab.switch-group-item.media-favorite"
-			/>
+			/> */}
+			{/* xmppcord: no link previews
 			<SwitchGroupItem
 				label={i18n._(SHOW_SUPPRESS_EMBEDS_BUTTON_DESCRIPTOR)}
 				value={Accessibility.showSuppressEmbedsButton}
 				onChange={(value) => AccessibilityCommands.update({showSuppressEmbedsButton: value})}
 				data-flx="user.advanced-settings-tab.switch-group-item.suppress-embeds"
-			/>
+			/> */}
 		</SwitchGroup>
 	);
 });
@@ -392,18 +396,21 @@ const ExpressionAutocompleteContent = observer(() => {
 				onChange={(value) => AccessibilityCommands.update({showDefaultEmojisInExpressionAutocomplete: value})}
 				data-flx="user.advanced-settings-tab.switch-group-item.default-emojis"
 			/>
+			{/* xmppcord: no custom emojis, stickers or saved media
 			<SwitchGroupItem
 				label={i18n._(SHOW_CUSTOM_EMOJIS_IN_EXPRESSION_AUTOCOMPLETE_DESCRIPTOR)}
 				value={Accessibility.showCustomEmojisInExpressionAutocomplete}
 				onChange={(value) => AccessibilityCommands.update({showCustomEmojisInExpressionAutocomplete: value})}
 				data-flx="user.advanced-settings-tab.switch-group-item.custom-emojis"
-			/>
+			/> */}
+			{/*
 			<SwitchGroupItem
 				label={i18n._(SHOW_STICKERS_IN_EXPRESSION_AUTOCOMPLETE_DESCRIPTOR)}
 				value={Accessibility.showStickersInExpressionAutocomplete}
 				onChange={(value) => AccessibilityCommands.update({showStickersInExpressionAutocomplete: value})}
 				data-flx="user.advanced-settings-tab.switch-group-item.stickers"
-			/>
+			/> */}
+			{/*
 			{!FavoritesRollout.enabled && (
 				<SwitchGroupItem
 					label={i18n._(SHOW_SAVED_MEDIA_IN_EXPRESSION_AUTOCOMPLETE_DESCRIPTOR)}
@@ -411,7 +418,7 @@ const ExpressionAutocompleteContent = observer(() => {
 					onChange={(value) => AccessibilityCommands.update({showMemesInExpressionAutocomplete: value})}
 					data-flx="user.advanced-settings-tab.switch-group-item.saved-media"
 				/>
-			)}
+			)} */}
 		</SwitchGroup>
 	);
 });
@@ -420,12 +427,14 @@ const InputButtonsContent = observer(() => {
 	const {i18n} = useLingui();
 	return (
 		<SwitchGroup data-flx="user.advanced-settings-tab.switch-group.input-buttons">
+			{/* xmppcord: no gifs, stickers or saved media
 			<SwitchGroupItem
 				label={i18n._(SHOW_GIFS_BUTTON_DESCRIPTOR)}
 				value={Accessibility.showGifButton}
 				onChange={(value) => AccessibilityCommands.update({showGifButton: value})}
 				data-flx="user.advanced-settings-tab.switch-group-item.gif-button"
-			/>
+			/> */}
+			{/*
 			{!FavoritesRollout.enabled && (
 				<SwitchGroupItem
 					label={i18n._(SHOW_MEDIA_BUTTON_DESCRIPTOR)}
@@ -433,13 +442,14 @@ const InputButtonsContent = observer(() => {
 					onChange={(value) => AccessibilityCommands.update({showMemesButton: value})}
 					data-flx="user.advanced-settings-tab.switch-group-item.media-button"
 				/>
-			)}
+			)} */}
+			{/*
 			<SwitchGroupItem
 				label={i18n._(SHOW_STICKERS_BUTTON_DESCRIPTOR)}
 				value={Accessibility.showStickersButton}
 				onChange={(value) => AccessibilityCommands.update({showStickersButton: value})}
 				data-flx="user.advanced-settings-tab.switch-group-item.stickers-button"
-			/>
+			/> */}
 			<SwitchGroupItem
 				label={i18n._(SHOW_EMOJI_BUTTON_DESCRIPTOR)}
 				value={Accessibility.showEmojiButton}

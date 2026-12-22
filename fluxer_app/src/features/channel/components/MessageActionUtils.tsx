@@ -146,7 +146,7 @@ export function canDeleteAttachmentUtil(message: Message | undefined): boolean {
 	const channel = Channels.getChannel(message.channelId);
 	const guild = channel?.guildId ? Guilds.getGuild(channel.guildId) : null;
 	const sendMessageDisabled = guild ? (guild.disabledOperations & GuildOperations.SEND_MESSAGE) !== 0 : false;
-	return !sendMessageDisabled;
+	return false && !sendMessageDisabled; // xmppcord: a file in a sent message can not be deleted over xmpp
 }
 
 function messageElementSelector(messageId: string): string {
@@ -316,21 +316,22 @@ function getMessagePermissionsForChannel(message: Message, channel: Channel): Me
 	const shouldRenderSuppressEmbeds =
 		message.isUserMessage() && canSuppressEmbeds && (isEmbedsSuppressed(message) || message.embeds.length > 0);
 	const isThread = channel.isThread();
+	// xmppcord: a sent message can not be edited, deleted, pinned, forwarded or made a thread of over xmpp
 	return {
 		channel,
 		isDM,
 		canSendMessages,
 		canAddReactions: canAddReactions && (!isThread || canWriteInThread(channel, 'react')),
-		canEditMessage: canEditMessageInChannel && editDenial === null,
-		editBlock: isMessageEditBlock(editDenial) ? editDenial : null,
-		canDeleteMessage,
-		canDeleteAttachment,
-		canPinMessage: canPinMessage && (!isThread || canWriteInThread(channel, 'pin')),
-		canForwardMessage,
-		canCrosspostMessage,
-		canSuppressEmbeds,
-		shouldRenderSuppressEmbeds,
-		canCreateThread: canCreateThreadFromMessage(message, channel),
+		canEditMessage: false && canEditMessageInChannel && editDenial === null,
+		editBlock: null, // isMessageEditBlock(editDenial) ? editDenial : null,
+		canDeleteMessage: false && canDeleteMessage,
+		canDeleteAttachment: false && canDeleteAttachment,
+		canPinMessage: false && canPinMessage && (!isThread || canWriteInThread(channel, 'pin')),
+		canForwardMessage: false && canForwardMessage,
+		canCrosspostMessage: false && canCrosspostMessage,
+		canSuppressEmbeds: false && canSuppressEmbeds,
+		shouldRenderSuppressEmbeds: false && shouldRenderSuppressEmbeds,
+		canCreateThread: false && canCreateThreadFromMessage(message, channel),
 		isPreviewing: guild?.visiting === true,
 	};
 }

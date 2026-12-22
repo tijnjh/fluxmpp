@@ -7,25 +7,25 @@ import {
 	EDIT_CHANNEL_DESCRIPTOR,
 } from '@app/features/channel/components/bottomsheets/channel_details_bottom_sheet/ChannelDetailsBottomSheetShared';
 import type {Channel} from '@app/features/channel/models/Channel';
+// import {CLOSE_DM_DESCRIPTOR} from '@app/features/channel/utils/ChannelMessageDescriptors'; // xmppcord: unused
+// import {PIN_DM_DESCRIPTOR} from '@app/features/channel/utils/ChannelMessageDescriptors'; // xmppcord: unused
+// import {PIN_GROUP_DM_DESCRIPTOR} from '@app/features/channel/utils/ChannelMessageDescriptors'; // xmppcord: unused
+// import {UNPIN_DM_DESCRIPTOR} from '@app/features/channel/utils/ChannelMessageDescriptors'; // xmppcord: unused
+// import {UNPIN_GROUP_DM_DESCRIPTOR} from '@app/features/channel/utils/ChannelMessageDescriptors'; // xmppcord: unused
 import {
-	CLOSE_DM_DESCRIPTOR,
 	DELETE_CHANNEL_DESCRIPTOR,
 	DELETE_MY_MESSAGES_DESCRIPTOR,
 	LEAVE_GROUP_DESCRIPTOR,
-	PIN_DM_DESCRIPTOR,
-	PIN_GROUP_DM_DESCRIPTOR,
-	UNPIN_DM_DESCRIPTOR,
-	UNPIN_GROUP_DM_DESCRIPTOR,
 } from '@app/features/channel/utils/ChannelMessageDescriptors';
 import {isGroupDmFull} from '@app/features/channel/utils/GroupDmUtils';
 import {
 	addToFavoriteChannelsDescriptor,
 	removeFromFavoriteChannelsDescriptor,
 } from '@app/features/favorites/utils/FavoriteChannelsLabels';
+// import {COPY_CHANNEL_ID_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
+// import {COPY_LINK_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
+// import {COPY_USER_ID_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
 import {
-	COPY_CHANNEL_ID_DESCRIPTOR,
-	COPY_LINK_DESCRIPTOR,
-	COPY_USER_ID_DESCRIPTOR,
 	DEBUG_CHANNEL_DESCRIPTOR,
 	EDIT_GROUP_DESCRIPTOR,
 	INVITE_PEOPLE_DESCRIPTOR,
@@ -37,10 +37,11 @@ import * as InviteUtils from '@app/features/invite/utils/InviteUtils';
 import Permission from '@app/features/permissions/state/Permission';
 import ReadStates from '@app/features/read_state/state/ReadStates';
 import {AddFriendsToGroupModal} from '@app/features/relationship/components/modals/AddFriendsToGroupModal';
+// import {CloseDMIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
+// import {CopyIdIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
+// import {CopyLinkIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
+// import {PinIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
 import {
-	CloseDMIcon,
-	CopyIdIcon,
-	CopyLinkIcon,
 	DebugMessageIcon,
 	DeleteIcon,
 	EditIcon,
@@ -50,7 +51,6 @@ import {
 	LeaveIcon,
 	MarkAsReadIcon,
 	NotificationSettingsIcon,
-	PinIcon,
 } from '@app/features/ui/action_menu/ContextMenuIcons';
 import * as ModalCommands from '@app/features/ui/commands/ModalCommands';
 import {modal} from '@app/features/ui/commands/ModalCommands';
@@ -112,22 +112,22 @@ export const MoreOptionsSheet: React.FC<MoreOptionsSheetProps> = ({
 	developerMode,
 	onToggleFavorite,
 	onMarkAsRead,
-	onPinDM,
-	onUnpinDM,
+	// onPinDM, // xmppcord: unused
+	// onUnpinDM, // xmppcord: unused
 	onInvite,
-	onCopyLink,
+	// onCopyLink, // xmppcord: unused
 	onOpenNotificationSheet,
 	onEditGroup,
 	onShowInvites,
 	onEditChannel,
 	onDeleteChannel,
 	onDeleteMyMessages,
-	onCloseDM,
+	// onCloseDM, // xmppcord: unused
 	onLeaveGroup,
 	onDebugChannel,
 	onDebugUser,
-	onCopyUserId,
-	onCopyChannelId,
+	// onCopyUserId, // xmppcord: unused
+	// onCopyChannelId, // xmppcord: unused
 }) => {
 	const {i18n} = useLingui();
 	const dmPickerAvailable = RuntimeConfig.dmPickerAvailable;
@@ -156,23 +156,24 @@ export const MoreOptionsSheet: React.FC<MoreOptionsSheetProps> = ({
 				onClick: onMarkAsRead,
 			});
 		}
-		if (isDM || isGroupDM) {
-			commonItems.push(
-				channel.isPinned
-					? {
-							id: 'unpin',
-							icon: <PinIcon size={20} data-flx="channel.channel-details-bottom-sheet.pin-icon" />,
-							label: isGroupDM ? i18n._(UNPIN_GROUP_DM_DESCRIPTOR) : i18n._(UNPIN_DM_DESCRIPTOR),
-							onClick: onUnpinDM,
-						}
-					: {
-							id: 'pin',
-							icon: <PinIcon size={20} data-flx="channel.channel-details-bottom-sheet.pin-icon--2" />,
-							label: isGroupDM ? i18n._(PIN_GROUP_DM_DESCRIPTOR) : i18n._(PIN_DM_DESCRIPTOR),
-							onClick: onPinDM,
-						},
-			);
-		}
+		// xmppcord: chats can not be pinned over xmpp
+		// if (isDM || isGroupDM) {
+		// 	commonItems.push(
+		// 		channel.isPinned
+		// 			? {
+		// 					id: 'unpin',
+		// 					icon: <PinIcon size={20} data-flx="channel.channel-details-bottom-sheet.pin-icon" />,
+		// 					label: isGroupDM ? i18n._(UNPIN_GROUP_DM_DESCRIPTOR) : i18n._(UNPIN_DM_DESCRIPTOR),
+		// 					onClick: onUnpinDM,
+		// 				}
+		// 			: {
+		// 					id: 'pin',
+		// 					icon: <PinIcon size={20} data-flx="channel.channel-details-bottom-sheet.pin-icon--2" />,
+		// 					label: isGroupDM ? i18n._(PIN_GROUP_DM_DESCRIPTOR) : i18n._(PIN_DM_DESCRIPTOR),
+		// 					onClick: onPinDM,
+		// 				},
+		// 	);
+		// }
 		const canInvite = isGuildChannel ? InviteUtils.canInviteToChannel(channel.id, channel.guildId) : false;
 		if (canInvite) {
 			commonItems.push({
@@ -184,12 +185,13 @@ export const MoreOptionsSheet: React.FC<MoreOptionsSheetProps> = ({
 		}
 		if (isGuildChannel) {
 			commonItems.push(
-				{
-					id: 'copy-link',
-					icon: <CopyLinkIcon size={20} data-flx="channel.channel-details-bottom-sheet.copy-link-icon" />,
-					label: i18n._(COPY_LINK_DESCRIPTOR),
-					onClick: onCopyLink,
-				},
+				// xmppcord: a link to a channel only works in this browser
+				// {
+				// 	id: 'copy-link',
+				// 	icon: <CopyLinkIcon size={20} data-flx="channel.channel-details-bottom-sheet.copy-link-icon" />,
+				// 	label: i18n._(COPY_LINK_DESCRIPTOR),
+				// 	onClick: onCopyLink,
+				// },
 				{
 					id: 'notification-settings',
 					icon: (
@@ -270,26 +272,27 @@ export const MoreOptionsSheet: React.FC<MoreOptionsSheetProps> = ({
 				out.push({items: managerItems});
 			}
 		}
-		if (isDM) {
-			out.push({
-				items: [
-					{
-						id: 'delete-my-messages',
-						icon: <DeleteIcon size={20} data-flx="channel.channel-details-bottom-sheet.delete-icon--2" />,
-						label: i18n._(DELETE_MY_MESSAGES_DESCRIPTOR),
-						onClick: onDeleteMyMessages,
-						danger: true,
-					},
-					{
-						id: 'close-dm',
-						icon: <CloseDMIcon size={20} data-flx="channel.channel-details-bottom-sheet.close-dm-icon" />,
-						label: i18n._(CLOSE_DM_DESCRIPTOR),
-						onClick: onCloseDM,
-						danger: true,
-					},
-				],
-			});
-		}
+		// xmppcord: a sent message can not be deleted over xmpp, and a chat can not be closed
+		// if (isDM) {
+		// 	out.push({
+		// 		items: [
+		// 			{
+		// 				id: 'delete-my-messages',
+		// 				icon: <DeleteIcon size={20} data-flx="channel.channel-details-bottom-sheet.delete-icon--2" />,
+		// 				label: i18n._(DELETE_MY_MESSAGES_DESCRIPTOR),
+		// 				onClick: onDeleteMyMessages,
+		// 				danger: true,
+		// 			},
+		// 			{
+		// 				id: 'close-dm',
+		// 				icon: <CloseDMIcon size={20} data-flx="channel.channel-details-bottom-sheet.close-dm-icon" />,
+		// 				label: i18n._(CLOSE_DM_DESCRIPTOR),
+		// 				onClick: onCloseDM,
+		// 				danger: true,
+		// 			},
+		// 		],
+		// 	});
+		// }
 		if (isGroupDM) {
 			out.push({
 				items: [
@@ -327,20 +330,22 @@ export const MoreOptionsSheet: React.FC<MoreOptionsSheetProps> = ({
 				});
 			}
 		}
-		if (isDM && recipient) {
-			miscItems.push({
-				id: 'copy-user-id',
-				icon: <CopyIdIcon size={20} data-flx="channel.channel-details-bottom-sheet.copy-id-icon" />,
-				label: i18n._(COPY_USER_ID_DESCRIPTOR),
-				onClick: onCopyUserId,
-			});
-		}
-		miscItems.push({
-			id: 'copy-channel-id',
-			icon: <CopyIdIcon size={20} data-flx="channel.channel-details-bottom-sheet.copy-id-icon--2" />,
-			label: i18n._(COPY_CHANNEL_ID_DESCRIPTOR),
-			onClick: onCopyChannelId,
-		});
+		// xmppcord: ids mean nothing to others
+		// if (isDM && recipient) {
+		// 	miscItems.push({
+		// 		id: 'copy-user-id',
+		// 		icon: <CopyIdIcon size={20} data-flx="channel.channel-details-bottom-sheet.copy-id-icon" />,
+		// 		label: i18n._(COPY_USER_ID_DESCRIPTOR),
+		// 		onClick: onCopyUserId,
+		// 	});
+		// }
+		// xmppcord: ids mean nothing to others
+		// miscItems.push({
+		// 	id: 'copy-channel-id',
+		// 	icon: <CopyIdIcon size={20} data-flx="channel.channel-details-bottom-sheet.copy-id-icon--2" />,
+		// 	label: i18n._(COPY_CHANNEL_ID_DESCRIPTOR),
+		// 	onClick: onCopyChannelId,
+		// });
 		if (miscItems.length > 0) {
 			out.push({items: miscItems});
 		}
@@ -359,22 +364,16 @@ export const MoreOptionsSheet: React.FC<MoreOptionsSheetProps> = ({
 		dmPickerAvailable,
 		onToggleFavorite,
 		onMarkAsRead,
-		onPinDM,
-		onUnpinDM,
 		onInvite,
-		onCopyLink,
 		onOpenNotificationSheet,
 		onEditGroup,
 		onShowInvites,
 		onEditChannel,
 		onDeleteChannel,
 		onDeleteMyMessages,
-		onCloseDM,
 		onLeaveGroup,
 		onDebugChannel,
 		onDebugUser,
-		onCopyUserId,
-		onCopyChannelId,
 		onClose,
 		i18n.locale,
 	]);

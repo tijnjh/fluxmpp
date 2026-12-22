@@ -18,6 +18,7 @@ import AttachmentUrlRefresher from '@app/features/messaging/state/AttachmentUrlR
 import {getEmojiNameWithColons, toReactionEmoji} from '@app/features/messaging/utils/ReactionUtils';
 import {remFromPx} from '@app/features/theme/layout/RemFromPx';
 import {CopyLinkIcon, OpenLinkIcon} from '@app/features/ui/action_menu/ContextMenuIcons';
+import {hasAddress} from '@app/features/ui/action_menu/items/MediaMenuData';
 import * as TextCopyCommands from '@app/features/ui/commands/TextCopyCommands';
 import {hapticRef} from '@app/features/ui/hooks/useHapticTrigger';
 import type {MenuGroupType} from '@app/features/ui/menu_bottom_sheet/MenuBottomSheet';
@@ -97,14 +98,21 @@ export const MessageActionBottomSheet: React.FC<MessageActionBottomSheetProps> =
 							label: i18n._(OPEN_LINK_DESCRIPTOR),
 							onClick: handleOpenLink,
 						},
-						{
-							id: 'copy_link',
-							icon: (
-								<CopyLinkIcon size={20} data-flx="channel.message-action-bottom-sheet.link-groups.copy-link-icon" />
-							),
-							label: i18n._(COPY_LINK_DESCRIPTOR),
-							onClick: handleCopyLink,
-						},
+						...(hasAddress(linkUrl)
+							? [
+									{
+										id: 'copy_link',
+										icon: (
+											<CopyLinkIcon
+												size={20}
+												data-flx="channel.message-action-bottom-sheet.link-groups.copy-link-icon"
+											/>
+										),
+										label: i18n._(COPY_LINK_DESCRIPTOR),
+										onClick: handleCopyLink,
+									},
+								]
+							: []),
 					],
 				},
 			];

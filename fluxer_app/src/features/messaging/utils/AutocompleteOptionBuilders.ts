@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import {canOpenDM} from '@app/features/channel/commands/PrivateChannelCommands';
 import type {AutocompleteOption} from '@app/features/channel/components/AutocompleteTypes';
 import type {Channel} from '@app/features/channel/models/Channel';
 import Emoji from '@app/features/emoji/state/Emoji';
@@ -221,7 +222,11 @@ export function buildCommandArgOptions(ctx: CommandArgContext): Array<Autocomple
 		const users = ctx.channel.recipientIds.map((id) => Users.getUser(id)).filter((user): user is User => user != null);
 		return filterDMUsers(users, parsedQuery);
 	}
-	const membersToUse = ctx.memberSearchResults;
+	// xmppcord: a chat with someone who is not on your list cannot be opened
+	const membersToUse =
+		ctx.commandName === 'msg'
+			? ctx.memberSearchResults.filter((member) => canOpenDM(member.user.id))
+			: ctx.memberSearchResults;
 	if (ctx.commandName === 'ban' || ctx.commandName === 'kick') {
 		const permission = ctx.commandName === 'kick' ? Permissions.KICK_MEMBERS : Permissions.BAN_MEMBERS;
 		const manageableMembers = membersToUse.filter((member) => ctx.canManageUser(member.user.id, permission));

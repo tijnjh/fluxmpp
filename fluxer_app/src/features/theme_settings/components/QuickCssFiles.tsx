@@ -6,7 +6,7 @@ import Accounts from '@app/features/auth/state/Accounts';
 import {CANCEL_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors';
 import {downloadTextFile} from '@app/features/platform/utils/DownloadFile';
 import * as ThemeProfileCommands from '@app/features/theme/commands/ThemeProfileCommands';
-import {ShareThemeModal} from '@app/features/theme/components/modals/ShareThemeModal';
+// import {ShareThemeModal} from '@app/features/theme/components/modals/ShareThemeModal'; // xmppcord: unused
 import {remFromPx} from '@app/features/theme/layout/RemFromPx';
 import ThemeEditTarget, {type ThemeTarget} from '@app/features/theme/state/ThemeEditTarget';
 import ThemeLibrary, {getThemeLabel, type ThemeLibraryTheme} from '@app/features/theme/state/ThemeLibrary';
@@ -45,6 +45,7 @@ import {QUICK_CSS_SECTION_DESCRIPTOR} from '@app/features/user/components/settin
 import type {EditorView} from '@codemirror/view';
 import {msg} from '@lingui/core/macro';
 import {Trans, useLingui} from '@lingui/react/macro';
+// import {ShareNetworkIcon} from '@phosphor-icons/react'; // xmppcord: unused
 import {
 	ArrowCounterClockwiseIcon,
 	CopyIcon,
@@ -53,7 +54,6 @@ import {
 	FloppyDiskIcon,
 	LinkBreakIcon,
 	PlayIcon,
-	ShareNetworkIcon,
 	UploadSimpleIcon,
 } from '@phosphor-icons/react';
 import {observer} from 'mobx-react-lite';
@@ -138,10 +138,10 @@ const WE_COULDN_T_COPY_THAT_DESCRIPTOR = msg({
 	message: "We couldn't copy that.",
 	comment: 'Error message in the quick CSS editor window.',
 });
-const ADD_SOME_CSS_BEFORE_SHARING_DESCRIPTOR = msg({
-	message: 'Add some CSS before sharing.',
-	comment: 'Error message in the quick CSS editor window when sharing empty quick CSS.',
-});
+// const ADD_SOME_CSS_BEFORE_SHARING_DESCRIPTOR = msg({
+// 	message: 'Add some CSS before sharing.',
+// 	comment: 'Error message in the quick CSS editor window when sharing empty quick CSS.',
+// }); // xmppcord: unused
 const UNDO_ALL_CHANGES_DESCRIPTOR = msg({
 	message: 'Undo all changes',
 	comment:
@@ -284,24 +284,24 @@ const QuickCssFile: React.FC<QuickCssFileProps> = observer(({filePicker, target,
 				),
 			);
 	};
-	const handleShare = () => {
-		if (draft.trim().length === 0) {
-			showThemeSettingsErrorModal(
-				i18n,
-				() => i18n._(ADD_SOME_CSS_BEFORE_SHARING_DESCRIPTOR),
-				'theme-settings.quick-css-editor-window.share-empty-error-modal',
-			);
-			return;
-		}
-		ModalCommands.push(
-			modal(() => (
-				<ShareThemeModal
-					themeCss={draft}
-					data-flx="theme-settings.quick-css-editor-window.handle-share.share-theme-modal"
-				/>
-			)),
-		);
-	};
+	// const handleShare = () => {
+	// 	if (draft.trim().length === 0) {
+	// 		showThemeSettingsErrorModal(
+	// 			i18n,
+	// 			() => i18n._(ADD_SOME_CSS_BEFORE_SHARING_DESCRIPTOR),
+	// 			'theme-settings.quick-css-editor-window.share-empty-error-modal',
+	// 		);
+	// 		return;
+	// 	}
+	// 	ModalCommands.push(
+	// 		modal(() => (
+	// 			<ShareThemeModal
+	// 				themeCss={draft}
+	// 				data-flx="theme-settings.quick-css-editor-window.handle-share.share-theme-modal"
+	// 			/>
+	// 		)),
+	// 	);
+	// }; // xmppcord: unused
 	const handleUndoAll = () => {
 		replace(openedValue);
 		ToastCommands.success(i18n._(QUICK_CSS_RESTORED_DESCRIPTOR));
@@ -362,13 +362,14 @@ const QuickCssFile: React.FC<QuickCssFileProps> = observer(({filePicker, target,
 					>
 						<Trans>Copy</Trans>
 					</MenuItem>
+					{/* xmppcord: no server that keeps shared themes
 					<MenuItem
 						icon={menuIcon(ShareNetworkIcon)}
 						onClick={select(handleShare)}
 						data-flx="theme-settings.quick-css-files.quick-css-file.menu-share"
 					>
 						<Trans>Share</Trans>
-					</MenuItem>
+					</MenuItem> */}
 				</MenuGroup>
 				<MenuGroup data-flx="theme-settings.quick-css-files.quick-css-file.menu-reset">
 					<MenuItem

@@ -4,10 +4,10 @@ import {ConfirmModal} from '@app/features/app/components/dialogs/ConfirmModal';
 import {SettingsSection} from '@app/features/app/components/dialogs/shared/SettingsSection';
 import {CANCEL_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors';
 import {downloadTextFile} from '@app/features/platform/utils/DownloadFile';
-import {ShareThemeModal} from '@app/features/theme/components/modals/ShareThemeModal';
+// import {ShareThemeModal} from '@app/features/theme/components/modals/ShareThemeModal'; // xmppcord: unused
 import ThemeEditTarget from '@app/features/theme/state/ThemeEditTarget';
 import ThemeLibrary from '@app/features/theme/state/ThemeLibrary';
-import ThemeProfile from '@app/features/theme/state/ThemeProfile';
+// import ThemeProfile from '@app/features/theme/state/ThemeProfile'; // xmppcord: unused
 import * as ThemeSettingsCommands from '@app/features/theme_settings/commands/ThemeSettingsCommands';
 import {useCurrentAccountLabels} from '@app/features/theme_settings/hooks/useCurrentAccountLabels';
 import styles from '@app/features/theme_settings/ThemesTab.module.css';
@@ -23,19 +23,20 @@ import * as ToastCommands from '@app/features/ui/commands/ToastCommands';
 import {readFileText} from '@app/features/user/components/modals/tabs/appearance_tab/theme/ThemeUtils';
 import {SHARE_AND_BACK_UP_SECTION_DESCRIPTOR} from '@app/features/user/components/settings_utils/section_registry/ThemesSections';
 import {msg} from '@lingui/core/macro';
-import {Trans, useLingui} from '@lingui/react/macro';
+// import {Trans} from '@lingui/react/macro'; // xmppcord: unused
+import {useLingui} from '@lingui/react/macro';
 import {observer} from 'mobx-react-lite';
 import type React from 'react';
 import {useRef} from 'react';
 
-const SHARE_YOUR_THEME_DESCRIPTOR = msg({
-	message: 'Share your theme',
-	comment: 'Row title in the "Share and back up" section in Settings > Themes.',
-});
-const SHARE_YOUR_THEME_DESCRIPTION_DESCRIPTOR = msg({
-	message: 'Create a link to your theme or copy its CSS.',
-	comment: 'Row description in the "Share and back up" section in Settings > Themes.',
-});
+// const SHARE_YOUR_THEME_DESCRIPTOR = msg({
+// 	message: 'Share your theme',
+// 	comment: 'Row title in the "Share and back up" section in Settings > Themes.',
+// }); // xmppcord: unused
+// const SHARE_YOUR_THEME_DESCRIPTION_DESCRIPTOR = msg({
+// 	message: 'Create a link to your theme or copy its CSS.',
+// 	comment: 'Row description in the "Share and back up" section in Settings > Themes.',
+// }); // xmppcord: unused
 const EXPORT_LIBRARY_DESCRIPTION_DESCRIPTOR = msg({
 	message: 'Save all your themes and assets to one file.',
 	comment: 'Row description for "Export library" in Settings > Themes.',
@@ -68,10 +69,10 @@ const RESET_DATA_DESCRIPTOR = msg({
 	message: 'Reset data',
 	comment: 'Button that resets theme data in Settings > Themes.',
 });
-const NO_THEME_TO_SHARE_DESCRIPTOR = msg({
-	message: 'Turn on a saved theme or write some quick CSS before sharing.',
-	comment: 'Error shown when sharing a theme in Settings > Themes while nothing is turned on and quick CSS is empty.',
-});
+// const NO_THEME_TO_SHARE_DESCRIPTOR = msg({
+// 	message: 'Turn on a saved theme or write some quick CSS before sharing.',
+// 	comment: 'Error shown when sharing a theme in Settings > Themes while nothing is turned on and quick CSS is empty.',
+// }); // xmppcord: unused
 const IMPORTED_LIBRARY_DESCRIPTOR = msg({
 	message:
 		'Imported {themes, plural, one {# theme} other {# themes}} and {assets, plural, one {# asset} other {# assets}}.',
@@ -115,29 +116,29 @@ export const ShareAndBackUpSection: React.FC = observer(() => {
 			? i18n._(RESET_DESKTOP_THEME_DATA_DESCRIPTION_DESCRIPTOR)
 			: i18n._(RESET_ACCOUNT_THEME_DATA_DESCRIPTION_DESCRIPTOR, {username, instanceName});
 	const libraryImportRef = useRef<HTMLInputElement | null>(null);
-	const handleShare = () => {
-		const target = ThemeEditTarget.target;
-		const css = [ThemeLibrary.themeCssFor(ThemeLibrary.enabledIdsFor(target)), ThemeProfile.customThemeCssFor(target)]
-			.map((value) => value?.trim() ?? '')
-			.filter(Boolean)
-			.join('\n\n');
-		if (!css) {
-			showThemeSettingsErrorModal(
-				i18n,
-				() => i18n._(NO_THEME_TO_SHARE_DESCRIPTOR),
-				'theme-settings.share-and-back-up-section.share-empty-error-modal',
-			);
-			return;
-		}
-		ModalCommands.push(
-			modal(() => (
-				<ShareThemeModal
-					themeCss={css}
-					data-flx="theme-settings.share-and-back-up-section.handle-share.share-theme-modal"
-				/>
-			)),
-		);
-	};
+	// const handleShare = () => {
+	// 	const target = ThemeEditTarget.target;
+	// 	const css = [ThemeLibrary.themeCssFor(ThemeLibrary.enabledIdsFor(target)), ThemeProfile.customThemeCssFor(target)]
+	// 		.map((value) => value?.trim() ?? '')
+	// 		.filter(Boolean)
+	// 		.join('\n\n');
+	// 	if (!css) {
+	// 		showThemeSettingsErrorModal(
+	// 			i18n,
+	// 			() => i18n._(NO_THEME_TO_SHARE_DESCRIPTOR),
+	// 			'theme-settings.share-and-back-up-section.share-empty-error-modal',
+	// 		);
+	// 		return;
+	// 	}
+	// 	ModalCommands.push(
+	// 		modal(() => (
+	// 			<ShareThemeModal
+	// 				themeCss={css}
+	// 				data-flx="theme-settings.share-and-back-up-section.handle-share.share-theme-modal"
+	// 			/>
+	// 		)),
+	// 	);
+	// }; // xmppcord: unused
 	const handleExportLibrary = () => {
 		void ThemeLibrary.buildExportPayload().then((payload) => {
 			downloadTextFile(JSON.stringify(payload, null, 2), 'fluxer-theme-library.json', 'application/json;charset=utf-8');
@@ -185,6 +186,7 @@ export const ShareAndBackUpSection: React.FC = observer(() => {
 			data-flx="theme-settings.share-and-back-up-section.share-and-back-up"
 		>
 			<div className={styles.list} data-flx="theme-settings.share-and-back-up-section.list">
+				{/* xmppcord: no server that keeps shared themes
 				<ActionRow
 					title={i18n._(SHARE_YOUR_THEME_DESCRIPTOR)}
 					description={i18n._(SHARE_YOUR_THEME_DESCRIPTION_DESCRIPTOR)}
@@ -198,7 +200,7 @@ export const ShareAndBackUpSection: React.FC = observer(() => {
 					>
 						<Trans>Share theme</Trans>
 					</Button>
-				</ActionRow>
+				</ActionRow> */}
 				<ActionRow
 					title={i18n._(EXPORT_LIBRARY_DESCRIPTOR)}
 					description={i18n._(EXPORT_LIBRARY_DESCRIPTION_DESCRIPTOR)}

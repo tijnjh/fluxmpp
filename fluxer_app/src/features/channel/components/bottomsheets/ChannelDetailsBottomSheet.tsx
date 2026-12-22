@@ -20,6 +20,7 @@ import type {
 	ChannelDetailsTab,
 } from '@app/features/channel/components/bottomsheets/ChannelDetailsBottomSheetTypes';
 import {ChannelSearchBottomSheet} from '@app/features/channel/components/bottomsheets/ChannelSearchBottomSheet';
+// import {SEARCH_DESCRIPTOR} from '@app/features/channel/components/bottomsheets/channel_details_bottom_sheet/ChannelDetailsBottomSheetShared'; // xmppcord: unused
 import {
 	ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_DESCRIPTOR,
 	CHANNEL_DESCRIPTOR,
@@ -40,7 +41,6 @@ import {
 	MARKED_AS_READ_DESCRIPTOR,
 	MUTE_DESCRIPTOR,
 	PINNED_GROUP_DESCRIPTOR,
-	SEARCH_DESCRIPTOR,
 	THIS_CHANNEL_DESCRIPTOR,
 	UNMUTE_DESCRIPTOR,
 	UNPINNED_GROUP_DESCRIPTOR,
@@ -99,13 +99,9 @@ import {buildChannelLink} from '@app/features/messaging/utils/MessageLinkUtils';
 
 import * as ReadStateCommands from '@app/features/read_state/commands/ReadStateCommands';
 import {ThreadMembersList} from '@app/features/threads/components/ThreadMembersPanel';
-import {
-	MembersIcon,
-	MoreOptionsVerticalIcon,
-	MuteIcon,
-	PinIcon,
-	SearchIcon,
-} from '@app/features/ui/action_menu/ContextMenuIcons';
+// import {PinIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
+// import {SearchIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
+import {MembersIcon, MoreOptionsVerticalIcon, MuteIcon} from '@app/features/ui/action_menu/ContextMenuIcons';
 import * as ModalCommands from '@app/features/ui/commands/ModalCommands';
 import {modal} from '@app/features/ui/commands/ModalCommands';
 import * as TextCopyCommands from '@app/features/ui/commands/TextCopyCommands';
@@ -537,12 +533,13 @@ export const ChannelDetailsBottomSheet: React.FC<ChannelDetailsBottomSheetProps>
 										isActive={isMuted}
 										data-flx="channel.channel-details-bottom-sheet.quick-action-button.bell-click"
 									/>
+									{/* xmppcord: no search over xmpp
 									<QuickActionButton
 										icon={<SearchIcon size={20} data-flx="channel.channel-details-bottom-sheet.search-icon" />}
 										label={i18n._(SEARCH_DESCRIPTOR)}
 										onClick={() => setSearchSheetOpen(true)}
 										data-flx="channel.channel-details-bottom-sheet.quick-action-button.search-click"
-									/>
+									/> */}
 									{canFollowAnnouncementChannel(channel) && (
 										<QuickActionButton
 											icon={
@@ -557,17 +554,20 @@ export const ChannelDetailsBottomSheet: React.FC<ChannelDetailsBottomSheetProps>
 											data-flx="channel.channel-details-bottom-sheet.quick-action-button.follow-click"
 										/>
 									)}
-									<QuickActionButton
-										icon={
-											<MoreOptionsVerticalIcon
-												size={20}
-												data-flx="channel.channel-details-bottom-sheet.more-options-vertical-icon"
-											/>
-										}
-										label={i18n._(MORE_DESCRIPTOR)}
-										onClick={() => setMoreOptionsSheetOpen(true)}
-										data-flx="channel.channel-details-bottom-sheet.quick-action-button.cog-click"
-									/>
+									{/* xmppcord: nothing is left in the menu of a chat */}
+									{!isDM && (
+										<QuickActionButton
+											icon={
+												<MoreOptionsVerticalIcon
+													size={20}
+													data-flx="channel.channel-details-bottom-sheet.more-options-vertical-icon"
+												/>
+											}
+											label={i18n._(MORE_DESCRIPTOR)}
+											onClick={() => setMoreOptionsSheetOpen(true)}
+											data-flx="channel.channel-details-bottom-sheet.quick-action-button.cog-click"
+										/>
+									)}
 								</div>
 							</div>
 							<div
@@ -596,6 +596,7 @@ export const ChannelDetailsBottomSheet: React.FC<ChannelDetailsBottomSheetProps>
 									/>
 									<Trans>Members</Trans>
 								</button>
+								{/* xmppcord: no pins over xmpp
 								<button
 									id={pinsTabId}
 									type="button"
@@ -615,7 +616,7 @@ export const ChannelDetailsBottomSheet: React.FC<ChannelDetailsBottomSheetProps>
 										data-flx="channel.channel-details-bottom-sheet.tab-icon--2"
 									/>
 									<Trans>Pins</Trans>
-								</button>
+								</button> */}
 							</div>
 							<div className={styles.contentArea} data-flx="channel.channel-details-bottom-sheet.content-area">
 								{activeTab === 'members' && (

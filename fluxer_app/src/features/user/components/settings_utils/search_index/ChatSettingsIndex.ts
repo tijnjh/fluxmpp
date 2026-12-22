@@ -417,11 +417,11 @@ const CHOOSE_HOW_CHAT_MOVES_AFTER_YOU_SEND_A_MESSAGE_DESCRIPTOR = msg({
 });
 
 const DOUBLE_CLICK_MESSAGE_ACTIONS_DESCRIPTOR = msg({
-	message: 'Double-click a message to edit or quote',
+	message: 'Double-click a message to quote it',
 	comment: 'Settings search entry label. Names the settings search entry in the settings UI.',
 });
 const DOUBLE_CLICK_EDITS_OR_QUOTES_DESCRIPTOR = msg({
-	message: "Double-click your own message to edit it, or someone else's message to quote it",
+	message: 'Puts the message in your text area as a quote',
 	comment: 'Settings search entry description. One-line summary of what the settings search entry controls.',
 });
 const QUICK_QUOTE_DESCRIPTOR = msg({

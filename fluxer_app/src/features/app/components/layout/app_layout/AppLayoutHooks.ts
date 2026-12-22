@@ -201,13 +201,15 @@ export const useNagbarConditions = (): NagbarConditions => {
 	const canShowDesktopDownload = (() => {
 		if (nagbarState.forceHideDesktopDownload) return false;
 		if (nagbarState.forceDesktopDownload) return true;
-		return isDesktopBrowser && syncedDismissalsLoaded && !nagbarState.desktopDownloadDismissed;
+		// xmppcord: the apps of fluxer do not speak xmpp
+		return false && isDesktopBrowser && syncedDismissalsLoaded && !nagbarState.desktopDownloadDismissed;
 	})();
 	const canShowMobileApp = (() => {
 		if (nagbarState.forceHideMobileApp) return false;
 		if (nagbarState.forceMobileApp) return true;
 		if (hasBrokenElectronNativeContext) return false;
-		return syncedDismissalsLoaded && !nagbarState.mobileAppDismissed;
+		// xmppcord: the apps of fluxer do not speak xmpp
+		return false && syncedDismissalsLoaded && !nagbarState.mobileAppDismissed;
 	})();
 	const canShowVisionaryMfa = (() => {
 		if (isSelfHosted) return false;

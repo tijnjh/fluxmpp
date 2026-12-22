@@ -277,6 +277,10 @@ export function useLexicalAutocomplete({
 		if (!allowMediaOptions && isAutocompleteMediaTrigger(trigger.type)) {
 			return null;
 		}
+		// xmppcord: only this browser knows the id in a link to a channel, and there are no gifs, stickers or saved media
+		if (trigger.type === 'channel' || isAutocompleteMediaTrigger(trigger.type)) {
+			return null;
+		}
 		return trigger;
 	}, [allowMediaOptions, allowedTriggers, channel, textUpToCursor]);
 	const autocompleteTriggerType = autocompleteTrigger == null ? null : autocompleteTrigger.type;

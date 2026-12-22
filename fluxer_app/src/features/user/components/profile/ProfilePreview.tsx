@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import {CustomStatusDisplay} from '@app/features/app/components/shared/custom_status_display/CustomStatusDisplay';
-import Guilds from '@app/features/guild/state/Guilds';
+// import Guilds from '@app/features/guild/state/Guilds'; // xmppcord: unused
 import type {GuildMember} from '@app/features/member/models/GuildMember';
 import {Button} from '@app/features/ui/button/Button';
 import * as ModalCommands from '@app/features/ui/commands/ModalCommands';
@@ -10,11 +10,8 @@ import FocusRing from '@app/features/ui/focus_ring/FocusRing';
 import {Tooltip} from '@app/features/ui/tooltip/Tooltip';
 import {UserProfileModal} from '@app/features/user/components/modals/UserProfileModal';
 import {UserProfileBadges} from '@app/features/user/components/popouts/UserProfileBadges';
-import {
-	UserProfileMembershipInfo,
-	UserProfilePreviewBio,
-	UserProfileTimezoneInfo,
-} from '@app/features/user/components/popouts/UserProfileShared';
+// import {UserProfileMembershipInfo} from '@app/features/user/components/popouts/UserProfileShared'; // xmppcord: unused
+import {UserProfilePreviewBio, UserProfileTimezoneInfo} from '@app/features/user/components/popouts/UserProfileShared';
 import styles from '@app/features/user/components/profile/ProfilePreview.module.css';
 import {ProfileCardBanner} from '@app/features/user/components/profile/profile_card/ProfileCardBanner';
 import {ProfileCardContent} from '@app/features/user/components/profile/profile_card/ProfileCardContent';
@@ -24,7 +21,7 @@ import {ProfileCardUserInfo} from '@app/features/user/components/profile/profile
 import {useProfileCardDisplayState} from '@app/features/user/components/profile/useProfileCardDisplayState';
 import {useAutoplayExpandedProfileAnimations} from '@app/features/user/hooks/useAutoplayExpandedProfileAnimations';
 import {useOwnProfileBadges} from '@app/features/user/hooks/useOwnProfileBadges';
-import type {Profile} from '@app/features/user/models/Profile';
+// import type {Profile} from '@app/features/user/models/Profile'; // xmppcord: unused
 import type {User} from '@app/features/user/models/User';
 import type {CustomStatus} from '@app/features/user/state/CustomStatus';
 import * as NicknameUtils from '@app/features/user/utils/NicknameUtils';
@@ -89,7 +86,7 @@ export const ProfilePreview: React.FC<ProfilePreviewProps> = observer(
 		previewProfileBadges,
 		ignoreGuildAvatarInPreview,
 		ignoreGuildBannerInPreview,
-		showMembershipInfo = true,
+		// showMembershipInfo = true, // xmppcord: unused
 		showMessageButton = true,
 		showPreviewLabel = true,
 		previewCustomStatus,
@@ -221,7 +218,7 @@ export const ProfilePreview: React.FC<ProfilePreviewProps> = observer(
 			previewNick || (guildId ? NicknameUtils.getNickname(previewUser, guildId) : previewUser.displayName);
 		const borderColor = accentColor;
 		const bannerColor = accentColor;
-		const selectedGuild = guildId ? Guilds.getGuild(guildId) : null;
+		// const selectedGuild = guildId ? Guilds.getGuild(guildId) : null; // xmppcord: unused
 		const hasPreviewStatus = previewCustomStatus !== undefined;
 		const handlePreviewKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
 			if (event.key === 'Enter' || event.key === ' ') {
@@ -289,13 +286,14 @@ export const ProfilePreview: React.FC<ProfilePreviewProps> = observer(
 								profile={mockProfile}
 								data-flx="user.profile.profile-preview.user-profile-timezone-info"
 							/>
+							{/* xmppcord: nobody knows when an account was made, the date was not true
 							{showMembershipInfo && (
 								<UserProfileMembershipInfo
 									profile={{...mockProfile, guild: selectedGuild, guildMember} as Profile}
 									user={previewUser}
 									data-flx="user.profile.profile-preview.user-profile-membership-info"
 								/>
-							)}
+							)} */}
 						</ProfileCardContent>
 						{showMessageButton && (
 							<ProfileCardFooter data-flx="user.profile.profile-preview.profile-card-footer">

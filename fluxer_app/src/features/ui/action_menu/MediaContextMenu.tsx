@@ -7,6 +7,7 @@ import FavoritesRollout from '@app/features/favorites/state/FavoritesRollout';
 import type {Message} from '@app/features/messaging/models/MessagingMessage';
 import {SubMenu as MenuItemSubmenu} from '@app/features/ui/action_menu/ContextMenu';
 import {
+	hasAddress,
 	type MediaMenuDataProps,
 	mediaMenuItemIds,
 	useMediaMenuData,
@@ -178,7 +179,8 @@ export const MediaContextMenu: React.FC<MediaContextMenuProps> = observer(
 				expiresAt: new Date(Date.now() - MS_PER_HOUR).toISOString(),
 			});
 		const clearMock = () => setAttachmentMock(attachmentId!, null);
-		const supportsReverseImageSearch = type === 'image' || type === 'gif' || type === 'gifv';
+		const supportsReverseImageSearch =
+			hasAddress(originalSrc) && (type === 'image' || type === 'gif' || type === 'gifv');
 		const inlineMediaItems = (
 			<>
 				{inlineFavoriteItem && (

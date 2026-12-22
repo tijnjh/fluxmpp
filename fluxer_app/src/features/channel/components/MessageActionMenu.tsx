@@ -15,37 +15,37 @@ import {
 import {useQuickReactionEmojis} from '@app/features/channel/state/QuickReactionStore';
 import {MessageDebugModal} from '@app/features/devtools/components/debug/MessageDebugModal';
 import type {FlatEmoji} from '@app/features/emoji/types/EmojiTypes';
-import FavoritesRollout from '@app/features/favorites/state/FavoritesRollout';
+// import FavoritesRollout from '@app/features/favorites/state/FavoritesRollout'; // xmppcord: unused
+// import {COPY_MESSAGE_ID_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
+// import {COPY_MESSAGE_LINK_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
 import {
 	ADD_REACTION_DESCRIPTOR,
-	COPY_MESSAGE_ID_DESCRIPTOR,
-	COPY_MESSAGE_LINK_DESCRIPTOR,
 	DELETE_MESSAGE_DESCRIPTOR,
 	EDIT_MESSAGE_DESCRIPTOR,
 	REPLY_DESCRIPTOR,
 	TRY_AGAIN_DESCRIPTOR,
 } from '@app/features/i18n/utils/CommonMessageDescriptors';
 // import {BOOKMARK_MESSAGE_DESCRIPTOR, END_POLL_NOW_DESCRIPTOR, MARK_AS_UNREAD_DESCRIPTOR, PIN_MESSAGE_DESCRIPTOR, REMOVE_BOOKMARK_DESCRIPTOR, REPORT_MESSAGE_DESCRIPTOR, SUPPRESS_EMBEDS_DESCRIPTOR, UNPIN_MESSAGE_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
-import * as SavedMessageCommands from '@app/features/messaging/commands/SavedMessageCommands';
+// import * as SavedMessageCommands from '@app/features/messaging/commands/SavedMessageCommands'; // xmppcord: unused
 import {useMessageReactions as useMessageReactionsSnapshot} from '@app/features/messaging/hooks/useMessageReactionStore';
 import type {Message} from '@app/features/messaging/models/MessagingMessage';
 // import MessagePollVotes from '@app/features/messaging/state/MessagePollVotes'; // xmppcord: unused
-import SavedMessageState from '@app/features/messaging/state/SavedMessageState';
-import SavedMessages from '@app/features/messaging/state/SavedMessages';
+// import SavedMessageState from '@app/features/messaging/state/SavedMessageState'; // xmppcord: unused
+// import SavedMessages from '@app/features/messaging/state/SavedMessages'; // xmppcord: unused
 import {openReportMessageModal} from '@app/features/moderation/utils/ReportActionUtils';
 import Permission from '@app/features/permissions/state/Permission';
 // import {openCreateThread} from '@app/features/threads/commands/ThreadNavigation'; // xmppcord: unused
 // import {CREATE_THREAD_DESCRIPTOR} from '@app/features/threads/utils/ThreadMessageDescriptors'; // xmppcord: unused
+// import {CopyIdIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
+// import {CopyLinkIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
 import {
 	AddReactionIcon,
-	CopyIdIcon,
-	CopyLinkIcon,
 	CopyMessageTextIcon,
 	DebugMessageIcon,
 	DeleteIcon,
 	EditMessageIcon,
-	RemoveAllReactionsIcon,
 	QuoteIcon,
+	RemoveAllReactionsIcon,
 	RetryIcon,
 	SpeakMessageIcon,
 	StopSpeakingIcon,
@@ -170,17 +170,20 @@ export const useMessageActionMenuData = (
 		[message, permissions?.channel, sourceChannel, onClose, i18n.locale],
 	);
 	const supportsInteractiveActions = !isClientSystemMessage(message);
-	const canBookmark = message.isUserMessage() && supportsInteractiveActions;
-	const favoritesEnabled = FavoritesRollout.enabled;
-	const saved = favoritesEnabled ? SavedMessageState.get(message.id) : SavedMessages.isSaved(message.id);
-	useEffect(() => {
-		if (!favoritesEnabled) void SavedMessageCommands.ensureAllLoaded();
-	}, [favoritesEnabled]);
-	useEffect(() => {
-		if (favoritesEnabled && canBookmark && message.state === MessageStates.SENT) {
-			SavedMessageCommands.refreshSavedStateIfStale(message.channelId, message.id);
-		}
-	}, [favoritesEnabled, canBookmark, message.state, message.channelId, message.id]);
+	// const canBookmark = message.isUserMessage() && supportsInteractiveActions; // xmppcord: unused
+	// const favoritesEnabled = FavoritesRollout.enabled; // xmppcord: unused
+	// xmppcord: no bookmarks over xmpp
+	// const saved = favoritesEnabled ? SavedMessageState.get(message.id) : SavedMessages.isSaved(message.id);
+	// xmppcord: no bookmarks over xmpp
+	// useEffect(() => {
+	// 	if (!favoritesEnabled) void SavedMessageCommands.ensureAllLoaded();
+	// }, [favoritesEnabled]);
+	// xmppcord: no bookmarks over xmpp
+	// useEffect(() => {
+	// 	if (favoritesEnabled && canBookmark && message.state === MessageStates.SENT) {
+	// 		SavedMessageCommands.refreshSavedStateIfStale(message.channelId, message.id);
+	// 	}
+	// }, [favoritesEnabled, canBookmark, message.state, message.channelId, message.id]);
 	const channel = permissions?.channel ?? sourceChannel ?? null;
 	const shouldBuildQuickReactions = permissions?.canAddReactions === true && message.state === MessageStates.SENT;
 	const reactionEmojiLimit = Math.max(quickReactionCount, submenuReactionCount);
@@ -410,17 +413,18 @@ export const useMessageActionMenuData = (
 					),
 				});
 			}
-			if (supportsInteractiveActions) {
-				utilityActions.push({
-					id: messageActionMenuItemIds.copyMessageLink,
-					icon: <CopyLinkIcon size={20} data-flx="channel.message-action-menu.groups.copy-link-icon" />,
-					label: i18n._(COPY_MESSAGE_LINK_DESCRIPTOR),
-					onClick: handlers.handleCopyMessageLink,
-					shortcut: (
-						<KeybindHint action="message_copy_link" data-flx="channel.message-action-menu.groups.keybind-hint--10" />
-					),
-				});
-			}
+			// xmppcord: a link to a message only works in this browser
+			// if (supportsInteractiveActions) {
+			// 	utilityActions.push({
+			// 		id: messageActionMenuItemIds.copyMessageLink,
+			// 		icon: <CopyLinkIcon size={20} data-flx="channel.message-action-menu.groups.copy-link-icon" />,
+			// 		label: i18n._(COPY_MESSAGE_LINK_DESCRIPTOR),
+			// 		onClick: handlers.handleCopyMessageLink,
+			// 		shortcut: (
+			// 			<KeybindHint action="message_copy_link" data-flx="channel.message-action-menu.groups.keybind-hint--10" />
+			// 		),
+			// 	});
+			// }
 			if (effectiveContent) {
 				utilityActions.push({
 					id: messageActionMenuItemIds.copyMessage,
@@ -448,15 +452,16 @@ export const useMessageActionMenuData = (
 					),
 				});
 			}
-			utilityActions.push({
-				id: messageActionMenuItemIds.copyMessageId,
-				icon: <CopyIdIcon size={20} data-flx="channel.message-action-menu.groups.copy-id-icon" />,
-				label: i18n._(COPY_MESSAGE_ID_DESCRIPTOR),
-				onClick: handlers.handleCopyMessageId,
-				shortcut: (
-					<KeybindHint action="message_copy_id" data-flx="channel.message-action-menu.groups.keybind-hint--13" />
-				),
-			});
+			// xmppcord: ids mean nothing to others
+			// utilityActions.push({
+			// 	id: messageActionMenuItemIds.copyMessageId,
+			// 	icon: <CopyIdIcon size={20} data-flx="channel.message-action-menu.groups.copy-id-icon" />,
+			// 	label: i18n._(COPY_MESSAGE_ID_DESCRIPTOR),
+			// 	onClick: handlers.handleCopyMessageId,
+			// 	shortcut: (
+			// 		<KeybindHint action="message_copy_id" data-flx="channel.message-action-menu.groups.keybind-hint--13" />
+			// 	),
+			// });
 			if (developerMode) {
 				utilityActions.push({
 					id: messageActionMenuItemIds.debugMessage,
@@ -502,8 +507,6 @@ export const useMessageActionMenuData = (
 	}, [
 		message,
 		handlers,
-		canBookmark,
-		saved,
 		onClose,
 		onDelete,
 		onOpenEmojiPicker,

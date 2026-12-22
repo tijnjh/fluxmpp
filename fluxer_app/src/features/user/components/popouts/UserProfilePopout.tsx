@@ -5,6 +5,7 @@ import {CustomStatusDisplay} from '@app/features/app/components/shared/custom_st
 import {useHover} from '@app/features/app/hooks/useHover';
 import RuntimeConfig from '@app/features/app/state/RuntimeConfig';
 import Authentication from '@app/features/auth/state/Authentication';
+import {canOpenDM} from '@app/features/channel/commands/PrivateChannelCommands';
 import DeveloperOptions from '@app/features/devtools/state/DeveloperOptions';
 import {OPEN_DM_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors';
 import type {GuildMember} from '@app/features/member/models/GuildMember';
@@ -31,14 +32,14 @@ import {LimitedProfileNotice} from '@app/features/user/components/popouts/Limite
 import {UserProfileBadges} from '@app/features/user/components/popouts/UserProfileBadges';
 import {UserProfileDataWarning} from '@app/features/user/components/popouts/UserProfileDataWarning';
 import styles from '@app/features/user/components/popouts/UserProfilePopout.module.css';
+// import {UserProfileMembershipInfo} from '@app/features/user/components/popouts/UserProfileShared'; // xmppcord: unused
 import {
 	UserProfileConnections,
-	UserProfileMembershipInfo,
 	UserProfilePreviewBio,
 	UserProfileRoles,
 	UserProfileTimezoneInfo,
 } from '@app/features/user/components/popouts/UserProfileShared';
-import {ProfileCardActions} from '@app/features/user/components/profile/profile_card/ProfileCardActions';
+// import {ProfileCardActions} from '@app/features/user/components/profile/profile_card/ProfileCardActions'; // xmppcord: unused
 import {ProfileCardBanner} from '@app/features/user/components/profile/profile_card/ProfileCardBanner';
 import {ProfileCardContent} from '@app/features/user/components/profile/profile_card/ProfileCardContent';
 import {ProfileCardFooter} from '@app/features/user/components/profile/profile_card/ProfileCardFooter';
@@ -79,7 +80,7 @@ interface UserProfilePopoutProps {
 export const UserProfilePopout: React.FC<UserProfilePopoutProps> = observer(
 	({popoutKey, user, isWebhook, guildId, guildMember: providedGuildMember, onClose}) => {
 		const {i18n} = useLingui();
-		const [hoverRef, isHovering] = useHover();
+		const [hoverRef] = useHover();
 		const storedGuildMember = guildId ? GuildMembers.getMember(guildId, user.id) : null;
 		const profileGuildId = isWebhook ? undefined : guildId;
 		const fallbackProfile = useMemo(() => createMockProfile(user), [user]);
@@ -135,9 +136,9 @@ export const UserProfilePopout: React.FC<UserProfilePopoutProps> = observer(
 		const handleOpenFullProfile = useCallback(() => {
 			openFullProfile();
 		}, [openFullProfile]);
-		const handleOpenFullProfileNote = useCallback(() => {
-			openFullProfile(true);
-		}, [openFullProfile]);
+		// const handleOpenFullProfileNote = useCallback(() => {
+		// 	openFullProfile(true);
+		// }, [openFullProfile]); // xmppcord: unused
 		useEffect(() => {
 			if (!guildId || !user.id || isWebhook) {
 				return;
@@ -307,16 +308,17 @@ export const UserProfilePopout: React.FC<UserProfilePopoutProps> = observer(
 					isWebhook={isWebhook}
 					onDisplayNameClick={!isWebhook ? handleOpenFullProfile : undefined}
 					onUsernameClick={!isWebhook ? handleOpenFullProfile : undefined}
-					actions={
-						!isWebhook && (
-							<ProfileCardActions
-								userId={user.id}
-								isHovering={isHovering}
-								onNoteClick={handleOpenFullProfileNote}
-								data-flx="user.user-profile-popout.profile-card-actions"
-							/>
-						)
-					}
+					// xmppcord: no notes over xmpp
+					// actions={
+					// 	!isWebhook && (
+					// 		<ProfileCardActions
+					// 			userId={user.id}
+					// 			isHovering={isHovering}
+					// 			onNoteClick={handleOpenFullProfileNote}
+					// 			data-flx="user.user-profile-popout.profile-card-actions"
+					// 		/>
+					// 	)
+					// }
 					data-flx="user.user-profile-popout.profile-card-user-info"
 				/>
 				{!isWebhook && presenceCustomStatus && (
@@ -349,13 +351,14 @@ export const UserProfilePopout: React.FC<UserProfilePopoutProps> = observer(
 				{profile && (
 					<UserProfileTimezoneInfo profile={profile} data-flx="user.user-profile-popout.user-profile-timezone-info" />
 				)}
+				{/* xmppcord: nobody knows when an account was made, the date was not true
 				{profile && (
 					<UserProfileMembershipInfo
 						profile={profile}
 						user={user}
 						data-flx="user.user-profile-popout.user-profile-membership-info"
 					/>
-				)}
+				)} */}
 				{!isWebhook && profile && (
 					<UserProfileRoles
 						profile={profile}
@@ -387,7 +390,7 @@ export const UserProfilePopout: React.FC<UserProfilePopoutProps> = observer(
 					<Trans>Edit profile</Trans>
 				</Button>
 			);
-		} else if (showProfileFooter && !isCurrentUser) {
+		} else if (showProfileFooter && !isCurrentUser && canOpenDM(user.id)) {
 			footerAction = (
 				<Button
 					small={true}
@@ -413,7 +416,7 @@ export const UserProfilePopout: React.FC<UserProfilePopoutProps> = observer(
 						{profileBanner}
 						{profileBadges}
 						{profileContent}
-						{showProfileFooter && (
+						{showProfileFooter && footerAction && (
 							<ProfileCardFooter data-flx="user.user-profile-popout.profile-card-footer">
 								{footerAction}
 							</ProfileCardFooter>

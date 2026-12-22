@@ -1069,6 +1069,7 @@ const MyProfileTabComponent = observer(function MyProfileTabComponent({
 									data-flx="user.my-profile-tab.my-profile-tab-component.preview-column"
 								>
 									<ProfilePreview
+										showMessageButton={false}
 										user={user}
 										previewAvatarUrl={avatarAsset.previewUrl}
 										previewBannerUrl={bannerAsset.previewUrl}

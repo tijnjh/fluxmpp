@@ -8,6 +8,7 @@ import {
 import {useAnimatedImageUrl} from '@app/features/app/hooks/useAnimatedImageUrl';
 import RuntimeConfig from '@app/features/app/state/RuntimeConfig';
 import Authentication from '@app/features/auth/state/Authentication';
+import * as PrivateChannelCommands from '@app/features/channel/commands/PrivateChannelCommands';
 import {GifIndicator} from '@app/features/channel/components/embeds/media/GifIndicator';
 import Channels from '@app/features/channel/state/Channels';
 import {ExpressionInfoBottomSheet} from '@app/features/expressions/components/bottomsheets/ExpressionInfoBottomSheet';
@@ -47,10 +48,10 @@ import {
 	getMutualGroupChannels,
 } from '@app/features/user/components/modals/user_profile_modal/MutualItemsUtils';
 import {UserProfileBadges} from '@app/features/user/components/popouts/UserProfileBadges';
+// import {UserProfileMembershipInfo} from '@app/features/user/components/popouts/UserProfileShared'; // xmppcord: unused
 import {
 	UserProfileBio,
 	UserProfileConnections,
-	UserProfileMembershipInfo,
 	UserProfileRoles,
 	UserProfileTimezoneInfo,
 } from '@app/features/user/components/popouts/UserProfileShared';
@@ -74,8 +75,8 @@ import {
 import {createMockProfile} from '@app/features/user/utils/ProfileUtils';
 import {SEND_FRIEND_REQUEST_DESCRIPTOR, UNBLOCK_USER_DESCRIPTOR} from '@app/features/user/utils/UserMessageDescriptors';
 import {shouldShowDiscriminator} from '@app/features/user/utils/UserTagUtils';
-import * as CallUtils from '@app/features/voice/utils/CallUtils';
-import {hasActiveDirectCallWithUser} from '@app/features/voice/utils/PrivateCallMenuUtils';
+// import * as CallUtils from '@app/features/voice/utils/CallUtils'; // xmppcord: unused
+// import {hasActiveDirectCallWithUser} from '@app/features/voice/utils/PrivateCallMenuUtils'; // xmppcord: unused
 import {TierGatedActions} from '@fluxer/constants/src/AccountTierConstants';
 import {ME} from '@fluxer/constants/src/AppConstants';
 import {Permissions} from '@fluxer/constants/src/ChannelConstants';
@@ -85,18 +86,18 @@ import {
 } from '@fluxer/constants/src/MediaProxyAssetSizes';
 import {PublicUserFlags, RelationshipTypes} from '@fluxer/constants/src/UserConstants';
 import {Trans, useLingui} from '@lingui/react/macro';
+// import {NotePencilIcon} from '@phosphor-icons/react'; // xmppcord: unused
+// import {PhoneIcon} from '@phosphor-icons/react'; // xmppcord: unused
+// import {VideoCameraIcon} from '@phosphor-icons/react'; // xmppcord: unused
 import {
 	ChatTeardropIcon,
 	CheckCircleIcon,
 	ClockCounterClockwiseIcon,
 	DotsThreeIcon,
-	NotePencilIcon,
 	PencilIcon,
-	PhoneIcon,
 	ProhibitIcon,
 	UserMinusIcon,
 	UserPlusIcon,
-	VideoCameraIcon,
 } from '@phosphor-icons/react';
 import {observer} from 'mobx-react-lite';
 import type React from 'react';
@@ -241,7 +242,7 @@ const UserProfileMobileSheetContent: React.FC<UserProfileMobileSheetContentProps
 		const relationship = Relationships.getRelationship(user.id);
 		const relationshipType = relationship?.type;
 		const isBlocked = relationshipType === RelationshipTypes.BLOCKED;
-		const hasActiveDirectCall = hasActiveDirectCallWithUser(user.id);
+		// const hasActiveDirectCall = hasActiveDirectCallWithUser(user.id); // xmppcord: unused
 		const canSendFriendRequest = canPerform(Users.currentUser, TierGatedActions.FRIEND_REQUEST).allowed;
 		const showEditProfile = canOpenProfileEditor(Users.currentUser);
 		const profileMembership = resolveProfileGuildMembership(profile, {
@@ -353,12 +354,12 @@ const UserProfileMobileSheetContent: React.FC<UserProfileMobileSheetContentProps
 				),
 			);
 		};
-		const handleStartVoiceCall = async () => {
-			await CallUtils.startCallWithUser(i18n, user.id, {kind: 'voice'});
-		};
-		const handleStartVideoCall = async () => {
-			await CallUtils.startCallWithUser(i18n, user.id, {kind: 'video'});
-		};
+		// const handleStartVoiceCall = async () => {
+		// 	await CallUtils.startCallWithUser(i18n, user.id, {kind: 'voice'});
+		// }; // xmppcord: unused
+		// const handleStartVideoCall = async () => {
+		// 	await CallUtils.startCallWithUser(i18n, user.id, {kind: 'video'});
+		// }; // xmppcord: unused
 		const handleEmojiPress = (emoji: EmojiPressData) => {
 			setSelectedEmoji({
 				id: emoji.id ?? undefined,
@@ -665,7 +666,7 @@ const UserProfileMobileSheetContent: React.FC<UserProfileMobileSheetContentProps
 													className={styles.actionButtonsContainer}
 													data-flx="user.user-profile-mobile-sheet.user-profile-mobile-sheet-content.action-buttons-container--2"
 												>
-													{!RuntimeConfig.directMessagesDisabled && (
+													{!RuntimeConfig.directMessagesDisabled && PrivateChannelCommands.canOpenDM(user.id) && (
 														<button
 															type="button"
 															onClick={isBlocked ? handleOpenBlockedDm : handleMessage}
@@ -693,6 +694,7 @@ const UserProfileMobileSheetContent: React.FC<UserProfileMobileSheetContentProps
 															</span>
 														</button>
 													)}
+													{/* xmppcord: no calls over xmpp
 													{relationshipType === RelationshipTypes.FRIEND &&
 														!user.bot &&
 														!hasActiveDirectCall &&
@@ -743,7 +745,7 @@ const UserProfileMobileSheetContent: React.FC<UserProfileMobileSheetContentProps
 																	</span>
 																</button>
 															</>
-														)}
+														)} */}
 												</div>
 											)}
 											{profile && (effectiveProfile?.bio || profile) && (
@@ -773,11 +775,12 @@ const UserProfileMobileSheetContent: React.FC<UserProfileMobileSheetContentProps
 														profile={profile}
 														data-flx="user.user-profile-mobile-sheet.user-profile-mobile-sheet-content.user-profile-timezone-info"
 													/>
+													{/* xmppcord: nobody knows when an account was made, the date was not true
 													<UserProfileMembershipInfo
 														profile={profile}
 														user={user}
 														data-flx="user.user-profile-mobile-sheet.user-profile-mobile-sheet-content.user-profile-membership-info"
-													/>
+													/> */}
 													<div
 														className={styles.rolesSection}
 														data-flx="user.user-profile-mobile-sheet.user-profile-mobile-sheet-content.roles-section"
@@ -858,6 +861,7 @@ const UserProfileMobileSheetContent: React.FC<UserProfileMobileSheetContentProps
 														)}
 												</div>
 											)}
+											{/* xmppcord: no notes over xmpp
 											{!hidePrivateDetails && (
 												<button
 													type="button"
@@ -897,7 +901,7 @@ const UserProfileMobileSheetContent: React.FC<UserProfileMobileSheetContentProps
 														/>
 													</div>
 												</button>
-											)}
+											)} */}
 										</div>
 									</div>
 								</div>
