@@ -263,7 +263,8 @@ export class Media {
 			filename: name,
 			content_type: file.type || mimeOf(name),
 			size: file.size,
-			url: local,
+			// an encrypted file only has an address in this browser
+			url: fragment ? local : url,
 			proxy_url: local,
 			width: known.width ?? null,
 			height: known.height ?? null,

@@ -11,7 +11,7 @@ import {photoOf} from '@app/xmpp/Avatars';
 import {channelIdOf, guildIdOf, jidOfUser, userIdOf} from '@app/xmpp/Ids';
 import {bare, domainOf, localOf, resourceOf, type Status, statusOfShow} from '@app/xmpp/Jid';
 import type {Kv} from '@app/xmpp/Kv';
-import {ChannelTypes, DEFAULT_PERMISSIONS} from '@fluxer/constants/src/ChannelConstants';
+import {ChannelTypes, Permissions} from '@fluxer/constants/src/ChannelConstants';
 import {GuildSplashCardAlignment} from '@fluxer/constants/src/GuildConstants';
 import {MEMBER_LIST_RANGE_MAX_SPAN} from '@fluxer/constants/src/GatewayConstants';
 import {xml} from '@xmpp/client';
@@ -29,6 +29,17 @@ const NS = {
 	discoItems: 'http://jabber.org/protocol/disco#items',
 	form: 'jabber:x:data',
 };
+
+/** what a member of a room can do. fluxer hides what is not in here: invites, polls, voice, nicknames, … */
+const ROOM_PERMISSIONS =
+	Permissions.VIEW_CHANNEL |
+	Permissions.VIEW_CHANNEL_MEMBERS |
+	Permissions.READ_MESSAGE_HISTORY |
+	Permissions.SEND_MESSAGES |
+	Permissions.EMBED_LINKS |
+	Permissions.ATTACH_FILES |
+	Permissions.ADD_REACTIONS |
+	Permissions.USE_EXTERNAL_EMOJIS;
 
 /** how long login waits for the rooms to let us in, before READY goes out without the slow ones */
 const START_WAIT = 5000;
@@ -683,7 +694,7 @@ export class Rooms {
 					name: '@everyone',
 					color: 0,
 					position: 0,
-					permissions: String(DEFAULT_PERMISSIONS),
+					permissions: String(ROOM_PERMISSIONS),
 					hoist: false,
 					mentionable: false,
 					icon: null,

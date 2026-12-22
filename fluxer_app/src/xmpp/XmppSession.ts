@@ -29,6 +29,7 @@ import {DEVICELIST_NODE, OMEMO_NS, Omemo, parseDeviceList} from '@app/xmpp/Omemo
 import {OmemoKeys} from '@app/xmpp/OmemoKeys';
 import {hasName} from '@app/xmpp/Names';
 import {type Room, Rooms, type UserWire} from '@app/xmpp/Rooms';
+import {Settings} from '@app/xmpp/Settings';
 import XmppActivity from '@app/xmpp/XmppActivity';
 import {snowflakeToDate} from '@fluxer/snowflake/src/Snowflake';
 import {MARKERS, ReadReceipts} from './ReadReceipts';
@@ -158,6 +159,7 @@ export class XmppSession {
 	private readonly kv: Kv;
 	private omemo: Omemo | null = null;
 	readonly keys: OmemoKeys;
+	readonly settings: Settings;
 	private history: HistoryBackup | null = null;
 	/** incoming stanzas, one at a time: omemo ratchets must move in the order messages came */
 	private queue: Promise<unknown> = Promise.resolve();
@@ -165,6 +167,7 @@ export class XmppSession {
 	constructor(readonly account: Account) {
 		this.me = bare(account.jid);
 		this.kv = kvOf(this.me);
+		this.settings = new Settings(this.kv);
 		const request = (iq: Element, timeout = 15_000) => this.client.iqCaller.request(iq, timeout);
 		this.rooms = new Rooms({
 			me: this.me,
@@ -274,6 +277,7 @@ export class XmppSession {
 			session_id: crypto.randomUUID(),
 			guilds: this.rooms.guilds(),
 			user: this.privateUser(),
+			user_settings: this.settings.wire(),
 			private_channels: contacts.map((jid) => this.channelOf(jid)),
 			users: contacts.map((jid) => this.userOf(jid)),
 			relationships: contacts
@@ -281,7 +285,7 @@ export class XmppSession {
 				.map((jid) => ({id: userIdOf(jid), type: 1, user: this.userOf(jid), nickname: null, since: null})),
 			presences: contacts.map((jid) => ({user: {id: userIdOf(jid)}, status: this.statusOf(jid)})),
 			read_states: [],
-			user_guild_settings: [],
+			user_guild_settings: this.settings.roomsWire(),
 			pinned_dms: [],
 			notes: {},
 		};

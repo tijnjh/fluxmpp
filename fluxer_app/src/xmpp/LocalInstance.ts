@@ -44,6 +44,8 @@ const DISCOVERY = {
 		self_hosted: true,
 		presigned_attachment_uploads: false,
 		emails_enabled: false,
+		// names have no number behind them
+		tag_style: 'none',
 	},
 	gif: {provider: 'klipy', display_name: 'Klipy', attribution_required: false},
 	sso: {
@@ -54,7 +56,14 @@ const DISCOVERY = {
 		redirect_uri: `${ORIGIN}/sso/callback`,
 	},
 	registration: {mode: 'closed', admin_registration_urls_enabled: false},
-	community: {single_community: false, single_community_guild_id: null, direct_messages_disabled: false},
+	community: {
+		single_community: false,
+		single_community_guild_id: null,
+		direct_messages_disabled: false,
+		// contacts can not be added, removed or blocked here yet, and there is no chat with yourself
+		friends_disabled: true,
+		personal_notes_enabled: false,
+	},
 	services: {gif_enabled: false, youtube_enabled: false, bluesky_enabled: false, connection_providers: []},
 	limits: {version: 1, traitDefinitions: [], rules: []},
 	push: {public_vapid_key: null},
@@ -197,6 +206,28 @@ const routes: Array<[string, RegExp, Handler]> = [
 			}
 			return json(session.privateUser());
 		}),
+	],
+	[
+		'GET',
+		/^\/api\/users\/@me\/settings$/,
+		authed(async (session) => {
+			await session.settings.load();
+			return json(session.settings.wire());
+		}),
+	],
+	[
+		'PATCH',
+		/^\/api\/users\/@me\/settings$/,
+		authed(async (session, request) =>
+			json(await session.settings.change((await request.json()) as Record<string, unknown>)),
+		),
+	],
+	[
+		'PATCH',
+		/^\/api\/users\/@me\/guilds\/(\d+|(?:@|%40)me)\/settings$/,
+		authed(async (session, request, [, id = '']) =>
+			json(await session.settings.changeRoom(decodeURIComponent(id), (await request.json()) as Record<string, unknown>)),
+		),
 	],
 	[
 		'GET',
@@ -429,7 +460,7 @@ class LocalGatewaySocket extends EventTarget {
 			return;
 		}
 		try {
-			await session.connect();
+			await Promise.all([session.connect(), session.settings.load()]);
 		} catch (error) {
 			console.warn('[LocalInstance] xmpp did not come online', error);
 			discardSession(token, session);
