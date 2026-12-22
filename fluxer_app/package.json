@@ -183,6 +183,7 @@
 		"@lexical/utils": "catalog:",
 		"@lezer/highlight": "^1.2.5",
 		"@lingui/core": "catalog:",
+		"@lingui/message-utils": "catalog:",
 		"@lingui/react": "catalog:",
 		"@livekit/components-react": "catalog:",
 		"@noble/ciphers": "catalog:",

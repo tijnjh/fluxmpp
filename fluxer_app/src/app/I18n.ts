@@ -9,7 +9,12 @@ import {loadLazyModule} from '@app/features/platform/utils/LazyModuleLoader';
 import {noteLocale} from '@app/features/theme/fonts/ScriptFontLoader';
 import {AllLocales, type LocaleCode, resolveFormattingLocale} from '@fluxer/constants/src/Locales';
 import {type I18n, i18n, type Messages} from '@lingui/core';
+import {compileMessage} from '@lingui/message-utils/compileMessage';
 import {createAtom, runInAction} from 'mobx';
+
+// the texts of fluxmpp are not in the catalogs of fluxer. without this, a production build shows
+// them as they are in the code, for example "Seen by {names}"
+i18n.setMessagesCompiler(compileMessage);
 
 const DEFAULT_LOCALE: LocaleCode = 'en-US';
 const supportedLocaleSet = new Set<LocaleCode>(AllLocales);
