@@ -196,6 +196,14 @@ const routes: Array<[string, RegExp, Handler]> = [
 	],
 	[
 		'GET',
+		/^\/api\/users\/(\d+)\/profile$/,
+		authed((session, request, [, userId = '']) => {
+			const profile = session.rooms.profileOf(userId, new URL(request.url).searchParams.get('guild_id'));
+			return profile ? json(profile) : json({code: 'UNKNOWN_USER', message: 'this person is not known here'}, 404);
+		}),
+	],
+	[
+		'GET',
 		/^\/api\/channels\/(\d+)\/messages$/,
 		authed(async (session, request, [, channelId = '']) => {
 			const query = new URL(request.url).searchParams;

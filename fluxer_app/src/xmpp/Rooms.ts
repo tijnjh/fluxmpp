@@ -8,7 +8,7 @@
  */
 
 import {photoOf} from '@app/xmpp/Avatars';
-import {channelIdOf, guildIdOf, userIdOf} from '@app/xmpp/Ids';
+import {channelIdOf, guildIdOf, jidOfUser, userIdOf} from '@app/xmpp/Ids';
 import {bare, domainOf, localOf, resourceOf, type Status, statusOfShow} from '@app/xmpp/Jid';
 import type {Kv} from '@app/xmpp/Kv';
 import {ChannelTypes, DEFAULT_PERMISSIONS} from '@fluxer/constants/src/ChannelConstants';
@@ -577,6 +577,39 @@ export class Rooms {
 			communication_disabled_until: null,
 			profile_flags: 0,
 		};
+	}
+
+	/**
+	 * someone for their profile card, from the id of a member: who it is, and the rooms you share.
+	 * a room that hides who its people are has a user per nickname, which can have left by now
+	 */
+	profileOf(userId: string, guildId: string | null) {
+		const shared = [...this.rooms.values()].flatMap((room) => {
+			const occupant = [...room.occupants.values()].find(
+				({nick, jid}) => this.userOfOccupant(room, nick, jid).id === userId,
+			);
+			return occupant ? [{id: guildIdOf(room.jid), member: this.memberOf(room, occupant)}] : [];
+		});
+		const user = shared[0]?.member.user ?? this.absentUser(userId);
+		if (!user) return null;
+		return {
+			user,
+			user_profile: {bio: null, pronouns: null, banner: null, banner_color: null, accent_color: null},
+			guild_member: shared.find(({id}) => id === guildId)?.member,
+			timezone_offset: null,
+			mutual_friends: [],
+			mutual_guilds: shared.map(({id, member}) => ({id, nick: member.nick})),
+		};
+	}
+
+	/** someone who is in none of your rooms now: a contact, or a nickname that left */
+	private absentUser(userId: string) {
+		const jid = jidOfUser(userId);
+		if (!jid) return null;
+		const nick = resourceOf(jid);
+		if (!nick) return this.host.userOf(jid);
+		const room = this.rooms.get(bare(jid));
+		return room ? this.userOfOccupant(room, nick) : null;
 	}
 
 	channelOf(room: Room) {
