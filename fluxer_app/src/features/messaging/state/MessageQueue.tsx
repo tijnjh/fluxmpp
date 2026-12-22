@@ -1145,13 +1145,6 @@ class MessageQueue extends Queue<MessageQueuePayload, RestResponse<Message> | un
 		}
 		CloudUpload.restoreAttachmentsToTextarea(nonce);
 		DraftCommands.createDraft(SessionManager.currentAccountKey, channelId, messageUpload.content ?? '');
-		if (messageUpload.messageReference) {
-			MessageCommands.startReply(
-				channelId,
-				messageUpload.messageReference.message_id,
-				messageUpload.allowedMentions?.replied_user ?? true,
-			);
-		}
 		MessageCommands.deleteOptimistic(channelId, nonce);
 	}
 

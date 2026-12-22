@@ -18,7 +18,6 @@ import {useMemo} from 'react';
 
 const PREVIEW_BEHAVIOR_OVERRIDES = {
 	isEditing: false,
-	isHighlight: false,
 	disableContextMenu: true,
 	disableContextMenuTracking: true,
 	contextMenuOpen: false,

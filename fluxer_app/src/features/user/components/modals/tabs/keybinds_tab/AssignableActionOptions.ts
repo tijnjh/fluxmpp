@@ -63,14 +63,6 @@ const CUSTOM_KEYBIND_ACTION_LABEL_DESCRIPTORS: Partial<Record<KeybindCommand, Me
 		message: 'Move item down',
 		comment: 'Label in the keybinds tab action dropdown. Distinguishes up from down.',
 	}),
-	message_reply_prev: msg({
-		message: 'Quote message above',
-		comment: 'Label in the keybinds tab action dropdown. Distinguishes above from below.',
-	}),
-	message_reply_next: msg({
-		message: 'Quote message below',
-		comment: 'Label in the keybinds tab action dropdown. Distinguishes above from below.',
-	}),
 	message_edit_prev: msg({
 		message: 'Edit your message above',
 		comment: 'Label in the keybinds tab action dropdown. Distinguishes above from below.',

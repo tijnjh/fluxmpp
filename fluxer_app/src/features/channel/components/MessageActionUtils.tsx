@@ -23,7 +23,6 @@ import {ForwardModal, type ForwardModalSuccess} from '@app/features/messaging/co
 import {MessageCrosspostConfirmModal} from '@app/features/messaging/components/modals/MessageCrosspostConfirmModal';
 import type {Message} from '@app/features/messaging/models/MessagingMessage';
 import MessageEdit from '@app/features/messaging/state/MessageEdit';
-import MessageReply from '@app/features/messaging/state/MessageReply';
 import Messages from '@app/features/messaging/state/MessagingMessages';
 import SavedMessageState from '@app/features/messaging/state/SavedMessageState';
 import SavedMessages from '@app/features/messaging/state/SavedMessages';
@@ -373,7 +372,7 @@ export interface MessageActionHandlers {
 	handleCopyMessageLink: () => void;
 	handleSaveMessage: (isSaved: boolean | undefined) => (event?: React.MouseEvent | React.KeyboardEvent) => void;
 	handleToggleSuppressEmbeds: () => void;
-	handleReply: (event?: React.MouseEvent | React.KeyboardEvent) => void;
+	handleQuote: (event?: React.MouseEvent | React.KeyboardEvent) => void;
 	handlePinMessage: (event?: React.MouseEvent | React.KeyboardEvent) => void;
 	handleEditMessage: () => void;
 	handleEndPoll: () => void;
@@ -434,8 +433,8 @@ export function createMessageActionHandlers(
 		requestToggleSuppressEmbeds(message, i18n);
 		onClose?.();
 	};
-	const handleReply = () => {
-		requestMessageReply(message, {
+	const handleQuote = () => {
+		requestMessageQuote(message, {
 			sourceChannel,
 		});
 		onClose?.();
@@ -497,7 +496,7 @@ export function createMessageActionHandlers(
 		handleCopyMessageLink,
 		handleSaveMessage,
 		handleToggleSuppressEmbeds,
-		handleReply,
+		handleQuote,
 		handlePinMessage,
 		handleEditMessage,
 		handleEndPoll,
@@ -604,7 +603,7 @@ function requestRemoveAllReactions(message: Message, i18n: I18n): void {
 	);
 }
 
-interface RequestMessageReplyOptions {
+interface RequestMessageQuoteOptions {
 	sourceChannel?: Channel | null;
 }
 
@@ -615,7 +614,7 @@ function roomNameOf(message: Message, guildId: string): string {
 }
 
 /** puts a message in the composer as a quote, above what is typed there. in a room it says who wrote it */
-export function requestMessageReply(message: Message, options?: RequestMessageReplyOptions): void {
+export function requestMessageQuote(message: Message, options?: RequestMessageQuoteOptions): void {
 	if (isClientSystemMessage(message)) {
 		return;
 	}
@@ -649,15 +648,6 @@ function findAdjacentMessage(
 	return candidates[index + 1] ?? null;
 }
 
-function isReplyCandidate(message: Message): boolean {
-	return (
-		message.state === MessageStates.SENT &&
-		message.isUserMessage() &&
-		!isClientSystemMessage(message) &&
-		!Relationships.isBlocked(message.author.id)
-	);
-}
-
 function isEditCandidate(message: Message): boolean {
 	return (
 		message.state === MessageStates.SENT &&
@@ -666,18 +656,6 @@ function isEditCandidate(message: Message): boolean {
 		message.isCurrentUserAuthor() &&
 		!message.messageSnapshots
 	);
-}
-
-export function requestAdjacentMessageReply(channelId: string, direction: MessageStepDirection): void {
-	const current = MessageReply.getReplyingMessage(channelId)?.messageId ?? null;
-	const message = findAdjacentMessage(channelId, current, direction, isReplyCandidate);
-	if (!message) {
-		MessageCommands.stopReply(channelId);
-		return;
-	}
-	if (!getMessagePermissions(message)?.canSendMessages) return;
-	requestMessageReply(message);
-	ComponentBus.dispatch('MESSAGE_REVEAL', {channelId, messageId: message.id});
 }
 
 export function startAdjacentMessageEdit(channelId: string, direction: MessageStepDirection): void {

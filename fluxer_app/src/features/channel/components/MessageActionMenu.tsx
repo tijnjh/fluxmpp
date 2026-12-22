@@ -293,7 +293,7 @@ export const useMessageActionMenuData = (
 					id: messageActionMenuItemIds.reply,
 					icon: <QuoteIcon size={20} data-flx="channel.message-action-menu.groups.reply-icon" />,
 					label: i18n._(REPLY_DESCRIPTOR),
-					onClick: handlers.handleReply,
+					onClick: handlers.handleQuote,
 					shortcut: (
 						<KeybindHint action="message_reply" data-flx="channel.message-action-menu.groups.keybind-hint--3" />
 					),

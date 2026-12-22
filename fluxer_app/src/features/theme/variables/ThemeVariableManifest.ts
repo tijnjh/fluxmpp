@@ -336,7 +336,6 @@ export type ThemeVariableName =
 	| "--message-preview-card-background"
 	| "--message-preview-card-border"
 	| "--message-preview-card-divider"
-	| "--message-replied-username-opacity"
 	| "--message-reply-bg"
 	| "--message-reply-color"
 	| "--message-reply-font-size"
@@ -811,7 +810,6 @@ export const THEME_VARIABLES: ReadonlyArray<ThemeVariableDefinition> = [
 	{name: "--message-preview-card-background", kind: "color", groupId: "messages", groupLabel: "Messages", source: "globals"},
 	{name: "--message-preview-card-border", kind: "color", groupId: "messages", groupLabel: "Messages", source: "globals"},
 	{name: "--message-preview-card-divider", kind: "color", groupId: "messages", groupLabel: "Messages", source: "globals"},
-	{name: "--message-replied-username-opacity", kind: "number", groupId: "messages", groupLabel: "Messages", source: "features/theme/styles/Message.module.css"},
 	{name: "--message-reply-bg", kind: "color", groupId: "messages", groupLabel: "Messages", source: "features/theme/styles/Message.module.css"},
 	{name: "--message-reply-color", kind: "color", groupId: "messages", groupLabel: "Messages", source: "features/theme/styles/Message.module.css"},
 	{name: "--message-reply-font-size", kind: "dimension", groupId: "messages", groupLabel: "Messages", source: "message-layout"},
@@ -1287,7 +1285,6 @@ export const THEME_VARIABLE_NAMES: ReadonlyArray<string> = [
 	"--message-preview-card-background",
 	"--message-preview-card-border",
 	"--message-preview-card-divider",
-	"--message-replied-username-opacity",
 	"--message-reply-bg",
 	"--message-reply-color",
 	"--message-reply-font-size",
@@ -1763,7 +1760,6 @@ export const THEME_DARK_DEFAULT_VARIABLE_VALUES: Readonly<Record<string, string>
 	"--message-preview-card-background": "hsla(0, 0%, 100%, 0.022)",
 	"--message-preview-card-border": "hsla(0, 0%, 100%, 0.07)",
 	"--message-preview-card-divider": "hsla(0, 0%, 100%, 0.05)",
-	"--message-replied-username-opacity": "0.64",
 	"--message-reply-bg": "rgb(59 130 246 / 0.1)",
 	"--message-reply-color": "rgb(59 130 246)",
 	"--message-reply-font-size": "0.875rem",
@@ -2239,7 +2235,6 @@ export const THEME_LIGHT_DEFAULT_VARIABLE_VALUES: Readonly<Record<string, string
 	"--message-preview-card-background": "hsl(0, 0%, 100%)",
 	"--message-preview-card-border": "hsla(0, 0%, 0%, 0.07)",
 	"--message-preview-card-divider": "hsla(0, 0%, 0%, 0.05)",
-	"--message-replied-username-opacity": "0.64",
 	"--message-reply-bg": "rgb(59 130 246 / 0.1)",
 	"--message-reply-color": "rgb(59 130 246)",
 	"--message-reply-font-size": "0.875rem",

@@ -16,7 +16,6 @@ import {
 	requestChannelComposerAffordanceDismissal,
 } from '@app/features/channel/components/ChannelComposerDismissal';
 import {EditBar} from '@app/features/channel/components/ChannelEditBar';
-import {ReplyBar} from '@app/features/channel/components/ChannelReplyBar';
 import {ChannelStickersArea} from '@app/features/channel/components/ChannelStickersArea';
 import {
 	CHANNEL_DESCRIPTOR,
@@ -93,7 +92,6 @@ import {
 } from '@app/features/messaging/state/MentionConfirmationStateMachine';
 import MessageEdit from '@app/features/messaging/state/MessageEdit';
 import MessageEditMobile from '@app/features/messaging/state/MessageEditMobile';
-import MessageReply from '@app/features/messaging/state/MessageReply';
 import Messages from '@app/features/messaging/state/MessagingMessages';
 import PollsRollout from '@app/features/messaging/state/PollsRollout';
 import {CloudUpload} from '@app/features/messaging/upload/CloudUpload';
@@ -174,7 +172,6 @@ export const LexicalChannelTextareaContent = observer(
 		inputSuppressed = false,
 		typingEnabled = true,
 		onSubmit: onSubmitOverride,
-		enableReply = true,
 		enableEditLast = true,
 		enableSlashCommands = true,
 		submitOnEnter = true,
@@ -193,7 +190,6 @@ export const LexicalChannelTextareaContent = observer(
 		inputSuppressed?: boolean;
 		typingEnabled?: boolean;
 		onSubmit?: SendMessageFunction;
-		enableReply?: boolean;
 		enableEditLast?: boolean;
 		enableSlashCommands?: boolean;
 		submitOnEnter?: boolean;
@@ -231,7 +227,6 @@ export const LexicalChannelTextareaContent = observer(
 		const mentionModalKey = useMemo(() => `mention-everyone-modal-${channel.id}`, [channel.id]);
 		const [mobilePlusSheetOpen, setMobilePlusSheetOpen] = useState(false);
 		const autocompleteListId = useId();
-		const replyBarDescriptionId = useId();
 		const handleRef = useRef<ComposerHandle | null>(null);
 		const editorDisplayRef = useRef(initialDraftRef.current.display);
 		const editableRef = useRef<HTMLDivElement | null>(null);
@@ -354,8 +349,6 @@ export const LexicalChannelTextareaContent = observer(
 			`${desktopComposerActionCount}|${mobileComposerActionCount}|${showMessageSendButton}`,
 		);
 		const mobileLayout = MobileLayout;
-		const replyingMessage = enableReply ? MessageReply.getReplyingMessage(channel.id) : null;
-		const referencedMessage = enableReply ? MessageReply.getReferencedMessage(channel.id) : null;
 		const editingMessage = editingMobileMessageId ? Messages.getMessage(channel.id, editingMobileMessageId) : null;
 		const editingMessageForComposer = editingMessage === undefined ? null : editingMessage;
 		const isEditingMessageOnMobile = editingMessageForComposer !== null && mobileLayout.enabled;
@@ -413,8 +406,6 @@ export const LexicalChannelTextareaContent = observer(
 		const {sendMessage, sendOptimisticMessage, sendPoll} = useMessageSubmission({
 			accountKey,
 			channel,
-			referencedMessage,
-			replyingMessage,
 			clearSegments,
 		});
 		const handleSendMessage: SendMessageFunction = useCallback(
@@ -903,11 +894,6 @@ export const LexicalChannelTextareaContent = observer(
 				focusComposer();
 				return true;
 			}
-			if (replyingMessage !== null) {
-				MessageCommands.stopReply(channel.id);
-				focusComposer();
-				return true;
-			}
 			return false;
 		}, [
 			channel.id,
@@ -920,7 +906,6 @@ export const LexicalChannelTextareaContent = observer(
 			hasAttachments,
 			hasPendingSticker,
 			mobileLayout.enabled,
-			replyingMessage,
 		]);
 		useEffect(() => {
 			return ComponentBus.subscribe('TEXTAREA_DISMISS_AFFORDANCE', (request?: unknown) => {
@@ -1291,17 +1276,11 @@ export const LexicalChannelTextareaContent = observer(
 		);
 		const isSlashParamBarVisible = slashCommandState.activeSlot != null;
 		const isMobileEditBarVisible = editingMessage && mobileLayout.enabled;
-		const isReplyBarVisible = !isMobileEditBarVisible && referencedMessage != null;
 		const presentableTypingUsers = usePresentableTypingUsers(channel);
 		const isTypingStatusVisible = draftChannelId == null && !isAutocompleteVisible && presentableTypingUsers.length > 0;
 		const isSlowmodeIndicatorVisible = isSlowmodeEnabled;
 		const chatGiftSendOffer = getChatGiftSendOffer(channel.id);
-		const hasLeadingStatusContent =
-			isMobileEditBarVisible || isReplyBarVisible || isSlashParamBarVisible || chatGiftSendOffer !== null;
-		let shouldReplyMention = false;
-		if (replyingMessage !== null && replyingMessage !== undefined) {
-			shouldReplyMention = replyingMessage.mentioning;
-		}
+		const hasLeadingStatusContent = isMobileEditBarVisible || isSlashParamBarVisible || chatGiftSendOffer !== null;
 		let topBarContent: React.ReactNode = null;
 		if (isMobileEditBarVisible) {
 			topBarContent = (
@@ -1309,17 +1288,6 @@ export const LexicalChannelTextareaContent = observer(
 					channel={channel}
 					onCancel={handleCancelEdit}
 					data-flx="channel.lexical-channel-textarea-content.edit-bar"
-				/>
-			);
-		} else if (referencedMessage !== null) {
-			topBarContent = (
-				<ReplyBar
-					replyingMessageObject={referencedMessage}
-					shouldReplyMention={shouldReplyMention}
-					setShouldReplyMention={(mentioning) => MessageCommands.setReplyMentioning(channel.id, mentioning)}
-					channel={channel}
-					descriptionId={replyBarDescriptionId}
-					data-flx="channel.lexical-channel-textarea-content.reply-bar"
 				/>
 			);
 		}
@@ -1501,9 +1469,6 @@ export const LexicalChannelTextareaContent = observer(
 										slotMenuActive={isSlotMenu}
 										autocompleteReferenceElement={containerRef.current}
 										autocompleteListboxId={autocompleteListId}
-										ariaDescribedBy={
-											referencedMessage !== null && !isMobileEditBarVisible ? replyBarDescriptionId : undefined
-										}
 										onAutocompleteSelect={handleSelect}
 										onChange={handleEditorChange}
 										onCursorMove={onCursorMove}

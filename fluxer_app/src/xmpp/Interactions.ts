@@ -2,10 +2,9 @@
 import type {UserWire} from './Rooms';
 
 export const REACTIONS = 'urn:xmpp:reactions:0';
-export const REPLY = 'urn:xmpp:reply:0';
 
 type Preview = {id: string; channel_id: string; author: UserWire; content: string; timestamp: string};
-type Target = {id: string; to: string; wire: Preview};
+type Target = {id: string; wire: Preview};
 type Vote = {user: UserWire; names: Set<string>; time: number};
 
 // XEP-0444 replaces one sender's entire set, including when the set becomes empty.
@@ -14,17 +13,16 @@ export class Interactions {
 	private byStanza = new Map<string, Preview>();
 	private votes = new Map<string, Map<string, Vote>>();
 
-	remember(wire: Preview, to: string, id: string) {
+	remember(wire: Preview, id: string) {
 		const key = wire.channel_id + '/' + id;
-		const preview = {...wire} as Preview & {reactions?: unknown; referenced_message?: unknown};
+		const preview = {...wire} as Preview & {reactions?: unknown};
 		delete preview.reactions;
-		delete preview.referenced_message;
-		this.targets.set(wire.id, {wire: preview, to, id});
+		this.targets.set(wire.id, {wire: preview, id});
 		this.byStanza.set(key, preview);
 	}
 	roomEcho(message: string, id: string) {
 		const target = this.targets.get(message);
-		if (target) this.remember(target.wire, target.to, id);
+		if (target) this.remember(target.wire, id);
 	}
 	find(channel: string, message: string) {
 		const target = this.targets.get(message);
@@ -34,15 +32,6 @@ export class Interactions {
 		const target = this.find(channel, message);
 		if (!target) throw new Error('Message unavailable in this chat');
 		return target;
-	}
-	reply(channel: string, id: string) {
-		const wire = this.byStanza.get(channel + '/' + id);
-		if (!wire) return {};
-		return {
-			type: 19,
-			message_reference: {channel_id: channel, message_id: wire.id, type: 0},
-			referenced_message: {...wire, referenced_message: null},
-		};
 	}
 	names(channel: string, id: string, user: string) {
 		return new Set(this.votes.get(channel + '/' + id)?.get(user)?.names);

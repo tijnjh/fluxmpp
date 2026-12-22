@@ -2,7 +2,6 @@
 
 import type {HandlerHost} from '@app/features/app/keybindings/keybind_manager/handlers/types';
 import {
-	requestAdjacentMessageReply,
 	requestCopyMessageId,
 	requestCopyMessageLink,
 	requestCopyMessageText,
@@ -10,7 +9,7 @@ import {
 	requestMarkMessageUnread,
 	requestMessageForward,
 	requestMessagePin,
-	requestMessageReply,
+	requestMessageQuote,
 	requestSpeakMessage,
 	requestToggleBookmark,
 	requestToggleSuppressEmbeds,
@@ -51,15 +50,7 @@ export function registerMessageHandlers(host: HandlerHost, i18n: I18n): void {
 		if (type !== 'press') return;
 		const message = context?.focusedMessage ?? MessageFocus.getFocusedMessage();
 		if (!message) return;
-		requestMessageReply(message, {sourceChannel: context?.focusedChannel});
-	});
-	host.register('message_reply_prev', ({type}) => {
-		if (type !== 'press' || !host.currentChannelId) return;
-		requestAdjacentMessageReply(ActiveComposer.resolve(host.currentChannelId), -1);
-	});
-	host.register('message_reply_next', ({type}) => {
-		if (type !== 'press' || !host.currentChannelId) return;
-		requestAdjacentMessageReply(ActiveComposer.resolve(host.currentChannelId), 1);
+		requestMessageQuote(message, {sourceChannel: context?.focusedChannel});
 	});
 	host.register('message_edit_prev', ({type}) => {
 		if (type !== 'press' || !host.currentChannelId) return;

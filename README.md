@@ -33,7 +33,7 @@ the fluxer interface does not change. an in-page fluxer instance ([LocalInstance
 - clear notices when a message cannot be decrypted: what happened, whose side the problem is on, and what to do
 - missed messages are fetched and decrypted when you open the tab again or reconnect
 - Read receipts (XEP-0333) in direct chats and rooms. Marking a chat read shares the message ID with the chat outside OMEMO encryption.
-- Editable plain-text quotes and incoming replies (XEP-0461)
+- plain-text quotes that you can edit before you send them. in a room, the quote says who wrote it
 - Unicode reactions (XEP-0444). Reaction emoji travel outside OMEMO encryption.
 - files: HTTP upload (XEP-0363), encrypted files (`aesgcm://`, XEP-0454), and inline images
 - profile pictures (XEP-0084, XEP-0153)

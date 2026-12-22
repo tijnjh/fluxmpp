@@ -7,7 +7,6 @@ import type {GatewayHandlerContext} from '@app/features/gateway/events/EventRout
 import MessagePollVotes from '@app/features/messaging/state/MessagePollVotes';
 import MessageReactions from '@app/features/messaging/state/MessageReactions';
 import MessageReferences from '@app/features/messaging/state/MessageReferences';
-import MessageReply from '@app/features/messaging/state/MessageReply';
 import Messages from '@app/features/messaging/state/MessagingMessages';
 import SavedMessageState from '@app/features/messaging/state/SavedMessageState';
 import ReadStates from '@app/features/read_state/state/ReadStates';
@@ -31,7 +30,6 @@ export function handleMessageDeleteBulk(data: MessageDeleteBulkPayload, _context
 			MessagePollVotes.handleMessageDelete(id);
 		}
 	});
-	MessageReply.handleMessageDeleteBulk(data.channel_id, data.ids);
 	ReadStates.handleMessageDelete({channelId: data.channel_id});
 	Notification.handleMessageDelete({channelId: data.channel_id});
 }

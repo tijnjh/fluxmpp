@@ -82,13 +82,6 @@ export const SEMANTIC_ATTRIBUTES: ReadonlyArray<SemanticAttribute> = [
 		}),
 	},
 	{
-		name: 'data-flx-reply',
-		description: msg({
-			message: 'Set on messages that reply to another message.',
-			comment: 'Describes a CSS attribute in the "Reference" tab of the quick CSS editor.',
-		}),
-	},
-	{
 		name: 'data-flx-mentioned',
 		description: msg({
 			message: 'Set on messages that mention you.',

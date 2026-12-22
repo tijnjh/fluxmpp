@@ -217,39 +217,19 @@ const routes: Array<[string, RegExp, Handler]> = [
 				const payload = JSON.parse(String(form.get('payload_json') ?? '{}')) as {
 					content?: string;
 					nonce?: string;
-					message_reference?: {message_id?: string; type?: number};
 				};
 				const files = [...form.entries()].flatMap(([name, value]) =>
 					name.startsWith('files[') && value instanceof File ? [value] : [],
 				);
 				try {
-					return json(
-						await session.sendFiles(
-							channelId,
-							files,
-							payload.content ?? '',
-							payload.nonce,
-							payload.message_reference?.type === 1 ? undefined : payload.message_reference?.message_id,
-						),
-					);
+					return json(await session.sendFiles(channelId, files, payload.content ?? '', payload.nonce));
 				} catch (error) {
 					return json({code: 'FILE_UPLOAD_FAILED', message: reasonOf(error)}, 400);
 				}
 			}
-			const body = (await request.json()) as {
-				content?: string;
-				nonce?: string;
-				message_reference?: {message_id?: string; type?: number};
-			};
+			const body = (await request.json()) as {content?: string; nonce?: string};
 			try {
-				return json(
-					await session.sendMessage(
-						channelId,
-						body.content ?? '',
-						body.nonce,
-						body.message_reference?.type === 1 ? undefined : body.message_reference?.message_id,
-					),
-				);
+				return json(await session.sendMessage(channelId, body.content ?? '', body.nonce));
 			} catch (error) {
 				return json({code: 'MESSAGE_SEND_FAILED', message: reasonOf(error)}, 400);
 			}

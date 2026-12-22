@@ -583,7 +583,7 @@ const MessageActionBarCore: React.FC<MessageActionBarCoreProps> = observer(
 													/>
 												}
 												label={i18n._(REPLY_DESCRIPTOR)}
-												onClick={handlers.handleReply}
+												onClick={handlers.handleQuote}
 												data-flx="channel.message-action-bar.message-action-bar-core.message-action-bar-button.reply--2"
 											/>
 										)}
@@ -647,7 +647,7 @@ const MessageActionBarCore: React.FC<MessageActionBarCoreProps> = observer(
 											<QuoteIcon size={20} data-flx="channel.message-action-bar.message-action-bar-core.reply-icon" />
 										}
 										label={i18n._(REPLY_DESCRIPTOR)}
-										onClick={handlers.handleReply}
+										onClick={handlers.handleQuote}
 										data-flx="channel.message-action-bar.message-action-bar-core.message-action-bar-button.reply"
 									/>
 								)}

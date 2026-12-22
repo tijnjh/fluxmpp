@@ -33,7 +33,6 @@ import {
 import {
 	AUTOMATIC_DESCRIPTOR,
 	DESKTOP_DESCRIPTOR,
-	MENTION_PREFERENCE_SECTION_TITLE_DESCRIPTOR as MENTION_PREFERENCE_DESCRIPTOR,
 	NOTIFICATIONS_2_DESCRIPTOR,
 	PER_SOUND_VOLUME_DESCRIPTOR,
 } from '@app/features/user/utils/UserMessageDescriptors';
@@ -61,53 +60,6 @@ const NOTIFY_DESCRIPTOR = msg({
 });
 const PRIVATE_MESSAGE_DESCRIPTOR = msg({
 	message: 'Private message',
-	comment: 'Settings search synonym. Used to match this term when the user types it in the settings search bar.',
-});
-
-const DECIDE_WHETHER_REPLIES_MENTION_YOU_BY_DEFAULT_DESCRIPTOR = msg({
-	message: 'Decide whether replies @mention you by default',
-	comment:
-		'Settings section description. One-line summary of what the mention preference settings section controls. The @ is literal.',
-});
-const MENTION_DESCRIPTOR = msg({
-	message: 'Mention',
-	comment: 'Settings search synonym. Used to match this term when the user types it in the settings search bar.',
-});
-const REPLY_DESCRIPTOR = msg({
-	message: 'Reply',
-	comment: 'Settings search synonym. Used to match this term when the user types it in the settings search bar.',
-});
-const REPLIES_DESCRIPTOR = msg({
-	message: 'Replies',
-	comment: 'Settings search synonym. Used to match this term when the user types it in the settings search bar.',
-});
-const REPLY_MENTION_DESCRIPTOR = msg({
-	message: 'Reply mention',
-	comment: 'Settings search synonym. Used to match this term when the user types it in the settings search bar.',
-});
-const MENTION_2_DESCRIPTOR = msg({
-	message: '@mention',
-	comment: 'Settings search synonym. Used to match this term when the user types it in the settings search bar.',
-});
-const WARNING_DESCRIPTOR = msg({
-	message: 'Warning',
-	comment: 'Settings search synonym. Used to match this term when the user types it in the settings search bar.',
-});
-const LOCK_DESCRIPTOR = msg({
-	message: 'Lock',
-	comment:
-		'Settings search synonym for the lock shown on the reply @mention button. Used to match this term when the user types it in the settings search bar.',
-});
-const PING_ON_REPLY_DESCRIPTOR = msg({
-	message: 'Ping on reply',
-	comment: 'Settings search synonym. Used to match this term when the user types it in the settings search bar.',
-});
-const NOTIFICATION_DESCRIPTOR = msg({
-	message: 'Notification',
-	comment: 'Settings search synonym. Used to match this term when the user types it in the settings search bar.',
-});
-const NOTIFY_ON_REPLY_DESCRIPTOR = msg({
-	message: 'Notify on reply',
 	comment: 'Settings search synonym. Used to match this term when the user types it in the settings search bar.',
 });
 
@@ -286,28 +238,6 @@ export const notificationsSections = [
 			BROWSER_NOTIFICATIONS_DESCRIPTOR,
 			ENABLE_NOTIFICATIONS_DESCRIPTOR,
 			PUSH_SUBSCRIPTION_DESCRIPTOR,
-		],
-		isAdvanced: false,
-	},
-	{
-		id: 'mention-preference',
-		tabType: 'notifications',
-		label: MENTION_PREFERENCE_DESCRIPTOR,
-		description: DECIDE_WHETHER_REPLIES_MENTION_YOU_BY_DEFAULT_DESCRIPTOR,
-		keywords: [
-			MENTION_DESCRIPTOR,
-			MENTIONS_DESCRIPTOR,
-			REPLY_DESCRIPTOR,
-			REPLIES_DESCRIPTOR,
-			REPLY_MENTION_DESCRIPTOR,
-			MENTION_2_DESCRIPTOR,
-			PING_DESCRIPTOR,
-			PING_ON_REPLY_DESCRIPTOR,
-			NOTIFICATION_DESCRIPTOR,
-			NOTIFY_DESCRIPTOR,
-			NOTIFY_ON_REPLY_DESCRIPTOR,
-			WARNING_DESCRIPTOR,
-			LOCK_DESCRIPTOR,
 		],
 		isAdvanced: false,
 	},

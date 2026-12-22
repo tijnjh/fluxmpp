@@ -4,13 +4,11 @@ import test from 'node:test';
 import {Interactions} from './Interactions.ts';
 
 const wire = {id: '1', channel_id: '2', content: 'hello', author: {id: '3'}, timestamp: '2026-01-01'};
-test('room echoes resolve replies by server ID and stay in the same channel', () => {
+test('room echoes resolve messages by server ID and stay in the same channel', () => {
 	const state = new Interactions();
-	state.remember(wire, 'room/nick', 'origin');
+	state.remember(wire, 'origin');
 	state.roomEcho('1', 'server');
 	assert.equal(state.target('2', '1').id, 'server');
-	assert.equal(state.reply('2', 'server').referenced_message.content, 'hello');
-	assert.deepEqual(state.reply('other', 'server'), {});
 	assert.throws(() => state.target('other', '1'));
 });
 test('archive replay, duplicate echoes and removal preserve other senders and emoji', () => {
@@ -19,7 +17,7 @@ test('archive replay, duplicate echoes and removal preserve other senders and em
 	const emit = (event) => events.push(event);
 	const update = (id, names, time) => state.replace('2', 'origin', {id}, new Set(names), time, emit);
 	update('4', ['👍'], 1);
-	state.remember(wire, 'peer', 'origin');
+	state.remember(wire, 'origin');
 	update('3', ['👍', '🎉'], 2);
 	update('3', ['👍', '🎉'], 3);
 	assert.equal(state.summary('2', 'origin', '3')[0].count, 2);

@@ -486,7 +486,6 @@ export const useTextareaSubmit = ({
 			clearSegments();
 			DraftCommands.deleteDraft(draftOwner, channelId);
 			RollingTypingSender.stopTyping(channelId);
-			MessageCommands.stopReply(channelId);
 			return;
 		}
 		if (
@@ -632,9 +631,6 @@ export const useTextareaSubmit = ({
 						clearSegments();
 						DraftCommands.deleteDraft(draftOwner, channelId);
 						RollingTypingSender.stopTyping(channelId);
-						if (parsedCommand.type !== 'msg') {
-							MessageCommands.stopReply(channelId);
-						}
 						return;
 					} catch (error) {
 						logger.error('Failed to execute command', error);

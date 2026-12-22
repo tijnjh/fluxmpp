@@ -8,8 +8,6 @@ const KEYBIND_COMMAND_VALUES = [
 	'message_pin',
 	'message_react',
 	'message_reply',
-	'message_reply_prev',
-	'message_reply_next',
 	'message_forward',
 	'message_speak',
 	'message_copy_text',

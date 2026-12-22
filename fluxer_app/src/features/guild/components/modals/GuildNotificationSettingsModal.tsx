@@ -2,7 +2,6 @@
 
 import * as Modal from '@app/features/app/components/dialogs/Modal';
 import {EVERYONE_MENTION, HERE_MENTION} from '@app/features/app/config/I18nDisplayConstants';
-import Authentication from '@app/features/auth/state/Authentication';
 import {ChannelIcon} from '@app/features/channel/components/ChannelIcon';
 import {renderChannelOption} from '@app/features/channel/components/ChannelOptionLabel';
 import Channels from '@app/features/channel/state/Channels';
@@ -17,9 +16,6 @@ import {
 	NOTIFICATION_LEVEL_ONLY_MENTIONS_DESCRIPTOR,
 	NOTIFICATION_SETTINGS_DESCRIPTOR,
 } from '@app/features/i18n/utils/CommonMessageDescriptors';
-import * as GuildMemberCommands from '@app/features/member/commands/GuildMemberCommands';
-import GuildMembers from '@app/features/member/state/GuildMembers';
-import {getMentionReplyPreferenceOptions} from '@app/features/notification/utils/MentionReplyPreferenceOptions';
 import {remFromPx} from '@app/features/theme/layout/RemFromPx';
 import {Checkbox} from '@app/features/ui/checkbox/Checkbox';
 import {Combobox} from '@app/features/ui/components/form/FormCombobox';
@@ -30,18 +26,12 @@ import AdvancedSettings from '@app/features/user/state/AdvancedSettings';
 import UserGuildSettings from '@app/features/user/state/UserGuildSettings';
 import {ChannelTypes} from '@fluxer/constants/src/ChannelConstants';
 import {MessageNotifications} from '@fluxer/constants/src/NotificationConstants';
-import {MentionReplyPreferences} from '@fluxer/constants/src/UserConstants';
 import type {ChannelId} from '@fluxer/schema/src/branded/WireIds';
 import {msg} from '@lingui/core/macro';
 import {useLingui} from '@lingui/react/macro';
 import {XIcon} from '@phosphor-icons/react';
 import {observer} from 'mobx-react-lite';
 
-const INHERIT_FROM_ACCOUNT_OPTION_DESCRIPTOR = msg({
-	message: 'Inherit from account',
-	comment:
-		'Reply mention preference option in the community notification settings modal. Means use the account-wide reply mention preference instead of overriding it for this community.',
-});
 const MUTE_GUILD_SWITCH_LABEL_DESCRIPTOR = msg({
 	message: 'Mute {guildName}',
 	comment:
@@ -79,22 +69,6 @@ const SUPPRESS_ALL_ROLE_MENTIONS_SWITCH_DESCRIPTOR = msg({
 	message: 'Suppress all role mentions',
 	comment:
 		'Switch label in the community notification settings modal. Suppresses notifications for any role mention in this community.',
-});
-const REPLY_MENTION_PREFERENCE_SECTION_DESCRIPTOR = msg({
-	message: 'Reply mention preference',
-	comment:
-		'Section heading in the community notification settings modal for the per-community reply mention preference.',
-});
-const REPLY_MENTION_PREFERENCE_SECTION_DESCRIPTION_DESCRIPTOR = msg({
-	message:
-		'Override how replies to your messages handle the @mention in this community. "Inherit from account" uses your account-wide setting.',
-	comment:
-		'Helper text under the reply mention preference section in the community notification settings modal. The quoted "Inherit from account" should match the matching option label.',
-});
-const REPLY_MENTION_PREFERENCE_ARIA_DESCRIPTOR = msg({
-	message: 'Reply mention preference for this community',
-	comment:
-		'Accessible label for the reply mention preference radio group in the community notification settings modal.',
 });
 const MOBILE_PUSH_NOTIFICATIONS_SWITCH_DESCRIPTOR = msg({
 	message: 'Mobile push notifications',
@@ -214,18 +188,6 @@ export const GuildNotificationSettingsModal = observer(({guildId}: {guildId: str
 	const guildNotificationLevel = UserGuildSettings.getGuildMessageNotifications(guildId);
 	const guildUnreadBadgesValue = settings.unread_badges == null ? MessageNotifications.INHERIT : settings.unread_badges;
 	const showUnreadBadgeCustomization = AdvancedSettings.unreadBadgeCustomizationEnabled;
-	const currentMember = GuildMembers.getMember(guildId, Authentication.currentUserId);
-	const memberMentionFlags = currentMember?.mentionFlags ?? MentionReplyPreferences.NO_PREFERENCE;
-	const mentionPreferenceOptions: Array<RadioOption<number>> = [
-		{
-			value: MentionReplyPreferences.NO_PREFERENCE,
-			name: i18n._(INHERIT_FROM_ACCOUNT_OPTION_DESCRIPTOR),
-		},
-		...getMentionReplyPreferenceOptions(i18n),
-	];
-	const handleMentionPreferenceChange = (value: number) => {
-		void GuildMemberCommands.updateProfile(guildId, {mention_flags: value});
-	};
 	const handleAddOverride = (value: string | null) => {
 		if (!value) return;
 		const existingOverride = settings.channel_overrides?.[value as ChannelId];
@@ -353,27 +315,6 @@ export const GuildNotificationSettingsModal = observer(({guildId}: {guildId: str
 							value={settings.suppress_roles}
 							onChange={(value) => UserGuildSettingsCommands.updateGuildSettings(guildId, {suppress_roles: value})}
 							data-flx="guild.guild-notification-settings-modal.switch.update-guild-settings--3"
-						/>
-					</div>
-					<div
-						className={styles.notificationSection}
-						data-flx="guild.guild-notification-settings-modal.notification-section--3"
-					>
-						<h3 className={styles.sectionTitle} data-flx="guild.guild-notification-settings-modal.section-title--3">
-							{i18n._(REPLY_MENTION_PREFERENCE_SECTION_DESCRIPTOR)}
-						</h3>
-						<p
-							className={styles.sectionDescription}
-							data-flx="guild.guild-notification-settings-modal.section-description--2"
-						>
-							{i18n._(REPLY_MENTION_PREFERENCE_SECTION_DESCRIPTION_DESCRIPTOR)}
-						</p>
-						<RadioGroup
-							options={mentionPreferenceOptions}
-							value={memberMentionFlags}
-							onChange={handleMentionPreferenceChange}
-							aria-label={i18n._(REPLY_MENTION_PREFERENCE_ARIA_DESCRIPTOR)}
-							data-flx="guild.guild-notification-settings-modal.radio-group.mention-preference-change"
 						/>
 					</div>
 					<div

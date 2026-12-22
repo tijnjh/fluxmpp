@@ -5,16 +5,13 @@ import {SettingsTabContainer, SettingsTabContent} from '@app/features/app/compon
 import {GENERAL_DESCRIPTOR, SOUNDS_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors';
 import Notification from '@app/features/ui/state/Notification';
 import Sound from '@app/features/ui/state/Sound';
-import {MentionPreferenceTabContent} from '@app/features/user/components/modals/tabs/notifications_tab/MentionPreferenceTab';
 import {Notifications} from '@app/features/user/components/modals/tabs/notifications_tab/Notifications';
 import {Sounds} from '@app/features/user/components/modals/tabs/notifications_tab/NotificationsTabSounds';
 import {TextToSpeech} from '@app/features/user/components/modals/tabs/notifications_tab/TextToSpeech';
 import {useSoundSettings} from '@app/features/user/components/modals/tabs/notifications_tab/useSoundSettings';
 import inlineStyles from '@app/features/user/components/modals/tabs/TabInline.module.css';
 import {
-	MENTION_PREFERENCE_SECTION_TITLE_DESCRIPTOR as INLINE_MENTION_PREFERENCE_DESCRIPTOR,
 	TEXT_TO_SPEECH_NOTIFICATIONS_DESCRIPTOR as INLINE_TEXT_TO_SPEECH_NOTIFICATIONS_DESCRIPTOR,
-	MENTION_PREFERENCE_SECTION_TITLE_DESCRIPTOR,
 	TEXT_TO_SPEECH_NOTIFICATIONS_DESCRIPTOR,
 } from '@app/features/user/utils/UserMessageDescriptors';
 import {msg} from '@lingui/core/macro';
@@ -54,13 +51,6 @@ const NotificationsSections = observer(({inline}: {inline: boolean}) => {
 					unreadMessageBadgeEnabled={unreadMessageBadgeEnabled}
 					data-flx={`${flx}.notifications--2`}
 				/>
-			</SettingsSection>
-			<SettingsSection
-				id="mention-preference"
-				title={i18n._(inline ? INLINE_MENTION_PREFERENCE_DESCRIPTOR : MENTION_PREFERENCE_SECTION_TITLE_DESCRIPTOR)}
-				data-flx={`${flx}.mention-preference`}
-			>
-				<MentionPreferenceTabContent data-flx={`${flx}.mention-preference-tab-content`} />
 			</SettingsSection>
 			<SettingsSection id="sounds" title={i18n._(SOUNDS_DESCRIPTOR)} data-flx={`${flx}.sounds`}>
 				<Sounds

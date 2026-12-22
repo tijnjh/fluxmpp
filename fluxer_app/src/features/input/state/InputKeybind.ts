@@ -75,7 +75,6 @@ import {
 	PUSH_TO_TALK_PRIORITY_DESCRIPTOR,
 	READ_MESSAGE_ALOUD_DESCRIPTOR,
 	REPLY_TO_MESSAGE_DESCRIPTOR,
-	REPLY_TO_MESSAGES_ABOVE_OR_BELOW_DESCRIPTOR,
 	RESET_ZOOM_DESCRIPTOR,
 	SCROLL_CHAT_DOWN_DESCRIPTOR,
 	SCROLL_CHAT_UP_DESCRIPTOR,
@@ -346,18 +345,6 @@ const getDefaultKeybinds = (
 			combo: {key: 'r'},
 			requiresKeyboardMode: true,
 			requiresMessageFocus: true,
-			section: 'messages',
-		},
-		{
-			action: 'message_reply_prev',
-			label: i18n._(REPLY_TO_MESSAGES_ABOVE_OR_BELOW_DESCRIPTOR),
-			combo: {key: 'ArrowUp', ctrlOrMeta: true},
-			section: 'messages',
-		},
-		{
-			action: 'message_reply_next',
-			label: i18n._(REPLY_TO_MESSAGES_ABOVE_OR_BELOW_DESCRIPTOR),
-			combo: {key: 'ArrowDown', ctrlOrMeta: true},
 			section: 'messages',
 		},
 		{

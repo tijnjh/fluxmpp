@@ -11,7 +11,6 @@ import {
 	trackUpload as desktopTrackUpload,
 } from '@app/features/platform/utils/DesktopUploadProgressBridge';
 import {MessageAttachmentFlags} from '@fluxer/constants/src/ChannelConstants';
-import type {AllowedMentions} from '@fluxer/schema/src/domains/message/MessageResponseSchemas';
 import {BehaviorSubject, interval, type Observable} from 'rxjs';
 
 const logger = new Logger('CloudUpload');
@@ -44,10 +43,6 @@ export interface MessageUpload {
 	channelId: string;
 	attachments: Array<CloudAttachment>;
 	content?: string;
-	messageReference?: {
-		message_id: string;
-	};
-	allowedMentions?: AllowedMentions;
 	flags?: number;
 	sendingProgress?: number;
 	stage: UploadStage;
@@ -280,10 +275,6 @@ class CloudUploadManager {
 		attachments?: Array<CloudAttachment>,
 		metadata?: {
 			content?: string;
-			messageReference?: {
-				message_id: string;
-			};
-			allowedMentions?: AllowedMentions;
 			flags?: number;
 		},
 	): Array<CloudAttachment> {
