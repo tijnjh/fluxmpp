@@ -136,6 +136,7 @@ import {POLL_CHANNEL_TYPES} from '@fluxer/constants/src/PollConstants';
 import {msg} from '@lingui/core/macro';
 import {useLingui} from '@lingui/react/macro';
 import {PlusIcon} from '@phosphor-icons/react';
+import {$getRoot} from 'lexical';
 import {observer} from 'mobx-react-lite';
 import type React from 'react';
 import {useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState} from 'react';
@@ -1064,6 +1065,9 @@ export const LexicalChannelTextareaContent = observer(
 				if (!handle) return;
 				handle.focus();
 				handle.replaceRange(0, 0, {kind: 'text', text});
+				handle.getEditor().update(() => {
+					$getRoot().selectEnd();
+				});
 			});
 		}, [composerKey, editingMessageId, textareaInputDisabled]);
 		useEffect(() => {

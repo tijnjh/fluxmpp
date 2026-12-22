@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import modalI18n from '@app/app/I18n';
 import {ConfirmModal} from '@app/features/app/components/dialogs/ConfirmModal';
 import Authentication from '@app/features/auth/state/Authentication';
 import * as ChannelPinCommands from '@app/features/channel/commands/ChannelPinsCommands';
@@ -28,6 +29,7 @@ import SavedMessageState from '@app/features/messaging/state/SavedMessageState';
 import SavedMessages from '@app/features/messaging/state/SavedMessages';
 import {refreshAttachmentUrlsInText} from '@app/features/messaging/utils/MessageCopyTextUtils';
 import {buildMessageJumpLink} from '@app/features/messaging/utils/MessageLinkUtils';
+import {formatMessageQuote, quoteNeedsDate} from '@app/features/messaging/utils/MessageQuoteUtils';
 import {retryFailedMessage} from '@app/features/messaging/utils/MessageRetryUtils';
 import {type ReactionEmoji, toReactionEmoji} from '@app/features/messaging/utils/ReactionUtils';
 import Permission from '@app/features/permissions/state/Permission';
@@ -50,6 +52,7 @@ import * as ToastCommands from '@app/features/ui/commands/ToastCommands';
 import MobileLayout from '@app/features/ui/state/MobileLayout';
 import Users from '@app/features/user/state/Users';
 import {blockIfAccountLimited} from '@app/features/user/utils/AccountLimitUtils';
+import {getRelativeDateString} from '@app/features/user/utils/DateFormatting';
 import TtsUtils from '@app/features/voice/utils/VoiceTtsUtils';
 import {APIErrorCodes} from '@fluxer/constants/src/ApiErrorCodes';
 import {
@@ -605,16 +608,30 @@ interface RequestMessageReplyOptions {
 	sourceChannel?: Channel | null;
 }
 
+/** the name that all in a room see. the one you gave a contact yourself is not for the others */
+function roomNameOf(message: Message, guildId: string): string {
+	const name = GuildMembers.getMember(guildId, message.author.id)?.nick || message.author.displayName;
+	return name.replace(/\s+/g, ' ').trim();
+}
+
+/** puts a message in the composer as a quote, above what is typed there. in a room it says who wrote it */
 export function requestMessageReply(message: Message, options?: RequestMessageReplyOptions): void {
 	if (isClientSystemMessage(message)) {
 		return;
 	}
 	const channel = options?.sourceChannel ?? Channels.getChannel(message.channelId);
 	if (!channel) return;
-	const content = message.content || message.attachments.map((file) => file.filename).join(', ') || '[Attachment]';
-	const author = message.author.displayName.replace(/[\r\n]+/g, ' ');
-	const text = [author + ':', ...content.split(/\r\n?|\n/)].map((line) => '> ' + line).join('\n') + '\n\n';
-	ComponentBus.dispatch('INSERT_QUOTE', {channelId: message.channelId, text});
+	const content = message.content || message.attachments.map((file) => file.filename).join(', ');
+	const messages = Messages.getMessages(message.channelId);
+	const newer = messages.hasMoreAfter ? Infinity : messages.toArray().filter(({id}) => id > message.id).length;
+	const date = quoteNeedsDate(message.timestamp.getTime(), newer)
+		? getRelativeDateString(message.timestamp, modalI18n)
+		: undefined;
+	const text = formatMessageQuote(content, {
+		author: channel.guildId ? roomNameOf(message, channel.guildId) : undefined,
+		date,
+	});
+	if (text) ComponentBus.dispatch('INSERT_QUOTE', {channelId: message.channelId, text});
 }
 
 type MessageStepDirection = -1 | 1;
