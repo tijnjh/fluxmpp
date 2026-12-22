@@ -782,6 +782,7 @@ const ComposerInner = ({
 							className={clsx(styles.editable, className)}
 							id={id}
 							spellCheck
+							enterKeyHint={submitOnEnter && onEnter != null ? 'send' : undefined}
 							tabIndex={tabIndex}
 							onKeyDown={handleEditableKeyDown}
 							onPointerDown={handleEditablePointerDown}
