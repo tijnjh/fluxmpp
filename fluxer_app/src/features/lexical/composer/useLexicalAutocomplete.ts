@@ -65,6 +65,7 @@ import {
 } from '@app/features/lexical/composer/useAutocompleteMemberSearch';
 import type {GuildMember} from '@app/features/member/models/GuildMember';
 import GuildMembers from '@app/features/member/state/GuildMembers';
+import {nameInRoom} from '@app/features/member/utils/NameInRoom';
 import * as HighlightCommands from '@app/features/messaging/commands/HighlightCommands';
 import * as ReactionCommands from '@app/features/messaging/commands/ReactionCommands';
 import Messages from '@app/features/messaging/state/MessagingMessages';
@@ -104,6 +105,7 @@ import ThreadGuilds from '@app/features/threads/state/ThreadGuilds';
 import type {User} from '@app/features/user/models/User';
 import Users from '@app/features/user/state/Users';
 import {formatUserTagForStreamerMode} from '@app/features/user/utils/NicknameUtils';
+import {addressing} from '@app/xmpp/Names';
 import {Permissions} from '@fluxer/constants/src/ChannelConstants';
 import type {UserId} from '@fluxer/schema/src/branded/WireIds';
 import type {I18n} from '@lingui/core';
@@ -400,13 +402,8 @@ export function useLexicalAutocomplete({
 				}
 				const parsedQuery = parseMentionQuery(matchedText);
 				const queryForMatching = parsedQuery.usernameQuery.trim();
-				if (channel.guildId == null) {
-					const users = channel.recipientIds
-						.map((id) => Users.getUser(id))
-						.filter((user): user is User => user != null);
-					const userOptions = filterDMUsers(users, parsedQuery);
-					options = specialMentionsAllowed ? [...userOptions, ...SPECIAL_MENTIONS] : userOptions;
-				} else {
+				// xmppcord: names are for rooms. in a direct chat there is nobody else to write to
+				if (channel.guildId != null) {
 					const recentSpeakers =
 						matchedText.length === 0 ? buildRecentSpeakerOptions(channel, MENTION_RESULT_LIMIT) : [];
 					const members =
@@ -782,9 +779,12 @@ export function useLexicalAutocomplete({
 				handle.replaceRange(replacement.start, replacement.end, {kind: 'text', text: replacement.text});
 				return;
 			}
-			const payload = optionToPayload(option, channel);
+			let payload = optionToPayload(option, channel);
 			if (payload == null) {
 				return;
+			}
+			if (trigger.type === 'mention' && isMentionMember(option)) {
+				payload = {kind: 'text', text: addressing(nameInRoom(channel?.guildId, option.member.user), matchStart === 0)};
 			}
 			const didInsert = applyComposerReplacement(
 				handle,

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import Channels from '@app/features/channel/state/Channels';
 import MemesPicker from '@app/features/emoji/state/MemesPicker';
 import type {Gif} from '@app/features/expressions/commands/GifCommands';
 import type {FavoriteMeme} from '@app/features/expressions/models/FavoriteMeme';
@@ -9,15 +10,16 @@ import * as FavoriteItemCommands from '@app/features/favorites/commands/Favorite
 import type {FavoriteItem} from '@app/features/favorites/models/FavoriteItem';
 import FavoritesRollout from '@app/features/favorites/state/FavoritesRollout';
 import {favoriteItemLink} from '@app/features/favorites/utils/FavoriteTargets';
+import {nameInRoom} from '@app/features/member/utils/NameInRoom';
 import {UploadingAttachment} from '@app/features/messaging/models/UploadingAttachment';
 import AttachmentUrlRefresher from '@app/features/messaging/state/AttachmentUrlRefresher';
 import {isApiAttachmentUrl} from '@app/features/messaging/utils/ApiAttachmentUrl';
 import {attachmentUrlMayNeedRefresh} from '@app/features/messaging/utils/AttachmentCdnUrl';
-import {TextareaSegmentManager} from '@app/features/messaging/utils/TextareaSegmentManager';
+import type {TextareaSegmentManager} from '@app/features/messaging/utils/TextareaSegmentManager';
 import {ComponentBus} from '@app/features/platform/utils/ComponentBus';
 import ActiveComposer from '@app/features/threads/state/ActiveComposer';
 import Users from '@app/features/user/state/Users';
-import * as NicknameUtils from '@app/features/user/utils/NicknameUtils';
+import {addressing} from '@app/xmpp/Names';
 import type {MessageAttachment, MessageStickerItem} from '@fluxer/schema/src/domains/message/MessageResponseSchemas';
 import {useCallback, useEffect} from 'react';
 
@@ -166,25 +168,13 @@ export const useTextareaExpressionHandlers = ({
 				return;
 			}
 			const prevValue = previousValueRef.current;
-			const actualText = `<@${userId}>`;
-			const displayText = `@${NicknameUtils.formatUserTagForStreamerMode(user)}`;
-			const needsSpace = prevValue.length > 0 && !prevValue.endsWith(' ');
-			const prefix = needsSpace ? ' ' : '';
-			const insertPosition = prevValue.length + prefix.length;
-			const segmentManager = new TextareaSegmentManager();
-			segmentManager.setSegments(segmentManagerRef.current.getSegmentsCopy());
-			const {newText} = segmentManager.insertSegment(
-				prevValue + prefix,
-				insertPosition,
-				displayText,
-				actualText,
-				'user',
-				userId,
-			);
-			segmentManagerRef.current.setSegments(segmentManager.getSegmentsCopy());
+			// xmppcord: xmpp has no pings, the name of a person is enough
+			const guildId = channelId == null ? null : Channels.getChannel(channelId)?.guildId;
+			const prefix = prevValue === '' || /\s$/.test(prevValue) ? '' : ' ';
+			const newText = `${prevValue}${prefix}${addressing(nameInRoom(guildId, user), prevValue === '')}`;
 			previousValueRef.current = newText;
 			setValue(newText);
 		};
 		return ComponentBus.subscribe('INSERT_MENTION', handleInsertMention);
-	}, [previousValueRef, setValue, segmentManagerRef, enabled, channelId]);
+	}, [previousValueRef, setValue, enabled, channelId]);
 };

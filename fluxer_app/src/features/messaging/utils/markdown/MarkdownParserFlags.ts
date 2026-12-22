@@ -4,6 +4,7 @@ import {MarkdownContext} from '@app/features/messaging/components/markdown/rende
 import {TABLE_PARSING_FLAG} from '@app/features/messaging/utils/markdown/MarkdownTableParsingConfig';
 import {ParserFlags} from '@app/features/messaging/utils/markdown/parser/Enums';
 
+// xmppcord: no mentions of users, roles or everyone. xmpp has none, a message only has a name in it
 const STANDARD_FLAGS =
 	ParserFlags.ALLOW_SPOILERS |
 	ParserFlags.ALLOW_HEADINGS |
@@ -12,10 +13,7 @@ const STANDARD_FLAGS =
 	ParserFlags.ALLOW_MASKED_LINKS |
 	ParserFlags.ALLOW_COMMAND_MENTIONS |
 	ParserFlags.ALLOW_GUILD_NAVIGATIONS |
-	ParserFlags.ALLOW_USER_MENTIONS |
-	ParserFlags.ALLOW_ROLE_MENTIONS |
 	ParserFlags.ALLOW_CHANNEL_MENTIONS |
-	ParserFlags.ALLOW_EVERYONE_MENTIONS |
 	ParserFlags.ALLOW_BLOCKQUOTES |
 	ParserFlags.ALLOW_MULTILINE_BLOCKQUOTES |
 	ParserFlags.ALLOW_SUBTEXT |
@@ -39,8 +37,6 @@ const RESTRICTED_USER_BIO_FLAGS =
 	~(
 		ParserFlags.ALLOW_HEADINGS |
 		ParserFlags.ALLOW_CODE_BLOCKS |
-		ParserFlags.ALLOW_ROLE_MENTIONS |
-		ParserFlags.ALLOW_EVERYONE_MENTIONS |
 		ParserFlags.ALLOW_SUBTEXT |
 		ParserFlags.ALLOW_TABLES |
 		ParserFlags.ALLOW_ALERTS

@@ -36,6 +36,7 @@ the fluxer interface does not change. an in-page fluxer instance ([LocalInstance
 - missed messages are fetched and decrypted when you open the tab again or reconnect
 - history shows while it loads: messages come in one by one, from the oldest to the newest
 - Read receipts (XEP-0333) in direct chats and rooms. Marking a chat read shares the message ID with the chat outside OMEMO encryption.
+- names in rooms work as in gajim: type `@` and choose a person, and only their name goes in the message. a message with your nickname in it stands out, and shows a number on the room
 - plain-text quotes that you can edit before you send them. in a room, the quote says who wrote it
 - Unicode reactions (XEP-0444). Reaction emoji travel outside OMEMO encryption.
 - files: HTTP upload (XEP-0363), encrypted files (`aesgcm://`, XEP-0454), and inline images

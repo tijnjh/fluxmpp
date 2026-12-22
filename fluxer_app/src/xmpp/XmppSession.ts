@@ -20,13 +20,14 @@ import {
 } from '@app/xmpp/EncryptionNotice';
 import {HistoryBackup} from '@app/xmpp/HistoryBackup';
 import {Interactions, REACTIONS} from './Interactions';
-import {channelIdOf, guildIdOf, jidOfChannel, messageIdOf, userIdOf} from '@app/xmpp/Ids';
+import {channelIdOf, guildIdOf, jidOfChannel, jidOfUser, messageIdOf, userIdOf} from '@app/xmpp/Ids';
 import {bare, domainOf, localOf, resourceOf, type Status, statusOfShow} from '@app/xmpp/Jid';
 import {type Kv, kvOf} from '@app/xmpp/Kv';
 import {Media, mediaUrlOf} from '@app/xmpp/Media';
 import {setEncrypted} from '@app/xmpp/MessageEncryption';
 import {DEVICELIST_NODE, OMEMO_NS, Omemo, parseDeviceList} from '@app/xmpp/Omemo';
 import {OmemoKeys} from '@app/xmpp/OmemoKeys';
+import {hasName} from '@app/xmpp/Names';
 import {type Room, Rooms, type UserWire} from '@app/xmpp/Rooms';
 import XmppActivity from '@app/xmpp/XmppActivity';
 import {snowflakeToDate} from '@fluxer/snowflake/src/Snowflake';
@@ -104,6 +105,14 @@ export interface Account {
 type Listener = (event: string, data: unknown) => void;
 
 const RANK: Record<Status, number> = {online: 3, dnd: 2, idle: 1, offline: 0};
+
+/** this app sent pings with an id of this browser before. here is the name of the person instead */
+function withoutPings(text: string) {
+	return text.replace(/<@!?(\d+)>/g, (ping, id: string) => {
+		const jid = jidOfUser(id);
+		return jid ? resourceOf(jid) || localOf(jid) : ping;
+	});
+}
 
 /** the websocket of an xmpp server (xep-0156), asked through the dev server since most hosts send no cors */
 export async function discoverService(domain: string) {
@@ -800,7 +809,7 @@ export class XmppSession {
 			if (body === null) return null;
 		}
 		// a message that is only a file link shows the file
-		let content = body ?? '';
+		let content = withoutPings(body ?? '');
 		const extra: Record<string, unknown> = {
 			reactions: this.interactions.summary(channel, referenceId, userIdOf(this.me)),
 		};
@@ -817,10 +826,12 @@ export class XmppSession {
 		}
 		if (room) {
 			const member = this.rooms.memberOf(room, {nick});
+			const forUs = member.user.id !== userIdOf(this.me) && hasName(content, [room.nick, this.me]);
 			const wire = this.wireMessage(id, channelIdOf(chat), member.user, content, time, {
 				...extra,
 				guild_id: guildIdOf(chat),
 				member,
+				mentions: forUs ? [this.userOf(this.me)] : [],
 			});
 			this.receipts.setAudience(id, this.audience(chat, room, wire.author.id));
 			this.interactions.remember(wire, referenceId);

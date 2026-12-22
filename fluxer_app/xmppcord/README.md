@@ -29,6 +29,9 @@ ask a Fluxer server is answered inside the page.
   through HTTP upload (XEP-0363), encrypted whenever the chat is. `src/features/messaging/utils/
   MediaProxyUtils.ts` leaves URLs that are not on the Fluxer media server alone.
 - `src/xmpp/Ids.ts` gives JIDs, rooms and messages the snowflakes Fluxer expects.
+- `src/xmpp/Names.ts` replaces the pings of fluxer (`<@id>`), whose ids only one browser knows. a name
+  goes out as plain text, and a room message with our nickname or JID in it gets us as its `mentions`,
+  so fluxer shows it as a ping. the rules for a match are close to those of gajim
 - `src/xmpp/Omemo.ts` is OMEMO (XEP-0384, the `eu.siacs.conversations.axolotl` version Conversations
   uses), ported from xmppcord with its keys in a per-account IndexedDB store (`src/xmpp/Kv.ts`).
   Chats are encrypted whenever the contact has an OMEMO device, and rooms when they are private
