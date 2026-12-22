@@ -75,8 +75,8 @@ export function decryptFailedNotice(error: unknown, fromSelf: boolean) {
 			side: 'both',
 			why: 'the encryption keys of this browser and of the other device do not match. this usually occurs when one side made new keys, for example after a reinstall, a new browser, or cleared site data',
 			todo: fromSelf
-				? 'send a new message from your other app. a new message usually repairs the session'
-				: 'ask the sender to send the message again. a new message usually repairs the session. if it fails again, ask them to reset the OMEMO session with you in their app',
+				? 'in the settings, under Encryption, choose "Reset all". then new messages from your other app can be read here'
+				: 'in the settings, under Encryption, open the keys of the sender and choose "Reset keys". then ask them to send the message again',
 			details: message,
 		});
 	}

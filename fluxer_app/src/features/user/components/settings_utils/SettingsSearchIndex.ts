@@ -31,6 +31,7 @@ import {desktopSettingsIndex} from '@app/features/user/components/settings_utils
 // import {devicesIndex} from '@app/features/user/components/settings_utils/search_index/DevicesIndex'; // xmppcord: unused
 // import {embedDebuggerIndex} from '@app/features/user/components/settings_utils/search_index/EmbedDebuggerIndex'; // xmppcord: unused
 // import {giftInventoryIndex} from '@app/features/user/components/settings_utils/search_index/GiftInventoryIndex'; // xmppcord: unused
+import {encryptionIndex} from '@app/features/user/components/settings_utils/search_index/EncryptionIndex';
 import {keybindsIndex} from '@app/features/user/components/settings_utils/search_index/KeybindsIndex';
 import {languageIndex} from '@app/features/user/components/settings_utils/search_index/LanguageIndex';
 // import {linkedAccountsIndex} from '@app/features/user/components/settings_utils/search_index/LinkedAccountsIndex'; // xmppcord: unused
@@ -109,6 +110,7 @@ const ADDITIONAL_SEARCHABLE_ITEMS: Array<SearchableSettingDescriptor> = [
 	// ...operatorPassIndex,
 	// ...giftInventoryIndex,
 	// ...paymentsIndex,
+	...encryptionIndex,
 	...appearanceIndex,
 	...themesIndex,
 	...notificationsIndex,

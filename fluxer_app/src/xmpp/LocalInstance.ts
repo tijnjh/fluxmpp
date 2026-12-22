@@ -12,6 +12,8 @@ import type {ReadStateAckRequestEntry} from '@app/features/read_state/state/read
 import {discardSession, InvalidLoginError, login, logout, sessionFor} from '@app/xmpp/Accounts';
 import {historyStreamOf} from '@app/xmpp/HistoryStream';
 import {jidOfGuild} from '@app/xmpp/Ids';
+import {KeysOffError} from '@app/xmpp/Omemo';
+import {activeKeys, showKeys} from '@app/xmpp/OmemoKeys';
 import type {XmppSession} from '@app/xmpp/XmppSession';
 import {GatewayCloseCodes, GatewayOpcodes} from '@fluxer/constants/src/GatewayConstants';
 
@@ -78,6 +80,8 @@ const json = (body: unknown, status = 200) =>
 	new Response(JSON.stringify(body), {status, headers: {'content-type': 'application/json'}});
 
 const reasonOf = (error: unknown) => (error instanceof Error ? error.message : String(error));
+
+const sendFailureOf = (error: unknown, code: string) => (error instanceof KeysOffError ? 'ENCRYPTION_KEYS_OFF' : code);
 
 /** a form error fluxer shows under the field it names */
 const formError = (path: string, message: string) =>
@@ -233,14 +237,14 @@ const routes: Array<[string, RegExp, Handler]> = [
 				try {
 					return json(await session.sendFiles(channelId, files, payload.content ?? '', payload.nonce));
 				} catch (error) {
-					return json({code: 'FILE_UPLOAD_FAILED', message: reasonOf(error)}, 400);
+					return json({code: sendFailureOf(error, 'FILE_UPLOAD_FAILED'), message: reasonOf(error)}, 400);
 				}
 			}
 			const body = (await request.json()) as {content?: string; nonce?: string};
 			try {
 				return json(await session.sendMessage(channelId, body.content ?? '', body.nonce));
 			} catch (error) {
-				return json({code: 'MESSAGE_SEND_FAILED', message: reasonOf(error)}, 400);
+				return json({code: sendFailureOf(error, 'MESSAGE_SEND_FAILED'), message: reasonOf(error)}, 400);
 			}
 		}),
 	],
@@ -439,6 +443,7 @@ class LocalGatewaySocket extends EventTarget {
 		if (this.readyState !== 1) return;
 		this.session = session;
 		showReceipts(session.receipts);
+		showKeys(session.keys);
 		this.dispatch('READY', session.readyPayload());
 		this.unsubscribe ??= session.subscribe((event, data) => this.dispatch(event, data));
 	}
@@ -447,6 +452,7 @@ class LocalGatewaySocket extends EventTarget {
 		if (this.readyState >= 2) return;
 		this.readyState = 3;
 		if (this.session?.receipts === activeReceipts.get()) showReceipts(null);
+		if (this.session?.keys === activeKeys.get()) showKeys(null);
 		this.unsubscribe?.();
 		this.unsubscribe = null;
 		this.fire(new CloseEvent('close', {code, reason, wasClean: true}));

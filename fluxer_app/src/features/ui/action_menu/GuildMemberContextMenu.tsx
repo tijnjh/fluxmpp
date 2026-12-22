@@ -3,6 +3,7 @@
 import Authentication from '@app/features/auth/state/Authentication';
 import Channels from '@app/features/channel/state/Channels';
 import DeveloperMode from '@app/features/devtools/state/DeveloperMode';
+import {EncryptionKeysMenuItem} from '@app/features/encryption/EncryptionKeysMenuItem';
 import {useGuildMemberModerationCapabilities} from '@app/features/guild/utils/GuildModerationCapabilityUtils';
 import {KICK_MEMBER_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors';
 import type {GuildMember} from '@app/features/member/models/GuildMember';
@@ -194,6 +195,11 @@ export const GuildMemberContextMenu: React.FC<GuildMemberContextMenuProps> = obs
 							data-flx="ui.action-menu.guild-member-context-menu.add-note-menu-item"
 						/>
 					)}
+					<EncryptionKeysMenuItem
+						user={user}
+						onClose={onClose}
+						data-flx="ui.action-menu.guild-member-context-menu.encryption-keys-menu-item"
+					/>
 					<ChangeFriendNicknameMenuItem
 						user={user}
 						onClose={onClose}

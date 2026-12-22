@@ -68,6 +68,7 @@ import {
 	type Icon,
 	type IconWeight,
 	KeyboardIcon,
+	LockKeyIcon,
 	MicrophoneIcon,
 	PaintBrushIcon,
 	PaletteIcon,
@@ -117,6 +118,11 @@ const CONNECTIONS_DESCRIPTOR = msg({
 	message: 'Connections',
 	context: 'user-settings-tab',
 	comment: 'User settings tab for linked external accounts.',
+});
+
+const ENCRYPTION_DESCRIPTOR = msg({
+	message: 'Encryption',
+	comment: 'User settings tab for the OMEMO encryption keys of the user and of other people.',
 });
 
 const AUDIO_AND_VIDEO_DESCRIPTOR = msg({
@@ -231,6 +237,12 @@ const ALL_TABS_DESCRIPTORS: Array<SettingsTabDescriptor> = [
 		icon: DevicesIcon,
 		// xmppcord: nothing behind this tab over xmpp
 		isVisible: () => false,
+	},
+	{
+		type: 'encryption',
+		category: 'user_settings',
+		label: ENCRYPTION_DESCRIPTOR,
+		icon: LockKeyIcon,
 	},
 	{
 		type: 'plutonium',

@@ -7,6 +7,7 @@ import type {ChannelMessages} from '@app/features/messaging/state/ChannelMessage
 import LocalUserSpamOverride from '@app/features/moderation/state/LocalUserSpamOverride';
 import Relationships from '@app/features/relationship/state/Relationships';
 import * as DateUtils from '@app/features/user/utils/DateFormatting';
+import {encryptionDiffers} from '@app/xmpp/MessageEncryption';
 import {MessageFlags, MessageTypes} from '@fluxer/constants/src/ChannelConstants';
 import type {ValueOf} from '@fluxer/constants/src/ValueOf';
 import {isSameDay as isSameDayBase} from '@fluxer/date_utils/src/DateComparison';
@@ -77,6 +78,10 @@ export function isNewMessageGroup(
 	}
 	const timeDiff = currentMessage.timestamp.getTime() - prevMessage.timestamp.getTime();
 	if (timeDiff > MESSAGE_GROUP_TIMEOUT) {
+		return true;
+	}
+	// xmppcord: the lock in the heading is for every message below it
+	if (encryptionDiffers(prevMessage.id, currentMessage.id)) {
 		return true;
 	}
 	const prevSuppressed = prevMessage.hasFlag(MessageFlags.SUPPRESS_NOTIFICATIONS);

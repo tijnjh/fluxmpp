@@ -27,6 +27,8 @@ the fluxer interface does not change. an in-page fluxer instance ([LocalInstance
 - direct messages with your contacts, typing indicators and presence
 - group chats: join a room with its address as the invite code, create rooms, and keep them in your bookmarks (XEP-0045, XEP-0402)
 - OMEMO encryption in direct messages, and in private rooms (members only, real JIDs visible). encryption is on when the contact has an OMEMO device
+- a small lock in the heading of encrypted messages, next to the time
+- management of OMEMO keys, in the settings under Encryption and in the menu of each person: compare fingerprints, turn a key off, reset the keys with one person or with everyone, remove your old devices, or make a new key. new keys are trusted until you turn them off
 - one identity key for all your browsers: an encrypted backup on your own server gives each new login the same fingerprint, so contacts do not have to trust a new key each time
 - shared history: each browser uploads the text it decrypted, encrypted, to your own server, so a new login can read messages that were sent before it existed
 - status banner: a banner at the top shows when you are offline or not connected, and what runs in the background (syncing missed messages, encryption keys, history backup). it is hidden only when everything works

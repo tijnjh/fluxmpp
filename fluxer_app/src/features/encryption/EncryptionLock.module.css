@@ -1,0 +1,13 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+
+.lock {
+	display: inline-flex;
+	margin-inline-start: 0.25rem;
+	vertical-align: middle;
+	color: color-mix(in srgb, var(--message-timestamp-color) 60%, transparent);
+}
+
+.icon {
+	width: 0.75rem;
+	height: 0.75rem;
+}

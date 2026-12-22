@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import EncryptionTab from '@app/features/encryption/EncryptionTab';
 import FavoritesSettingsTab from '@app/features/favorites/components/FavoritesSettings';
 import {ThemesTab} from '@app/features/theme_settings/ThemesTab';
 import {AccessibilityTab} from '@app/features/user/components/modals/tabs/AccessibilityTab';
@@ -39,6 +40,7 @@ const DESKTOP_TAB_COMPONENTS: Partial<Record<UserSettingsTabType, React.Componen
 	blocked_users: AccountSecurityTab,
 	devices: AccountSecurityTab,
 	linked_accounts: LinkedAccountsTab,
+	encryption: EncryptionTab,
 	appearance: AppearanceTab,
 	themes: ThemesTab,
 	accessibility: AccessibilityTab,

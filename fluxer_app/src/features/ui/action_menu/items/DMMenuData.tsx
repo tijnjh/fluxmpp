@@ -29,6 +29,7 @@ import {
 	USER_RECORD_DESCRIPTOR,
 } from '@app/features/devtools/components/debug/RecordDebugModal';
 
+import {encryptionKeysItems} from '@app/features/encryption/EncryptionKeysUtils';
 import {
 	addToFavoriteChannelsDescriptor,
 	removeFromFavoriteChannelsDescriptor,
@@ -528,6 +529,7 @@ export function useDMMenuData(
 					onClick: handleChangeFriendNickname,
 				});
 			}
+			recipientItems.push(...encryptionKeysItems(i18n, recipient.id, onClose));
 			menuGroups.push({items: recipientItems});
 		}
 		if (onOpenMuteSheet) {

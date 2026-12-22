@@ -1205,6 +1205,7 @@ class MessageQueue extends Queue<MessageQueuePayload, RestResponse<Message> | un
 				modal(() => (
 					<MessageSendFailedModal
 						hasAttachments={hasAttachments}
+						keysOff={error instanceof HttpError && getApiErrorBody(error)?.code === 'ENCRYPTION_KEYS_OFF'}
 						data-flx="messaging.message-queue.message-send-failed-modal"
 					/>
 				)),

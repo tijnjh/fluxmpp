@@ -2,6 +2,7 @@
 
 import RuntimeConfig from '@app/features/app/state/RuntimeConfig';
 import {canReportMessage} from '@app/features/channel/components/MessageActionUtils';
+import {encryptionKeysItems} from '@app/features/encryption/EncryptionKeysUtils';
 import {
 	resolveGuildScopedModerationActionKeys,
 	useGuildMemberModerationCapabilities,
@@ -245,6 +246,7 @@ export const UserProfileActionsSheet: React.FC<UserProfileActionsSheetProps> = o
 					label: i18n._(COPY_USER_ID_DESCRIPTOR),
 					onClick: handleCopyUserId,
 				},
+				...encryptionKeysItems(i18n, user.id, onClose),
 				...(canOpenUsersInAdminPanel()
 					? [
 							{

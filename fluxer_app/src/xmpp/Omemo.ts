@@ -13,6 +13,7 @@ import {
   sealIdentity,
 } from "@app/xmpp/IdentityBackup";
 import type { Kv } from "@app/xmpp/Kv";
+import type { DeviceKey } from "@app/xmpp/OmemoKeys";
 import XmppActivity from "@app/xmpp/XmppActivity";
 import {
   KeyHelper,
@@ -42,14 +43,21 @@ const STALE_DEVICE_MS = 30 * 24 * 60 * 60 * 1000;
 /** how old the last seen time of this browser in the backup may get before it is written again */
 const SEEN_REFRESH_MS = 24 * 60 * 60 * 1000;
 
-export interface DeviceIdentity {
+/** a message was not sent, because the user turned off every key of the person it is for */
+export class KeysOffError extends Error {}
+
+/** a device that a message is encrypted for */
+interface Target {
   jid: string;
   device: number;
-  fingerprint: string;
-  own: boolean;
+  /** the fingerprints of this person that the user turned off */
+  untrusted: Set<string>;
 }
 
-/** signal's storage, in the store of the account. blind trust before verification: every key is trusted */
+/**
+ * signal's storage, in the store of the account. every new key is trusted until the user turns it
+ * off, and then `encrypt` leaves it out. we still read what such a device sends
+ */
 function signalStore(kv: Kv): StorageType {
   return {
     getIdentityKeyPair: () => kv.get<KeyPairType>("omemo:identity"),
@@ -273,20 +281,48 @@ export class Omemo {
 
   /** at logout: this browser leaves the device list and the backup, so senders stop encrypting for it */
   async retire() {
-    const keys = this.keys;
-    if (!keys) {
-      return;
+    if (this.keys) {
+      await this.removeDevices([this.keys.device]);
     }
-    const own = await this.fetchDevices(this.transport.me());
-    if (own.includes(keys.device)) {
-      await this.publishDevices(own.filter((id) => id !== keys.device));
+  }
+
+  /** takes devices of ours out of the device list and the backup. one that still runs adds itself again */
+  async removeDevices(gone: Array<number>) {
+    const own = await this.loadDevices(this.transport.me());
+    if (own.some((id) => gone.includes(id))) {
+      await this.publishDevices(own.filter((id) => !gone.includes(id)));
     }
     const backup = await fetchBackup(this.transport);
-    if (backup && String(keys.device) in backup.devices) {
-      const devices = { ...backup.devices };
-      delete devices[keys.device];
-      await publishBackup(this.transport, { ...backup, devices });
+    if (backup && gone.some((id) => String(id) in backup.devices)) {
+      const left = Object.entries(backup.devices).filter(([id]) => !gone.includes(Number(id)));
+      await publishBackup(this.transport, { ...backup, devices: Object.fromEntries(left) });
     }
+  }
+
+  /**
+   * a new identity key, as a new device, with no sessions. the backup gets the new key before the
+   * old one goes, so a page that closes halfway finds it there when it starts again
+   */
+  async renew() {
+    await this.retire();
+    const identity = await KeyHelper.generateIdentityKeyPair();
+    const backup = await fetchBackup(this.transport);
+    if (backup) {
+      const sealed = await sealIdentity(this.transport.password(), identity);
+      await publishBackup(this.transport, { ...sealed, devices: backup.devices });
+    }
+    // no message goes out until the new keys are there
+    this.keys = undefined;
+    await this.kv.delete("omemo:keys");
+    for (const kind of ["session", "identity", "prekey", "signed"]) {
+      // oxlint-disable-next-line no-await-in-loop
+      for (const [key] of await this.kv.entries(`omemo:${kind}:`)) {
+        // oxlint-disable-next-line no-await-in-loop
+        await this.kv.delete(key);
+      }
+    }
+    await XmppActivity.track("making a new encryption key", () => this.generate(identity));
+    await this.start();
   }
 
   private async generate(restored?: KeyPairType): Promise<Keys> {
@@ -365,6 +401,11 @@ export class Omemo {
   }
 
   async fetchDevices(jid: string) {
+    return this.loadDevices(jid).catch((): Array<number> => []);
+  }
+
+  /** the devices of someone from their server. it throws when there is no answer */
+  private async loadDevices(jid: string) {
     const task = XmppActivity.begin(`fetching the encrypted devices of ${jid}`);
     try {
       const result = await this.transport.request(pubsubItems(jid, DEVICELIST_NODE));
@@ -377,31 +418,39 @@ export class Omemo {
       this.devices.set(jid, ids);
       await this.kv.set(`omemo:devices:${jid}`, ids);
       return ids;
-    } catch {
-      return [];
     } finally {
       task.end();
     }
   }
 
+  private async knownDevices(jid: string) {
+    return this.devices.get(jid) ?? (await this.kv.get<Array<number>>(`omemo:devices:${jid}`)) ?? [];
+  }
+
   async devicesOf(jid: string) {
-    const known = this.devices.get(jid) ?? (await this.kv.get<Array<number>>(`omemo:devices:${jid}`));
-    return known?.length ? known : this.fetchDevices(jid);
+    const known = await this.knownDevices(jid);
+    return known.length ? known : this.fetchDevices(jid);
   }
 
   async supports(jid: string) {
     return (await this.devicesOf(jid)).length > 0;
   }
 
-  private async startSession(jid: string, device: number) {
+  /** the public keys that a device put on the server */
+  private async fetchBundle(jid: string, device: number) {
     const result = await XmppActivity.track(`fetching the encryption keys of ${jid}`, () =>
       this.transport.request(pubsubItems(jid, `${BUNDLE_NODE}${device}`)),
     );
-    const bundle = result
+    return result
       .getChild("pubsub", PUBSUB)
       ?.getChild("items")
       ?.getChild("item")
       ?.getChild("bundle", OMEMO_NS);
+  }
+
+  /** a new session with a device. an older one stays below it, for messages that are still on their way */
+  private async startSession(jid: string, device: number) {
+    const bundle = await this.fetchBundle(jid, device);
     const signed = bundle?.getChild("signedPreKeyPublic");
     const prekeys = bundle?.getChild("prekeys")?.getChildren("preKeyPublic") ?? [];
     const prekey = prekeys[Math.floor(Math.random() * prekeys.length)];
@@ -440,38 +489,23 @@ export class Omemo {
     const material = concat(key, sealed.slice(-16));
 
     const me = this.transport.me();
-    const targets: Array<[string, number]> = [];
+    const targets: Array<Target> = [];
     for (const jid of new Set([...recipients, me])) {
       // oxlint-disable-next-line no-await-in-loop -- few recipients, and their bundles may need fetching
-      for (const device of await this.devicesOf(jid)) {
+      const [devices, untrusted] = await Promise.all([this.devicesOf(jid), this.untrusted(jid)]);
+      for (const device of devices) {
         if (jid !== me || device !== keys.device) {
-          targets.push([jid, device]);
+          targets.push({ jid, device, untrusted });
         }
       }
     }
 
-    const headers = await Promise.all(
-      targets.map(async ([jid, device]) => {
-        const address = new SignalProtocolAddress(jid, device);
-        try {
-          if (!(await this.store.loadSession(address.toString()))) {
-            await this.startSession(jid, device);
-          }
-          const result = await new SessionCipher(this.store, address).encrypt(buffer(material));
-          return xml(
-            "key",
-            { rid: device, prekey: result.type === 3 ? "true" : undefined },
-            toBase64(fromBinaryString(result.body ?? "")),
-          );
-        } catch {
-          // a device without a usable bundle cant read this message, the others still can
-          return null;
-        }
-      }),
-    );
-
-    const usable = headers.filter((header) => header !== null);
-    if (!usable.some((header) => targets[headers.indexOf(header)]?.[0] !== me)) {
+    const sealedKeys = await Promise.all(targets.map((target) => this.sealFor(target, material)));
+    const theirs = sealedKeys.filter((_, index) => targets[index]?.jid !== me);
+    if (!theirs.some((key) => typeof key !== "string")) {
+      if (theirs.includes("untrusted")) {
+        throw new KeysOffError("you turned off all of their encryption keys");
+      }
       throw new Error(
         recipients.length > 1
           ? "nobody else here has an omemo device"
@@ -482,9 +516,97 @@ export class Omemo {
     return xml(
       "encrypted",
       { xmlns: OMEMO_NS },
-      xml("header", { sid: keys.device }, ...usable, xml("iv", {}, toBase64(iv))),
+      xml(
+        "header",
+        { sid: keys.device },
+        ...sealedKeys.filter((key) => typeof key !== "string"),
+        xml("iv", {}, toBase64(iv)),
+      ),
       xml("payload", {}, toBase64(payload)),
     );
+  }
+
+  /** the key of a message for one device, or why that device does not get it */
+  private async sealFor(
+    { jid, device, untrusted }: Target,
+    material: Uint8Array,
+  ): Promise<Element | "untrusted" | "unreachable"> {
+    const address = new SignalProtocolAddress(jid, device);
+    try {
+      if (!(await this.store.loadSession(address.toString()))) {
+        await this.startSession(jid, device);
+      }
+      const identity = await this.kv.get<ArrayBuffer>(`omemo:identity:${address}`);
+      if (identity && untrusted.has(fingerprint(identity))) {
+        return "untrusted";
+      }
+      const result = await new SessionCipher(this.store, address).encrypt(buffer(material));
+      return xml(
+        "key",
+        { rid: device, prekey: result.type === 3 ? "true" : undefined },
+        toBase64(fromBinaryString(result.body ?? "")),
+      );
+    } catch {
+      // a device without a usable bundle cant read this message, the others still can
+      return "unreachable";
+    }
+  }
+
+  /**
+   * new sessions with every device of someone. it gives an <encrypted> element without text, which
+   * makes their devices use the new sessions too, or null when no device needs it
+   */
+  async reset(jid: string) {
+    const keys = this.keys;
+    if (!keys) {
+      throw new Error("omemo is not ready");
+    }
+    const me = this.transport.me();
+    const devices = (await this.loadDevices(jid)).filter((id) => jid !== me || id !== keys.device);
+    await this.forget(jid, devices);
+    const started = await Promise.all(
+      devices.map((device) =>
+        this.startSession(jid, device).then(
+          () => [device],
+          () => [],
+        ),
+      ),
+    );
+    const reached = started.flat();
+    if (reached.length === 0 && jid !== me) {
+      throw new Error("none of their devices could be reached");
+    }
+    const untrusted = await this.untrusted(jid);
+    const material = crypto.getRandomValues(new Uint8Array(16));
+    const sealed = await Promise.all(
+      reached.map((device) => this.sealFor({ jid, device, untrusted }, material)),
+    );
+    const usable = sealed.filter((key) => typeof key !== "string");
+    if (usable.length === 0) {
+      return null;
+    }
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    return xml(
+      "encrypted",
+      { xmlns: OMEMO_NS },
+      xml("header", { sid: keys.device }, ...usable, xml("iv", {}, toBase64(iv))),
+    );
+  }
+
+  /** drops what we keep of the devices of someone that are not in their list anymore */
+  private async forget(jid: string, devices: Array<number>) {
+    for (const kind of ["session", "identity"]) {
+      const prefix = `omemo:${kind}:${jid}.`;
+      // oxlint-disable-next-line no-await-in-loop
+      for (const [key] of await this.kv.entries(prefix)) {
+        const device = key.slice(prefix.length);
+        // the prefix of bob@example.org is also that of bob@example.org.uk
+        if (/^\d+$/.test(device) && !devices.includes(Number(device))) {
+          // oxlint-disable-next-line no-await-in-loop
+          await this.kv.delete(key);
+        }
+      }
+    }
   }
 
   /** the text in an <encrypted> element, or null when it holds no text for us */
@@ -549,32 +671,78 @@ export class Omemo {
       left.push({ id: next, pub: prekey.keyPair.pubKey });
       next++;
     }
+    // the user made a new key in the meantime
+    if (this.keys !== keys) {
+      return;
+    }
     keys.prekeys = left;
     await this.kv.set("omemo:keys", keys);
     await this.publishBundle();
   }
 
-  /** the fingerprints of every device we have talked to in a chat, and of ours */
-  async identities(jids: Array<string>): Promise<Array<DeviceIdentity>> {
-    const keys = this.keys;
-    if (!keys) {
-      return [];
+  private async untrusted(jid: string) {
+    return new Set(await this.kv.get<Array<string>>(`omemo:untrusted:${jid}`));
+  }
+
+  /** a key that is off gets none of our messages */
+  async setTrust(jid: string, print: string, trusted: boolean) {
+    const untrusted = await this.untrusted(jid);
+    if (trusted) {
+      untrusted.delete(print);
+    } else {
+      untrusted.add(print);
     }
-    const me = this.transport.me();
-    const out: Array<DeviceIdentity> = [
-      { jid: me, device: keys.device, fingerprint: fingerprint(keys.identity.pubKey), own: true },
-    ];
-    for (const jid of new Set([...jids, me])) {
-      // oxlint-disable-next-line no-await-in-loop
-      for (const device of await this.devicesOf(jid)) {
-        if (jid === me && device === keys.device) {
-          continue;
-        }
-        // oxlint-disable-next-line no-await-in-loop
-        const key = await this.kv.get<ArrayBuffer>(`omemo:identity:${jid}.${device}`);
-        out.push({ jid, device, fingerprint: key ? fingerprint(key) : "", own: false });
-      }
+    await this.kv.set(`omemo:untrusted:${jid}`, [...untrusted]);
+  }
+
+  /** every device of someone with its key, from the server, or as we know them when it does not answer */
+  async keysOf(jid: string): Promise<Array<DeviceKey>> {
+    const own = jid === this.transport.me();
+    const [devices, untrusted, backup] = await Promise.all([
+      this.loadDevices(jid).catch(() => this.knownDevices(jid)),
+      this.untrusted(jid),
+      own ? fetchBackup(this.transport).catch(() => null) : null,
+    ]);
+    return Promise.all(
+      devices.map(async (device) => {
+        const current = own && device === this.keys?.device;
+        const key = current ? this.keys?.identity.pubKey : await this.identityOf(jid, device);
+        const print = key ? fingerprint(key) : null;
+        return {
+          device,
+          fingerprint: print,
+          trusted: print === null || !untrusted.has(print),
+          current,
+          seen: backup?.devices[device] ?? null,
+        };
+      }),
+    );
+  }
+
+  private async identityOf(jid: string, device: number) {
+    const known = await this.kv.get<ArrayBuffer>(`omemo:identity:${jid}.${device}`);
+    if (known) {
+      return known;
     }
-    return out;
+    const bundle = await this.fetchBundle(jid, device).catch(() => undefined);
+    const published = bundle?.getChildText("identityKey");
+    return published ? buffer(fromBase64(published)) : undefined;
+  }
+
+  /** who we have a session with, us included */
+  async withSessions() {
+    const prefix = "omemo:session:";
+    const sessions = await this.kv.entries<string>(prefix);
+    return [...new Set(sessions.map(([key]) => key.slice(prefix.length, key.lastIndexOf("."))))];
+  }
+
+  /** everyone that has an omemo device, as far as we know */
+  async people() {
+    const prefix = "omemo:devices:";
+    const lists = await this.kv.entries<Array<number>>(prefix);
+    const listed = lists.filter(([, ids]) => ids.length).map(([key]) => key.slice(prefix.length));
+    const people = new Set([...listed, ...(await this.withSessions())]);
+    people.delete(this.transport.me());
+    return [...people];
   }
 }

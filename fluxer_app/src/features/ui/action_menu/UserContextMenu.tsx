@@ -9,6 +9,7 @@ import {ChangeGroupDMNicknameModal} from '@app/features/channel/components/modal
 import Channels from '@app/features/channel/state/Channels';
 import {CLOSE_DM_DESCRIPTOR} from '@app/features/channel/utils/ChannelMessageDescriptors';
 import DeveloperMode from '@app/features/devtools/state/DeveloperMode';
+import {EncryptionKeysMenuItem} from '@app/features/encryption/EncryptionKeysMenuItem';
 import {TRANSFER_OWNERSHIP_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors';
 import type {Message} from '@app/features/messaging/models/MessagingMessage';
 import Permission from '@app/features/permissions/state/Permission';
@@ -490,6 +491,11 @@ export const UserContextMenu: React.FC<UserContextMenuProps> = observer(
 								data-flx="ui.action-menu.user-context-menu.render-dm-other-menu.add-note-menu-item"
 							/>
 						)}
+						<EncryptionKeysMenuItem
+							user={user}
+							onClose={onClose}
+							data-flx="ui.action-menu.user-context-menu.render-dm-other-menu.encryption-keys-menu-item"
+						/>
 						{!restricted && (
 							<ChangeFriendNicknameMenuItem
 								user={user}
@@ -633,6 +639,11 @@ export const UserContextMenu: React.FC<UserContextMenuProps> = observer(
 								data-flx="ui.action-menu.user-context-menu.render-default-menu.add-note-menu-item"
 							/>
 						)}
+						<EncryptionKeysMenuItem
+							user={user}
+							onClose={onClose}
+							data-flx="ui.action-menu.user-context-menu.render-default-menu.encryption-keys-menu-item"
+						/>
 						{!restricted && (
 							<ChangeFriendNicknameMenuItem
 								user={user}

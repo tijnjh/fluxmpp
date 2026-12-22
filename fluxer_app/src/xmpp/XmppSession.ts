@@ -24,7 +24,9 @@ import {channelIdOf, guildIdOf, jidOfChannel, messageIdOf, userIdOf} from '@app/
 import {bare, domainOf, localOf, resourceOf, type Status, statusOfShow} from '@app/xmpp/Jid';
 import {type Kv, kvOf} from '@app/xmpp/Kv';
 import {Media, mediaUrlOf} from '@app/xmpp/Media';
+import {setEncrypted} from '@app/xmpp/MessageEncryption';
 import {DEVICELIST_NODE, OMEMO_NS, Omemo, parseDeviceList} from '@app/xmpp/Omemo';
+import {OmemoKeys} from '@app/xmpp/OmemoKeys';
 import {type Room, Rooms, type UserWire} from '@app/xmpp/Rooms';
 import XmppActivity from '@app/xmpp/XmppActivity';
 import {snowflakeToDate} from '@fluxer/snowflake/src/Snowflake';
@@ -146,6 +148,7 @@ export class XmppSession {
 	private onlineOnce: Promise<void> | null = null;
 	private readonly kv: Kv;
 	private omemo: Omemo | null = null;
+	readonly keys: OmemoKeys;
 	private history: HistoryBackup | null = null;
 	/** incoming stanzas, one at a time: omemo ratchets must move in the order messages came */
 	private queue: Promise<unknown> = Promise.resolve();
@@ -172,6 +175,13 @@ export class XmppSession {
 			changed: (key) => this.avatarChanged(key),
 		});
 		this.media = new Media({me: this.me, kv: this.kv, request});
+		this.keys = new OmemoKeys({
+			me: this.me,
+			omemo: () => this.omemo,
+			online: () => this.checkConnection(),
+			send: (stanza) => this.client.send(stanza),
+			enqueue: (work) => this.enqueue(work),
+		});
 	}
 
 	private enqueue<T>(work: () => Promise<T>) {
@@ -725,6 +735,10 @@ export class XmppSession {
 		} else {
 			const outgoing = from === this.me;
 			chat = outgoing ? bare(stanza.attrs.to) : from;
+			if (chat === this.me && encrypted) {
+				// another device of ours made a new session with this one. what we send ourselves is not shown
+				await this.omemo?.decrypt(from, encrypted).catch(() => {});
+			}
 			if (!chat || chat === this.me) return null;
 			sender = from;
 		}
@@ -777,6 +791,7 @@ export class XmppSession {
 			this.sentToRooms.delete(key);
 			return null;
 		}
+		setEncrypted(id, encrypted !== undefined);
 		if (encrypted) {
 			// before the stanza-id of the room came first, an archived room message was kept by its own id
 			const legacyKey = roomStanzaId && stanza.attrs.id ? `${chat}/${stanza.attrs.id}` : undefined;
@@ -1236,6 +1251,7 @@ export class XmppSession {
 		await this.client.send(xml('message', {to: jid, type: room ? 'groupchat' : 'chat', id: stanzaId}, ...children));
 		const id = this.idOf(key, time);
 		this.rememberSeen(key);
+		setEncrypted(id, this.omemo !== null && options.recipients !== null);
 		this.receipts.remember(channelIdOf(jid), stanzaId, id);
 		this.receipts.setAudience(id, this.audience(jid, room, userIdOf(this.me), options.recipients));
 		const content = options.shown?.content ?? body;

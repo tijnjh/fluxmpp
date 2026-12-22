@@ -18,6 +18,7 @@ import {Poll} from '@app/features/channel/components/Poll';
 import {TimestampWithTooltip} from '@app/features/channel/components/TimestampWithTooltip';
 import {createSystemMessage} from '@app/features/devtools/utils/CommandUtils';
 import Emoji from '@app/features/emoji/state/Emoji';
+import {EncryptionLock} from '@app/features/encryption/EncryptionLock';
 import {checkEmojiAvailability} from '@app/features/expressions/utils/ExpressionPermissionUtils';
 import {isOriginalPoster} from '@app/features/forum/utils/ForumChannelUtils';
 import {RoleIcon} from '@app/features/guild/components/RoleIcon';
@@ -565,6 +566,7 @@ export const UserMessage = observer(() => {
 					{formattedDate}
 				</TimestampWithTooltip>
 			</span>
+			<EncryptionLock messageId={message.id} data-flx="channel.user-message.encryption-lock" />
 			{(message.flags & MessageFlags.SUPPRESS_NOTIFICATIONS) !== 0 && (
 				<Tooltip
 					text={i18n._(THIS_WAS_A_MESSAGE_DESCRIPTOR, {silentMention: SILENT_MENTION})}

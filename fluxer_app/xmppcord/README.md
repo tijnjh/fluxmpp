@@ -34,6 +34,12 @@ ask a Fluxer server is answered inside the page.
   Chats are encrypted whenever the contact has an OMEMO device, and rooms when they are private
   (members only, real JIDs visible), for every member. Decrypted and sent text is cached
   in the same store, since the archive's copies can't be decrypted twice.
+- `src/xmpp/OmemoKeys.ts` is what the interface can do with the OMEMO keys: list them, turn one off,
+  reset the sessions of one person or of everyone, remove own devices, and make a new key. every key
+  is trusted until the user turns it off. if all keys of a person are off, a message to them fails,
+  and it never goes out as plain text. `src/features/encryption` has the settings page, the dialog of
+  a person, and the lock on messages. `src/xmpp/MessageEncryption.ts` knows which messages were
+  encrypted
 - `src/xmpp/IdentityBackup.ts` keeps the OMEMO identity key in a private PEP node, encrypted with a
   key from the XMPP password, so each new browser gets its own device id but the same fingerprint.
   Browsers that did not start for 30 days leave the device list. `src/xmpp/EncryptionNotice.ts`

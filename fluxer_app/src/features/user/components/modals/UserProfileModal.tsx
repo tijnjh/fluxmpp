@@ -5,6 +5,7 @@ import * as Modal from '@app/features/app/components/dialogs/Modal';
 import RuntimeConfig from '@app/features/app/state/RuntimeConfig';
 import Authentication from '@app/features/auth/state/Authentication';
 import DeveloperOptions from '@app/features/devtools/state/DeveloperOptions';
+import {EncryptionKeysMenuItem} from '@app/features/encryption/EncryptionKeysMenuItem';
 import {
 	COPY_USER_ID_DESCRIPTOR,
 	COPY_USERNAME_DESCRIPTOR,
@@ -426,6 +427,11 @@ export const UserProfileModal: UserProfileModalComponent = observer(
 						>
 							{i18n._(COPY_USER_ID_DESCRIPTOR)}
 						</MenuItem>
+						<EncryptionKeysMenuItem
+							user={displayUser}
+							onClose={props.onClose}
+							data-flx="user.user-profile-modal.open-more-options-menu.encryption-keys-menu-item"
+						/>
 						<OpenUserInAdminPanelMenuItem
 							user={displayUser}
 							onClose={props.onClose}

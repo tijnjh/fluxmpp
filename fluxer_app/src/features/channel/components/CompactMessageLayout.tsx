@@ -6,6 +6,7 @@ import {MessageAvatar} from '@app/features/channel/components/MessageAvatar';
 import {MessageTimeoutIndicator} from '@app/features/channel/components/MessageTimeoutIndicator';
 import {MessageUsername} from '@app/features/channel/components/MessageUsername';
 import {TimestampWithTooltip} from '@app/features/channel/components/TimestampWithTooltip';
+import {EncryptionLock} from '@app/features/encryption/EncryptionLock';
 import {isOriginalPoster} from '@app/features/forum/utils/ForumChannelUtils';
 import {RoleIcon} from '@app/features/guild/components/RoleIcon';
 import type {Guild} from '@app/features/guild/models/Guild';
@@ -244,6 +245,10 @@ export function CompactAuthorPrefix({
 					)}
 				</span>
 			</span>
+			<EncryptionLock
+				messageId={message.id}
+				data-flx="channel.compact-message-layout.compact-author-prefix.encryption-lock"
+			/>
 			<span className={styles.copyOnly} data-flx="channel.compact-message-layout.compact-author-prefix.copy-only--2">
 				:{' '}
 			</span>

@@ -19,6 +19,7 @@ import {
 	USER_RECORD_DESCRIPTOR,
 } from '@app/features/devtools/components/debug/RecordDebugModal';
 
+import {encryptionKeysItems} from '@app/features/encryption/EncryptionKeysUtils';
 import {
 	ADD_NOTE_DESCRIPTOR,
 	CHANGE_FRIEND_NICKNAME_DESCRIPTOR,
@@ -356,6 +357,7 @@ export function buildMobileMenuGroups({
 						},
 			);
 		}
+		profileItems.push(...encryptionKeysItems(i18n, recipient.id, closeAllSheets));
 		mobileMenuGroups.push({items: profileItems});
 	}
 	mobileMenuGroups.push({
