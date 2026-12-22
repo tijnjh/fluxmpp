@@ -122,7 +122,9 @@ export const UserMessage = observer(() => {
 	const isEditing = MessageEdit.isEditing(message.channelId, message.id);
 	const userAuthor = Users.getUser(message.author.id);
 	const author = message.webhookId != null ? message.author : (userAuthor ?? message.author);
-	const seenBy = !previewContext && <SeenBy channelId={message.channelId} messageId={message.id} />;
+	const seenBy = !previewContext && message.isCurrentUserAuthor() && (
+		<SeenBy message={message} guildId={channel.guildId} data-flx="channel.user-message.seen-by" />
+	);
 	const formattedDate = DateUtils.getRelativeDateString(message.timestamp, i18n);
 	const jumpHeadingLabel = useMemo(() => {
 		const displayName = previewOverrides?.displayName ?? NicknameUtils.getDisplayName(message.author);
@@ -445,7 +447,6 @@ export const UserMessage = observer(() => {
 								</span>
 								{formattedDate}
 							</TimestampWithTooltip>
-							{seenBy}
 						</span>
 					</AuthorHeading>
 					<div className={styles.messageText} data-flx="channel.user-message.message-text">
@@ -563,7 +564,6 @@ export const UserMessage = observer(() => {
 					</span>
 					{formattedDate}
 				</TimestampWithTooltip>
-				{seenBy}
 			</span>
 			{(message.flags & MessageFlags.SUPPRESS_NOTIFICATIONS) !== 0 && (
 				<Tooltip
@@ -596,7 +596,6 @@ export const UserMessage = observer(() => {
 								{...compactMarkdownProps()}
 							>
 								{showMetadata && compactAuthorPrefix}
-								{seenBy}
 								<EditingMessageInput
 									channel={channel}
 									message={message}
@@ -613,7 +612,6 @@ export const UserMessage = observer(() => {
 								{...compactMarkdownProps()}
 							>
 								{showMetadata && compactAuthorPrefix}
-								{seenBy}
 								{!shouldHideContent && (
 									<span className={styles.compactMessageText} data-flx="channel.user-message.compact-message-text">
 										<SafeMarkdown
@@ -661,6 +659,7 @@ export const UserMessage = observer(() => {
 					)}
 					{renderFailedFooter()}
 				</div>
+				{seenBy}
 			</SpoilerSyncProvider>
 		);
 	}
@@ -702,7 +701,6 @@ export const UserMessage = observer(() => {
 				</>
 			)}
 			<div className={styles.container} data-flx="channel.user-message.container--3">
-				{shouldGroup && seenBy}
 				{((!message.content && !isEditing) || (shouldHideContent && !isEditing)) && !shouldGroup && jumpHeading}
 				{((!message.content && !isEditing) || (shouldHideContent && !isEditing)) && !shouldGroup && authorHeading}
 				{shouldHideContent &&
@@ -761,6 +759,7 @@ export const UserMessage = observer(() => {
 				)}
 				{renderFailedFooter()}
 			</div>
+			{seenBy}
 		</SpoilerSyncProvider>
 	);
 });
