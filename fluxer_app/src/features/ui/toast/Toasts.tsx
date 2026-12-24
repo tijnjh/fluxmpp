@@ -35,7 +35,8 @@ export const Toasts: React.FC<ToastsProps> = observer(({ownerDocument = document
 	}, []);
 	const portalRoot = overrideHost ?? bodyPortalRoot;
 	if (!portalRoot) return null;
-	const currentToast = ToastState.currentToast?.ownerDocument === ownerDocument ? ToastState.currentToast : null;
+	const currentToast =
+		[ToastState.currentToast, ToastState.standingToast].find((toast) => toast?.ownerDocument === ownerDocument) ?? null;
 	const anchorBottom = currentToast ? getToastAnchorBottom() : null;
 	return createPortal(
 		<div

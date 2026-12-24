@@ -2,6 +2,7 @@
 
 import {Modals} from '@app/features/app/components/dialogs/Modals';
 import styles from '@app/features/app/components/layout/GlobalOverlays.module.css';
+import {XmppStatusToast} from '@app/features/app/components/layout/XmppStatusToast';
 import {MEDIA_VIEWER_PORTAL_ROOT_ID} from '@app/features/messaging/components/modals/MediaViewerPortal';
 import {createNamedLoadableComponent} from '@app/features/platform/components/loadable/LoadableComponent';
 import {useAppStorageDegradedNotice} from '@app/features/platform/hooks/useAppStorageDegradedNotice';
@@ -55,6 +56,7 @@ const GlobalOverlays: React.FC = observer(() => {
 			/>
 			<ContextMenu ownerDocument={document} data-flx="app.global-overlays.context-menu" />
 			<Toasts data-flx="app.global-overlays.toasts" />
+			<XmppStatusToast data-flx="app.global-overlays.xmpp-status-toast" />
 			{voiceRuntimeLoaded && <LazyPiPOverlay data-flx="app.global-overlays.pi-p-overlay" />}
 			{voiceRuntimeLoaded && <LazyVoicePopoutHost data-flx="app.global-overlays.voice-popout-host" />}
 			{isMobile && quickSwitcherBottomSheetLoaded && (

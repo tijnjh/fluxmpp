@@ -10,7 +10,6 @@ import {
 	useInstanceNoticeRefresh,
 	useVisibleInstanceNotice,
 } from '@app/features/app/components/layout/app_layout/nagbars/InstanceNoticeState';
-import {xmppStatus} from '@app/features/app/components/layout/app_layout/nagbars/XmppStatusNagbar';
 import {isScheduledMaintenanceNagbarDismissed} from '@app/features/app/components/layout/app_layout/ScheduledMaintenanceDismissal';
 import Config from '@app/features/app/config/Config';
 import DomainMovedNotice from '@app/features/app/domain_migration/DomainMovedNotice';
@@ -381,7 +380,6 @@ export const useNagbarConditions = (): NagbarConditions => {
 		canShowStreamerMode,
 		canShowDomainMoved,
 		canShowCustomCssOff: ThemeSettingsState.customCssOff,
-		canShowXmppStatus: xmppStatus() !== null,
 	};
 };
 export const useActiveNagbars = (conditions: NagbarConditions): Array<NagbarState> => {
@@ -398,12 +396,6 @@ export const useActiveNagbars = (conditions: NagbarConditions): Array<NagbarStat
 				type: NagbarType.CONNECTION,
 				priority: -100,
 				visible: conditions.canShowConnection,
-				dismissible: false,
-			},
-			{
-				type: NagbarType.XMPP_STATUS,
-				priority: -90,
-				visible: conditions.canShowXmppStatus,
 				dismissible: false,
 			},
 			{

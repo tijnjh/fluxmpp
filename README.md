@@ -31,7 +31,7 @@ the fluxer interface does not change. an in-page fluxer instance ([LocalInstance
 - management of OMEMO keys, in the settings under Encryption and in the menu of each person: compare fingerprints, turn a key off, reset the keys with one person or with everyone, remove your old devices, or make a new key. new keys are trusted until you turn them off
 - one identity key for all your browsers: an encrypted backup on your own server gives each new login the same fingerprint, so contacts do not have to trust a new key each time
 - shared history: each browser uploads the text it decrypted, encrypted, to your own server, so a new login can read messages that were sent before it existed
-- status banner: a banner at the top shows when you are offline or not connected, and what runs in the background (syncing missed messages, encryption keys, history backup). it is hidden only when everything works
+- status toast: a small toast at the top shows when you are offline or not connected, and what runs in the background (syncing missed messages, encryption keys, history backup). it floats over the page, so nothing moves. tap it to put it away: progress stays away until the work is done, and a new problem shows again
 - clear notices when a message cannot be decrypted: what happened, whose side the problem is on, and what to do
 - missed messages are fetched and decrypted when you open the tab again or reconnect
 - history shows while it loads: messages come in one by one, from the oldest to the newest

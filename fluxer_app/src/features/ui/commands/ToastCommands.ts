@@ -11,6 +11,10 @@ export function destroyToast(id: string): void {
 	Toast.destroyToast(id);
 }
 
+export function setStandingToast(data: ToastProps | null): void {
+	Toast.setStandingToast(data);
+}
+
 export function success(message: string): string {
 	return Toast.success(message);
 }

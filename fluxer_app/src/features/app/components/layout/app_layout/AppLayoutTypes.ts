@@ -27,7 +27,6 @@ export const NagbarType = {
 	STREAMER_MODE: 'streamer-mode',
 	DOMAIN_MOVED: 'domain-moved',
 	CUSTOM_CSS_OFF: 'custom-css-off',
-	XMPP_STATUS: 'xmpp-status',
 } as const;
 
 export type NagbarType = ValueOf<typeof NagbarType>;
@@ -68,5 +67,4 @@ export interface NagbarConditions {
 	canShowStreamerMode: boolean;
 	canShowDomainMoved: boolean;
 	canShowCustomCssOff: boolean;
-	canShowXmppStatus: boolean;
 }

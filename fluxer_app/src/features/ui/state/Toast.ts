@@ -7,6 +7,8 @@ import type {ToastProps} from '@app/features/ui/toast';
 import {makeAutoObservable, observableRef} from 'mobx';
 
 const logger = new Logger('Toast');
+/** stays the same, so that a new text changes the standing toast without playing its animation again */
+const STANDING_TOAST_ID = 'standing';
 
 interface ToastEntry {
 	id: string;
@@ -16,12 +18,15 @@ interface ToastEntry {
 
 class Toast {
 	currentToast: ToastEntry | null = null;
+	/** a toast for something that goes on. it shows while there is no other toast, and comes back after one */
+	standingToast: ToastEntry | null = null;
 
 	constructor() {
 		makeAutoObservable(
 			this,
 			{
 				currentToast: observableRef,
+				standingToast: observableRef,
 			},
 			{autoBind: true},
 		);
@@ -39,6 +44,10 @@ class Toast {
 			logger.debug(`Destroying toast: ${id}`);
 			this.currentToast = null;
 		}
+	}
+
+	setStandingToast(data: ToastProps | null): void {
+		this.standingToast = data ? {id: STANDING_TOAST_ID, data, ownerDocument: document} : null;
 	}
 
 	success(message: string): string {

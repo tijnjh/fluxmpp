@@ -48,7 +48,7 @@ ask a Fluxer server is answered inside the page.
   Browsers that did not start for 30 days leave the device list. `src/xmpp/EncryptionNotice.ts`
   is the text shown when a message or file cannot be decrypted.
 - `src/xmpp/XmppActivity.ts` holds the connection state and the background work of the session.
-  `XmppStatusNagbar` shows it in the nagbar at the top, and hides only when all is well.
+  `XmppStatusToast` shows it in a toast at the top, which hides only when all is well or when the user taps it.
 - `xmppcord/discover-middleware.mjs` finds the WebSocket of a server (XEP-0156) in the dev server,
   since most servers publish it without CORS headers.
 
