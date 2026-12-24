@@ -7,6 +7,7 @@ import {ChannelIcon} from '@app/features/channel/components/ChannelIcon';
 import {UserTag} from '@app/features/channel/components/ChannelUserTag';
 import type {Channel} from '@app/features/channel/models/Channel';
 import * as ChannelUtils from '@app/features/channel/utils/ChannelUtils';
+import Guilds from '@app/features/guild/state/Guilds';
 import {PERSONAL_NOTES_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors';
 import {StatusAwareAvatar} from '@app/features/ui/components/StatusAwareAvatar';
 import * as Sheet from '@app/features/ui/sheet/Sheet';
@@ -153,7 +154,8 @@ export const ChannelInfoHeader: React.FC<ChannelInfoHeaderProps> = ({
 							className={styles.channelNameIcon}
 							data-flx="channel.channel-details-bottom-sheet.channel-info-header.channel-name-icon"
 						/>
-						{channel.name}
+						{/* fluxmpp: a room has one channel, always called chat, so this names the room */}
+						{(channel.guildId && Guilds.getGuild(channel.guildId)?.name) || channel.name}
 					</span>
 				</h2>
 				<p

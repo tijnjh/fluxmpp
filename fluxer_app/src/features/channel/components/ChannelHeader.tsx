@@ -322,9 +322,11 @@ export const ChannelHeader = observer(
 		const guildChannelNameRef = useRef<HTMLSpanElement>(null);
 		const {isDM, isGroupDM, isPersonalNotes, isGuildChannel, recipient, directMessageName, groupDMName, channelName} =
 			useChannelHeaderData(channel);
+		// fluxmpp: a room has one channel, always called chat, so a phone names the room instead
+		const shownName = (isMobile && channel?.guildId && Guilds.getGuild(channel.guildId)?.name) || channelName;
 		const isDMNameOverflowing = useTextOverflow(dmNameRef, {content: directMessageName});
 		const isGroupDMNameOverflowing = useTextOverflow(groupDMNameRef, {content: groupDMName});
-		const isGuildChannelNameOverflowing = useTextOverflow(guildChannelNameRef, {content: channelName});
+		const isGuildChannelNameOverflowing = useTextOverflow(guildChannelNameRef, {content: shownName});
 		const isBotDMRecipient = isDM && (recipient?.bot || recipient?.system);
 		const isFavorited = channel && !isPersonalNotes ? !!Favorites.getChannel(channel.id) : false;
 		const isVisitingGuild = channel?.guildId != null && Guilds.getGuild(channel.guildId)?.visiting === true;
@@ -334,7 +336,7 @@ export const ChannelHeader = observer(
 		} else if (isGroupDM && groupDMName) {
 			channelDetailsLabel = i18n._(OPEN_GROUP_DETAILS_FOR_DESCRIPTOR, {groupDMName});
 		} else {
-			channelDetailsLabel = i18n._(OPEN_CHANNEL_DETAILS_FOR_DESCRIPTOR, {channelName});
+			channelDetailsLabel = i18n._(OPEN_CHANNEL_DETAILS_FOR_DESCRIPTOR, {channelName: shownName});
 		}
 		const userProfileLabel = directMessageName
 			? i18n._(OPEN_PROFILE_FOR_DESCRIPTOR, {directMessageName})
@@ -689,7 +691,7 @@ export const ChannelHeader = observer(
 					searchPanelOpen,
 				});
 			},
-			`${channelId}|${channelType ?? ''}|${channelHasTopic}|${channel?.topic ?? ''}|${channelName}|${directMessageName}|${groupDMName}|${desktopLeadingActionCount}|${mobileActionCount}|${searchPanelOpen}|${isMembersToggleOpen}|${Accessibility.fontSize}|${Accessibility.zoomLevel}`,
+			`${channelId}|${channelType ?? ''}|${channelHasTopic}|${channel?.topic ?? ''}|${shownName}|${directMessageName}|${groupDMName}|${desktopLeadingActionCount}|${mobileActionCount}|${searchPanelOpen}|${isMembersToggleOpen}|${Accessibility.fontSize}|${Accessibility.zoomLevel}`,
 		);
 		const backButton = isMobile ? (
 			<FocusRing offset={-2} data-flx="channel.channel-header.focus-ring">
@@ -795,7 +797,7 @@ export const ChannelHeader = observer(
 								data-flx="channel.channel-header.channel-icon"
 							/>
 							<Tooltip
-								text={isGuildChannelNameOverflowing && channelName ? channelName : ''}
+								text={isGuildChannelNameOverflowing && shownName ? shownName : ''}
 								data-flx="channel.channel-header.tooltip--3"
 							>
 								<span
@@ -803,7 +805,7 @@ export const ChannelHeader = observer(
 									className={styles.channelName}
 									data-flx="channel.channel-header.channel-name--3"
 								>
-									{channelName}
+									{shownName}
 								</span>
 							</Tooltip>
 							<CaretRightIcon
