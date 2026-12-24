@@ -7,11 +7,11 @@ import {
 	EDIT_CHANNEL_DESCRIPTOR,
 } from '@app/features/channel/components/bottomsheets/channel_details_bottom_sheet/ChannelDetailsBottomSheetShared';
 import type {Channel} from '@app/features/channel/models/Channel';
-// import {CLOSE_DM_DESCRIPTOR} from '@app/features/channel/utils/ChannelMessageDescriptors'; // xmppcord: unused
-// import {PIN_DM_DESCRIPTOR} from '@app/features/channel/utils/ChannelMessageDescriptors'; // xmppcord: unused
-// import {PIN_GROUP_DM_DESCRIPTOR} from '@app/features/channel/utils/ChannelMessageDescriptors'; // xmppcord: unused
-// import {UNPIN_DM_DESCRIPTOR} from '@app/features/channel/utils/ChannelMessageDescriptors'; // xmppcord: unused
-// import {UNPIN_GROUP_DM_DESCRIPTOR} from '@app/features/channel/utils/ChannelMessageDescriptors'; // xmppcord: unused
+// import {CLOSE_DM_DESCRIPTOR} from '@app/features/channel/utils/ChannelMessageDescriptors'; // fluxmpp: unused
+// import {PIN_DM_DESCRIPTOR} from '@app/features/channel/utils/ChannelMessageDescriptors'; // fluxmpp: unused
+// import {PIN_GROUP_DM_DESCRIPTOR} from '@app/features/channel/utils/ChannelMessageDescriptors'; // fluxmpp: unused
+// import {UNPIN_DM_DESCRIPTOR} from '@app/features/channel/utils/ChannelMessageDescriptors'; // fluxmpp: unused
+// import {UNPIN_GROUP_DM_DESCRIPTOR} from '@app/features/channel/utils/ChannelMessageDescriptors'; // fluxmpp: unused
 import {
 	DELETE_CHANNEL_DESCRIPTOR,
 	DELETE_MY_MESSAGES_DESCRIPTOR,
@@ -22,9 +22,9 @@ import {
 	addToFavoriteChannelsDescriptor,
 	removeFromFavoriteChannelsDescriptor,
 } from '@app/features/favorites/utils/FavoriteChannelsLabels';
-// import {COPY_CHANNEL_ID_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
-// import {COPY_LINK_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
-// import {COPY_USER_ID_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
+// import {COPY_CHANNEL_ID_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // fluxmpp: unused
+// import {COPY_LINK_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // fluxmpp: unused
+// import {COPY_USER_ID_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // fluxmpp: unused
 import {
 	DEBUG_CHANNEL_DESCRIPTOR,
 	EDIT_GROUP_DESCRIPTOR,
@@ -37,10 +37,10 @@ import * as InviteUtils from '@app/features/invite/utils/InviteUtils';
 import Permission from '@app/features/permissions/state/Permission';
 import ReadStates from '@app/features/read_state/state/ReadStates';
 import {AddFriendsToGroupModal} from '@app/features/relationship/components/modals/AddFriendsToGroupModal';
-// import {CloseDMIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
-// import {CopyIdIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
-// import {CopyLinkIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
-// import {PinIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
+// import {CloseDMIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // fluxmpp: unused
+// import {CopyIdIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // fluxmpp: unused
+// import {CopyLinkIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // fluxmpp: unused
+// import {PinIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // fluxmpp: unused
 import {
 	DebugMessageIcon,
 	DeleteIcon,
@@ -112,22 +112,22 @@ export const MoreOptionsSheet: React.FC<MoreOptionsSheetProps> = ({
 	developerMode,
 	onToggleFavorite,
 	onMarkAsRead,
-	// onPinDM, // xmppcord: unused
-	// onUnpinDM, // xmppcord: unused
+	// onPinDM, // fluxmpp: unused
+	// onUnpinDM, // fluxmpp: unused
 	onInvite,
-	// onCopyLink, // xmppcord: unused
+	// onCopyLink, // fluxmpp: unused
 	onOpenNotificationSheet,
 	onEditGroup,
 	onShowInvites,
 	onEditChannel,
 	onDeleteChannel,
 	onDeleteMyMessages,
-	// onCloseDM, // xmppcord: unused
+	// onCloseDM, // fluxmpp: unused
 	onLeaveGroup,
 	onDebugChannel,
 	onDebugUser,
-	// onCopyUserId, // xmppcord: unused
-	// onCopyChannelId, // xmppcord: unused
+	// onCopyUserId, // fluxmpp: unused
+	// onCopyChannelId, // fluxmpp: unused
 }) => {
 	const {i18n} = useLingui();
 	const dmPickerAvailable = RuntimeConfig.dmPickerAvailable;
@@ -154,7 +154,7 @@ export const MoreOptionsSheet: React.FC<MoreOptionsSheetProps> = ({
 				onClick: onMarkAsRead,
 			});
 		}
-		// xmppcord: chats can not be pinned over xmpp
+		// fluxmpp: chats can not be pinned over xmpp
 		// if (isDM || isGroupDM) {
 		// 	commonItems.push(
 		// 		channel.isPinned
@@ -183,7 +183,7 @@ export const MoreOptionsSheet: React.FC<MoreOptionsSheetProps> = ({
 		}
 		if (isGuildChannel) {
 			commonItems.push(
-				// xmppcord: a link to a channel only works in this browser
+				// fluxmpp: a link to a channel only works in this browser
 				// {
 				// 	id: 'copy-link',
 				// 	icon: <CopyLinkIcon size={20} data-flx="channel.channel-details-bottom-sheet.copy-link-icon" />,
@@ -270,7 +270,7 @@ export const MoreOptionsSheet: React.FC<MoreOptionsSheetProps> = ({
 				out.push({items: managerItems});
 			}
 		}
-		// xmppcord: a sent message can not be deleted over xmpp, and a chat can not be closed
+		// fluxmpp: a sent message can not be deleted over xmpp, and a chat can not be closed
 		// if (isDM) {
 		// 	out.push({
 		// 		items: [
@@ -328,7 +328,7 @@ export const MoreOptionsSheet: React.FC<MoreOptionsSheetProps> = ({
 				});
 			}
 		}
-		// xmppcord: ids mean nothing to others
+		// fluxmpp: ids mean nothing to others
 		// if (isDM && recipient) {
 		// 	miscItems.push({
 		// 		id: 'copy-user-id',
@@ -337,7 +337,7 @@ export const MoreOptionsSheet: React.FC<MoreOptionsSheetProps> = ({
 		// 		onClick: onCopyUserId,
 		// 	});
 		// }
-		// xmppcord: ids mean nothing to others
+		// fluxmpp: ids mean nothing to others
 		// miscItems.push({
 		// 	id: 'copy-channel-id',
 		// 	icon: <CopyIdIcon size={20} data-flx="channel.channel-details-bottom-sheet.copy-id-icon--2" />,

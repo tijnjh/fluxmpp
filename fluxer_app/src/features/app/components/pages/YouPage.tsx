@@ -14,7 +14,7 @@ import {StatusAwareAvatar} from '@app/features/ui/components/StatusAwareAvatar';
 import {openProfileBadgeSettings, openUserSettingsModal} from '@app/features/user/commands/UserSettingsModalCommands';
 import {NoteEditSheet} from '@app/features/user/components/modals/NoteEditSheet';
 import {UserProfileBadges} from '@app/features/user/components/popouts/UserProfileBadges';
-// import {UserProfileMembershipInfo} from '@app/features/user/components/popouts/UserProfileShared'; // xmppcord: unused
+// import {UserProfileMembershipInfo} from '@app/features/user/components/popouts/UserProfileShared'; // fluxmpp: unused
 import {UserProfileBio} from '@app/features/user/components/popouts/UserProfileShared';
 import {USER_SETTINGS_PRIVACY_REVIEW_NEEDED_DESCRIPTOR} from '@app/features/user/components/settings_utils/SettingsConstants';
 import {useOwnProfileBadges} from '@app/features/user/hooks/useOwnProfileBadges';
@@ -28,7 +28,7 @@ import {canEditOwnProfileBadges, canOpenProfileEditor} from '@app/features/user/
 import {createMockProfile} from '@app/features/user/utils/ProfileUtils';
 import {msg} from '@lingui/core/macro';
 import {Trans, useLingui} from '@lingui/react/macro';
-// import {NotePencilIcon} from '@phosphor-icons/react'; // xmppcord: unused
+// import {NotePencilIcon} from '@phosphor-icons/react'; // fluxmpp: unused
 import {GearIcon, PencilIcon} from '@phosphor-icons/react';
 import {clsx} from 'clsx';
 import {observer} from 'mobx-react-lite';
@@ -191,7 +191,7 @@ export const YouPage = observer(({onAvatarClick}: YouPageProps) => {
 												<UserProfileBio profile={profile} data-flx="app.you-page.user-profile-bio" />
 											</div>
 										)}
-										{/* xmppcord: nobody knows when an account was made, the date was not true
+										{/* fluxmpp: nobody knows when an account was made, the date was not true
 										<UserProfileMembershipInfo
 											profile={profile}
 											user={user}
@@ -199,7 +199,7 @@ export const YouPage = observer(({onAvatarClick}: YouPageProps) => {
 										/> */}
 									</div>
 								)}
-								{/* xmppcord: no notes over xmpp
+								{/* fluxmpp: no notes over xmpp
 								<button
 									type="button"
 									onClick={() => setNoteSheetOpen(true)}

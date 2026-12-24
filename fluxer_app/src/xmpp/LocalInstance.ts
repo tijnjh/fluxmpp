@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 /*
- * xmppcord: the fluxer instance this app talks to, running inside the page. fluxer reaches its
+ * fluxmpp: the fluxer instance this app talks to, running inside the page. fluxer reaches its
  * server through fetch (discovery and the rest api) and a websocket (the gateway). this answers
  * both here, so the fluxer ui runs unchanged on top of whatever feeds this module, which will be
  * xmpp: each token fluxer holds is a signed in xmpp session, see Accounts.ts
@@ -69,7 +69,7 @@ const DISCOVERY = {
 	push: {public_vapid_key: null},
 	app_public: {
 		branding: {
-			product_name: 'xmppcord',
+			product_name: 'fluxmpp',
 			icon_url: null,
 			symbol_url: null,
 			logo_url: null,
@@ -363,7 +363,7 @@ export function handleLocalRequest(request: Request): Promise<Response> | null {
 	const line = `${request.method} ${path}`;
 	unhandled.push(line);
 	console.warn(`[LocalInstance] unhandled ${line}`);
-	return Promise.resolve(json({code: 'UNKNOWN_ROUTE', message: `xmppcord has no ${line} yet`}, 404));
+	return Promise.resolve(json({code: 'UNKNOWN_ROUTE', message: `fluxmpp has no ${line} yet`}, 404));
 }
 
 window.fetch = (input, init) => {

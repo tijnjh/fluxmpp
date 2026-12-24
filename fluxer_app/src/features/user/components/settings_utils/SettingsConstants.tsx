@@ -2,16 +2,16 @@
 
 import {OPERATOR_PASS_NAME} from '@app/features/app/config/I18nDisplayConstants';
 import {FAVORITES_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors';
-// import OperatorPassHoldings from '@app/features/premium/state/OperatorPassHoldings'; // xmppcord: unused
-// import PremiumState from '@app/features/premium/state/PremiumState'; // xmppcord: unused
+// import OperatorPassHoldings from '@app/features/premium/state/OperatorPassHoldings'; // fluxmpp: unused
+// import PremiumState from '@app/features/premium/state/PremiumState'; // fluxmpp: unused
 // import {
 // 	hasPaymentHistory,
 // 	hasSubscriptionToManage,
 // 	holdsOperatorPass,
-// } from '@app/features/premium/utils/BillingTabVisibility'; // xmppcord: unused
-// import {isOperatorPassAvailable} from '@app/features/premium/utils/OperatorPassUtils'; // xmppcord: unused
+// } from '@app/features/premium/utils/BillingTabVisibility'; // fluxmpp: unused
+// import {isOperatorPassAvailable} from '@app/features/premium/utils/OperatorPassUtils'; // fluxmpp: unused
 import {getPremiumProductFullName} from '@app/features/premium/utils/PremiumUtils';
-// import {shouldShowPremiumFeatures} from '@app/features/premium/utils/PremiumUtils'; // xmppcord: unused
+// import {shouldShowPremiumFeatures} from '@app/features/premium/utils/PremiumUtils'; // fluxmpp: unused
 import {guessPlatform, isDesktop} from '@app/features/ui/utils/NativeUtils';
 import {
 	ADVANCED_SETTINGS_TAG_LABELS,
@@ -44,7 +44,7 @@ import {
 	DEVICES_DESCRIPTOR as LINKED_DEVICES_DESCRIPTOR,
 	PRIVACY_DESCRIPTOR as PRIVACY_SAFETY_DESCRIPTOR,
 } from '@app/features/user/components/settings_utils/section_registry/SharedDescriptors';
-// import Users from '@app/features/user/state/Users'; // xmppcord: unused
+// import Users from '@app/features/user/state/Users'; // fluxmpp: unused
 import {
 	GIFTS_DESCRIPTOR as GIFTS_AND_CODES_DESCRIPTOR,
 	LOOK_AND_FEEL_DESCRIPTOR,
@@ -193,7 +193,7 @@ const ALL_TABS_DESCRIPTORS: Array<SettingsTabDescriptor> = [
 		category: 'user_settings',
 		label: ACCOUNT_SECURITY_DESCRIPTOR,
 		icon: ShieldIcon,
-		// xmppcord: nothing behind this tab over xmpp
+		// fluxmpp: nothing behind this tab over xmpp
 		isVisible: () => false,
 	},
 	{
@@ -201,7 +201,7 @@ const ALL_TABS_DESCRIPTORS: Array<SettingsTabDescriptor> = [
 		category: 'user_settings',
 		label: PRIVACY_SAFETY_DESCRIPTOR,
 		icon: EyeSlashIcon,
-		// xmppcord: nothing behind this tab over xmpp
+		// fluxmpp: nothing behind this tab over xmpp
 		isVisible: () => false,
 	},
 	{
@@ -210,7 +210,7 @@ const ALL_TABS_DESCRIPTORS: Array<SettingsTabDescriptor> = [
 		label: CONNECTIONS_DESCRIPTOR,
 		icon: UserListIcon,
 		// isVisible: shouldShowClaimedAccountSettings,
-		// xmppcord: nothing behind this tab over xmpp
+		// fluxmpp: nothing behind this tab over xmpp
 		isVisible: () => false,
 	},
 	{
@@ -218,7 +218,7 @@ const ALL_TABS_DESCRIPTORS: Array<SettingsTabDescriptor> = [
 		category: 'user_settings',
 		label: AUTHORIZED_APPS_DESCRIPTOR,
 		icon: RobotIcon,
-		// xmppcord: nothing behind this tab over xmpp
+		// fluxmpp: nothing behind this tab over xmpp
 		isVisible: () => false,
 	},
 	{
@@ -226,7 +226,7 @@ const ALL_TABS_DESCRIPTORS: Array<SettingsTabDescriptor> = [
 		category: 'user_settings',
 		label: BLOCKED_USERS_DESCRIPTOR,
 		icon: ProhibitIcon,
-		// xmppcord: nothing behind this tab over xmpp
+		// fluxmpp: nothing behind this tab over xmpp
 		isVisible: () => false,
 	},
 	{
@@ -234,7 +234,7 @@ const ALL_TABS_DESCRIPTORS: Array<SettingsTabDescriptor> = [
 		category: 'user_settings',
 		label: LINKED_DEVICES_DESCRIPTOR,
 		icon: DevicesIcon,
-		// xmppcord: nothing behind this tab over xmpp
+		// fluxmpp: nothing behind this tab over xmpp
 		isVisible: () => false,
 	},
 	{
@@ -249,7 +249,7 @@ const ALL_TABS_DESCRIPTORS: Array<SettingsTabDescriptor> = [
 		label: getPremiumProductFullName,
 		icon: AtomIcon,
 		// isVisible: shouldShowPremiumFeatures,
-		// xmppcord: nothing behind this tab over xmpp
+		// fluxmpp: nothing behind this tab over xmpp
 		isVisible: () => false,
 	},
 	{
@@ -258,7 +258,7 @@ const ALL_TABS_DESCRIPTORS: Array<SettingsTabDescriptor> = [
 		label: SUBSCRIPTIONS_DESCRIPTOR,
 		icon: ArrowsClockwiseIcon,
 		// isVisible: () => shouldShowPremiumFeatures() && hasSubscriptionToManage(PremiumState, Users.currentUser),
-		// xmppcord: nothing behind this tab over xmpp
+		// fluxmpp: nothing behind this tab over xmpp
 		isVisible: () => false,
 	},
 	{
@@ -267,7 +267,7 @@ const ALL_TABS_DESCRIPTORS: Array<SettingsTabDescriptor> = [
 		label: OPERATOR_PASS_NAME,
 		icon: TicketIcon,
 		// isVisible: () => isOperatorPassAvailable() && holdsOperatorPass(Users.currentUser, OperatorPassHoldings.passes),
-		// xmppcord: nothing behind this tab over xmpp
+		// fluxmpp: nothing behind this tab over xmpp
 		isVisible: () => false,
 	},
 	{
@@ -276,7 +276,7 @@ const ALL_TABS_DESCRIPTORS: Array<SettingsTabDescriptor> = [
 		label: GIFTS_AND_CODES_DESCRIPTOR,
 		icon: GiftIcon,
 		// isVisible: shouldShowPremiumFeatures,
-		// xmppcord: nothing behind this tab over xmpp
+		// fluxmpp: nothing behind this tab over xmpp
 		isVisible: () => false,
 	},
 	{
@@ -285,7 +285,7 @@ const ALL_TABS_DESCRIPTORS: Array<SettingsTabDescriptor> = [
 		label: PAYMENTS_DESCRIPTOR,
 		icon: ReceiptIcon,
 		// isVisible: () => shouldShowPremiumFeatures() && hasPaymentHistory(PremiumState, Users.currentUser),
-		// xmppcord: nothing behind this tab over xmpp
+		// fluxmpp: nothing behind this tab over xmpp
 		isVisible: () => false,
 	},
 	{
@@ -317,7 +317,7 @@ const ALL_TABS_DESCRIPTORS: Array<SettingsTabDescriptor> = [
 		category: 'app_settings',
 		label: FAVORITES_DESCRIPTOR,
 		icon: StarIcon,
-		// xmppcord: nothing behind this tab over xmpp
+		// fluxmpp: nothing behind this tab over xmpp
 		isVisible: () => false,
 	},
 	{
@@ -325,7 +325,7 @@ const ALL_TABS_DESCRIPTORS: Array<SettingsTabDescriptor> = [
 		category: 'app_settings',
 		label: AUDIO_AND_VIDEO_DESCRIPTOR,
 		icon: MicrophoneIcon,
-		// xmppcord: nothing behind this tab over xmpp
+		// fluxmpp: nothing behind this tab over xmpp
 		isVisible: () => false,
 	},
 	{
@@ -366,7 +366,7 @@ const ALL_TABS_DESCRIPTORS: Array<SettingsTabDescriptor> = [
 		label: APPLICATIONS_DESCRIPTOR,
 		icon: CodeIcon,
 		iconWeight: 'bold',
-		// xmppcord: nothing behind this tab over xmpp
+		// fluxmpp: nothing behind this tab over xmpp
 		isVisible: () => false,
 	},
 	{
@@ -375,7 +375,7 @@ const ALL_TABS_DESCRIPTORS: Array<SettingsTabDescriptor> = [
 		label: EMBED_DEBUGGER_DESCRIPTOR,
 		icon: CodeIcon,
 		iconWeight: 'bold',
-		// xmppcord: nothing behind this tab over xmpp
+		// fluxmpp: nothing behind this tab over xmpp
 		isVisible: () => false,
 	},
 	{
@@ -383,7 +383,7 @@ const ALL_TABS_DESCRIPTORS: Array<SettingsTabDescriptor> = [
 		category: 'developer',
 		label: DESIGN_SYSTEM_DESCRIPTOR,
 		icon: PaletteIcon,
-		// xmppcord: nothing behind this tab over xmpp
+		// fluxmpp: nothing behind this tab over xmpp
 		isVisible: () => false,
 	},
 ];

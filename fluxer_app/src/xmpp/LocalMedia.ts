@@ -1,18 +1,19 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 /*
- * xmppcord: pictures that only live in this page. fluxer asks its media server for an avatar by
+ * fluxmpp: pictures that only live in this page. fluxer asks its media server for an avatar by
  * its hash, but xmpp avatars come over the xmpp connection, so they are kept here as blob urls and
  * getMediaURL in AvatarUtils.ts asks this first. the media proxy of fluxer is skipped for urls
  * that are not on its media server, see MediaProxyUtils.ts
  */
 
 import {getProtectedLocalStorage} from '@app/features/platform/state/ProtectedWebStorage';
+import {STORED_NAME} from '@app/xmpp/StoredName';
 
 // on window, as the app is more than one bundle and each may carry its own copy of this module
-const shared = window as unknown as {__xmppcordMedia?: Map<string, string>};
-shared.__xmppcordMedia ??= new Map();
-const urls = shared.__xmppcordMedia;
+const shared = window as unknown as {__fluxmppMedia?: Map<string, string>};
+shared.__fluxmppMedia ??= new Map();
+const urls = shared.__fluxmppMedia;
 
 /** the blob url of a picture by its hash, or undefined when it is not one of ours */
 export function localMediaUrl(hash: string) {
@@ -42,7 +43,7 @@ export async function preloadLocalMedia() {
 	const {kvOf} = await import('@app/xmpp/Kv');
 	let jids: Array<string> = [];
 	try {
-		const accounts = JSON.parse(getProtectedLocalStorage()?.getItem('xmppcord:accounts') ?? '{}') as Record<string, {jid: string}>;
+		const accounts = JSON.parse(getProtectedLocalStorage()?.getItem(`${STORED_NAME}:accounts`) ?? '{}') as Record<string, {jid: string}>;
 		jids = [...new Set(Object.values(accounts).map((account) => account.jid))];
 	} catch {}
 	await Promise.all(

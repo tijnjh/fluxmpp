@@ -6,7 +6,7 @@ import {requireAuthentication, whenAuthenticated} from '@app/app/router/policy/A
 import {rootRoute} from '@app/app/router/routes/AppRootRoute';
 import {AppBadge} from '@app/features/app/components/AppNotificationBadge';
 import {AppLayout} from '@app/features/app/components/layout/AppLayout';
-// xmppcord: unused, see appRouteTree
+// fluxmpp: unused, see appRouteTree
 // import {DiscoveryLayout} from '@app/features/app/components/layout/DiscoveryLayout';
 // import {FavoritesLayout} from '@app/features/app/components/layout/FavoritesLayout';
 import {GuildsLayout} from '@app/features/app/components/layout/GuildsLayout';
@@ -80,7 +80,7 @@ function redirectsDirectMessageRoute(guildId: string, channelId: string): boolea
 		: community.direct_messages_disabled;
 }
 
-// xmppcord: unused, see appRouteTree
+// fluxmpp: unused, see appRouteTree
 // function authenticatedRuntimeHasDiscovery(): boolean {
 // 	return isDiscoveryAvailable(requireAuthenticatedRuntime());
 // }
@@ -137,7 +137,7 @@ function useMobileLayoutOnlyRoute(desktopInboxTab?: InboxTab): boolean {
 
 // const InboxTabRoute = observer(({tab}: {tab: InboxTab}) =>
 // 	useMobileLayoutOnlyRoute(tab) ? <DMLayout data-flx="app.router.app-routes.inbox-tab-route.dm-layout" /> : null,
-// ); // xmppcord: unused
+// ); // fluxmpp: unused
 
 const ProtectedAppLayout = observer(({children}: {children: ReactNode}) => {
 	if (readAuthenticatedRuntimeContext() === null && !SessionManager.isSwitching) {
@@ -454,7 +454,7 @@ const messageRoute = createRoute({
 // 	component: () => <ThreadPanelRoutePage data-flx="app.router.app-routes.thread-panel-route-page" />,
 // });
 export const appRouteTree = appLayoutRoute.addChildren([
-	// xmppcord: no notifications inbox, bookmarks, mentions, discovery, premium, favorites, roles or threads
+	// fluxmpp: no notifications inbox, bookmarks, mentions, discovery, premium, favorites, roles or threads
 	// over xmpp, see the commented out routes above
 	// notificationsRoute,
 	youRoute,

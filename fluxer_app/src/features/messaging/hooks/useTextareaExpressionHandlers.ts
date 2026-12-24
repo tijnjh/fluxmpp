@@ -118,7 +118,7 @@ export const useTextareaExpressionHandlers = ({
 				return;
 			}
 			const prevValue = previousValueRef.current;
-			// xmppcord: xmpp has no pings, the name of a person is enough
+			// fluxmpp: xmpp has no pings, the name of a person is enough
 			const guildId = channelId == null ? null : Channels.getChannel(channelId)?.guildId;
 			const prefix = prevValue === '' || /\s$/.test(prevValue) ? '' : ' ';
 			const newText = `${prevValue}${prefix}${addressing(nameInRoom(guildId, user), prevValue === '')}`;

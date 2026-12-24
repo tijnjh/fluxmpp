@@ -274,7 +274,7 @@ export function useLexicalAutocomplete({
 		if (!allowMediaOptions && isAutocompleteMediaTrigger(trigger.type)) {
 			return null;
 		}
-		// xmppcord: only this browser knows the id in a link to a channel, and there are no gifs, stickers or saved media
+		// fluxmpp: only this browser knows the id in a link to a channel, and there are no gifs, stickers or saved media
 		if (trigger.type === 'channel' || isAutocompleteMediaTrigger(trigger.type)) {
 			return null;
 		}
@@ -402,7 +402,7 @@ export function useLexicalAutocomplete({
 				}
 				const parsedQuery = parseMentionQuery(matchedText);
 				const queryForMatching = parsedQuery.usernameQuery.trim();
-				// xmppcord: names are for rooms. in a direct chat there is nobody else to write to
+				// fluxmpp: names are for rooms. in a direct chat there is nobody else to write to
 				if (channel.guildId != null) {
 					const recentSpeakers =
 						matchedText.length === 0 ? buildRecentSpeakerOptions(channel, MENTION_RESULT_LIMIT) : [];

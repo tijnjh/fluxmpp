@@ -20,7 +20,7 @@ import type {
 	ChannelDetailsTab,
 } from '@app/features/channel/components/bottomsheets/ChannelDetailsBottomSheetTypes';
 import {ChannelSearchBottomSheet} from '@app/features/channel/components/bottomsheets/ChannelSearchBottomSheet';
-// import {SEARCH_DESCRIPTOR} from '@app/features/channel/components/bottomsheets/channel_details_bottom_sheet/ChannelDetailsBottomSheetShared'; // xmppcord: unused
+// import {SEARCH_DESCRIPTOR} from '@app/features/channel/components/bottomsheets/channel_details_bottom_sheet/ChannelDetailsBottomSheetShared'; // fluxmpp: unused
 import {
 	ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_DESCRIPTOR,
 	CHANNEL_DESCRIPTOR,
@@ -93,8 +93,8 @@ import Favorites from '@app/features/messaging/state/Favorites';
 import {buildChannelLink} from '@app/features/messaging/utils/MessageLinkUtils';
 import * as ReadStateCommands from '@app/features/read_state/commands/ReadStateCommands';
 import {ThreadMembersList} from '@app/features/threads/components/ThreadMembersPanel';
-// import {PinIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
-// import {SearchIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
+// import {PinIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // fluxmpp: unused
+// import {SearchIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // fluxmpp: unused
 import {MembersIcon, MoreOptionsVerticalIcon, MuteIcon} from '@app/features/ui/action_menu/ContextMenuIcons';
 import {
 	FAILED_TO_PIN_GROUP_DM_DESCRIPTOR,
@@ -533,7 +533,7 @@ export const ChannelDetailsBottomSheet: React.FC<ChannelDetailsBottomSheetProps>
 										isActive={isMuted}
 										data-flx="channel.channel-details-bottom-sheet.quick-action-button.bell-click"
 									/>
-									{/* xmppcord: no search over xmpp
+									{/* fluxmpp: no search over xmpp
 									<QuickActionButton
 										icon={<SearchIcon size={20} data-flx="channel.channel-details-bottom-sheet.search-icon" />}
 										label={i18n._(SEARCH_DESCRIPTOR)}
@@ -554,7 +554,7 @@ export const ChannelDetailsBottomSheet: React.FC<ChannelDetailsBottomSheetProps>
 											data-flx="channel.channel-details-bottom-sheet.quick-action-button.follow-click"
 										/>
 									)}
-									{/* xmppcord: nothing is left in the menu of a chat */}
+									{/* fluxmpp: nothing is left in the menu of a chat */}
 									{!isDM && (
 										<QuickActionButton
 											icon={
@@ -596,7 +596,7 @@ export const ChannelDetailsBottomSheet: React.FC<ChannelDetailsBottomSheetProps>
 									/>
 									<Trans>Members</Trans>
 								</button>
-								{/* xmppcord: no pins over xmpp
+								{/* fluxmpp: no pins over xmpp
 								<button
 									id={pinsTabId}
 									type="button"

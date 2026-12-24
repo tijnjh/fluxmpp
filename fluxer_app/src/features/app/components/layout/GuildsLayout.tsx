@@ -91,7 +91,7 @@ import GuildAvailability from '@app/features/guild/state/GuildAvailability';
 import GuildFolderExpanded from '@app/features/guild/state/GuildFolderExpanded';
 import GuildListState, {type OrganizedItem} from '@app/features/guild/state/GuildList';
 import GuildReadState from '@app/features/guild/state/GuildReadState';
-// xmppcord: unused while the guild list buttons are commented out
+// fluxmpp: unused while the guild list buttons are commented out
 // import HiddenGuildListButtons from '@app/features/guild/state/HiddenGuildListButtons';
 import LocationSplit from '@app/features/navigation/state/LocationSplit';
 import {preloadMacPermissionsModal} from '@app/features/permissions/system/commands/MacPermissionsModalCommands';
@@ -223,7 +223,7 @@ interface GuildNavigationVisibility {
 
 function useGuildNavigationVisibility(): GuildNavigationVisibility {
 	const communityActionsVisible = !RuntimeConfig.singleCommunityEnabled;
-	// xmppcord: no discovery, favorites, download or help over xmpp
+	// fluxmpp: no discovery, favorites, download or help over xmpp
 	// const discoveryVisible = RuntimeConfig.discoveryAvailable;
 	// const favoritesVisible = Accessibility.showFavorites;
 	// const downloadVisible = !Platform.isElectron && !Platform.isPWA && !HiddenGuildListButtons.downloadButtonHidden;

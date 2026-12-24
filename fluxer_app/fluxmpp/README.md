@@ -1,4 +1,4 @@
-# xmppcord
+# fluxmpp
 
 Fluxer's app with its server swapped for XMPP. The Fluxer UI runs unchanged; everything it would
 ask a Fluxer server is answered inside the page.
@@ -33,7 +33,7 @@ ask a Fluxer server is answered inside the page.
   goes out as plain text, and a room message with our nickname or JID in it gets us as its `mentions`,
   so fluxer shows it as a ping. the rules for a match are close to those of gajim
 - `src/xmpp/Omemo.ts` is OMEMO (XEP-0384, the `eu.siacs.conversations.axolotl` version Conversations
-  uses), ported from xmppcord with its keys in a per-account IndexedDB store (`src/xmpp/Kv.ts`).
+  uses), ported from the earlier client with its keys in a per-account IndexedDB store (`src/xmpp/Kv.ts`).
   Chats are encrypted whenever the contact has an OMEMO device, and rooms when they are private
   (members only, real JIDs visible), for every member. Decrypted and sent text is cached
   in the same store, since the archive's copies can't be decrypted twice.
@@ -49,7 +49,7 @@ ask a Fluxer server is answered inside the page.
   is the text shown when a message or file cannot be decrypted.
 - `src/xmpp/XmppActivity.ts` holds the connection state and the background work of the session.
   `XmppStatusToast` shows it in a toast at the top, which hides only when all is well or when the user taps it.
-- `xmppcord/discover-middleware.mjs` finds the WebSocket of a server (XEP-0156) in the dev server,
+- `fluxmpp/discover-middleware.mjs` finds the WebSocket of a server (XEP-0156) in the dev server,
   since most servers publish it without CORS headers.
 
 ## Run it
@@ -58,7 +58,7 @@ Needs pnpm and Rust with the `wasm32-unknown-unknown` target, no C toolchain.
 
 ```sh
 pnpm install --filter "fluxer_app..."   # from the repo root
-fluxer_app/xmppcord/setup.sh
+fluxer_app/fluxmpp/setup.sh
 cd fluxer_app && FLUXER_APP_DEV_PORT=5173 ./node_modules/.bin/rspack serve --mode development
 ```
 
@@ -67,22 +67,22 @@ files and reactions. To answer a message you quote it: the reply logic of Fluxer
 
 ## Debug against a local server
 
-`xmppcord/dev/prosody.sh` starts a throwaway Prosody on localhost (it needs `apt install prosody`,
+`fluxmpp/dev/prosody.sh` starts a throwaway Prosody on localhost (it needs `apt install prosody`,
 and runs as you, not as the system service) with `alice@localhost` and `bob@localhost`, password
 `password`, as contacts of each other, a group chat service at `conference.localhost` and file
 upload at `upload.localhost`.
 Discovery maps `localhost` to it, so sign in to the fork as
-one of them. Running the original xmppcord as the other one (its WebSocket field set to
+one of them. Running the earlier client as the other one (its WebSocket field set to
 `ws://localhost:5280/xmpp-websocket`) gives a second OMEMO client to talk to.
 
 ## Cut so far
 
-- UI that needs the Fluxer server is commented out, with an `xmppcord:` comment that says why: favorites,
+- UI that needs the Fluxer server is commented out, with an `fluxmpp:` comment that says why: favorites,
   pins, search, forward, edit and delete of messages, friend requests, notes, status, saved media,
   stickers, GIFs, group chats, calls and the settings that go with them. Long upstream lists use a
   small set of names instead: `SETTINGS_WITHOUT_EFFECT` and `ACTIONS_WITHOUT_EFFECT`.
 - Settings and mutes are kept per account in this browser (`src/xmpp/Settings.ts`), not on a server.
 - `inline_scripts/preboot-gateway.js` is no longer included: it opens the Fluxer gateway before the
   in-page instance exists.
-- `libfluxcore` and `libfluxwebp` are stand-ins (`xmppcord/wasm-stubs`): zstd for the Fluxer
+- `libfluxcore` and `libfluxwebp` are stand-ins (`fluxmpp/wasm-stubs`): zstd for the Fluxer
   gateway, image cropping and WebP encoding.

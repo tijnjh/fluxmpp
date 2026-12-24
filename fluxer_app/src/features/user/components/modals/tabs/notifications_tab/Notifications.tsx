@@ -12,12 +12,12 @@ import {isInsecureBrowserContext} from '@app/features/platform/utils/SecureConte
 import * as NotificationCommands from '@app/features/ui/commands/NotificationCommands';
 import {Switch} from '@app/features/ui/components/form/FormSwitch';
 import {isDesktop} from '@app/features/ui/utils/NativeUtils';
-// import {isPwaOnMobileOrTablet} from '@app/features/ui/utils/PwaUtils'; // xmppcord: unused
+// import {isPwaOnMobileOrTablet} from '@app/features/ui/utils/PwaUtils'; // fluxmpp: unused
 import {isInstalledPwa} from '@app/features/ui/utils/PwaUtils';
-// import * as UserSettingsCommands from '@app/features/user/commands/UserSettingsCommands'; // xmppcord: unused
+// import * as UserSettingsCommands from '@app/features/user/commands/UserSettingsCommands'; // fluxmpp: unused
 import styles from '@app/features/user/components/modals/tabs/notifications_tab/Notifications.module.css';
-// import {PushSettings} from '@app/features/user/components/modals/tabs/notifications_tab/PushSettings'; // xmppcord: unused
-// import UserSettings from '@app/features/user/state/UserSettings'; // xmppcord: unused
+// import {PushSettings} from '@app/features/user/components/modals/tabs/notifications_tab/PushSettings'; // fluxmpp: unused
+// import UserSettings from '@app/features/user/state/UserSettings'; // fluxmpp: unused
 import {
 	ENABLE_UNREAD_MESSAGE_BADGE_DESCRIPTOR,
 	UNKNOWN_DEVICE_DESCRIPTOR,
@@ -91,7 +91,7 @@ export const Notifications: FC<NotificationsProps> = observer(
 	({browserNotificationsEnabled, unreadMessageBadgeEnabled}) => {
 		const {i18n} = useLingui();
 		const isPwa = isInstalledPwa();
-		const isPwaMobile = false; // isPwaOnMobileOrTablet(); xmppcord: no push messages
+		const isPwaMobile = false; // isPwaOnMobileOrTablet(); fluxmpp: no push messages
 		const {subscriptions, loading, refresh} = usePushSubscriptions(isPwaMobile);
 		const handleToggleNotifications = (value: boolean) => {
 			if (!value) {
@@ -120,7 +120,7 @@ export const Notifications: FC<NotificationsProps> = observer(
 		// 	try {
 		// 		await UserSettingsCommands.update({afkTimeout: value * 60});
 		// 	} catch {}
-		// }; // xmppcord: unused
+		// }; // fluxmpp: unused
 		const handleRegisterPushSubscription = () => {
 			if (typeof Notification === 'undefined') return;
 			const permissionPromise: Promise<NotificationPermission> =
@@ -187,7 +187,7 @@ export const Notifications: FC<NotificationsProps> = observer(
 						data-flx="user.notifications-tab.notifications.switch.toggle-unread-badge"
 					/>
 				</div>
-				{/* xmppcord: no push messages
+				{/* fluxmpp: no push messages
 				<PushSettings
 					afkTimeout={UserSettings.afkTimeout}
 					onAfkTimeoutChange={handleAfkTimeoutChange}

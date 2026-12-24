@@ -1,16 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-// import {ONLINE_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
+// import {ONLINE_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // fluxmpp: unused
 import {APP_ZOOM_LEVEL_DESCRIPTOR, VOICE_CHANNEL_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors';
 import {shouldShowHdrSettings} from '@app/features/user/components/modals/tabs/appearance_tab/AppearanceTabHdrTab';
 import {shouldShowAppZoomLevel} from '@app/features/user/components/settings_utils/AppZoomLevelUtils';
 import type {SectionDefinition} from '@app/features/user/components/settings_utils/section_registry/SectionRegistryTypes';
-// import {ACTIVE_NOW_DESCRIPTOR} from '@app/features/user/components/settings_utils/section_registry/SharedDescriptors'; // xmppcord: unused
-// import {DIRECT_MESSAGE_DESCRIPTOR} from '@app/features/user/components/settings_utils/section_registry/SharedDescriptors'; // xmppcord: unused
-// import {FRIENDS_DESCRIPTOR} from '@app/features/user/components/settings_utils/section_registry/SharedDescriptors'; // xmppcord: unused
-// import {JOIN_VOICE_DESCRIPTOR} from '@app/features/user/components/settings_utils/section_registry/SharedDescriptors'; // xmppcord: unused
-// import {VOICE_ACTIVITY_DESCRIPTOR} from '@app/features/user/components/settings_utils/section_registry/SharedDescriptors'; // xmppcord: unused
-// import {VOICE_DESCRIPTOR} from '@app/features/user/components/settings_utils/section_registry/SharedDescriptors'; // xmppcord: unused
+// import {ACTIVE_NOW_DESCRIPTOR} from '@app/features/user/components/settings_utils/section_registry/SharedDescriptors'; // fluxmpp: unused
+// import {DIRECT_MESSAGE_DESCRIPTOR} from '@app/features/user/components/settings_utils/section_registry/SharedDescriptors'; // fluxmpp: unused
+// import {FRIENDS_DESCRIPTOR} from '@app/features/user/components/settings_utils/section_registry/SharedDescriptors'; // fluxmpp: unused
+// import {JOIN_VOICE_DESCRIPTOR} from '@app/features/user/components/settings_utils/section_registry/SharedDescriptors'; // fluxmpp: unused
+// import {VOICE_ACTIVITY_DESCRIPTOR} from '@app/features/user/components/settings_utils/section_registry/SharedDescriptors'; // fluxmpp: unused
+// import {VOICE_DESCRIPTOR} from '@app/features/user/components/settings_utils/section_registry/SharedDescriptors'; // fluxmpp: unused
 import {
 	CHANNEL_LIST_DESCRIPTOR,
 	CHAT_INPUT_DESCRIPTOR,
@@ -302,24 +302,24 @@ const FADED_UNREAD_DESCRIPTOR = msg({
 // const CONTROL_HOW_ACTIVE_NOW_SURFACES_ACROSS_THE_APP_DESCRIPTOR = msg({
 // 	message: 'Control how active now appears across the app.',
 // 	comment: 'Settings section description. One-line summary of what the settings section controls.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 // const ACTIVITY_DESCRIPTOR = msg({
 // 	message: 'Activity',
 // 	comment: 'Settings search synonym. Used to match this term when the user types it in the settings search bar.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 // const PRESENCE_DESCRIPTOR = msg({
 // 	message: 'Presence',
 // 	comment: 'Settings search synonym. Used to match this term when the user types it in the settings search bar.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 
 // const DM_SIDEBAR_DESCRIPTOR = msg({
 // 	message: 'DM sidebar',
 // 	comment: 'Settings search synonym. Used to match this term when the user types it in the settings search bar.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 // const HOME_SCREEN_DESCRIPTOR = msg({
 // 	message: 'Home screen',
 // 	comment: 'Settings search synonym. Used to match this term when the user types it in the settings search bar.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 const THEME_DESCRIPTOR = msg({
 	message: 'Theme',
 	context: 'settings-section',
@@ -496,7 +496,7 @@ export const appearanceSections = [
 		],
 		isAdvanced: false,
 	},
-	// xmppcord: see AppearanceTab.tsx
+	// fluxmpp: see AppearanceTab.tsx
 	// {
 	// 	id: 'active-now',
 	// 	tabType: 'appearance',

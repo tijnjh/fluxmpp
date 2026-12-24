@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-// xmppcord: a message names people in plain text, as gajim does. a ping of fluxer holds an id that
+// fluxmpp: a message names people in plain text, as gajim does. a ping of fluxer holds an id that
 // only this browser knows
 
 /** a name as you write it to a person: `bob, ` where the message starts, and `bob ` further on */

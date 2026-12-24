@@ -2,11 +2,11 @@
 
 import * as AccessibilityCommands from '@app/features/accessibility/commands/AccessibilityCommands';
 import Accessibility from '@app/features/accessibility/state/Accessibility';
-// import {openChatGift} from '@app/features/gift/commands/ChatGiftEntry'; // xmppcord: unused
+// import {openChatGift} from '@app/features/gift/commands/ChatGiftEntry'; // fluxmpp: unused
 import {CANNOT_SEND_MESSAGES_IN_CHANNEL_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors';
-// import {CREATE_POLL_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
+// import {CREATE_POLL_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // fluxmpp: unused
 import Keybind from '@app/features/input/state/InputKeybind';
-// import {useCanSendGift} from '@app/features/premium/hooks/useCanSendGift'; // xmppcord: unused
+// import {useCanSendGift} from '@app/features/premium/hooks/useCanSendGift'; // fluxmpp: unused
 import {CREATE_THREAD_DESCRIPTOR} from '@app/features/threads/utils/ThreadMessageDescriptors';
 import {CheckboxItem, SubMenu as MenuItemSubmenu} from '@app/features/ui/action_menu/ContextMenu';
 import {CreateThreadIcon} from '@app/features/ui/action_menu/ContextMenuIcons';
@@ -17,7 +17,7 @@ import {KeybindHint} from '@app/features/ui/keybind_hint/KeybindHint';
 import {msg} from '@lingui/core/macro';
 import {useLingui} from '@lingui/react/macro';
 import {MicrophoneIcon, PaperclipIcon, UploadSimpleIcon} from '@phosphor-icons/react';
-// import {ChartBarHorizontalIcon, GiftIcon} from '@phosphor-icons/react'; // xmppcord: unused
+// import {ChartBarHorizontalIcon, GiftIcon} from '@phosphor-icons/react'; // fluxmpp: unused
 import {observer} from 'mobx-react-lite';
 
 const YOU_DO_NOT_HAVE_PERMISSION_TO_UPLOAD_FILES_DESCRIPTOR = msg({
@@ -35,7 +35,7 @@ const UPLOAD_YOUR_MESSAGE_AS_A_FILE_DESCRIPTOR = msg({
 // const SEND_GIFT_DESCRIPTOR = msg({
 // 	message: 'Send gift',
 // 	comment: 'Plus menu item that opens the gift purchase flow.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 const SEND_VOICE_MESSAGE_DESCRIPTOR = msg({
 	message: 'Send voice message',
 	comment: 'Plus menu item that opens the desktop voice message composer to record and send a voice clip.',
@@ -55,7 +55,7 @@ const CUSTOMIZE_DESCRIPTOR = msg({
 // const SHOW_STICKERS_BUTTON_DESCRIPTOR = msg({
 // 	message: 'Show stickers button',
 // 	comment: 'Short label in the channel and chat textarea plus menu. Keep it concise.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 const SHOW_EMOJI_BUTTON_DESCRIPTOR = msg({
 	message: 'Show emoji button',
 	comment: 'Short label in the channel and chat textarea plus menu. Keep it concise.',
@@ -79,7 +79,7 @@ interface TextareaPlusMenuProps {
 
 export const TextareaPlusMenu = observer(
 	({
-		// giftChannelId, // xmppcord: unused
+		// giftChannelId, // fluxmpp: unused
 		onUploadFile,
 		canAttachFiles,
 		canSendMessages,
@@ -87,15 +87,15 @@ export const TextareaPlusMenu = observer(
 		onUploadAsFile,
 		onSendVoiceMessage,
 		onCreateThread,
-		// onCreatePoll, // xmppcord: unused
+		// onCreatePoll, // fluxmpp: unused
 	}: TextareaPlusMenuProps) => {
 		const {i18n} = useLingui();
-		// const showGifButton = Accessibility.showGifButton; // xmppcord: unused
-		// const showMemesButton = Accessibility.showMemesButton; // xmppcord: unused
-		// const showStickersButton = Accessibility.showStickersButton; // xmppcord: unused
+		// const showGifButton = Accessibility.showGifButton; // fluxmpp: unused
+		// const showMemesButton = Accessibility.showMemesButton; // fluxmpp: unused
+		// const showStickersButton = Accessibility.showStickersButton; // fluxmpp: unused
 		const showEmojiButton = Accessibility.showEmojiButton;
 		const showMessageSendButton = Accessibility.showMessageSendButton;
-		// const canSendGift = useCanSendGift(); // xmppcord: unused
+		// const canSendGift = useCanSendGift(); // fluxmpp: unused
 		const hasTextContent = textareaValue && textareaValue.trim().length > 0;
 		const cannotSendMessagesHint = i18n._(CANNOT_SEND_MESSAGES_IN_CHANNEL_DESCRIPTOR);
 		const cannotUploadFilesHint = i18n._(YOU_DO_NOT_HAVE_PERMISSION_TO_UPLOAD_FILES_DESCRIPTOR);
@@ -105,7 +105,7 @@ export const TextareaPlusMenu = observer(
 		} else if (!canAttachFiles) {
 			uploadActionHint = cannotUploadFilesHint;
 		}
-		// const sendGiftHint = !canSendMessages ? cannotSendMessagesHint : undefined; // xmppcord: unused
+		// const sendGiftHint = !canSendMessages ? cannotSendMessagesHint : undefined; // fluxmpp: unused
 		const sendVoiceMessageKeybind = Keybind.getByAction('chat_send_voice_message').combo;
 		const sendVoiceMessageKeybindHint =
 			sendVoiceMessageKeybind.key || sendVoiceMessageKeybind.code ? (
@@ -145,7 +145,7 @@ export const TextareaPlusMenu = observer(
 						{i18n._(CREATE_THREAD_DESCRIPTOR)}
 					</MenuItem>
 				)}
-				{/* xmppcord: no polls or gifts over xmpp
+				{/* fluxmpp: no polls or gifts over xmpp
 				{onCreatePoll && (
 					<MenuItem
 						icon={
@@ -189,7 +189,7 @@ export const TextareaPlusMenu = observer(
 					render={() => (
 						<>
 							<MenuGroup data-flx="channel.textarea.textarea-plus-menu.menu-group--2">
-								{/* xmppcord: no gifs, saved media or stickers over xmpp
+								{/* fluxmpp: no gifs, saved media or stickers over xmpp
 								<CheckboxItem
 									checked={showGifButton}
 									onCheckedChange={(checked) => AccessibilityCommands.update({showGifButton: checked})}

@@ -4,7 +4,7 @@ import {MarkdownContext} from '@app/features/messaging/components/markdown/rende
 import {TABLE_PARSING_FLAG} from '@app/features/messaging/utils/markdown/MarkdownTableParsingConfig';
 import {ParserFlags} from '@app/features/messaging/utils/markdown/parser/Enums';
 
-// xmppcord: no mentions of users, roles or everyone. xmpp has none, a message only has a name in it
+// fluxmpp: no mentions of users, roles or everyone. xmpp has none, a message only has a name in it
 const STANDARD_FLAGS =
 	ParserFlags.ALLOW_SPOILERS |
 	ParserFlags.ALLOW_HEADINGS |

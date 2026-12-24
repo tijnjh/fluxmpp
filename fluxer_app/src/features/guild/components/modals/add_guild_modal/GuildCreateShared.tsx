@@ -11,7 +11,7 @@ import {openAssetSourceModal} from '@app/features/expressions/components/modals/
 import {isAnimatedFile} from '@app/features/expressions/utils/AnimatedImageUtils';
 import {formatImageUploadRecommendedHint} from '@app/features/expressions/utils/AssetUploadHintCopy';
 import {isSvgFile, readImageFileAsUploadDataUrl} from '@app/features/expressions/utils/ImageUploadFileUtils';
-// import {GuildAcronym} from '@app/features/guild/components/GuildAcronym'; // xmppcord: unused
+// import {GuildAcronym} from '@app/features/guild/components/GuildAcronym'; // fluxmpp: unused
 import styles from '@app/features/guild/components/modals/AddGuildModal.module.css';
 import {
 	ANIMATED_ICONS_ARE_NOT_SUPPORTED_WHEN_CREATING_A_DESCRIPTOR,
@@ -25,7 +25,7 @@ import {
 import {openFilePicker} from '@app/features/messaging/utils/FilePickerUtils';
 import {formatFileSize} from '@app/features/messaging/utils/FileUtils';
 import {readBlobAsDataUrl} from '@app/features/platform/utils/BlobDataUrl';
-// import {Button} from '@app/features/ui/button/Button'; // xmppcord: unused
+// import {Button} from '@app/features/ui/button/Button'; // fluxmpp: unused
 import * as ModalCommands from '@app/features/ui/commands/ModalCommands';
 import {modal} from '@app/features/ui/commands/ModalCommands';
 import {Input} from '@app/features/ui/components/form/FormInput';
@@ -173,16 +173,16 @@ export function renderGuildCreateFields({
 	dataFlx,
 	iconSectionDataFlx,
 	nameInputDataFlx,
-	// showIconError, // xmppcord: unused
-	// previewIconUrl, // xmppcord: unused
-	// iconName, // xmppcord: unused
-	// handleOpenIconUpload, // xmppcord: unused
-	// handleClearIcon, // xmppcord: unused
+	// showIconError, // fluxmpp: unused
+	// previewIconUrl, // fluxmpp: unused
+	// iconName, // fluxmpp: unused
+	// handleOpenIconUpload, // fluxmpp: unused
+	// handleClearIcon, // fluxmpp: unused
 }: GuildCreateFieldsOptions): React.ReactNode {
 	const guidelinesUrl = Routes.guidelines();
 	return (
 		<div className={styles.iconSection} data-flx={iconSectionDataFlx}>
-			{/* xmppcord: a room has no icon yet
+			{/* fluxmpp: a room has no icon yet
 			<div className={styles.iconSectionInner} data-flx={`${dataFlx}.icon-section-inner`}>
 				<div className={styles.iconLabel} data-flx={`${dataFlx}.icon-label`}>
 					<Trans>Community icon</Trans>

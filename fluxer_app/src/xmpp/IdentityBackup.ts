@@ -1,17 +1,18 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-// xmppcord: a backup of the omemo identity key in a private pep node of the account, so that each
+// fluxmpp: a backup of the omemo identity key in a private pep node of the account, so that each
 // new browser uses the same identity key (and fingerprint) and contacts dont have to trust a new key.
 // each browser still makes its own device id and sessions, because two browsers cant share one ratchet.
 // the key that encrypts the backup comes from the xmpp password, so a new login needs no extra step.
 // the node also keeps when each browser of ours was last seen, so that old browsers leave the device list
 
 import {buffer, fromBase64, toBase64} from '@app/xmpp/Bytes';
+import {STORED_NAME} from '@app/xmpp/StoredName';
 import type {KeyPairType} from '@privacyresearch/libsignal-protocol-typescript';
 import {xml} from '@xmpp/client';
 import type {Element} from '@xmpp/xml';
 
-export const BACKUP_NS = 'urn:xmppcord:omemo-identity:0';
+export const BACKUP_NS = `urn:${STORED_NAME}:omemo-identity:0`;
 const PUBSUB = 'http://jabber.org/protocol/pubsub';
 const ITERATIONS = 310_000;
 

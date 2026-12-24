@@ -25,7 +25,7 @@ export function shouldShowPremiumFeatures(): boolean {
 	if (DeveloperOptions.selfHostedModeOverride) {
 		return false;
 	}
-	// xmppcord: no premium over xmpp
+	// fluxmpp: no premium over xmpp
 	// return !RuntimeConfig.isSelfHosted() || RuntimeConfig.premiumEnabled;
 	return false && (!RuntimeConfig.isSelfHosted() || RuntimeConfig.premiumEnabled);
 }

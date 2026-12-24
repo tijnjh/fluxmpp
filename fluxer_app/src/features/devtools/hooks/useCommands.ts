@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import RuntimeConfig from '@app/features/app/state/RuntimeConfig';
-// import {BAN_DELETE_MESSAGE_OPTIONS} from '@app/features/moderation/constants/BanDeleteMessageOptions'; // xmppcord: unused
-// import {Permissions} from '@fluxer/constants/src/ChannelConstants'; // xmppcord: unused
+// import {BAN_DELETE_MESSAGE_OPTIONS} from '@app/features/moderation/constants/BanDeleteMessageOptions'; // fluxmpp: unused
+// import {Permissions} from '@fluxer/constants/src/ChannelConstants'; // fluxmpp: unused
 import {msg} from '@lingui/core/macro';
 import {useLingui} from '@lingui/react/macro';
 import {useMemo} from 'react';
@@ -32,19 +32,19 @@ const SEND_A_SPOILER_MESSAGE_WRAPS_IN_SPOILER_TAGS_DESCRIPTOR = msg({
 // 	message: 'Send a text-to-speech message.',
 // 	comment:
 // 		'Slash-command description for /tts. Sends a text-to-speech message played aloud for users with TTS enabled.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 // const CHANGE_YOUR_NICKNAME_IN_THIS_COMMUNITY_DESCRIPTOR = msg({
 // 	message: 'Change your nickname in this community.',
 // 	comment: "Slash-command description for /nick. Changes the user's nickname in the current community.",
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 // const KICK_A_MEMBER_FROM_THIS_COMMUNITY_DESCRIPTOR = msg({
 // 	message: 'Kick a member from this community.',
 // 	comment: 'Slash-command description for /kick. Removes a member from the current community (moderation action).',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 // const BAN_A_MEMBER_FROM_THIS_COMMUNITY_DESCRIPTOR = msg({
 // 	message: 'Ban a member from this community.',
 // 	comment: 'Slash-command description for /ban. Bans a member from the current community (moderation action).',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 const SEND_A_DIRECT_MESSAGE_TO_A_USER_DESCRIPTOR = msg({
 	message: 'Send a direct message to a user.',
 	comment: 'Slash-command description for /dm. Sends a direct message to a user.',
@@ -60,7 +60,7 @@ const SEND_A_DIRECT_MESSAGE_TO_A_USER_DESCRIPTOR = msg({
 // const SEARCH_FOR_AND_SEND_A_GIF_DESCRIPTOR = msg({
 // 	message: 'Search for and send a GIF.',
 // 	comment: 'Slash-command description for /gif. Searches for and sends a GIF.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 const COMMAND_MEMBER_OPTION_DESCRIPTOR = msg({
 	message: 'The member to target.',
 	comment: 'Description for the member option of a moderation slash command.',
@@ -68,7 +68,7 @@ const COMMAND_MEMBER_OPTION_DESCRIPTOR = msg({
 // const COMMAND_REASON_OPTION_DESCRIPTOR = msg({
 // 	message: 'Reason (optional).',
 // 	comment: 'Description for an optional moderation slash-command reason.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 const COMMAND_MESSAGE_OPTION_DESCRIPTOR = msg({
 	message: 'The message to send.',
 	comment: 'Description for a required message option in a slash command.',
@@ -76,15 +76,15 @@ const COMMAND_MESSAGE_OPTION_DESCRIPTOR = msg({
 // const COMMAND_QUERY_OPTION_DESCRIPTOR = msg({
 // 	message: 'What to search for.',
 // 	comment: 'Description for a media search slash-command query.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 // const COMMAND_NICKNAME_OPTION_DESCRIPTOR = msg({
 // 	message: 'Your new nickname, or leave blank to reset it.',
 // 	comment: 'Description for the /nick nickname option.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 // const COMMAND_DELETE_MESSAGES_OPTION_DESCRIPTOR = msg({
 // 	message: "How much of the member's recent message history to delete.",
 // 	comment: 'Description for the /ban delete_messages option.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 interface SimpleCommand {
 	type: 'simple';
 	name: string;
@@ -162,7 +162,7 @@ export function useCommands(): Array<Command> {
 					},
 				],
 			},
-			// xmppcord: not over xmpp
+			// fluxmpp: not over xmpp
 			// {
 			// 	type: 'action',
 			// 	name: '/tts',
@@ -280,7 +280,7 @@ export function useCommands(): Array<Command> {
 					},
 				],
 			},
-			// xmppcord: no saved media, stickers or gifs
+			// fluxmpp: no saved media, stickers or gifs
 			// 			{
 			// 				type: 'action',
 			// 				name: '/favorites',

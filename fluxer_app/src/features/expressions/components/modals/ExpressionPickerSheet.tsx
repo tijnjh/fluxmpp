@@ -148,7 +148,7 @@ export const ExpressionPickerSheet = observer(
 		const categories = useMemo(
 			() =>
 				EXPRESSION_PICKER_CATEGORY_DESCRIPTORS.filter(
-					// xmppcord: no gifs, saved media or stickers over xmpp, only emoji
+					// fluxmpp: no gifs, saved media or stickers over xmpp, only emoji
 					// (category) => visibleTabs.includes(category.type) && (category.type !== 'gifs' || RuntimeConfig.gifEnabled),
 					(category) => visibleTabs.includes(category.type) && category.type === 'emojis',
 				).map((category) => ({

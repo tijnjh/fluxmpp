@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: AGPL-3.0-or-later
 #
-# xmppcord: gets fluxer_app ready to run without the rust ci tool. it builds the markdown parser to
+# fluxmpp: gets fluxer_app ready to run without the rust ci tool. it builds the markdown parser to
 # wasm, which needs only cargo and the wasm32-unknown-unknown target, and puts stand ins where
 # libfluxcore and libfluxwebp would go, as those need a c to wasm toolchain and do things xmpp
 # does not use. then it runs the codegen steps of the fluxer dev server
@@ -18,7 +18,7 @@ cp "$parser/target/wasm32-unknown-unknown/release/fluxer_markdown_parser.wasm" "
 empty_wasm() { printf '\x00asm\x01\x00\x00\x00' > "$1"; }
 for lib in libfluxcore libfluxwebp; do
 	mkdir -p "$app/pkgs/$lib"
-	cp "$app/xmppcord/wasm-stubs/$lib/"* "$app/pkgs/$lib/"
+	cp "$app/fluxmpp/wasm-stubs/$lib/"* "$app/pkgs/$lib/"
 done
 empty_wasm "$app/pkgs/libfluxcore/libfluxcore_bg.wasm"
 empty_wasm "$app/pkgs/libfluxwebp/libfluxwebp_bg.wasm"

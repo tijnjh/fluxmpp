@@ -6,26 +6,26 @@ import {SettingsSection} from '@app/features/app/components/dialogs/shared/Setti
 import {SettingsTabContainer} from '@app/features/app/components/dialogs/shared/SettingsTabLayout';
 import {useFormSubmit} from '@app/features/app/hooks/useFormSubmit';
 import RuntimeConfig from '@app/features/app/state/RuntimeConfig';
-// import {LimitResolver} from '@app/features/app/utils/LimitResolverAdapter'; // xmppcord: unused
-// import {isLimitToggleEnabled} from '@app/features/app/utils/LimitUtils'; // xmppcord: unused
+// import {LimitResolver} from '@app/features/app/utils/LimitResolverAdapter'; // fluxmpp: unused
+// import {isLimitToggleEnabled} from '@app/features/app/utils/LimitUtils'; // fluxmpp: unused
 import type {FlatEmoji} from '@app/features/emoji/types/EmojiTypes';
 import {ExpressionPickerSheet} from '@app/features/expressions/components/modals/ExpressionPickerSheet';
 import Guilds from '@app/features/guild/state/Guilds';
-// import {dropTrailingEmptyBlockquoteLines} from '@app/features/lexical/composer/blockquoteLines'; // xmppcord: unused
+// import {dropTrailingEmptyBlockquoteLines} from '@app/features/lexical/composer/blockquoteLines'; // fluxmpp: unused
 import type {LexicalRichInputHandle} from '@app/features/lexical/composer/LexicalRichInput';
 import * as GuildMemberCommands from '@app/features/member/commands/GuildMemberCommands';
 import GuildMembers from '@app/features/member/state/GuildMembers';
 import {convertMarkdownToSegments} from '@app/features/messaging/utils/MarkdownToSegmentUtils';
 import type {MentionSegment} from '@app/features/messaging/utils/TextareaSegmentManager';
-// import Permission from '@app/features/permissions/state/Permission'; // xmppcord: unused
-// import type {RestResponse} from '@app/features/platform/types/TransportTypes'; // xmppcord: unused
+// import Permission from '@app/features/permissions/state/Permission'; // fluxmpp: unused
+// import type {RestResponse} from '@app/features/platform/types/TransportTypes'; // fluxmpp: unused
 import {Logger} from '@app/features/platform/utils/AppLogger';
-// import {isAbortError} from '@app/features/platform/utils/PlatformHelpers'; // xmppcord: unused
-// import {Button} from '@app/features/ui/button/Button'; // xmppcord: unused
+// import {isAbortError} from '@app/features/platform/utils/PlatformHelpers'; // fluxmpp: unused
+// import {Button} from '@app/features/ui/button/Button'; // fluxmpp: unused
 import * as ToastCommands from '@app/features/ui/commands/ToastCommands';
 import * as UnsavedChangesCommands from '@app/features/ui/commands/UnsavedChangesCommands';
 import {Form} from '@app/features/ui/components/form/Form';
-// import {Input} from '@app/features/ui/components/form/FormInput'; // xmppcord: unused
+// import {Input} from '@app/features/ui/components/form/FormInput'; // fluxmpp: unused
 import {Spinner} from '@app/features/ui/components/Spinner';
 import MobileLayout from '@app/features/ui/state/MobileLayout';
 import UnsavedChanges from '@app/features/ui/state/UnsavedChanges';
@@ -33,16 +33,16 @@ import * as OwnProfileBadgesCommands from '@app/features/user/commands/OwnProfil
 import * as UserCommands from '@app/features/user/commands/UserCommands';
 import * as UserProfileCommands from '@app/features/user/commands/UserProfileCommands';
 import styles from '@app/features/user/components/modals/tabs/MyProfileTab.module.css';
-// import {AccentColorPicker} from '@app/features/user/components/modals/tabs/my_profile_tab/AccentColorPicker'; // xmppcord: unused
+// import {AccentColorPicker} from '@app/features/user/components/modals/tabs/my_profile_tab/AccentColorPicker'; // fluxmpp: unused
 import {
 	AvatarUploader,
 	useChangeAvatarAction,
 } from '@app/features/user/components/modals/tabs/my_profile_tab/AvatarUploader';
-// import {BannerUploader} from '@app/features/user/components/modals/tabs/my_profile_tab/BannerUploader'; // xmppcord: unused
-// import {BIO_MARKDOWN_PARSER_FLAGS} from '@app/features/user/components/modals/tabs/my_profile_tab/BioEditor'; // xmppcord: unused
-// import {BioEditor} from '@app/features/user/components/modals/tabs/my_profile_tab/BioEditor'; // xmppcord: unused
-// import {UsernameSection} from '@app/features/user/components/modals/tabs/my_profile_tab/MyProfileTabUsernameSection'; // xmppcord: unused
-// import {PerGuildPremiumUpsell} from '@app/features/user/components/modals/tabs/my_profile_tab/PerGuildPremiumUpsell'; // xmppcord: unused
+// import {BannerUploader} from '@app/features/user/components/modals/tabs/my_profile_tab/BannerUploader'; // fluxmpp: unused
+// import {BIO_MARKDOWN_PARSER_FLAGS} from '@app/features/user/components/modals/tabs/my_profile_tab/BioEditor'; // fluxmpp: unused
+// import {BioEditor} from '@app/features/user/components/modals/tabs/my_profile_tab/BioEditor'; // fluxmpp: unused
+// import {UsernameSection} from '@app/features/user/components/modals/tabs/my_profile_tab/MyProfileTabUsernameSection'; // fluxmpp: unused
+// import {PerGuildPremiumUpsell} from '@app/features/user/components/modals/tabs/my_profile_tab/PerGuildPremiumUpsell'; // fluxmpp: unused
 import {
 	assignProfileAssetUploadPatch,
 	createGlobalProfileAssetRemoteState,
@@ -55,28 +55,28 @@ import {
 	selectProfileAssetCustomizationState,
 	transitionProfileAssetCustomizationSnapshot,
 } from '@app/features/user/components/modals/tabs/my_profile_tab/ProfileAssetCustomizationStateMachine';
-// import {type ProfileBadgeVariantField} from '@app/features/user/components/modals/tabs/my_profile_tab/ProfileBadgeSettings'; // xmppcord: unused
-// import {ProfileBadgeSettings} from '@app/features/user/components/modals/tabs/my_profile_tab/ProfileBadgeSettings'; // xmppcord: unused
-// import {ProfileTypeSelector} from '@app/features/user/components/modals/tabs/my_profile_tab/ProfileTypeSelector'; // xmppcord: unused
-// import {TimezoneProfileSettings} from '@app/features/user/components/modals/tabs/my_profile_tab/TimezoneProfileSettings'; // xmppcord: unused
+// import {type ProfileBadgeVariantField} from '@app/features/user/components/modals/tabs/my_profile_tab/ProfileBadgeSettings'; // fluxmpp: unused
+// import {ProfileBadgeSettings} from '@app/features/user/components/modals/tabs/my_profile_tab/ProfileBadgeSettings'; // fluxmpp: unused
+// import {ProfileTypeSelector} from '@app/features/user/components/modals/tabs/my_profile_tab/ProfileTypeSelector'; // fluxmpp: unused
+// import {TimezoneProfileSettings} from '@app/features/user/components/modals/tabs/my_profile_tab/TimezoneProfileSettings'; // fluxmpp: unused
 import {ProfilePreview} from '@app/features/user/components/profile/ProfilePreview';
-// import {PRONOUNS_DESCRIPTOR} from '@app/features/user/components/settings_utils/section_registry/SharedDescriptors'; // xmppcord: unused
+// import {PRONOUNS_DESCRIPTOR} from '@app/features/user/components/settings_utils/section_registry/SharedDescriptors'; // fluxmpp: unused
 import {useProfileBadgePreview} from '@app/features/user/hooks/useOwnProfileBadges';
 import type {Profile} from '@app/features/user/models/Profile';
 import Users from '@app/features/user/state/Users';
 import {accountGateReason} from '@app/features/user/utils/AccountGatePresentation';
 import {canPerform} from '@app/features/user/utils/AccountGates';
 import {ACCOUNT_LIMITED_NOTICE_DESCRIPTOR} from '@app/features/user/utils/AccountLimitUtils';
-// import * as NicknameUtils from '@app/features/user/utils/NicknameUtils'; // xmppcord: unused
+// import * as NicknameUtils from '@app/features/user/utils/NicknameUtils'; // fluxmpp: unused
 import {PROFILE_CUSTOMIZATION_DESCRIPTOR} from '@app/features/user/utils/UserMessageDescriptors';
-// import {COMMUNITY_NICKNAME_DESCRIPTOR, DISPLAY_NAME_DESCRIPTOR, DOC_I_M_FROM_THE_FUTURE_I_CAME_DESCRIPTOR, USE_GLOBAL_PROFILE_DESCRIPTOR} from '@app/features/user/utils/UserMessageDescriptors'; // xmppcord: unused
-// import * as FormUtils from '@app/lib/forms'; // xmppcord: unused
+// import {COMMUNITY_NICKNAME_DESCRIPTOR, DISPLAY_NAME_DESCRIPTOR, DOC_I_M_FROM_THE_FUTURE_I_CAME_DESCRIPTOR, USE_GLOBAL_PROFILE_DESCRIPTOR} from '@app/features/user/utils/UserMessageDescriptors'; // fluxmpp: unused
+// import * as FormUtils from '@app/lib/forms'; // fluxmpp: unused
 import {setMeaningfulFormValue} from '@app/lib/forms/MeaningfulFormValue';
 import {type RemoteFormResetReason, useRemoteFormReset} from '@app/lib/forms/RemoteFormReset';
 import {InteractionTierModes} from '@fluxer/constants/src/AccountConfigConstants';
 import {AccountTiers, AccountVerificationNeeds, TierGatedActions} from '@fluxer/constants/src/AccountTierConstants';
 import {isProfileBadgeKey} from '@fluxer/constants/src/BadgeConstants';
-// import {Permissions} from '@fluxer/constants/src/ChannelConstants'; // xmppcord: unused
+// import {Permissions} from '@fluxer/constants/src/ChannelConstants'; // fluxmpp: unused
 import {GuildMemberProfileFlags} from '@fluxer/constants/src/GuildConstants';
 import {ProfileFieldPrivacyFlags} from '@fluxer/constants/src/UserConstants';
 import {getCurrentTimeZoneOffsetMinutes} from '@fluxer/date_utils/src/TimeZoneUtils';
@@ -143,11 +143,11 @@ const VERIFY_YOUR_EMAIL_BEFORE_CHANGING_YOUR_USERNAME_DISPLAY_DESCRIPTOR = msg({
 // const THIS_NICKNAME_WILL_ONLY_BE_VISIBLE_IN_THIS_DESCRIPTOR = msg({
 // 	message: 'This nickname will only be visible in this community',
 // 	comment: 'Label in the my profile tab.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 // const YOU_DON_T_HAVE_PERMISSION_TO_CHANGE_YOUR_DESCRIPTOR = msg({
 // 	message: "You can't change your nickname here",
 // 	comment: 'Label in the my profile tab. Keep the tone plain and specific.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 
 const logger = new Logger('MyProfileTab');
 
@@ -237,7 +237,7 @@ const MyProfileTabComponent = observer(function MyProfileTabComponent({
 	const user = Users.currentUser;
 	const unsavedChangesState = UnsavedChanges;
 	const mobileLayout = MobileLayout;
-	// xmppcord: setSelectedGuildId was only used by the commented out per community profile selector
+	// fluxmpp: setSelectedGuildId was only used by the commented out per community profile selector
 	const [selectedGuildId, _setSelectedGuildId] = useState<string | null>(initialGuildId || null);
 	const [isLoadingProfile, setIsLoadingProfile] = useState(false);
 	const [profileData, setProfileData] = useState<Profile | null>(null);
@@ -264,8 +264,8 @@ const MyProfileTabComponent = observer(function MyProfileTabComponent({
 	const profileIdentityKey = user?.id ? `${user.id}:${selectedGuildId ?? 'global'}` : null;
 	// const canChangeNickname = selectedGuildId
 	// 	? Permission.can(Permissions.CHANGE_NICKNAME, {guildId: selectedGuildId})
-	// 	: false; // xmppcord: unused
-	// xmppcord: bioValue, bioSegments and bioHydrationKey were only read by the commented out bio editor
+	// 	: false; // fluxmpp: unused
+	// fluxmpp: bioValue, bioSegments and bioHydrationKey were only read by the commented out bio editor
 	const [_bioValue, setBioValue] = useState('');
 	const [bioActualValue, setBioActualValue] = useState('');
 	const [_bioSegments, setBioSegments] = useState<Array<MentionSegment>>([]);
@@ -446,9 +446,9 @@ const MyProfileTabComponent = observer(function MyProfileTabComponent({
 	// 				'feature_per_guild_profiles',
 	// 			),
 	// 		[],
-	// 	); // xmppcord: unused
+	// 	); // fluxmpp: unused
 	const actualBio = bioActualValue;
-	// const maxBioActualLength = user?.maxBioLength ?? 0; // xmppcord: unused
+	// const maxBioActualLength = user?.maxBioLength ?? 0; // fluxmpp: unused
 	useEffect(() => {
 		if (!isBioInitialized) {
 			return;
@@ -477,12 +477,12 @@ const MyProfileTabComponent = observer(function MyProfileTabComponent({
 	// 	setBioValue(display);
 	// 	setBioSegments(segments);
 	// 	setBioActualValue(dropTrailingEmptyBlockquoteLines(wire, BIO_MARKDOWN_PARSER_FLAGS));
-	// }, []); // xmppcord: unused
+	// }, []); // fluxmpp: unused
 	// const handleBioHydrated = useCallback((wire: string) => {
 	// 	const hydratedBio = dropTrailingEmptyBlockquoteLines(wire, BIO_MARKDOWN_PARSER_FLAGS);
 	// 	originalBioRef.current = hydratedBio;
 	// 	setBioActualValue(hydratedBio);
-	// }, []); // xmppcord: unused
+	// }, []); // fluxmpp: unused
 	const onSubmit = useCallback(
 		async (data: FormInputs) => {
 			if (isProfileCustomizationLocked) {
@@ -706,7 +706,7 @@ const MyProfileTabComponent = observer(function MyProfileTabComponent({
 	// 			form.setValue('hidden_profile_badges', next, {shouldDirty: true});
 	// 		},
 	// 		[form],
-	// 	); // xmppcord: unused
+	// 	); // fluxmpp: unused
 	const handleAvatarChange = useCallback(
 		(base64: string) => {
 			form.setValue('avatar', base64);
@@ -727,11 +727,11 @@ const MyProfileTabComponent = observer(function MyProfileTabComponent({
 	// 		form.clearErrors('banner');
 	// 	},
 	// 	[form, transitionBannerAsset],
-	// ); // xmppcord: unused
+	// ); // fluxmpp: unused
 	// const handleBannerClear = useCallback(() => {
 	// 	form.setValue('banner', null);
 	// 	transitionBannerAsset({type: 'asset.cleared'});
-	// }, [form, transitionBannerAsset]); // xmppcord: unused
+	// }, [form, transitionBannerAsset]); // fluxmpp: unused
 	const handleAvatarModeChange = useCallback(
 		(mode: ProfileAssetMode) => {
 			transitionAvatarAsset({type: 'asset.modeSelected', mode});
@@ -749,7 +749,7 @@ const MyProfileTabComponent = observer(function MyProfileTabComponent({
 	// 		}
 	// 	},
 	// 	[form, transitionBannerAsset],
-	// ); // xmppcord: unused
+	// ); // fluxmpp: unused
 	useEffect(() => {
 		UnsavedChangesCommands.setUnsavedChanges(MY_PROFILE_TAB_ID, hasUnsavedChanges);
 	}, [hasUnsavedChanges]);
@@ -800,8 +800,8 @@ const MyProfileTabComponent = observer(function MyProfileTabComponent({
 	if (!user) return null;
 	const guilds = Guilds.getGuilds();
 	const selectedGuild = selectedGuildId ? guilds.find((g) => g.id === selectedGuildId) : null;
-	// const isPerGuildProfileCustomizationDisabled = isPerGuildProfile && !hasPerGuildProfiles; // xmppcord: unused
-	// const guildMemberProfile = activeProfileData?.guildMemberProfile; // xmppcord: unused
+	// const isPerGuildProfileCustomizationDisabled = isPerGuildProfile && !hasPerGuildProfiles; // fluxmpp: unused
+	// const guildMemberProfile = activeProfileData?.guildMemberProfile; // fluxmpp: unused
 	// 	const hasLeftoverGuildProfileCustomization =
 	// 		isPerGuildProfileCustomizationDisabled &&
 	// 		Boolean(
@@ -809,7 +809,7 @@ const MyProfileTabComponent = observer(function MyProfileTabComponent({
 	// 				guildMemberProfile?.banner ||
 	// 				guildMemberProfile?.bio ||
 	// 				guildMemberProfile?.accent_color != null,
-	// 		); // xmppcord: unused
+	// 		); // fluxmpp: unused
 	const isGuildAvatarRestricted =
 		isPerGuildProfile &&
 		RuntimeConfig.interactionTier === InteractionTierModes.ENFORCED &&
@@ -819,7 +819,7 @@ const MyProfileTabComponent = observer(function MyProfileTabComponent({
 		isGuildAvatarRestricted && !isProfileCustomizationLocked && user.verificationNeed
 			? accountGateReason(i18n, {action: TierGatedActions.PROFILE_CUSTOMIZE, need: user.verificationNeed})
 			: undefined;
-	// 	const isPronounsDisabled = isProfileCustomizationLocked; // xmppcord: unused
+	// 	const isPronounsDisabled = isProfileCustomizationLocked; // fluxmpp: unused
 	let profileCustomizationDescription: string;
 	if (isProfileEmailLocked) {
 		if (isPerGuildProfile) {
@@ -841,9 +841,9 @@ const MyProfileTabComponent = observer(function MyProfileTabComponent({
 		!avatarAsset.hasCleared &&
 		(avatarAsset.hasAsset || (!avatarAsset.isDirty && Boolean(profileRemoteValues?.avatar.hasCustomAsset)));
 	// const hasBanner =
-	// 	!bannerAsset.hasCleared && // xmppcord: unused
+	// 	!bannerAsset.hasCleared && // fluxmpp: unused
 	bannerAsset.hasAsset || (!bannerAsset.isDirty && Boolean(profileRemoteValues?.banner.hasCustomAsset));
-	// const profileFallbackDisplayName = NicknameUtils.getDisplayName(user); // xmppcord: unused
+	// const profileFallbackDisplayName = NicknameUtils.getDisplayName(user); // fluxmpp: unused
 	const watchedTimezone = form.watch('timezone') ?? null;
 	const watchedTimezonePrivacyFlags = form.watch('timezone_privacy_flags') ?? ProfileFieldPrivacyFlags.EVERYONE;
 	const previewTimezoneOffset =
@@ -870,7 +870,7 @@ const MyProfileTabComponent = observer(function MyProfileTabComponent({
 					aria-label={i18n._(PROFILE_CUSTOMIZATION_FORM_DESCRIPTOR)}
 					data-flx="user.my-profile-tab.my-profile-tab-component.form.submit"
 				>
-					{/* xmppcord: xmpp has no per community profiles
+					{/* fluxmpp: xmpp has no per community profiles
 					<ProfileTypeSelector
 						selectedGuildId={selectedGuildId}
 						onChange={setSelectedGuildId}
@@ -912,7 +912,7 @@ const MyProfileTabComponent = observer(function MyProfileTabComponent({
 								data-flx="user.my-profile-tab.my-profile-tab-component.content-layout"
 							>
 								<div className={styles.formColumn} data-flx="user.my-profile-tab.my-profile-tab-component.form-column">
-									{/* xmppcord: only the avatar is saved over xmpp, see PATCH /users/@me in src/xmpp/LocalInstance.ts
+									{/* fluxmpp: only the avatar is saved over xmpp, see PATCH /users/@me in src/xmpp/LocalInstance.ts
 									{!isPerGuildProfile && (
 										<UsernameSection
 											profileGate={profileGate}
@@ -1013,7 +1013,7 @@ const MyProfileTabComponent = observer(function MyProfileTabComponent({
 											data-flx="user.my-profile-tab.my-profile-tab-component.avatar-uploader"
 										/>
 									</div>
-									{/* xmppcord: only the avatar is saved over xmpp, so no banner, accent colour or bio
+									{/* fluxmpp: only the avatar is saved over xmpp, so no banner, accent colour or bio
 									<div data-flx="user.my-profile-tab.my-profile-tab-component.div--5">
 										<BannerUploader
 											hasBanner={hasBanner}
@@ -1105,7 +1105,7 @@ const MyProfileTabComponent = observer(function MyProfileTabComponent({
 							</div>
 						)}
 					</SettingsSection>
-					{/* xmppcord: no badges over xmpp
+					{/* fluxmpp: no badges over xmpp
 					{!isPerGuildProfile && (
 						<ProfileBadgeSettings
 							preview={badgePreview}

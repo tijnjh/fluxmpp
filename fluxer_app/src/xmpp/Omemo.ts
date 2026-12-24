@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-// xmppcord: from xmppcord src/lib/omemo.ts, with the store of one account passed in.
+// fluxmpp: from src/lib/omemo.ts of the earlier client, with the store of one account passed in.
 // omemo 0.3 (eu.siacs.conversations.axolotl), the version conversations, dino, gajim, monal
 // and cheogram all speak. see https://xmpp.org/extensions/attic/xep-0384-0.3.0.html
 

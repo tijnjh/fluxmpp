@@ -25,8 +25,8 @@ import {
 	EXPRESSION_INFO_SURFACE_OPEN_IS_INTERACTION,
 	STICKER_PREVIEW_SIZE,
 } from '@app/features/expressions/utils/ExpressionPreviewConstants';
-// import {FavoriteToggleMenuItem} from '@app/features/favorites/components/FavoriteItemMenu'; // xmppcord: no favorites over xmpp
-// import {embedFavoriteTarget} from '@app/features/favorites/utils/FavoriteTargets'; // xmppcord: no favorites over xmpp
+// import {FavoriteToggleMenuItem} from '@app/features/favorites/components/FavoriteItemMenu'; // fluxmpp: no favorites over xmpp
+// import {embedFavoriteTarget} from '@app/features/favorites/utils/FavoriteTargets'; // fluxmpp: no favorites over xmpp
 import * as GiftCodeUtils from '@app/features/gift/utils/GiftCodeUtils';
 import {GuildIcon} from '@app/features/guild/components/popouts/GuildIcon';
 import * as InviteUtils from '@app/features/invite/utils/InviteUtils';
@@ -499,7 +499,7 @@ const StickerItem = observer(({sticker, message, sourceChannel, handleDelete}: S
 						onClose={onClose}
 						data-flx="channel.message-attachments.handle-context-menu.sticker-inline-menu-items"
 					>
-						{/* xmppcord: no favorites over xmpp */}
+						{/* fluxmpp: no favorites over xmpp */}
 					</StickerInlineMenuItems>
 				}
 				data-flx="channel.message-attachments.handle-context-menu.message-context-menu"

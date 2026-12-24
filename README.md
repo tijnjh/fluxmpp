@@ -59,15 +59,15 @@ the app is static files and a small cloudflare worker that finds the WebSocket o
 
 ```sh
 pnpm install --filter "fluxer_app..."
-fluxer_app/xmppcord/setup.sh
+fluxer_app/fluxmpp/setup.sh
 cd fluxer_app && FLUXER_APP_DEV_PORT=5173 ./node_modules/.bin/rspack serve --mode development
 ```
 
-[fluxer_app/xmppcord/README.md](fluxer_app/xmppcord/README.md) explains how the parts fit together and how to test against a local prosody server
+[fluxer_app/fluxmpp/README.md](fluxer_app/fluxmpp/README.md) explains how the parts fit together and how to test against a local prosody server
 
 ## upstream
 
-fluxmpp is a fork of [fluxerapp/fluxer](https://github.com/fluxerapp/fluxer), and upstream changes are merged into `main`. the XMPP layer started as xmppcord, and most of it is in [fluxer_app/src/xmpp](fluxer_app/src/xmpp)
+fluxmpp is a fork of [fluxerapp/fluxer](https://github.com/fluxerapp/fluxer), and upstream changes are merged into `main`. the XMPP layer was ported from an earlier client, and most of it is in [fluxer_app/src/xmpp](fluxer_app/src/xmpp)
 
 ## license
 

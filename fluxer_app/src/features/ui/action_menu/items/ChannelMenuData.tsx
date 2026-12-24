@@ -15,7 +15,7 @@ import {useDeleteMyMessagesInChannel} from '@app/features/channel/hooks/useDelet
 import type {Channel} from '@app/features/channel/models/Channel';
 import {duplicateChannel, getDuplicateChannelDefaultValues} from '@app/features/channel/utils/ChannelCreateModalUtils';
 import {canFollowAnnouncementChannel, FOLLOW_CHANNEL_DESCRIPTOR} from '@app/features/channel/utils/ChannelFollowUtils';
-// import {DELETE_MY_MESSAGES_DESCRIPTOR} from '@app/features/channel/utils/ChannelMessageDescriptors'; // xmppcord: unused
+// import {DELETE_MY_MESSAGES_DESCRIPTOR} from '@app/features/channel/utils/ChannelMessageDescriptors'; // fluxmpp: unused
 import {
 	DELETE_CHANNEL_DESCRIPTOR,
 	MUTE_CHANNEL_DESCRIPTOR,
@@ -34,7 +34,7 @@ import {GuildNotificationSettingsModal} from '@app/features/guild/components/mod
 
 import type {Guild} from '@app/features/guild/models/Guild';
 import GuildMatureContentAgree from '@app/features/guild/state/GuildMatureContentAgree';
-// import {COPY_CHANNEL_ID_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
+// import {COPY_CHANNEL_ID_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // fluxmpp: unused
 import {
 	ADDED_TO_FAVORITES_TOAST_DESCRIPTOR,
 	CATEGORY_DEFAULT_DESCRIPTOR,
@@ -61,7 +61,7 @@ import {Logger} from '@app/features/platform/utils/AppLogger';
 import * as ReadStateCommands from '@app/features/read_state/commands/ReadStateCommands';
 import ReadStates from '@app/features/read_state/state/ReadStates';
 import {remFromPx} from '@app/features/theme/layout/RemFromPx';
-// import {CopyIdIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
+// import {CopyIdIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // fluxmpp: unused
 import {
 	CopyIcon,
 	CopyLinkIcon,
@@ -123,7 +123,7 @@ const CHANNEL_ID_COPIED_DESCRIPTOR = msg({
 // const COPY_CHANNEL_LINK_DESCRIPTOR = msg({
 // 	message: 'Copy channel link',
 // 	comment: 'Action that copies a deep link to the selected channel.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 const DUPLICATE_CHANNEL_DESCRIPTOR = msg({
 	message: 'Duplicate channel',
 	comment: 'Action that creates a copy of the selected channel.',
@@ -533,7 +533,7 @@ export function useChannelMenuData(
 					onClick: handlers.handleCopyLinkChannelUrl,
 				});
 			}
-			// xmppcord: a link to a channel only works in this browser
+			// fluxmpp: a link to a channel only works in this browser
 			// inviteItems.push({
 			// 	icon: <CopyLinkIcon size={20} data-flx="ui.action-menu.items.channel-menu-data.groups.copy-link-icon" />,
 			// 	label: i18n._(COPY_CHANNEL_LINK_DESCRIPTOR),
@@ -634,7 +634,7 @@ export function useChannelMenuData(
 					});
 				}
 			}
-			// xmppcord: ids mean nothing to others
+			// fluxmpp: ids mean nothing to others
 			// debugItems.push({
 			// 	icon: <CopyIdIcon size={20} data-flx="ui.action-menu.items.channel-menu-data.groups.copy-id-icon--3" />,
 			// 	label: i18n._(COPY_CHANNEL_ID_DESCRIPTOR),
@@ -650,7 +650,7 @@ export function useChannelMenuData(
 					danger: true,
 				});
 			}
-			// xmppcord: a sent message can not be deleted over xmpp
+			// fluxmpp: a sent message can not be deleted over xmpp
 			// if (state.isTextChannel || state.isVoiceChannel || channel.isThreadOnly()) {
 			// 	destructiveItems.push({
 			// 		icon: <DeleteIcon size={20} data-flx="ui.action-menu.items.channel-menu-data.groups.delete-icon--3" />,

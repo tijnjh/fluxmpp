@@ -98,7 +98,7 @@ function getFitInsideProxyOptions(options: FitInsideMediaProxyOptions): MediaPro
 
 export function buildMediaProxyURL(originalUrl: string, options: MediaProxyOptions = {}): string {
 	if (!originalUrl) return originalUrl;
-	// xmppcord: media on other servers, or in the page, takes no proxy options
+	// fluxmpp: media on other servers, or in the page, takes no proxy options
 	if (!isFluxerMedia(originalUrl)) return originalUrl;
 	const url = new URL(unwrapDesktopLocalResourceURL(originalUrl));
 	appendMediaProxyParams(url, options);
@@ -111,7 +111,7 @@ export function buildMediaProxyURLForInstance(
 	options: MediaProxyOptions = {},
 ): string {
 	if (!originalUrl) return originalUrl;
-	// xmppcord: media on other servers, or in the page, takes no proxy options
+	// fluxmpp: media on other servers, or in the page, takes no proxy options
 	if (!isFluxerMedia(originalUrl)) return originalUrl;
 	const url = new URL(unwrapDesktopLocalResourceURL(originalUrl));
 	appendMediaProxyParams(url, options);
@@ -120,7 +120,7 @@ export function buildMediaProxyURLForInstance(
 
 export function buildFitInsideMediaProxyURL(originalUrl: string, options: FitInsideMediaProxyOptions = {}): string {
 	if (!originalUrl) return originalUrl;
-	// xmppcord: media on other servers, or in the page, takes no proxy options
+	// fluxmpp: media on other servers, or in the page, takes no proxy options
 	if (!isFluxerMedia(originalUrl)) return originalUrl;
 	const url = new URL(unwrapDesktopLocalResourceURL(originalUrl));
 	appendMediaProxyParams(url, getFitInsideProxyOptions(options));

@@ -178,7 +178,7 @@ const parseMediaHashForRequest = (value: string, animated = false) => {
 	};
 };
 const getMediaURL = ({path, id, hash, size, format, animated, endpoint, instanceKey}: MediaURLParams) => {
-	// xmppcord: avatars that came over xmpp live in the page
+	// fluxmpp: avatars that came over xmpp live in the page
 	const local = localMediaUrl(parseAvatarHash(hash).hash);
 	if (local) return local;
 	const baseEndpoint = endpoint === undefined ? RuntimeConfig.mediaEndpoint : endpoint;

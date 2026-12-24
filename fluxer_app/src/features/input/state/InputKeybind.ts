@@ -436,7 +436,7 @@ function withBrowserReservedDefaultsCleared(configs: ReadonlyArray<KeybindConfig
 	});
 }
 
-// xmppcord: nothing answers these keys here
+// fluxmpp: nothing answers these keys here
 const ACTIONS_WITHOUT_EFFECT: ReadonlySet<KeybindCommand> = new Set<KeybindCommand>([
 	'message_edit',
 	'message_delete',
@@ -466,7 +466,7 @@ const ACTIONS_WITHOUT_EFFECT: ReadonlySet<KeybindCommand> = new Set<KeybindComma
 	'nav_quick_switcher_accounts',
 ]);
 
-/** xmppcord: false for an action that does nothing here */
+/** fluxmpp: false for an action that does nothing here */
 export function hasEffect(action: KeybindCommand): boolean {
 	return !action.startsWith('voice_') && !ACTIONS_WITHOUT_EFFECT.has(action);
 }

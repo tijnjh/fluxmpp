@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 /*
- * xmppcord: one signed in xmpp account, as the data and events a fluxer server would give. the
+ * fluxmpp: one signed in xmpp account, as the data and events a fluxer server would give. the
  * roster becomes users and friends, each contact gets a direct message channel, and each joined
  * room a community (see Rooms.ts). messages become MESSAGE_CREATE, chat states TYPING_START and
  * presence PRESENCE_UPDATE. history comes from the archive of the account or of the room
  * (xep-0313), and messages are encrypted with omemo when the contact has a device for it, or the
- * room is private. ported from session.ts of xmppcord
+ * room is private. ported from session.ts of the earlier client
  */
 
 import {mergeBySentTime, sentAt} from '@app/features/messaging/utils/MessagePaginationUtils';
@@ -92,7 +92,7 @@ function isShownInArchive(result: Element) {
 }
 
 async function capsVer() {
-	const text = `client/web//xmppcord<${FEATURES.join('<')}<`;
+	const text = `client/web//fluxmpp<${FEATURES.join('<')}<`;
 	return toBase64(await crypto.subtle.digest('SHA-1', new TextEncoder().encode(text)));
 }
 
@@ -118,7 +118,7 @@ function withoutPings(text: string) {
 /** the websocket of an xmpp server (xep-0156), asked through the dev server since most hosts send no cors */
 export async function discoverService(domain: string) {
 	try {
-		const response = await fetch(`/__xmppcord/discover?domain=${encodeURIComponent(domain)}`);
+		const response = await fetch(`/__fluxmpp/discover?domain=${encodeURIComponent(domain)}`);
 		if (response.ok) {
 			const {url} = (await response.json()) as {url: string | null};
 			if (url) return url;
@@ -344,7 +344,7 @@ export class XmppSession {
 				xml(
 					'query',
 					{xmlns: NS.discoInfo, node: stanza.getChild('query', NS.discoInfo)?.attrs.node},
-					xml('identity', {category: 'client', type: 'web', name: 'xmppcord'}),
+					xml('identity', {category: 'client', type: 'web', name: 'fluxmpp'}),
 					FEATURES.map((feature) => xml('feature', {var: feature})),
 				),
 			);
@@ -648,7 +648,7 @@ export class XmppSession {
 		await this.handleLive(stanza, delay ? Date.parse(delay) : arrived);
 	}
 
-	/** an invitation to a room from a contact, which we join as xmppcord did */
+	/** an invitation to a room from a contact, which we join as the earlier client did */
 	private handleInvite(stanza: Element, from: string) {
 		const direct = stanza.getChild('x', NS.conference);
 		const mediated = stanza.getChild('x', NS.mucUser)?.getChild('invite');

@@ -11,12 +11,12 @@ import {
 	requestSpeakMessage,
 	useMessagePermissions,
 } from '@app/features/channel/components/MessageActionUtils';
-// import {isEmbedsSuppressed} from '@app/features/channel/components/MessageActionUtils'; // xmppcord: unused
+// import {isEmbedsSuppressed} from '@app/features/channel/components/MessageActionUtils'; // fluxmpp: unused
 import {useQuickReactionEmojis} from '@app/features/channel/state/QuickReactionStore';
 import {MessageDebugModal} from '@app/features/devtools/components/debug/MessageDebugModal';
 import type {FlatEmoji} from '@app/features/emoji/types/EmojiTypes';
-// import {COPY_MESSAGE_ID_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
-// import {COPY_MESSAGE_LINK_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
+// import {COPY_MESSAGE_ID_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // fluxmpp: unused
+// import {COPY_MESSAGE_LINK_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // fluxmpp: unused
 import {
 	ADD_REACTION_DESCRIPTOR,
 	DELETE_MESSAGE_DESCRIPTOR,
@@ -24,18 +24,18 @@ import {
 	REPLY_DESCRIPTOR,
 	TRY_AGAIN_DESCRIPTOR,
 } from '@app/features/i18n/utils/CommonMessageDescriptors';
-// import {BOOKMARK_MESSAGE_DESCRIPTOR, END_POLL_NOW_DESCRIPTOR, MARK_AS_UNREAD_DESCRIPTOR, PIN_MESSAGE_DESCRIPTOR, REMOVE_BOOKMARK_DESCRIPTOR, REPORT_MESSAGE_DESCRIPTOR, SUPPRESS_EMBEDS_DESCRIPTOR, UNPIN_MESSAGE_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
-// import * as SavedMessageCommands from '@app/features/messaging/commands/SavedMessageCommands'; // xmppcord: unused
+// import {BOOKMARK_MESSAGE_DESCRIPTOR, END_POLL_NOW_DESCRIPTOR, MARK_AS_UNREAD_DESCRIPTOR, PIN_MESSAGE_DESCRIPTOR, REMOVE_BOOKMARK_DESCRIPTOR, REPORT_MESSAGE_DESCRIPTOR, SUPPRESS_EMBEDS_DESCRIPTOR, UNPIN_MESSAGE_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // fluxmpp: unused
+// import * as SavedMessageCommands from '@app/features/messaging/commands/SavedMessageCommands'; // fluxmpp: unused
 import {useMessageReactions as useMessageReactionsSnapshot} from '@app/features/messaging/hooks/useMessageReactionStore';
 import type {Message} from '@app/features/messaging/models/MessagingMessage';
-// import MessagePollVotes from '@app/features/messaging/state/MessagePollVotes'; // xmppcord: unused
-// import SavedMessageState from '@app/features/messaging/state/SavedMessageState'; // xmppcord: unused
+// import MessagePollVotes from '@app/features/messaging/state/MessagePollVotes'; // fluxmpp: unused
+// import SavedMessageState from '@app/features/messaging/state/SavedMessageState'; // fluxmpp: unused
 import {openReportMessageModal} from '@app/features/moderation/utils/ReportActionUtils';
 import Permission from '@app/features/permissions/state/Permission';
-// import {openCreateThread} from '@app/features/threads/commands/ThreadNavigation'; // xmppcord: unused
-// import {CREATE_THREAD_DESCRIPTOR} from '@app/features/threads/utils/ThreadMessageDescriptors'; // xmppcord: unused
-// import {CopyIdIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
-// import {CopyLinkIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
+// import {openCreateThread} from '@app/features/threads/commands/ThreadNavigation'; // fluxmpp: unused
+// import {CREATE_THREAD_DESCRIPTOR} from '@app/features/threads/utils/ThreadMessageDescriptors'; // fluxmpp: unused
+// import {CopyIdIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // fluxmpp: unused
+// import {CopyLinkIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // fluxmpp: unused
 import {
 	AddReactionIcon,
 	CopyMessageTextIcon,
@@ -49,7 +49,7 @@ import {
 	StopSpeakingIcon,
 	ViewReactionsIcon,
 } from '@app/features/ui/action_menu/ContextMenuIcons';
-// import {BookmarkIcon, CreateThreadIcon, CrosspostIcon, EndPollIcon, ForwardIcon, MarkAsUnreadIcon, PinIcon, ReportMessageIcon, SuppressEmbedsIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
+// import {BookmarkIcon, CreateThreadIcon, CrosspostIcon, EndPollIcon, ForwardIcon, MarkAsUnreadIcon, PinIcon, ReportMessageIcon, SuppressEmbedsIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // fluxmpp: unused
 import * as ModalCommands from '@app/features/ui/commands/ModalCommands';
 import {modal} from '@app/features/ui/commands/ModalCommands';
 import {KeybindHint} from '@app/features/ui/keybind_hint/KeybindHint';
@@ -77,15 +77,15 @@ const REMOVE_ALL_REACTIONS_DESCRIPTOR = msg({
 // 	message: 'Publish',
 // 	comment:
 // 		'Message context menu item in an announcement channel. Publishing sends the message to every channel that follows this channel.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 // const FORWARD_DESCRIPTOR = msg({
 // 	message: 'Forward',
 // 	comment: 'Message context menu item that opens the forward-to-channel picker.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 // const UNSUPPRESS_EMBEDS_DESCRIPTOR = msg({
 // 	message: 'Unsuppress embeds',
 // 	comment: 'Message context menu item that re-shows previously hidden link previews and embeds on the message.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 const COPY_MESSAGE_DESCRIPTOR = msg({
 	message: 'Copy message',
 	comment: 'Message context menu item that copies the message text content to the clipboard.',
@@ -168,14 +168,14 @@ export const useMessageActionMenuData = (
 		[message, permissions?.channel, sourceChannel, onClose, i18n.locale],
 	);
 	const supportsInteractiveActions = !isClientSystemMessage(message);
-	// xmppcord: no bookmarks over xmpp
+	// fluxmpp: no bookmarks over xmpp
 	// 	const canBookmark = message.isUserMessage() && supportsInteractiveActions;
 	// 	const saved = SavedMessageState.get(message.id);
 	// 	useEffect(() => {
 	// 		if (canBookmark && message.state === MessageStates.SENT) {
 	// 			SavedMessageCommands.refreshSavedStateIfStale(message.channelId, message.id);
 	// 		}
-	// 	}, [canBookmark, message.state, message.channelId, message.id]); // xmppcord: unused
+	// 	}, [canBookmark, message.state, message.channelId, message.id]); // fluxmpp: unused
 	const channel = permissions?.channel ?? sourceChannel ?? null;
 	const shouldBuildQuickReactions = permissions?.canAddReactions === true && message.state === MessageStates.SENT;
 	const reactionEmojiLimit = Math.max(quickReactionCount, submenuReactionCount);
@@ -271,7 +271,7 @@ export const useMessageActionMenuData = (
 					danger: true,
 				});
 			}
-			// xmppcord: no fluxer read markers, forwarding, publishing, threads, polls, pins, bookmarks, embed suppression or reports over xmpp
+			// fluxmpp: no fluxer read markers, forwarding, publishing, threads, polls, pins, bookmarks, embed suppression or reports over xmpp
 			// if (!permissions?.isPreviewing) {
 			// 	interactionActions.push({
 			// 		id: messageActionMenuItemIds.markUnread,
@@ -405,7 +405,7 @@ export const useMessageActionMenuData = (
 					),
 				});
 			}
-			// xmppcord: a link to a message only works in this browser
+			// fluxmpp: a link to a message only works in this browser
 			// if (supportsInteractiveActions) {
 			// 	utilityActions.push({
 			// 		id: messageActionMenuItemIds.copyMessageLink,
@@ -444,7 +444,7 @@ export const useMessageActionMenuData = (
 					),
 				});
 			}
-			// xmppcord: ids mean nothing to others
+			// fluxmpp: ids mean nothing to others
 			// utilityActions.push({
 			// 	id: messageActionMenuItemIds.copyMessageId,
 			// 	icon: <CopyIdIcon size={20} data-flx="channel.message-action-menu.groups.copy-id-icon" />,

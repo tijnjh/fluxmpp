@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-// import RuntimeConfig from '@app/features/app/state/RuntimeConfig'; // xmppcord: unused
+// import RuntimeConfig from '@app/features/app/state/RuntimeConfig'; // fluxmpp: unused
 import styles from '@app/features/channel/components/bottomsheets/ChannelDetailsBottomSheet.module.css';
 import {GROUP_OWNER_DESCRIPTOR} from '@app/features/channel/components/bottomsheets/channel_details_bottom_sheet/ChannelDetailsBottomSheetShared';
 import {UserTag} from '@app/features/channel/components/ChannelUserTag';
 import type {Channel} from '@app/features/channel/models/Channel';
 import type {GroupDMMemberGroup} from '@app/features/member/utils/MemberListUtils';
-// import {ChevronRightIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
-// import {NewGroupIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
+// import {ChevronRightIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // fluxmpp: unused
+// import {NewGroupIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // fluxmpp: unused
 import {OwnerCrownIcon} from '@app/features/ui/action_menu/ContextMenuIcons';
 import {StatusAwareAvatar} from '@app/features/ui/components/StatusAwareAvatar';
 import {Tooltip} from '@app/features/ui/tooltip/Tooltip';
@@ -15,14 +15,14 @@ import * as UserProfileCommands from '@app/features/user/commands/UserProfileCom
 import type {User} from '@app/features/user/models/User';
 import * as NicknameUtils from '@app/features/user/utils/NicknameUtils';
 import {ChannelTypes} from '@fluxer/constants/src/ChannelConstants';
-// import {msg} from '@lingui/core/macro'; // xmppcord: unused
+// import {msg} from '@lingui/core/macro'; // fluxmpp: unused
 import {Trans, useLingui} from '@lingui/react/macro';
 import React from 'react';
 
 // const CREATE_GROUP_WITH_RECIPIENT_DESCRIPTOR = msg({
 // 	message: 'Create a new group with {userName}',
 // 	comment: 'Subtitle for an action row that creates a new group DM with the named recipient.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 
 interface DMMembersListProps {
 	channel: Channel;
@@ -35,17 +35,17 @@ interface DMMembersListProps {
 export const DMMembersList: React.FC<DMMembersListProps> = ({
 	channel,
 	currentUser,
-	// recipient, // xmppcord: unused
+	// recipient, // fluxmpp: unused
 	members,
-	// onOpenCreateGroupModal, // xmppcord: unused
+	// onOpenCreateGroupModal, // fluxmpp: unused
 }) => {
 	const {i18n} = useLingui();
-	// const isDM = channel.type === ChannelTypes.DM; // xmppcord: unused
+	// const isDM = channel.type === ChannelTypes.DM; // fluxmpp: unused
 	const isGroupDM = channel.type === ChannelTypes.GROUP_DM;
-	// const recipientDisplayName = recipient ? NicknameUtils.getNickname(recipient, null, channel.id) : ''; // xmppcord: unused
+	// const recipientDisplayName = recipient ? NicknameUtils.getNickname(recipient, null, channel.id) : ''; // fluxmpp: unused
 	return (
 		<div className={styles.dmMembersContainer} data-flx="channel.channel-details-bottom-sheet.dm-members-container">
-			{/* xmppcord: no group chats, a room is a community
+			{/* fluxmpp: no group chats, a room is a community
 			{isDM && recipient && RuntimeConfig.dmPickerAvailable && (
 				<button
 					type="button"

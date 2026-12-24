@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 /*
- * xmppcord: the worker in front of the built app. static assets are served as they are, this
+ * fluxmpp: the worker in front of the built app. static assets are served as they are, this
  * answers the rest: the websocket lookup of discover-middleware.mjs (xep-0156), which most xmpp
  * servers publish without cors headers, and the app shell for every route of the app, the auth
  * shell for the routes fluxer_app_proxy serves it on
@@ -54,7 +54,7 @@ function isAuthPath(path) {
 export default {
 	async fetch(request, env) {
 		const url = new URL(request.url);
-		if (url.pathname === '/__xmppcord/discover') return discover(url);
+		if (url.pathname === '/__fluxmpp/discover') return discover(url);
 		// the in page instance answers these, a request that reaches the worker has no answer here
 		if (url.pathname.startsWith('/api/') || url.pathname === '/gateway') {
 			return Response.json({code: 'NOT_FOUND', message: '404: Not Found'}, {status: 404});

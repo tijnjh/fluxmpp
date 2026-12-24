@@ -54,7 +54,7 @@ export interface UserSettingsDeepLinkTarget {
 }
 
 function isUserSettingsTabType(value: string | null | undefined): value is UserSettingsTabType {
-	// xmppcord: no favorites over xmpp
+	// fluxmpp: no favorites over xmpp
 	if (value === 'favorites') return false;
 	return !!value && SAFE_SETTINGS_PARAM_REGEX.test(value) && USER_SETTINGS_TAB_TYPES.has(value as UserSettingsTabType);
 }

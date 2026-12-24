@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-// xmppcord: jids and presence, shared by direct messages and rooms
+// fluxmpp: jids and presence, shared by direct messages and rooms
 
 export type Status = 'online' | 'idle' | 'dnd' | 'offline';
 

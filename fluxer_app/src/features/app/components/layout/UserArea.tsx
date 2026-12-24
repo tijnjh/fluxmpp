@@ -2,14 +2,14 @@
 
 import styles from '@app/features/app/components/layout/UserArea.module.css';
 import type {UserAreaMuteReason} from '@app/features/app/components/layout/UserAreaState';
-// import {selectUserAreaMicrophoneState} from '@app/features/app/components/layout/UserAreaState'; // xmppcord: unused
+// import {selectUserAreaMicrophoneState} from '@app/features/app/components/layout/UserAreaState'; // fluxmpp: unused
 import {CustomStatusDisplay} from '@app/features/app/components/shared/custom_status_display/CustomStatusDisplay';
 import {reportSkeletonVoicePresence} from '@app/features/app/components/skeleton/SkeletonLayoutMemory';
 import {getStatusTypeLabel} from '@app/features/app/constants/AppConstants';
 import {useContextMenuHoverState} from '@app/features/app/hooks/useContextMenuHoverState';
-// import * as VoiceStateCommands from '@app/features/devtools/commands/VoiceStateCommands'; // xmppcord: unused
-// import Keybind from '@app/features/input/state/InputKeybind'; // xmppcord: unused
-// import {getPushToTalkHoldLabel} from '@app/features/input/utils/PushToTalkHint'; // xmppcord: unused
+// import * as VoiceStateCommands from '@app/features/devtools/commands/VoiceStateCommands'; // fluxmpp: unused
+// import Keybind from '@app/features/input/state/InputKeybind'; // fluxmpp: unused
+// import {getPushToTalkHoldLabel} from '@app/features/input/utils/PushToTalkHint'; // fluxmpp: unused
 import {createNamedLoadableComponent} from '@app/features/platform/components/loadable/LoadableComponent';
 import NetworkReachability from '@app/features/platform/state/NetworkReachability';
 import Presence from '@app/features/presence/state/Presence';
@@ -33,11 +33,11 @@ import {
 import type {User} from '@app/features/user/models/User';
 import UserSettings from '@app/features/user/state/UserSettings';
 import * as NicknameUtils from '@app/features/user/utils/NicknameUtils';
-// import {LazyVoiceAudioSettingsMenu} from '@app/features/voice/components/LazyVoiceComponents'; // xmppcord: unused
+// import {LazyVoiceAudioSettingsMenu} from '@app/features/voice/components/LazyVoiceComponents'; // fluxmpp: unused
 import {VoiceConnectionStatus} from '@app/features/voice/components/VoiceConnectionStatus';
 import {getEffectiveAudioState} from '@app/features/voice/engine/VoiceEffectiveAudioState';
 import VoiceRuntime from '@app/features/voice/engine/VoiceRuntime';
-// import {useMediaDevices} from '@app/features/voice/hooks/useMediaDevices'; // xmppcord: unused
+// import {useMediaDevices} from '@app/features/voice/hooks/useMediaDevices'; // fluxmpp: unused
 import LocalVoiceState from '@app/features/voice/state/LocalVoiceState';
 import StageChannels from '@app/features/voice/state/StageChannels';
 import StageStartDraft from '@app/features/voice/state/StageStartDraft';
@@ -49,12 +49,12 @@ import {isStageChannelId} from '@app/features/voice/utils/StageUtils';
 // 	VOICE_MUTED_BY_MODERATORS_DESCRIPTOR,
 // 	VOICE_NO_SPEAK_PERMISSION_DESCRIPTOR,
 // 	VOICE_UNDEAFEN_SELF_DESCRIPTOR,
-// } from '@app/features/voice/utils/VoiceMessageDescriptors'; // xmppcord: unused
+// } from '@app/features/voice/utils/VoiceMessageDescriptors'; // fluxmpp: unused
 import {StatusTypes} from '@fluxer/constants/src/StatusConstants';
 import {msg} from '@lingui/core/macro';
 import {useLingui} from '@lingui/react/macro';
 import {GearIcon} from '@phosphor-icons/react';
-// import {MicrophoneIcon, MicrophoneSlashIcon, SpeakerHighIcon, SpeakerSlashIcon} from '@phosphor-icons/react'; // xmppcord: unused
+// import {MicrophoneIcon, MicrophoneSlashIcon, SpeakerHighIcon, SpeakerSlashIcon} from '@phosphor-icons/react'; // fluxmpp: unused
 import {clsx} from 'clsx';
 import {observer} from 'mobx-react-lite';
 import {useEffect, useRef, useState} from 'react';
@@ -68,15 +68,15 @@ const UserAreaPopout = createNamedLoadableComponent<Record<string, never>>({
 // 	message: 'Push to talk is on. Hold {pushToTalkHint} to speak.',
 // 	comment:
 // 		'User-area voice status text shown when push-to-talk is active. The hint is the user-configured keybind label.',
-// 	}); // xmppcord: unused
+// 	}); // fluxmpp: unused
 // const UNMUTE_MICROPHONE_DESCRIPTOR = msg({
 // 	message: 'Unmute microphone',
 // 	comment: 'Short label in the app layout user area.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 // const MUTE_MICROPHONE_DESCRIPTOR = msg({
 // 	message: 'Mute microphone',
 // 	comment: 'Short label in the app layout user area.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 const USER_CONTROLS_DESCRIPTOR = msg({
 	message: 'User controls',
 	comment: 'Short label in the app layout user area.',
@@ -106,29 +106,29 @@ interface UserAreaInnerProps {
 const UserAreaInner = observer(
 	({
 		user,
-		// isMuted, // xmppcord: unused
-		// isDeafened, // xmppcord: unused
-		// isGuildMuted = false, // xmppcord: unused
-		// isGuildDeafened = false, // xmppcord: unused
-		// isPermissionMuted = false, // xmppcord: unused
-		// muteReason = null, // xmppcord: unused
+		// isMuted, // fluxmpp: unused
+		// isDeafened, // fluxmpp: unused
+		// isGuildMuted = false, // fluxmpp: unused
+		// isGuildDeafened = false, // fluxmpp: unused
+		// isPermissionMuted = false, // fluxmpp: unused
+		// muteReason = null, // fluxmpp: unused
 	}: UserAreaInnerProps) => {
 		const {i18n} = useLingui();
 		const {isOpen, openProps} = usePopout('user-area');
 		const status = NetworkReachability.online ? Presence.getStatus(user.id) : StatusTypes.OFFLINE;
 		const customStatus = Presence.getCustomStatus(user.id);
-		// const {inputDevices, outputDevices} = useMediaDevices(); // xmppcord: unused
+		// const {inputDevices, outputDevices} = useMediaDevices(); // fluxmpp: unused
 		const voiceConnectionRef = useRef<HTMLDivElement | null>(null);
 		const voiceConnectionHeightFrameRef = useRef<number | null>(null);
 		const voiceConnectionHeightRef = useRef<number | null>(null);
 		const lastStageRef = useRef<string | null>(null);
-		// const micButtonRef = useRef<HTMLButtonElement | null>(null); // xmppcord: unused
-		// const micRingRef = useRef<HTMLDivElement | null>(null); // xmppcord: unused
-		// const speakerButtonRef = useRef<HTMLButtonElement | null>(null); // xmppcord: unused
-		// const speakerRingRef = useRef<HTMLDivElement | null>(null); // xmppcord: unused
+		// const micButtonRef = useRef<HTMLButtonElement | null>(null); // fluxmpp: unused
+		// const micRingRef = useRef<HTMLDivElement | null>(null); // fluxmpp: unused
+		// const speakerButtonRef = useRef<HTMLButtonElement | null>(null); // fluxmpp: unused
+		// const speakerRingRef = useRef<HTMLDivElement | null>(null); // fluxmpp: unused
 		const settingsButtonRef = useRef<HTMLButtonElement | null>(null);
-		// const micContextMenuOpen = useContextMenuHoverState(micButtonRef); // xmppcord: unused
-		// const speakerContextMenuOpen = useContextMenuHoverState(speakerButtonRef); // xmppcord: unused
+		// const micContextMenuOpen = useContextMenuHoverState(micButtonRef); // fluxmpp: unused
+		// const speakerContextMenuOpen = useContextMenuHoverState(speakerButtonRef); // fluxmpp: unused
 		const settingsContextMenuOpen = useContextMenuHoverState(settingsButtonRef);
 		// const handleMicContextMenu = (event: React.MouseEvent) => {
 		// 	event.preventDefault();
@@ -141,7 +141,7 @@ const UserAreaInner = observer(
 		// 			data-flx="app.user-area.handle-mic-context-menu.voice-audio-settings-menu"
 		// 		/>
 		// 	));
-		// }; // xmppcord: unused
+		// }; // fluxmpp: unused
 		// const handleSpeakerContextMenu = (event: React.MouseEvent) => {
 		// 	event.preventDefault();
 		// 	event.stopPropagation();
@@ -153,7 +153,7 @@ const UserAreaInner = observer(
 		// 			data-flx="app.user-area.handle-speaker-context-menu.voice-audio-settings-menu"
 		// 		/>
 		// 	));
-		// }; // xmppcord: unused
+		// }; // fluxmpp: unused
 		const privacySetupPending = UserSettings.isPrivacySetupPending();
 		const settingsLabel = privacySetupPending
 			? i18n._(USER_SETTINGS_PRIVACY_REVIEW_NEEDED_DESCRIPTOR)
@@ -230,8 +230,8 @@ const UserAreaInner = observer(
 			};
 		}, [panelShown]);
 		const wrapperClassName = styles.userAreaInnerWrapper;
-		// const isPushToTalkEffective = Keybind.isPushToTalkEffective(); // xmppcord: unused
-		// const isSelfMuted = isMuted || muteReason === 'self'; // xmppcord: unused
+		// const isPushToTalkEffective = Keybind.isPushToTalkEffective(); // fluxmpp: unused
+		// const isSelfMuted = isMuted || muteReason === 'self'; // fluxmpp: unused
 		// const microphoneState = selectUserAreaMicrophoneState({
 		// 	effectiveAudioMuted: isMuted,
 		// 	effectiveAudioDeafened: isDeafened,
@@ -242,9 +242,9 @@ const UserAreaInner = observer(
 		// 	isPushToTalkEffective,
 		// 	isPushToMuteEffective: Keybind.isPushToMuteEffective(),
 		// 	isPushToMuteHeld: Keybind.pushToMuteHeld,
-		// }); // xmppcord: unused
-		// const effectiveMuted = microphoneState.effectiveMuted; // xmppcord: unused
-		// const isMuteToggleLocked = microphoneState.muteToggleLocked; // xmppcord: unused
+		// }); // fluxmpp: unused
+		// const effectiveMuted = microphoneState.effectiveMuted; // fluxmpp: unused
+		// const isMuteToggleLocked = microphoneState.muteToggleLocked; // fluxmpp: unused
 		// const micTooltipLabel = (() => {
 		// 	if (isGuildDeafened) return getVoiceDeafenedByModeratorsStatusLabel(i18n, true);
 		// 	if (isGuildMuted) return i18n._(VOICE_MUTED_BY_MODERATORS_DESCRIPTOR);
@@ -253,7 +253,7 @@ const UserAreaInner = observer(
 		// 		return getPushToTalkHoldLabel(i18n, PUSH_TO_TALK_IS_ON_HOLD_TO_SPEAK_DESCRIPTOR);
 		// 	if (effectiveMuted) return i18n._(UNMUTE_MICROPHONE_DESCRIPTOR);
 		// 	return i18n._(MUTE_MICROPHONE_DESCRIPTOR);
-		// })(); // xmppcord: unused
+		// })(); // fluxmpp: unused
 		// const micAriaLabel = (() => {
 		// 	if (isGuildDeafened) return getVoiceDeafenedByModeratorsStatusLabel(i18n, true);
 		// 	if (isGuildMuted) return i18n._(VOICE_MUTED_BY_MODERATORS_DESCRIPTOR);
@@ -262,12 +262,12 @@ const UserAreaInner = observer(
 		// 		return getPushToTalkHoldLabel(i18n, PUSH_TO_TALK_IS_ON_HOLD_TO_SPEAK_DESCRIPTOR);
 		// 	if (effectiveMuted) return i18n._(UNMUTE_MICROPHONE_DESCRIPTOR);
 		// 	return i18n._(MUTE_MICROPHONE_DESCRIPTOR);
-		// })(); // xmppcord: unused
+		// })(); // fluxmpp: unused
 		// const speakerLabel = (() => {
 		// 	if (isGuildDeafened) return getVoiceDeafenedByModeratorsStatusLabel(i18n, true);
 		// 	if (isDeafened) return i18n._(VOICE_UNDEAFEN_SELF_DESCRIPTOR);
 		// 	return i18n._(VOICE_DEAFEN_SELF_DESCRIPTOR);
-		// })(); // xmppcord: unused
+		// })(); // fluxmpp: unused
 		const displayName = NicknameUtils.getNickname(user, null);
 		return (
 			<section
@@ -362,7 +362,7 @@ const UserAreaInner = observer(
 						</FocusRingWrapper>
 					</Popout>
 					<div className={styles.controlsContainer} data-flx="app.user-area.user-area-inner.controls-container">
-						{/* xmppcord: no voice over xmpp, so no mute or deafen
+						{/* fluxmpp: no voice over xmpp, so no mute or deafen
 						<Tooltip
 							text={() => (
 								<TooltipWithKeybind

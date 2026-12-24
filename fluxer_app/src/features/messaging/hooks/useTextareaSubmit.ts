@@ -502,7 +502,7 @@ export const useTextareaSubmit = ({
 		} else if (lexicalCommand.status === LexicalMessageCommandResolutionStatus.VALID_COMMAND) {
 			parsedCommand = lexicalCommand.command;
 		}
-		// xmppcord: s/old/new/ edits your last message, and no message can be edited
+		// fluxmpp: s/old/new/ edits your last message, and no message can be edited
 		// const replaceCommand = commandsEnabled ? ReplaceCommandUtils.parseReplaceCommand(untrimmedContent) : null;
 		const replaceCommand = false && ReplaceCommandUtils.parseReplaceCommand(untrimmedContent);
 		const reactionShorthand =

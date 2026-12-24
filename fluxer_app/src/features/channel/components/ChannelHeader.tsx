@@ -55,7 +55,7 @@ import {
 	UpdaterIcon,
 } from '@app/features/channel/components/channel_header_components/UpdaterIcon';
 import {isStaffToolsButtonVisible} from '@app/features/channel/components/channel_header_components/UtilityButtons';
-// import {InboxButton, StaffToolsButton} from '@app/features/channel/components/channel_header_components/UtilityButtons'; // xmppcord: unused
+// import {InboxButton, StaffToolsButton} from '@app/features/channel/components/channel_header_components/UtilityButtons'; // fluxmpp: unused
 import {useChannelSearchState} from '@app/features/channel/components/channel_view/useChannelSearchState';
 import {MessageSearchBar} from '@app/features/channel/components/message_search_bar/MessageSearchBar';
 import {ChannelTopicModal} from '@app/features/channel/components/modals/ChannelTopicModal';
@@ -237,7 +237,7 @@ export const ChannelHeader = observer(
 		leftContent,
 		voiceCallHeaderSupplement = null,
 		showMembersToggle = false,
-		// xmppcord: no pins over xmpp, see below
+		// fluxmpp: no pins over xmpp, see below
 		// showPins = true,
 		showPins: showPinsProp = true,
 		onSearchSubmit,
@@ -623,7 +623,7 @@ export const ChannelHeader = observer(
 			!isBotDMRecipient &&
 			Relationships.getRelationship(recipient.id)?.type === RelationshipTypes.FRIEND;
 		const dmPickerAvailable = RuntimeConfig.dmPickerAvailable;
-		// xmppcord: no group dms over xmpp
+		// fluxmpp: no group dms over xmpp
 		// const shouldShowCreateGroupButton =
 		// 	dmPickerAvailable && !!channel && !isMobile && !isPersonalNotes && isFriendDM && !isGroupDM;
 		// const shouldShowAddFriendsButton =
@@ -633,7 +633,7 @@ export const ChannelHeader = observer(
 		const shouldShowAddFriendsButton =
 			false && dmPickerAvailable && !!channel && !isMobile && !isPersonalNotes && isGroupDM && !isGroupDMFull;
 		const hasChannel = Boolean(channel) && !isPersonalNotes;
-		const hasCallableRecipients = false && hasChannel && (isDM || isGroupDM); // xmppcord: no calls over xmpp
+		const hasCallableRecipients = false && hasChannel && (isDM || isGroupDM); // fluxmpp: no calls over xmpp
 		let desktopLeadingActionCount = 0;
 		if (hasChannel && isGuildChannel) {
 			desktopLeadingActionCount += 1;
@@ -1027,7 +1027,7 @@ export const ChannelHeader = observer(
 		} else if (isMembersToggleOpen) {
 			memberListDescriptor = HIDE_MEMBERS_DESCRIPTOR;
 		}
-		// xmppcord: no calls, search or favorites over xmpp
+		// fluxmpp: no calls, search or favorites over xmpp
 		// const showCallButtons = (isDM || isGroupDM) && Boolean(channel) && !isMobile && !(isDM && isBotDMRecipient);
 		// const showSearch = !isMobile && Boolean(channel) && !channel?.isThreadOnly() && !isVisitingGuild;
 		const showCallButtons =
@@ -1204,7 +1204,7 @@ export const ChannelHeader = observer(
 										</button>
 									</FocusRing>
 								)}
-							{/* xmppcord: no calls over xmpp */}
+							{/* fluxmpp: no calls over xmpp */}
 							{false && isMobile && (isDM || isGroupDM) && !isPersonalNotes && (
 								<>
 									<FocusRing offset={-2} data-flx="channel.channel-header.focus-ring--8">
@@ -1257,7 +1257,7 @@ export const ChannelHeader = observer(
 							{isMobile && channel && (
 								<ThreadsButton channel={channel} data-flx="channel.channel-header.threads-button--mobile" />
 							)}
-							{/* xmppcord: no search over xmpp, see showSearch */}
+							{/* fluxmpp: no search over xmpp, see showSearch */}
 							{false && isMobile && isGuildChannel && (
 								<FocusRing offset={-2} data-flx="channel.channel-header.focus-ring--10">
 									<button
@@ -1453,7 +1453,7 @@ export const ChannelHeader = observer(
 								</FocusRing>
 							)}
 							{!isMobile && <UpdaterIcon data-flx="channel.channel-header.updater-icon" />}
-							{/* xmppcord: no staff tools, and no inbox of mentions and bookmarks over xmpp */}
+							{/* fluxmpp: no staff tools, and no inbox of mentions and bookmarks over xmpp */}
 							{/* {!isMobile && <StaffToolsButton data-flx="channel.channel-header.staff-tools-button" />} */}
 							{/* {!isMobile && <InboxButton data-flx="channel.channel-header.inbox-button" />} */}
 							{overflowSlots.length > 0 && (

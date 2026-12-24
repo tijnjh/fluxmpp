@@ -7,21 +7,21 @@ import Authentication from '@app/features/auth/state/Authentication';
 import * as PrivateChannelCommands from '@app/features/channel/commands/PrivateChannelCommands';
 import DeveloperOptions from '@app/features/devtools/state/DeveloperOptions';
 import {EncryptionKeysMenuItem} from '@app/features/encryption/EncryptionKeysMenuItem';
-// import {COPY_USER_ID_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
-// import {START_VIDEO_CALL_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
-// import {START_VOICE_CALL_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
+// import {COPY_USER_ID_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // fluxmpp: unused
+// import {START_VIDEO_CALL_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // fluxmpp: unused
+// import {START_VOICE_CALL_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // fluxmpp: unused
 import {COPY_USERNAME_DESCRIPTOR, OPEN_DM_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors';
 import GuildMembers from '@app/features/member/state/GuildMembers';
-// import {REPORT_USER_PROFILE_DESCRIPTOR} from '@app/features/moderation/utils/ModerationMessageDescriptors'; // xmppcord: unused
+// import {REPORT_USER_PROFILE_DESCRIPTOR} from '@app/features/moderation/utils/ModerationMessageDescriptors'; // fluxmpp: unused
 // import {
 // 	BLOCK_DESCRIPTOR,
-// } from '@app/features/moderation/utils/ModerationMessageDescriptors'; // xmppcord: unused
-// import {openReportUserProfileModal} from '@app/features/moderation/utils/ReportActionUtils'; // xmppcord: unused
+// } from '@app/features/moderation/utils/ModerationMessageDescriptors'; // fluxmpp: unused
+// import {openReportUserProfileModal} from '@app/features/moderation/utils/ReportActionUtils'; // fluxmpp: unused
 import {Logger} from '@app/features/platform/utils/AppLogger';
 import MemberPresenceSubscription from '@app/features/presence/state/MemberPresenceSubscription';
 import Relationships from '@app/features/relationship/state/Relationships';
 import * as RelationshipActionUtils from '@app/features/relationship/utils/RelationshipActionUtils';
-// import {UNBLOCK_USER_ACTION_DESCRIPTOR} from '@app/features/relationship/utils/RelationshipMessageDescriptors'; // xmppcord: unused
+// import {UNBLOCK_USER_ACTION_DESCRIPTOR} from '@app/features/relationship/utils/RelationshipMessageDescriptors'; // fluxmpp: unused
 import {
 	ACCEPT_FRIEND_REQUEST_DESCRIPTOR,
 	ADD_FRIEND_DESCRIPTOR,
@@ -29,7 +29,7 @@ import {
 	REMOVE_FRIEND_DESCRIPTOR,
 } from '@app/features/relationship/utils/RelationshipMessageDescriptors';
 import {getUserAccentColor} from '@app/features/theme/utils/AccentColorUtils';
-// import type {ContextMenuActionEvent} from '@app/features/ui/action_menu/ContextMenu'; // xmppcord: unused
+// import type {ContextMenuActionEvent} from '@app/features/ui/action_menu/ContextMenu'; // fluxmpp: unused
 import {OpenUserInAdminPanelMenuItem} from '@app/features/ui/action_menu/items/AdminPanelMenuItems';
 import {
 	getUserMenuAvatarUrl,
@@ -75,16 +75,16 @@ import {
 	VIEW_GLOBAL_PROFILE_DESCRIPTOR,
 	YOU_CAN_T_MESSAGE_YOURSELF_DESCRIPTOR,
 } from '@app/features/user/utils/UserMessageDescriptors';
-// import * as CallUtils from '@app/features/voice/utils/CallUtils'; // xmppcord: unused
-// import {hasActiveDirectCallWithUser} from '@app/features/voice/utils/PrivateCallMenuUtils'; // xmppcord: unused
+// import * as CallUtils from '@app/features/voice/utils/CallUtils'; // fluxmpp: unused
+// import {hasActiveDirectCallWithUser} from '@app/features/voice/utils/PrivateCallMenuUtils'; // fluxmpp: unused
 import {TierGatedActions} from '@fluxer/constants/src/AccountTierConstants';
 import {PublicUserFlags, RelationshipTypes} from '@fluxer/constants/src/UserConstants';
 import {msg} from '@lingui/core/macro';
 import {Trans, useLingui} from '@lingui/react/macro';
-// import {FlagIcon} from '@phosphor-icons/react'; // xmppcord: unused
-// import {IdentificationCardIcon} from '@phosphor-icons/react'; // xmppcord: unused
-// import {PhoneIcon} from '@phosphor-icons/react'; // xmppcord: unused
-// import {VideoCameraIcon} from '@phosphor-icons/react'; // xmppcord: unused
+// import {FlagIcon} from '@phosphor-icons/react'; // fluxmpp: unused
+// import {IdentificationCardIcon} from '@phosphor-icons/react'; // fluxmpp: unused
+// import {PhoneIcon} from '@phosphor-icons/react'; // fluxmpp: unused
+// import {VideoCameraIcon} from '@phosphor-icons/react'; // fluxmpp: unused
 import {
 	ChatTeardropIcon,
 	CheckCircleIcon,
@@ -164,7 +164,7 @@ export const UserProfileModal: UserProfileModalComponent = observer(
 		const relationship = Relationships.getRelationship(userId);
 		const relationshipType = relationship?.type;
 		const isBlocked = relationshipType === RelationshipTypes.BLOCKED;
-		// const hasActiveDirectCall = hasActiveDirectCallWithUser(userId); // xmppcord: unused
+		// const hasActiveDirectCall = hasActiveDirectCallWithUser(userId); // fluxmpp: unused
 		const isUserBot = user?.bot ?? false;
 		const isFriendlyBot =
 			isUserBot && (displayUser.flags & PublicUserFlags.FRIENDLY_BOT) === PublicUserFlags.FRIENDLY_BOT;
@@ -288,7 +288,7 @@ export const UserProfileModal: UserProfileModalComponent = observer(
 		// 		bypassConfirm: RelationshipActionUtils.shouldBypassRelationshipConfirmation(event),
 		// 		showShiftBypassConfirmationTip: true,
 		// 	});
-		// }; // xmppcord: unused
+		// }; // fluxmpp: unused
 		const handleUnblockUser = (event?: {shiftKey?: boolean}) => {
 			RelationshipActionUtils.showUnblockUserConfirmation(i18n, displayUser, {
 				bypassConfirm: RelationshipActionUtils.shouldBypassRelationshipConfirmation(event),
@@ -300,19 +300,19 @@ export const UserProfileModal: UserProfileModalComponent = observer(
 		};
 		// const handleStartVoiceCall = async (event?: ContextMenuActionEvent) => {
 		// 	await CallUtils.startCallWithUser(i18n, userId, CallUtils.getCallStartRequestOptions(event, {kind: 'voice'}));
-		// }; // xmppcord: unused
+		// }; // fluxmpp: unused
 		// const handleStartVideoCall = async (event?: ContextMenuActionEvent) => {
 		// 	await CallUtils.startCallWithUser(i18n, userId, CallUtils.getCallStartRequestOptions(event, {kind: 'video'}));
-		// }; // xmppcord: unused
+		// }; // fluxmpp: unused
 		// const handleReportUserProfile = () => {
 		// 	openReportUserProfileModal({user: displayUser, guildId});
-		// }; // xmppcord: unused
+		// }; // fluxmpp: unused
 		const handleCopyFluxerTag = () => {
 			TextCopyCommands.copy(i18n, displayUser.tag, true);
 		};
 		// const handleCopyUserId = () => {
 		// 	TextCopyCommands.copy(i18n, displayUser.id, true);
-		// }; // xmppcord: unused
+		// }; // fluxmpp: unused
 		const handleMoreOptionsPointerDown = (event: React.PointerEvent) => {
 			const contextMenu = ContextMenu.contextMenu;
 			const isOpen = !!contextMenu && contextMenu.target.target === moreOptionsButtonRef.current;
@@ -352,7 +352,7 @@ export const UserProfileModal: UserProfileModalComponent = observer(
 		// 				</MenuItem>
 		// 			);
 		// 	}
-		// }; // xmppcord: unused
+		// }; // fluxmpp: unused
 		const openMoreOptionsMenu = (event: React.MouseEvent<HTMLButtonElement>) => {
 			const contextMenu = ContextMenu.contextMenu;
 			const isOpen = !!contextMenu && contextMenu.target.target === event.currentTarget;
@@ -375,7 +375,7 @@ export const UserProfileModal: UserProfileModalComponent = observer(
 							</MenuItem>
 						</MenuGroup>
 					)}
-					{/* xmppcord: no calls over xmpp
+					{/* fluxmpp: no calls over xmpp
 					{!isCurrentUser &&
 						!isUserBot &&
 						relationshipType === RelationshipTypes.FRIEND &&
@@ -415,7 +415,7 @@ export const UserProfileModal: UserProfileModalComponent = observer(
 						>
 							{i18n._(COPY_USERNAME_DESCRIPTOR)}
 						</MenuItem>
-						{/* xmppcord: ids mean nothing to others
+						{/* fluxmpp: ids mean nothing to others
 						<MenuItem
 							icon={
 								<IdentificationCardIcon data-flx="user.user-profile-modal.open-more-options-menu.identification-card-icon" />
@@ -460,7 +460,7 @@ export const UserProfileModal: UserProfileModalComponent = observer(
 							</MenuItem>
 						</MenuGroup>
 					)}
-					{/* xmppcord: contacts can not be blocked here yet, and there is nobody to report to
+					{/* fluxmpp: contacts can not be blocked here yet, and there is nobody to report to
 					{!isCurrentUser && !displayUser.system && (
 						<MenuGroup data-flx="user.user-profile-modal.open-more-options-menu.menu-group--5">
 							<MenuItem

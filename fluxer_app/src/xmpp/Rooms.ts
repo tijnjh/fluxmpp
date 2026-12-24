@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 /*
- * xmppcord: group chats (xep-0045) as fluxer communities. each joined room is a community with one
+ * fluxmpp: group chats (xep-0045) as fluxer communities. each joined room is a community with one
  * text channel, its occupants are the members, and which rooms to join comes from the bookmarks of
- * the account (xep-0402), as in xmppcord. a private room (members only, real jids visible) is
- * encrypted with omemo for its members. ported from the rooms part of session.ts of xmppcord
+ * the account (xep-0402), as in the earlier client. a private room (members only, real jids visible) is
+ * encrypted with omemo for its members. ported from the rooms part of session.ts of the earlier client
  */
 
 import {photoOf} from '@app/xmpp/Avatars';
@@ -627,7 +627,7 @@ export class Rooms {
 		return {
 			id: channelIdOf(room.jid),
 			guild_id: guildIdOf(room.jid),
-			// a room has one conversation, named as in xmppcord
+			// a room has one conversation, named as in the earlier client
 			name: 'chat',
 			topic: room.subject,
 			type: ChannelTypes.GUILD_TEXT,

@@ -3,7 +3,7 @@
 import {SettingsTabSection} from '@app/features/app/components/dialogs/shared/SettingsTabLayout';
 import RuntimeConfig from '@app/features/app/state/RuntimeConfig';
 import {REACTIONS_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors';
-// import {formatPermissionLabel} from '@app/features/permissions/utils/PermissionUtils'; // xmppcord: unused
+// import {formatPermissionLabel} from '@app/features/permissions/utils/PermissionUtils'; // fluxmpp: unused
 import {Switch} from '@app/features/ui/components/form/FormSwitch';
 import {SwitchGroup, SwitchGroupItem} from '@app/features/ui/components/SwitchGroup';
 import type {RadioOption} from '@app/features/ui/radio_group/RadioGroup';
@@ -11,9 +11,9 @@ import {RadioGroup} from '@app/features/ui/radio_group/RadioGroup';
 import * as UserSettingsCommands from '@app/features/user/commands/UserSettingsCommands';
 import styles from '@app/features/user/components/modals/tabs/chat_settings_tab/DisplayTab.module.css';
 import UserSettings from '@app/features/user/state/UserSettings';
-// import {LINK_PREVIEWS_DESCRIPTOR} from '@app/features/user/utils/UserMessageDescriptors'; // xmppcord: unused
+// import {LINK_PREVIEWS_DESCRIPTOR} from '@app/features/user/utils/UserMessageDescriptors'; // fluxmpp: unused
 import {MEDIA_DISPLAY_DESCRIPTOR} from '@app/features/user/utils/UserMessageDescriptors';
-// import {Permissions} from '@fluxer/constants/src/ChannelConstants'; // xmppcord: unused
+// import {Permissions} from '@fluxer/constants/src/ChannelConstants'; // fluxmpp: unused
 import {RenderSpoilers} from '@fluxer/constants/src/UserConstants';
 import type {I18n} from '@lingui/core';
 import {msg} from '@lingui/core/macro';
@@ -32,12 +32,12 @@ const SHOW_SPOILER_CONTENT_WHEN_CLICKED_DESCRIPTOR = msg({
 // const IN_CHANNELS_I_MODERATE_DESCRIPTOR = msg({
 // 	message: 'In channels I moderate',
 // 	comment: 'Label in the display tab.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 // const ALWAYS_SHOW_SPOILER_CONTENT_IN_CHANNELS_WHERE_YOU_DESCRIPTOR = msg({
 // 	message: 'Always show spoiler content in channels where you have the "{manageMessagesPermissionLabel}" permission',
 // 	comment:
 // 		'Description text in the display tab. Preserve {manageMessagesPermissionLabel}; it is inserted by code. Keep the tone plain and specific.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 const ALWAYS_DESCRIPTOR = msg({
 	message: 'Always',
 	comment: 'Short label in the display tab. Keep it concise.',
@@ -50,7 +50,7 @@ const ALWAYS_SHOW_SPOILER_CONTENT_DESCRIPTOR = msg({
 // const WHEN_POSTED_AS_LINKS_TO_CHAT_DESCRIPTOR = msg({
 // 	message: 'When posted as links in chat',
 // 	comment: 'Label in the display tab.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 const WHEN_UPLOADED_DIRECTLY_TO_DESCRIPTOR = msg({
 	message: 'When uploaded directly to {productName}',
 	comment: 'Label in the display tab. Preserve {productName}; it is inserted by code.',
@@ -59,7 +59,7 @@ const WHEN_UPLOADED_DIRECTLY_TO_DESCRIPTOR = msg({
 // const SHOW_EMBEDS_AND_PREVIEW_WEBSITE_LINKS_DESCRIPTOR = msg({
 // 	message: 'Show embeds and preview website links',
 // 	comment: 'Label in the display tab.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 const SHOW_EMOJI_REACTIONS_ON_MESSAGES_DESCRIPTOR = msg({
 	message: 'Show emoji reactions on messages',
 	comment: 'Label in the display tab.',
@@ -69,14 +69,14 @@ const SPOILER_CONTENT_DESCRIPTOR = msg({
 	comment: 'Short label in the display tab. Keep it concise.',
 });
 const spoilerOptions = (i18n: I18n): ReadonlyArray<RadioOption<number>> => {
-	// const manageMessagesPermissionLabel = formatPermissionLabel(i18n, Permissions.MANAGE_MESSAGES); // xmppcord: unused
+	// const manageMessagesPermissionLabel = formatPermissionLabel(i18n, Permissions.MANAGE_MESSAGES); // fluxmpp: unused
 	return [
 		{
 			value: RenderSpoilers.ON_CLICK,
 			name: i18n._(ON_CLICK_DESCRIPTOR),
 			desc: i18n._(SHOW_SPOILER_CONTENT_WHEN_CLICKED_DESCRIPTOR),
 		},
-		// xmppcord: nobody has the rights of a moderator here
+		// fluxmpp: nobody has the rights of a moderator here
 		// {
 		// 	value: RenderSpoilers.IF_MODERATOR,
 		// 	name: i18n._(IN_CHANNELS_I_MODERATE_DESCRIPTOR),
@@ -103,7 +103,7 @@ export const DisplayTabContent: React.FC = observer(() => {
 					data-flx="user.chat-settings-tab.display-tab.display-tab-content.section-content"
 				>
 					<SwitchGroup data-flx="user.chat-settings-tab.display-tab.display-tab-content.switch-group">
-						{/* xmppcord: no link previews over xmpp
+						{/* fluxmpp: no link previews over xmpp
 						<SwitchGroupItem
 							label={i18n._(WHEN_POSTED_AS_LINKS_TO_CHAT_DESCRIPTOR)}
 							value={userSettings.inlineEmbedMedia}
@@ -119,7 +119,7 @@ export const DisplayTabContent: React.FC = observer(() => {
 					</SwitchGroup>
 				</div>
 			</SettingsTabSection>
-			{/* xmppcord: no link previews over xmpp
+			{/* fluxmpp: no link previews over xmpp
 			<SettingsTabSection
 				title={i18n._(LINK_PREVIEWS_DESCRIPTOR)}
 				data-flx="user.chat-settings-tab.display-tab.display-tab-content.settings-tab-section--2"

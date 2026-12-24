@@ -21,7 +21,7 @@ import StageChannels from '@app/features/voice/state/StageChannels';
 import {ChannelTypes} from '@fluxer/constants/src/ChannelConstants';
 import {Trans, useLingui} from '@lingui/react/macro';
 import {HouseIcon} from '@phosphor-icons/react';
-// import {BellIcon} from '@phosphor-icons/react'; // xmppcord: unused
+// import {BellIcon} from '@phosphor-icons/react'; // fluxmpp: unused
 import {clsx} from 'clsx';
 import {observer} from 'mobx-react-lite';
 import {useCallback, useEffect, useRef, useState} from 'react';
@@ -153,7 +153,7 @@ export const MobileBottomNav = observer(({currentUser, inert}: MobileBottomNavPr
 						</span>
 					</button>
 				)}
-				{/* xmppcord: no notifications inbox over xmpp
+				{/* fluxmpp: no notifications inbox over xmpp
 				<button
 					type="button"
 					onClick={() => handleNavigation(Routes.NOTIFICATIONS)}

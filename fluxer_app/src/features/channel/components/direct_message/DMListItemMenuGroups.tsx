@@ -5,11 +5,11 @@ import type {InviteCandidate} from '@app/features/channel/components/direct_mess
 import type {DMListItemHandlers} from '@app/features/channel/components/direct_message/useDMListItemHandlers';
 import {getMuteDurationOptions} from '@app/features/channel/components/MuteOptions';
 import type {Channel} from '@app/features/channel/models/Channel';
-// import {CLOSE_DM_DESCRIPTOR} from '@app/features/channel/utils/ChannelMessageDescriptors'; // xmppcord: unused
-// import {DELETE_MY_MESSAGES_DESCRIPTOR} from '@app/features/channel/utils/ChannelMessageDescriptors'; // xmppcord: unused
-// import {INVITE_TO_COMMUNITY_DESCRIPTOR} from '@app/features/channel/utils/ChannelMessageDescriptors'; // xmppcord: unused
-// import {LEAVE_GROUP_DESCRIPTOR} from '@app/features/channel/utils/ChannelMessageDescriptors'; // xmppcord: unused
-// import {PIN_DM_DESCRIPTOR, UNPIN_DM_DESCRIPTOR} from '@app/features/channel/utils/ChannelMessageDescriptors'; // xmppcord: unused
+// import {CLOSE_DM_DESCRIPTOR} from '@app/features/channel/utils/ChannelMessageDescriptors'; // fluxmpp: unused
+// import {DELETE_MY_MESSAGES_DESCRIPTOR} from '@app/features/channel/utils/ChannelMessageDescriptors'; // fluxmpp: unused
+// import {INVITE_TO_COMMUNITY_DESCRIPTOR} from '@app/features/channel/utils/ChannelMessageDescriptors'; // fluxmpp: unused
+// import {LEAVE_GROUP_DESCRIPTOR} from '@app/features/channel/utils/ChannelMessageDescriptors'; // fluxmpp: unused
+// import {PIN_DM_DESCRIPTOR, UNPIN_DM_DESCRIPTOR} from '@app/features/channel/utils/ChannelMessageDescriptors'; // fluxmpp: unused
 import {
 	CHANNEL_RECORD_DESCRIPTOR,
 	RecordDebugModal,
@@ -17,11 +17,11 @@ import {
 } from '@app/features/devtools/components/debug/RecordDebugModal';
 
 import {encryptionKeysItems} from '@app/features/encryption/EncryptionKeysUtils';
-// import {ADD_NOTE_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
-// import {CHANGE_FRIEND_NICKNAME_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
-// import {START_VOICE_CALL_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
-// import {COPY_CHANNEL_ID_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
-// import {COPY_USER_ID_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
+// import {ADD_NOTE_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // fluxmpp: unused
+// import {CHANGE_FRIEND_NICKNAME_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // fluxmpp: unused
+// import {START_VOICE_CALL_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // fluxmpp: unused
+// import {COPY_CHANNEL_ID_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // fluxmpp: unused
+// import {COPY_USER_ID_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // fluxmpp: unused
 import {
 	ADD_TO_FAVORITE_CHANNELS_DESCRIPTOR,
 	CHANNEL_DEBUG_DESCRIPTOR,
@@ -34,7 +34,7 @@ import {
 	VIEW_PROFILE_DESCRIPTOR,
 } from '@app/features/i18n/utils/CommonMessageDescriptors';
 import Favorites from '@app/features/messaging/state/Favorites';
-// import {BLOCK_DESCRIPTOR} from '@app/features/moderation/utils/ModerationMessageDescriptors'; // xmppcord: unused
+// import {BLOCK_DESCRIPTOR} from '@app/features/moderation/utils/ModerationMessageDescriptors'; // fluxmpp: unused
 // import {
 // 	ACCEPT_FRIEND_REQUEST_DESCRIPTOR,
 // 	ADD_FRIEND_DESCRIPTOR,
@@ -42,24 +42,24 @@ import Favorites from '@app/features/messaging/state/Favorites';
 // 	OUTGOING_FRIEND_REQUEST_STATUS_DESCRIPTOR,
 // 	REMOVE_FRIEND_DESCRIPTOR,
 // 	UNBLOCK_USER_ACTION_DESCRIPTOR,
-// } from '@app/features/relationship/utils/RelationshipMessageDescriptors'; // xmppcord: unused
-// import StreamerMode from '@app/features/streamer_mode/state/StreamerMode'; // xmppcord: unused
-// import {AcceptFriendRequestIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
-// import {AddNoteIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
-// import {BlockUserIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
-// import {CancelFriendRequestIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
-// import {CloseDMIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
-// import {DeleteIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
-// import {EditIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
-// import {IgnoreFriendRequestIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
-// import {InviteToCommunityIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
-// import {LeaveIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
-// import {PinIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
-// import {RemoveFriendIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
-// import {SendFriendRequestIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
-// import {SendInviteToCommunityIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
-// import {CopyIdIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
-// import {VoiceCallIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
+// } from '@app/features/relationship/utils/RelationshipMessageDescriptors'; // fluxmpp: unused
+// import StreamerMode from '@app/features/streamer_mode/state/StreamerMode'; // fluxmpp: unused
+// import {AcceptFriendRequestIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // fluxmpp: unused
+// import {AddNoteIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // fluxmpp: unused
+// import {BlockUserIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // fluxmpp: unused
+// import {CancelFriendRequestIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // fluxmpp: unused
+// import {CloseDMIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // fluxmpp: unused
+// import {DeleteIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // fluxmpp: unused
+// import {EditIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // fluxmpp: unused
+// import {IgnoreFriendRequestIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // fluxmpp: unused
+// import {InviteToCommunityIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // fluxmpp: unused
+// import {LeaveIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // fluxmpp: unused
+// import {PinIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // fluxmpp: unused
+// import {RemoveFriendIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // fluxmpp: unused
+// import {SendFriendRequestIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // fluxmpp: unused
+// import {SendInviteToCommunityIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // fluxmpp: unused
+// import {CopyIdIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // fluxmpp: unused
+// import {VoiceCallIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // fluxmpp: unused
 import {
 	DebugIcon,
 	FavoriteIcon,
@@ -73,12 +73,12 @@ import type {MenuGroupType, MenuItemType} from '@app/features/ui/menu_bottom_she
 import type {User} from '@app/features/user/models/User';
 import UserGuildSettings from '@app/features/user/state/UserGuildSettings';
 import UserSettings from '@app/features/user/state/UserSettings';
-// import Users from '@app/features/user/state/Users'; // xmppcord: unused
-// import {canPerform} from '@app/features/user/utils/AccountGates'; // xmppcord: unused
-// import {hasActiveDirectCallWithUser} from '@app/features/voice/utils/PrivateCallMenuUtils'; // xmppcord: unused
+// import Users from '@app/features/user/state/Users'; // fluxmpp: unused
+// import {canPerform} from '@app/features/user/utils/AccountGates'; // fluxmpp: unused
+// import {hasActiveDirectCallWithUser} from '@app/features/voice/utils/PrivateCallMenuUtils'; // fluxmpp: unused
 import {getMutedText} from '@app/lib/overlay/OverlayContextMenu';
-// import {TierGatedActions} from '@fluxer/constants/src/AccountTierConstants'; // xmppcord: unused
-// import {PublicUserFlags, RelationshipTypes} from '@fluxer/constants/src/UserConstants'; // xmppcord: unused
+// import {TierGatedActions} from '@fluxer/constants/src/AccountTierConstants'; // fluxmpp: unused
+// import {PublicUserFlags, RelationshipTypes} from '@fluxer/constants/src/UserConstants'; // fluxmpp: unused
 import type {I18n} from '@lingui/core';
 import {msg} from '@lingui/core/macro';
 
@@ -152,7 +152,7 @@ function buildFavoriteGroups(i18n: I18n, handlers: DMListItemHandlers): Array<Me
 // 			})),
 // 		},
 // 	];
-// } // xmppcord: unused
+// } // fluxmpp: unused
 
 function buildMuteGroups(i18n: I18n, handlers: DMListItemHandlers): Array<MenuGroupType> {
 	const muteDurationOptions = getMuteDurationOptions(i18n);
@@ -169,9 +169,9 @@ function buildMuteGroups(i18n: I18n, handlers: DMListItemHandlers): Array<MenuGr
 export function buildMobileMenuGroups({
 	channel,
 	recipient,
-	// relationshipType, // xmppcord: unused
-	// restrictRecipientActions, // xmppcord: unused
-	// inviteCandidates, // xmppcord: unused
+	// relationshipType, // fluxmpp: unused
+	// restrictRecipientActions, // fluxmpp: unused
+	// inviteCandidates, // fluxmpp: unused
 	hasUnreadMessages,
 	handlers,
 	openNestedSheet,
@@ -192,7 +192,7 @@ export function buildMobileMenuGroups({
 				onClick: handlers.handleMarkAsRead,
 				disabled: !hasUnreadMessages,
 			},
-			// xmppcord: chats can not be pinned over xmpp
+			// fluxmpp: chats can not be pinned over xmpp
 			// {
 			// 	icon: (
 			// 		<PinIcon
@@ -262,7 +262,7 @@ export function buildMobileMenuGroups({
 				onClick: handlers.handleViewProfile,
 			},
 		];
-		// xmppcord: no calls over xmpp
+		// fluxmpp: no calls over xmpp
 		// if (!hasActiveDirectCallWithUser(recipient.id)) {
 		// 	profileItems.push({
 		// 		icon: (
@@ -275,7 +275,7 @@ export function buildMobileMenuGroups({
 		// 		onClick: handlers.handleStartVoiceCall,
 		// 	});
 		// }
-		// xmppcord: no notes or nicknames for contacts over xmpp
+		// fluxmpp: no notes or nicknames for contacts over xmpp
 		// if (!restrictRecipientActions) {
 		// 	if (!StreamerMode.shouldHidePersonalInformation) {
 		// 		profileItems.push({
@@ -317,7 +317,7 @@ export function buildMobileMenuGroups({
 		profileItems.push(...encryptionKeysItems(i18n, recipient.id, closeAllSheets));
 		mobileMenuGroups.push({items: profileItems});
 	}
-	// xmppcord: a sent message can not be deleted over xmpp, and a chat can not be closed over xmpp
+	// fluxmpp: a sent message can not be deleted over xmpp, and a chat can not be closed over xmpp
 	// mobileMenuGroups.push({
 	// 	items: [
 	// 		{
@@ -356,9 +356,9 @@ export function buildMobileMenuGroups({
 	// 				},
 	// 	],
 	// });
-	// xmppcord: no invites over xmpp, and contacts can not be changed or blocked here
+	// fluxmpp: no invites over xmpp, and contacts can not be changed or blocked here
 	// const relationshipItems: Array<MenuItemType> = [];
-	// xmppcord: no invites over xmpp, and contacts can not be changed or blocked here
+	// fluxmpp: no invites over xmpp, and contacts can not be changed or blocked here
 	// if (recipient && !restrictRecipientActions) {
 	// 	if (inviteCandidates.length > 0) {
 	// 		relationshipItems.push({
@@ -522,7 +522,7 @@ export function buildMobileMenuGroups({
 	// 		});
 	// 	}
 	// }
-	// xmppcord: no invites over xmpp, and contacts can not be changed or blocked here
+	// fluxmpp: no invites over xmpp, and contacts can not be changed or blocked here
 	// if (relationshipItems.length > 0) {
 	// 	mobileMenuGroups.push({items: relationshipItems});
 	// }
@@ -612,9 +612,9 @@ export function buildMobileMenuGroups({
 		});
 		mobileMenuGroups.push({items: developerItems});
 	}
-	// xmppcord: ids mean nothing to others
+	// fluxmpp: ids mean nothing to others
 	// const copyItems: Array<MenuItemType> = [];
-	// xmppcord: ids mean nothing to others
+	// fluxmpp: ids mean nothing to others
 	// if (recipient) {
 	// 	copyItems.push({
 	// 		icon: (
@@ -627,7 +627,7 @@ export function buildMobileMenuGroups({
 	// 		onClick: handlers.handleCopyUserId,
 	// 	});
 	// }
-	// xmppcord: ids mean nothing to others
+	// fluxmpp: ids mean nothing to others
 	// copyItems.push({
 	// 	icon: (
 	// 		<CopyIdIcon
@@ -638,7 +638,7 @@ export function buildMobileMenuGroups({
 	// 	label: i18n._(COPY_CHANNEL_ID_DESCRIPTOR),
 	// 	onClick: handlers.handleCopyChannelId,
 	// });
-	// xmppcord: ids mean nothing to others
+	// fluxmpp: ids mean nothing to others
 	// mobileMenuGroups.push({items: copyItems});
 	return mobileMenuGroups;
 }

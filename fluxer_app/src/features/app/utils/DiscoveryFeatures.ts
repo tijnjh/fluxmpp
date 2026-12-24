@@ -14,7 +14,7 @@ export function discoveryEnabledOf(features: DiscoveryFeatures): boolean {
 }
 
 export function isDiscoveryAvailable(runtime: DiscoveryRuntime): boolean {
-	// xmppcord: no explore page over xmpp
+	// fluxmpp: no explore page over xmpp
 	// return !runtime.community.single_community && discoveryEnabledOf(runtime.features);
 	return false && !runtime.community.single_community && discoveryEnabledOf(runtime.features);
 }

@@ -2,7 +2,7 @@
 
 import {reportSkeletonFriendsHeaderLayout} from '@app/features/app/components/skeleton/SkeletonLayoutMemory';
 import {measureSkeletonWidthPx, useSkeletonLayoutReport} from '@app/features/app/hooks/useSkeletonLayoutMemoryCapture';
-// import {ActiveNowSidebar} from '@app/features/channel/components/active_now/ActiveNowSidebar'; // xmppcord: unused
+// import {ActiveNowSidebar} from '@app/features/channel/components/active_now/ActiveNowSidebar'; // fluxmpp: unused
 import {ChannelHeader} from '@app/features/channel/components/ChannelHeader';
 import {AddFriendView} from '@app/features/channel/components/direct_message/AddFriendView';
 import styles from '@app/features/channel/components/direct_message/DMFriendsView.module.css';
@@ -13,7 +13,7 @@ import {ONLINE_DESCRIPTOR, SEARCH_FRIENDS_DESCRIPTOR} from '@app/features/i18n/u
 import type {Relationship} from '@app/features/relationship/models/Relationship';
 import FriendsTabState from '@app/features/relationship/state/FriendsTab';
 import Relationships from '@app/features/relationship/state/Relationships';
-// import {ADD_FRIEND_DESCRIPTOR} from '@app/features/relationship/utils/RelationshipMessageDescriptors'; // xmppcord: unused
+// import {ADD_FRIEND_DESCRIPTOR} from '@app/features/relationship/utils/RelationshipMessageDescriptors'; // fluxmpp: unused
 import {Input} from '@app/features/ui/components/form/FormInput';
 import {MentionBadge} from '@app/features/ui/components/MentionBadge';
 import {Scroller} from '@app/features/ui/components/Scroller';
@@ -45,7 +45,7 @@ const ALL_DESCRIPTOR = msg({
 // const PENDING_DESCRIPTOR = msg({
 // 	message: 'Pending',
 // 	comment: 'Tab label in the DM friends view showing pending friend requests.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 const SEARCH_ONLINE_FRIENDS_DESCRIPTOR = msg({
 	message: 'Search online friends',
 	comment: 'Placeholder text in the search input of the Online tab in the DM friends view.',
@@ -235,7 +235,7 @@ export const DMFriendsView: React.FC = observer(() => {
 							onKeyDown={(e) => handleKeyDown(e, 1)}
 							data-flx="channel.direct-message.dm-friends-view.tab-button.set-active-tab--2"
 						/>
-						{/* xmppcord: no friend requests over xmpp
+						{/* fluxmpp: no friend requests over xmpp
 						<TabButton
 							ref={(el) => {
 								tabRefs.current[2] = el;
@@ -249,7 +249,7 @@ export const DMFriendsView: React.FC = observer(() => {
 							onKeyDown={(e) => handleKeyDown(e, 2)}
 							data-flx="channel.direct-message.dm-friends-view.tab-button.set-active-tab--3"
 						/> */}
-						{/* xmppcord: contacts can not be added here yet
+						{/* fluxmpp: contacts can not be added here yet
 						<TabButton
 							ref={(el) => {
 								tabRefs.current[3] = el;
@@ -327,7 +327,7 @@ export const DMFriendsView: React.FC = observer(() => {
 					</div>
 				</div>
 			</div>
-			{/* xmppcord: no voice channels or activities over xmpp
+			{/* fluxmpp: no voice channels or activities over xmpp
 			<ActiveNowSidebar data-flx="channel.direct-message.dm-friends-view.active-now-sidebar" /> */}
 		</div>
 	);

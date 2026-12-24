@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: AGPL-3.0-or-later
 #
-# xmppcord: builds the app for the worker next to this file, as the cloudflare build of
+# fluxmpp: builds the app for the worker next to this file, as the cloudflare build of
 # fluxmpp.tijn.dev runs it. the build image has node and pnpm but no rust, so that is
 # installed here when it is missing
 set -euo pipefail
@@ -16,7 +16,7 @@ if ! command -v cargo >/dev/null; then
 fi
 
 pnpm install --filter "fluxer_app..." --frozen-lockfile
-bash fluxer_app/xmppcord/setup.sh
+bash fluxer_app/fluxmpp/setup.sh
 
 cd fluxer_app
 export NODE_ENV=production

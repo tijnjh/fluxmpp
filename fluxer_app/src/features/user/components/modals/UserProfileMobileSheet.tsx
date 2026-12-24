@@ -49,7 +49,7 @@ import {
 	getMutualGroupChannels,
 } from '@app/features/user/components/modals/user_profile_modal/MutualItemsUtils';
 import {UserProfileBadges} from '@app/features/user/components/popouts/UserProfileBadges';
-// import {UserProfileMembershipInfo} from '@app/features/user/components/popouts/UserProfileShared'; // xmppcord: unused
+// import {UserProfileMembershipInfo} from '@app/features/user/components/popouts/UserProfileShared'; // fluxmpp: unused
 import {
 	UserProfileBio,
 	UserProfileConnections,
@@ -76,8 +76,8 @@ import {
 import {createMockProfile} from '@app/features/user/utils/ProfileUtils';
 import {SEND_FRIEND_REQUEST_DESCRIPTOR, UNBLOCK_USER_DESCRIPTOR} from '@app/features/user/utils/UserMessageDescriptors';
 import {shouldShowDiscriminator} from '@app/features/user/utils/UserTagUtils';
-// import * as CallUtils from '@app/features/voice/utils/CallUtils'; // xmppcord: unused
-// import {hasActiveDirectCallWithUser} from '@app/features/voice/utils/PrivateCallMenuUtils'; // xmppcord: unused
+// import * as CallUtils from '@app/features/voice/utils/CallUtils'; // fluxmpp: unused
+// import {hasActiveDirectCallWithUser} from '@app/features/voice/utils/PrivateCallMenuUtils'; // fluxmpp: unused
 import {TierGatedActions} from '@fluxer/constants/src/AccountTierConstants';
 import {ME} from '@fluxer/constants/src/AppConstants';
 import {Permissions} from '@fluxer/constants/src/ChannelConstants';
@@ -87,9 +87,9 @@ import {
 } from '@fluxer/constants/src/MediaProxyAssetSizes';
 import {PublicUserFlags, RelationshipTypes} from '@fluxer/constants/src/UserConstants';
 import {Trans, useLingui} from '@lingui/react/macro';
-// import {NotePencilIcon} from '@phosphor-icons/react'; // xmppcord: unused
-// import {PhoneIcon} from '@phosphor-icons/react'; // xmppcord: unused
-// import {VideoCameraIcon} from '@phosphor-icons/react'; // xmppcord: unused
+// import {NotePencilIcon} from '@phosphor-icons/react'; // fluxmpp: unused
+// import {PhoneIcon} from '@phosphor-icons/react'; // fluxmpp: unused
+// import {VideoCameraIcon} from '@phosphor-icons/react'; // fluxmpp: unused
 import {
 	ChatTeardropIcon,
 	CheckCircleIcon,
@@ -243,7 +243,7 @@ const UserProfileMobileSheetContent: React.FC<UserProfileMobileSheetContentProps
 		const relationship = Relationships.getRelationship(user.id);
 		const relationshipType = relationship?.type;
 		const isBlocked = relationshipType === RelationshipTypes.BLOCKED;
-		// const hasActiveDirectCall = hasActiveDirectCallWithUser(user.id); // xmppcord: unused
+		// const hasActiveDirectCall = hasActiveDirectCallWithUser(user.id); // fluxmpp: unused
 		const canSendFriendRequest = canPerform(Users.currentUser, TierGatedActions.FRIEND_REQUEST).allowed;
 		const showEditProfile = canOpenProfileEditor(Users.currentUser);
 		const profileMembership = resolveProfileGuildMembership(profile, {
@@ -357,10 +357,10 @@ const UserProfileMobileSheetContent: React.FC<UserProfileMobileSheetContentProps
 		};
 		// const handleStartVoiceCall = async () => {
 		// 	await CallUtils.startCallWithUser(i18n, user.id, {kind: 'voice'});
-		// }; // xmppcord: unused
+		// }; // fluxmpp: unused
 		// const handleStartVideoCall = async () => {
 		// 	await CallUtils.startCallWithUser(i18n, user.id, {kind: 'video'});
-		// }; // xmppcord: unused
+		// }; // fluxmpp: unused
 		const handleEmojiPress = (emoji: EmojiPressData) => {
 			setSelectedEmoji({
 				id: emoji.id ?? undefined,
@@ -709,7 +709,7 @@ const UserProfileMobileSheetContent: React.FC<UserProfileMobileSheetContentProps
 															</span>
 														</button>
 													)}
-													{/* xmppcord: no calls over xmpp
+													{/* fluxmpp: no calls over xmpp
 													{relationshipType === RelationshipTypes.FRIEND &&
 														!user.bot &&
 														!hasActiveDirectCall &&
@@ -790,7 +790,7 @@ const UserProfileMobileSheetContent: React.FC<UserProfileMobileSheetContentProps
 														profile={profile}
 														data-flx="user.user-profile-mobile-sheet.user-profile-mobile-sheet-content.user-profile-timezone-info"
 													/>
-													{/* xmppcord: nobody knows when an account was made, the date was not true
+													{/* fluxmpp: nobody knows when an account was made, the date was not true
 													<UserProfileMembershipInfo
 														profile={profile}
 														user={user}
@@ -876,7 +876,7 @@ const UserProfileMobileSheetContent: React.FC<UserProfileMobileSheetContentProps
 														)}
 												</div>
 											)}
-											{/* xmppcord: no notes over xmpp
+											{/* fluxmpp: no notes over xmpp
 											{!hidePrivateDetails && (
 												<button
 													type="button"

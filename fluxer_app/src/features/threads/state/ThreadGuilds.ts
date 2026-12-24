@@ -36,7 +36,7 @@ class ThreadGuilds {
 	}
 
 	isActive(guildId: string | null | undefined): boolean {
-		// xmppcord: no threads over xmpp
+		// fluxmpp: no threads over xmpp
 		// return guildId != null && this.activeGuildIds.has(guildId);
 		return guildId != null && this.activeGuildIds.has(guildId) && false;
 	}

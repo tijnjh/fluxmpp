@@ -81,7 +81,7 @@ const SHOW_GIF_INDICATOR_DESCRIPTOR = msg({
 // const SHOW_SUPPRESS_EMBEDS_BUTTON_DESCRIPTOR = msg({
 // 	message: 'Show suppress embeds button',
 // 	comment: 'Short label for an advanced media button preference.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 const SHOW_DEFAULT_EMOJIS_IN_EXPRESSION_AUTOCOMPLETE_DESCRIPTOR = msg({
 	message: 'Show default emojis in expression autocomplete',
 	comment: 'Short label for an advanced message input preference.',
@@ -101,7 +101,7 @@ const SHOW_DEFAULT_EMOJIS_IN_EXPRESSION_AUTOCOMPLETE_DESCRIPTOR = msg({
 // const SHOW_STICKERS_BUTTON_DESCRIPTOR = msg({
 // 	message: 'Show stickers button',
 // 	comment: 'Short label for an advanced message input preference.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 const SHOW_EMOJI_BUTTON_DESCRIPTOR = msg({
 	message: 'Show emoji button',
 	comment: 'Short label for an advanced message input preference.',
@@ -196,14 +196,14 @@ const MediaButtonsContent = observer(() => {
 				onChange={(value) => AccessibilityCommands.update({showGifIndicator: value})}
 				data-flx="user.advanced-settings-tab.switch-group-item.gif-indicator"
 			/>
-			{/* xmppcord: files have no end date
+			{/* fluxmpp: files have no end date
 			<SwitchGroupItem
 				label={i18n._(SHOW_ATTACHMENT_EXPIRY_INDICATOR_DESCRIPTOR)}
 				value={Accessibility.showAttachmentExpiryIndicator}
 				onChange={(value) => AccessibilityCommands.update({showAttachmentExpiryIndicator: value})}
 				data-flx="user.advanced-settings-tab.switch-group-item.attachment-expiry"
 			/> */}
-			{/* xmppcord: no message can be deleted
+			{/* fluxmpp: no message can be deleted
 			<SwitchGroupItem
 				label={i18n._(SHOW_DELETE_BUTTON_DESCRIPTOR)}
 				value={Accessibility.showMediaDeleteButton}
@@ -216,14 +216,14 @@ const MediaButtonsContent = observer(() => {
 				onChange={(value) => AccessibilityCommands.update({showMediaDownloadButton: value})}
 				data-flx="user.advanced-settings-tab.switch-group-item.media-download"
 			/>
-			{/* xmppcord: no favorites
+			{/* fluxmpp: no favorites
 			<SwitchGroupItem
 				label={i18n._(SHOW_FAVORITE_BUTTON_DESCRIPTOR)}
 				value={Accessibility.showMediaFavoriteButton}
 				onChange={(value) => AccessibilityCommands.update({showMediaFavoriteButton: value})}
 				data-flx="user.advanced-settings-tab.switch-group-item.media-favorite"
 			/> */}
-			{/* xmppcord: no link previews
+			{/* fluxmpp: no link previews
 			<SwitchGroupItem
 				label={i18n._(SHOW_SUPPRESS_EMBEDS_BUTTON_DESCRIPTOR)}
 				value={Accessibility.showSuppressEmbedsButton}
@@ -370,7 +370,7 @@ const ExpressionAutocompleteContent = observer(() => {
 				onChange={(value) => AccessibilityCommands.update({showDefaultEmojisInExpressionAutocomplete: value})}
 				data-flx="user.advanced-settings-tab.switch-group-item.default-emojis"
 			/>
-			{/* xmppcord: no custom emojis, stickers or saved media
+			{/* fluxmpp: no custom emojis, stickers or saved media
 			<SwitchGroupItem
 				label={i18n._(SHOW_CUSTOM_EMOJIS_IN_EXPRESSION_AUTOCOMPLETE_DESCRIPTOR)}
 				value={Accessibility.showCustomEmojisInExpressionAutocomplete}
@@ -392,7 +392,7 @@ const InputButtonsContent = observer(() => {
 	const {i18n} = useLingui();
 	return (
 		<SwitchGroup data-flx="user.advanced-settings-tab.switch-group.input-buttons">
-			{/* xmppcord: no gifs, stickers or saved media
+			{/* fluxmpp: no gifs, stickers or saved media
 			<SwitchGroupItem
 				label={i18n._(SHOW_GIFS_BUTTON_DESCRIPTOR)}
 				value={Accessibility.showGifButton}

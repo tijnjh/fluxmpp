@@ -218,7 +218,7 @@ export const ExpressionPickerPopout = observer(
 		const categories = useMemo(() => {
 			const all = createAllCategories(i18n);
 			return all.filter(
-				// xmppcord: no gifs, saved media or stickers over xmpp, only emoji
+				// fluxmpp: no gifs, saved media or stickers over xmpp, only emoji
 				// (category) => visibleTabs.includes(category.type) && (category.type !== 'gifs' || RuntimeConfig.gifEnabled),
 				(category) => visibleTabs.includes(category.type) && category.type === 'emojis',
 			);

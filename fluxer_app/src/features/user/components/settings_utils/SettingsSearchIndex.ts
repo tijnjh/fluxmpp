@@ -19,34 +19,34 @@ import {
 	type UserSettingsTabType,
 } from '@app/features/user/components/settings_utils/SettingsSectionRegistry';
 import {accessibilityIndex} from '@app/features/user/components/settings_utils/search_index/AccessibilityIndex';
-// import {accountSecurityIndex} from '@app/features/user/components/settings_utils/search_index/AccountSecurityIndex'; // xmppcord: unused
+// import {accountSecurityIndex} from '@app/features/user/components/settings_utils/search_index/AccountSecurityIndex'; // fluxmpp: unused
 import {advancedSettingsIndex} from '@app/features/user/components/settings_utils/search_index/AdvancedSettingsIndex';
 import {appearanceIndex} from '@app/features/user/components/settings_utils/search_index/AppearanceIndex';
-// import {applicationsIndex} from '@app/features/user/components/settings_utils/search_index/ApplicationsIndex'; // xmppcord: unused
-// import {authorizedAppsIndex} from '@app/features/user/components/settings_utils/search_index/AuthorizedAppsIndex'; // xmppcord: unused
-// import {blockedUsersIndex} from '@app/features/user/components/settings_utils/search_index/BlockedUsersIndex'; // xmppcord: unused
+// import {applicationsIndex} from '@app/features/user/components/settings_utils/search_index/ApplicationsIndex'; // fluxmpp: unused
+// import {authorizedAppsIndex} from '@app/features/user/components/settings_utils/search_index/AuthorizedAppsIndex'; // fluxmpp: unused
+// import {blockedUsersIndex} from '@app/features/user/components/settings_utils/search_index/BlockedUsersIndex'; // fluxmpp: unused
 import {chatSettingsIndex} from '@app/features/user/components/settings_utils/search_index/ChatSettingsIndex';
 import {clientDeveloperSettingsIndex} from '@app/features/user/components/settings_utils/search_index/ClientDeveloperSettingsIndex';
 import {desktopSettingsIndex} from '@app/features/user/components/settings_utils/search_index/DesktopSettingsIndex';
-// import {devicesIndex} from '@app/features/user/components/settings_utils/search_index/DevicesIndex'; // xmppcord: unused
-// import {embedDebuggerIndex} from '@app/features/user/components/settings_utils/search_index/EmbedDebuggerIndex'; // xmppcord: unused
-// import {giftInventoryIndex} from '@app/features/user/components/settings_utils/search_index/GiftInventoryIndex'; // xmppcord: unused
+// import {devicesIndex} from '@app/features/user/components/settings_utils/search_index/DevicesIndex'; // fluxmpp: unused
+// import {embedDebuggerIndex} from '@app/features/user/components/settings_utils/search_index/EmbedDebuggerIndex'; // fluxmpp: unused
+// import {giftInventoryIndex} from '@app/features/user/components/settings_utils/search_index/GiftInventoryIndex'; // fluxmpp: unused
 import {encryptionIndex} from '@app/features/user/components/settings_utils/search_index/EncryptionIndex';
 import {keybindsIndex} from '@app/features/user/components/settings_utils/search_index/KeybindsIndex';
 import {languageIndex} from '@app/features/user/components/settings_utils/search_index/LanguageIndex';
-// import {linkedAccountsIndex} from '@app/features/user/components/settings_utils/search_index/LinkedAccountsIndex'; // xmppcord: unused
+// import {linkedAccountsIndex} from '@app/features/user/components/settings_utils/search_index/LinkedAccountsIndex'; // fluxmpp: unused
 import {myProfileIndex} from '@app/features/user/components/settings_utils/search_index/MyProfileIndex';
 import {notificationsIndex} from '@app/features/user/components/settings_utils/search_index/NotificationsIndex';
-// import {operatorPassIndex} from '@app/features/user/components/settings_utils/search_index/OperatorPassIndex'; // xmppcord: unused
-// import {paymentsIndex} from '@app/features/user/components/settings_utils/search_index/PaymentsIndex'; // xmppcord: unused
-// import {plutoniumIndex} from '@app/features/user/components/settings_utils/search_index/PlutoniumIndex'; // xmppcord: unused
+// import {operatorPassIndex} from '@app/features/user/components/settings_utils/search_index/OperatorPassIndex'; // fluxmpp: unused
+// import {paymentsIndex} from '@app/features/user/components/settings_utils/search_index/PaymentsIndex'; // fluxmpp: unused
+// import {plutoniumIndex} from '@app/features/user/components/settings_utils/search_index/PlutoniumIndex'; // fluxmpp: unused
 import type {
 	SearchableSettingDescriptor,
 	SearchableSettingKeyword,
 } from '@app/features/user/components/settings_utils/search_index/SearchIndexTypes';
-// import {subscriptionsIndex} from '@app/features/user/components/settings_utils/search_index/SubscriptionsIndex'; // xmppcord: unused
+// import {subscriptionsIndex} from '@app/features/user/components/settings_utils/search_index/SubscriptionsIndex'; // fluxmpp: unused
 import {themesIndex} from '@app/features/user/components/settings_utils/search_index/ThemesIndex';
-// import {voiceVideoIndex} from '@app/features/user/components/settings_utils/search_index/VoiceVideoIndex'; // xmppcord: unused
+// import {voiceVideoIndex} from '@app/features/user/components/settings_utils/search_index/VoiceVideoIndex'; // fluxmpp: unused
 import type {I18n} from '@lingui/core';
 
 export interface SettingsSearchResult {
@@ -55,7 +55,7 @@ export interface SettingsSearchResult {
 	score: number;
 }
 
-// xmppcord: these settings change nothing here
+// fluxmpp: these settings change nothing here
 const SETTINGS_WITHOUT_EFFECT: ReadonlySet<string> = new Set([
 	// no favorites, gifs, stickers or custom emojis
 	'appearance-enable-favorites',
@@ -134,7 +134,7 @@ function translateSearchableDescriptor(item: SearchableSettingDescriptor, active
 
 const ADDITIONAL_SEARCHABLE_ITEMS: Array<SearchableSettingDescriptor> = [
 	...myProfileIndex,
-	// xmppcord: the settings tabs these search are commented out, see SettingsConstants.tsx
+	// fluxmpp: the settings tabs these search are commented out, see SettingsConstants.tsx
 	// ...accountSecurityIndex,
 	// ...linkedAccountsIndex,
 	// ...authorizedAppsIndex,

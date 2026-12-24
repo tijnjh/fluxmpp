@@ -6,7 +6,7 @@ import Accounts from '@app/features/auth/state/Accounts';
 import {CANCEL_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors';
 import {downloadTextFile} from '@app/features/platform/utils/DownloadFile';
 import * as ThemeProfileCommands from '@app/features/theme/commands/ThemeProfileCommands';
-// import {ShareThemeModal} from '@app/features/theme/components/modals/ShareThemeModal'; // xmppcord: unused
+// import {ShareThemeModal} from '@app/features/theme/components/modals/ShareThemeModal'; // fluxmpp: unused
 import {remFromPx} from '@app/features/theme/layout/RemFromPx';
 import ThemeEditTarget, {type ThemeTarget} from '@app/features/theme/state/ThemeEditTarget';
 import ThemeLibrary, {getThemeLabel, type ThemeLibraryTheme} from '@app/features/theme/state/ThemeLibrary';
@@ -45,7 +45,7 @@ import {QUICK_CSS_SECTION_DESCRIPTOR} from '@app/features/user/components/settin
 import type {EditorView} from '@codemirror/view';
 import {msg} from '@lingui/core/macro';
 import {Trans, useLingui} from '@lingui/react/macro';
-// import {ShareNetworkIcon} from '@phosphor-icons/react'; // xmppcord: unused
+// import {ShareNetworkIcon} from '@phosphor-icons/react'; // fluxmpp: unused
 import {
 	ArrowCounterClockwiseIcon,
 	CopyIcon,
@@ -141,7 +141,7 @@ const WE_COULDN_T_COPY_THAT_DESCRIPTOR = msg({
 // const ADD_SOME_CSS_BEFORE_SHARING_DESCRIPTOR = msg({
 // 	message: 'Add some CSS before sharing.',
 // 	comment: 'Error message in the quick CSS editor window when sharing empty quick CSS.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 const UNDO_ALL_CHANGES_DESCRIPTOR = msg({
 	message: 'Undo all changes',
 	comment:
@@ -301,7 +301,7 @@ const QuickCssFile: React.FC<QuickCssFileProps> = observer(({filePicker, target,
 	// 			/>
 	// 		)),
 	// 	);
-	// }; // xmppcord: unused
+	// }; // fluxmpp: unused
 	const handleUndoAll = () => {
 		replace(openedValue);
 		ToastCommands.success(i18n._(QUICK_CSS_RESTORED_DESCRIPTOR));
@@ -362,7 +362,7 @@ const QuickCssFile: React.FC<QuickCssFileProps> = observer(({filePicker, target,
 					>
 						<Trans>Copy</Trans>
 					</MenuItem>
-					{/* xmppcord: no server that keeps shared themes
+					{/* fluxmpp: no server that keeps shared themes
 					<MenuItem
 						icon={menuIcon(ShareNetworkIcon)}
 						onClick={select(handleShare)}

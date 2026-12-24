@@ -32,7 +32,7 @@ import {LimitedProfileNotice} from '@app/features/user/components/popouts/Limite
 import {UserProfileBadges} from '@app/features/user/components/popouts/UserProfileBadges';
 import {UserProfileDataWarning} from '@app/features/user/components/popouts/UserProfileDataWarning';
 import styles from '@app/features/user/components/popouts/UserProfilePopout.module.css';
-// import {UserProfileMembershipInfo} from '@app/features/user/components/popouts/UserProfileShared'; // xmppcord: unused
+// import {UserProfileMembershipInfo} from '@app/features/user/components/popouts/UserProfileShared'; // fluxmpp: unused
 import {
 	UserProfileConnections,
 	UserProfilePreviewBio,
@@ -40,7 +40,7 @@ import {
 	UserProfileTimezoneInfo,
 } from '@app/features/user/components/popouts/UserProfileShared';
 import {openProfileContextMenu} from '@app/features/user/components/profile/ProfileContextMenu';
-// import {ProfileCardActions} from '@app/features/user/components/profile/profile_card/ProfileCardActions'; // xmppcord: unused
+// import {ProfileCardActions} from '@app/features/user/components/profile/profile_card/ProfileCardActions'; // fluxmpp: unused
 import {ProfileCardBanner} from '@app/features/user/components/profile/profile_card/ProfileCardBanner';
 import {ProfileCardContent} from '@app/features/user/components/profile/profile_card/ProfileCardContent';
 import {ProfileCardFooter} from '@app/features/user/components/profile/profile_card/ProfileCardFooter';
@@ -139,7 +139,7 @@ export const UserProfilePopout: React.FC<UserProfilePopoutProps> = observer(
 		}, [openFullProfile]);
 		// const handleOpenFullProfileNote = useCallback(() => {
 		// 	openFullProfile(true);
-		// }, [openFullProfile]); // xmppcord: unused
+		// }, [openFullProfile]); // fluxmpp: unused
 		useEffect(() => {
 			if (!guildId || !user.id || isWebhook) {
 				return;
@@ -315,7 +315,7 @@ export const UserProfilePopout: React.FC<UserProfilePopoutProps> = observer(
 					isWebhook={isWebhook}
 					onDisplayNameClick={!isWebhook ? handleOpenFullProfile : undefined}
 					onUsernameClick={!isWebhook ? handleOpenFullProfile : undefined}
-					// xmppcord: no notes over xmpp
+					// fluxmpp: no notes over xmpp
 					// actions={
 					// 	!isWebhook && (
 					// 		<ProfileCardActions
@@ -358,7 +358,7 @@ export const UserProfilePopout: React.FC<UserProfilePopoutProps> = observer(
 				{profile && (
 					<UserProfileTimezoneInfo profile={profile} data-flx="user.user-profile-popout.user-profile-timezone-info" />
 				)}
-				{/* xmppcord: nobody knows when an account was made, the date was not true
+				{/* fluxmpp: nobody knows when an account was made, the date was not true
 				{profile && (
 					<UserProfileMembershipInfo
 						profile={profile}

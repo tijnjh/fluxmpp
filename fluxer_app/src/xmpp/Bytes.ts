@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// xmppcord: from xmppcord src/lib/bytes.ts
+// fluxmpp: from src/lib/bytes.ts of the earlier client
 
 // by hand rather than Uint8Array.toBase64 and friends, which older browsers lack
 export function toBase64(bytes: ArrayBuffer | Uint8Array) {

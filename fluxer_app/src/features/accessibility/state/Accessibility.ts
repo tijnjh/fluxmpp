@@ -717,7 +717,7 @@ class Accessibility {
 	customThemeCss: string | null = null;
 	customThemeCssSyncAcrossDevices = false;
 	private serverCustomThemeCss: string | null = null;
-	showFavorites = false; // xmppcord: no favorites over xmpp, was true
+	showFavorites = false; // fluxmpp: no favorites over xmpp, was true
 	zoomLevel = 1.0;
 	dmMessagePreviewMode: DMMessagePreviewMode = getDefaultDmMessagePreviewMode();
 	enableTTSCommand = true;
@@ -972,7 +972,7 @@ class Accessibility {
 						persistLocalCustomThemeCss(customThemeCss);
 					}
 				}
-				// xmppcord: no favorites over xmpp
+				// fluxmpp: no favorites over xmpp
 				// if (m.showFavorites !== undefined) s.showFavorites = m.showFavorites;
 				s.dmMessagePreviewMode = DM_PREVIEW_FROM_PROTO[m.dmMessagePreviewMode];
 				if (m.enableTtsCommand !== undefined) s.enableTTSCommand = m.enableTtsCommand;
@@ -1291,7 +1291,7 @@ class Accessibility {
 		}
 		if (validated.customThemeCssSyncAcrossDevices !== undefined)
 			this.setCustomThemeCssSyncAcrossDevices(validated.customThemeCssSyncAcrossDevices);
-		// xmppcord: no favorites over xmpp
+		// fluxmpp: no favorites over xmpp
 		// if (validated.showFavorites !== undefined) this.showFavorites = validated.showFavorites;
 		if (validated.zoomLevel !== undefined) this.setZoomLevel(validated.zoomLevel);
 		if (validated.dmMessagePreviewMode !== undefined) this.dmMessagePreviewMode = validated.dmMessagePreviewMode;
@@ -1402,7 +1402,7 @@ class Accessibility {
 				data.voiceChannelJoinRequiresDoubleClick ?? this.voiceChannelJoinRequiresDoubleClick,
 			customThemeCss: data.customThemeCss !== undefined ? data.customThemeCss : this.customThemeCss,
 			customThemeCssSyncAcrossDevices: data.customThemeCssSyncAcrossDevices ?? this.customThemeCssSyncAcrossDevices,
-			showFavorites: false, // data.showFavorites ?? this.showFavorites, // xmppcord: no favorites over xmpp
+			showFavorites: false, // data.showFavorites ?? this.showFavorites, // fluxmpp: no favorites over xmpp
 			zoomLevel: clampZoomLevel(data.zoomLevel ?? this.zoomLevel),
 			dmMessagePreviewMode: data.dmMessagePreviewMode ?? this.dmMessagePreviewMode,
 			enableTTSCommand: data.enableTTSCommand ?? this.enableTTSCommand,

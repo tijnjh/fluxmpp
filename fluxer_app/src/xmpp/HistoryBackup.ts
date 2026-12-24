@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-// xmppcord: a backup of the text of decrypted messages in a private pep node of the account. an omemo
+// fluxmpp: a backup of the text of decrypted messages in a private pep node of the account. an omemo
 // message is encrypted only for the devices that existed when it was sent, so a new browser cant
 // decrypt older messages. a browser that could decrypt them uploads their text here, encrypted with a
 // key from the xmpp password, and a new browser downloads it when a message does not decrypt.
@@ -8,11 +8,12 @@
 
 import {buffer, fromBase64, toBase64} from '@app/xmpp/Bytes';
 import type {Kv} from '@app/xmpp/Kv';
+import {STORED_NAME} from '@app/xmpp/StoredName';
 import XmppActivity from '@app/xmpp/XmppActivity';
 import {xml} from '@xmpp/client';
 import type {Element} from '@xmpp/xml';
 
-export const HISTORY_NS = 'urn:xmppcord:history:0';
+export const HISTORY_NS = `urn:${STORED_NAME}:history:0`;
 const PUBSUB = 'http://jabber.org/protocol/pubsub';
 const ITERATIONS = 310_000;
 /** the most ciphertext in one item, so that a publish stays below the stanza size limit of servers */
@@ -157,7 +158,7 @@ export class HistoryBackup {
 		this.key ??= (async () => {
 			const salt = await crypto.subtle.digest(
 				'SHA-256',
-				new TextEncoder().encode(`xmppcord-history:${this.transport.me()}`),
+				new TextEncoder().encode(`${STORED_NAME}-history:${this.transport.me()}`),
 			);
 			const material = await crypto.subtle.importKey(
 				'raw',

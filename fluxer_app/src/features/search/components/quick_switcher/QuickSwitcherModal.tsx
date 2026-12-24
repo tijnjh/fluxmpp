@@ -644,7 +644,7 @@ const QuickSwitcherModalComponent: React.FC = observer(() => {
 						>
 							{ph({textChannelPrefix: '#'})}
 						</PrefixHintToken>{' '}
-						{/* xmppcord: no voice channels over xmpp
+						{/* fluxmpp: no voice channels over xmpp
 						<PrefixHintToken
 							hint={PREFIX_HINTS[2]}
 							tooltipDataFlx="search.quick-switcher.quick-switcher-modal.quick-switcher-modal-component.tooltip--3"

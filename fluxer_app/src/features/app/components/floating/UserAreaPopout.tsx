@@ -6,25 +6,25 @@ import {
 	UserAreaTabsAccountMenu,
 } from '@app/features/app/components/floating/UserAreaAccountSwitchMenu';
 import styles from '@app/features/app/components/floating/UserAreaPopout.module.css';
-// import {CustomStatusDisplay} from '@app/features/app/components/shared/custom_status_display/CustomStatusDisplay'; // xmppcord: unused
-// import {getTimeWindowPresets} from '@app/features/app/config/TimeWindowPresets'; // xmppcord: unused
+// import {CustomStatusDisplay} from '@app/features/app/components/shared/custom_status_display/CustomStatusDisplay'; // fluxmpp: unused
+// import {getTimeWindowPresets} from '@app/features/app/config/TimeWindowPresets'; // fluxmpp: unused
 // import {
 // 	minutesToMs,
 // 	TIME_WINDOW_FOR_LABEL_MESSAGES,
 // 	type TimeWindowKey,
 // 	type TimeWindowPreset,
-// } from '@app/features/app/config/TimeWindowPresets'; // xmppcord: unused
-// import {getStatusTypeLabel} from '@app/features/app/constants/AppConstants'; // xmppcord: unused
-// import {STATUS_UNTIL_I_CHANGE_IT_DESCRIPTOR} from '@app/features/app/constants/AppConstants'; // xmppcord: unused
+// } from '@app/features/app/config/TimeWindowPresets'; // fluxmpp: unused
+// import {getStatusTypeLabel} from '@app/features/app/constants/AppConstants'; // fluxmpp: unused
+// import {STATUS_UNTIL_I_CHANGE_IT_DESCRIPTOR} from '@app/features/app/constants/AppConstants'; // fluxmpp: unused
 import {openAccountSwitcherModal} from '@app/features/auth/commands/AccountSwitcherModalCommands';
 import {getAccountKey} from '@app/features/auth/state/AccountStorageKey';
 import {useAccountSwitcherLogic} from '@app/features/auth/utils/AccountSwitcherModalUtils';
 import {desktopTabsLayout, isDesktopTabsActive} from '@app/features/desktop_tabs/state/DesktopTabsMode';
-// import DeveloperMode from '@app/features/devtools/state/DeveloperMode'; // xmppcord: unused
+// import DeveloperMode from '@app/features/devtools/state/DeveloperMode'; // fluxmpp: unused
 import {COPY_USERNAME_DESCRIPTOR, UNKNOWN_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors';
 import type {Account} from '@app/features/platform/state/AuthSession';
 import {formatClientBuildInfo, getClientInfo, getClientInfoSync} from '@app/features/platform/utils/ClientInfo';
-// import Presence from '@app/features/presence/state/Presence'; // xmppcord: unused
+// import Presence from '@app/features/presence/state/Presence'; // fluxmpp: unused
 import {remFromPx} from '@app/features/theme/layout/RemFromPx';
 import {getUserAccentColor} from '@app/features/theme/utils/AccentColorUtils';
 import {Button} from '@app/features/ui/button/Button';
@@ -32,14 +32,14 @@ import * as ModalCommands from '@app/features/ui/commands/ModalCommands';
 import {modal} from '@app/features/ui/commands/ModalCommands';
 import * as PopoutCommands from '@app/features/ui/commands/PopoutCommands';
 import * as TextCopyCommands from '@app/features/ui/commands/TextCopyCommands';
-// import {StatusIndicator} from '@app/features/ui/components/StatusIndicator'; // xmppcord: unused
+// import {StatusIndicator} from '@app/features/ui/components/StatusIndicator'; // fluxmpp: unused
 import FocusRing from '@app/features/ui/focus_ring/FocusRing';
 import FocusRingScope from '@app/features/ui/focus_ring/FocusRingScope';
 import {CaretRightIcon} from '@app/features/ui/icons/DirectionalIcons';
 import {Popout} from '@app/features/ui/popover/PopoverPopout';
 import {Tooltip} from '@app/features/ui/tooltip/Tooltip';
 import {openProfileBadgeSettings} from '@app/features/user/commands/UserSettingsModalCommands';
-// import {CustomStatusModal} from '@app/features/user/components/modals/CustomStatusModal'; // xmppcord: unused
+// import {CustomStatusModal} from '@app/features/user/components/modals/CustomStatusModal'; // fluxmpp: unused
 import {UserProfileModal} from '@app/features/user/components/modals/UserProfileModal';
 import {UserProfileBadges} from '@app/features/user/components/popouts/UserProfileBadges';
 import userProfilePopoutStyles from '@app/features/user/components/popouts/UserProfilePopout.module.css';
@@ -49,10 +49,10 @@ import {ProfileCardContent} from '@app/features/user/components/profile/profile_
 import {ProfileCardFooter} from '@app/features/user/components/profile/profile_card/ProfileCardFooter';
 import {ProfileCardLayout} from '@app/features/user/components/profile/profile_card/ProfileCardLayout';
 import {ProfileCardUserInfo} from '@app/features/user/components/profile/profile_card/ProfileCardUserInfo';
-// import {useAutoplayExpandedProfileAnimations} from '@app/features/user/hooks/useAutoplayExpandedProfileAnimations'; // xmppcord: unused
+// import {useAutoplayExpandedProfileAnimations} from '@app/features/user/hooks/useAutoplayExpandedProfileAnimations'; // fluxmpp: unused
 import {useOwnProfileBadges} from '@app/features/user/hooks/useOwnProfileBadges';
-// import {normalizeCustomStatus} from '@app/features/user/state/CustomStatus'; // xmppcord: unused
-// import StatusExpiry from '@app/features/user/state/StatusExpiry'; // xmppcord: unused
+// import {normalizeCustomStatus} from '@app/features/user/state/CustomStatus'; // fluxmpp: unused
+// import StatusExpiry from '@app/features/user/state/StatusExpiry'; // fluxmpp: unused
 import UserProfile from '@app/features/user/state/UserProfile';
 import UserSettings from '@app/features/user/state/UserSettings';
 import Users from '@app/features/user/state/Users';
@@ -60,44 +60,44 @@ import * as NicknameUtils from '@app/features/user/utils/NicknameUtils';
 import * as ProfileDisplayUtils from '@app/features/user/utils/ProfileDisplayUtils';
 import {canEditOwnProfileBadges, canOpenProfileEditor} from '@app/features/user/utils/ProfileEditAccess';
 import {createMockProfile} from '@app/features/user/utils/ProfileUtils';
-// import {copyVoiceDiagnostics} from '@app/features/voice/commands/VoiceDiagnosticsCommands'; // xmppcord: unused
-// import VoiceRuntime from '@app/features/voice/engine/VoiceRuntime'; // xmppcord: unused
+// import {copyVoiceDiagnostics} from '@app/features/voice/commands/VoiceDiagnosticsCommands'; // fluxmpp: unused
+// import VoiceRuntime from '@app/features/voice/engine/VoiceRuntime'; // fluxmpp: unused
 import {MEDIA_PROXY_PROFILE_BANNER_SIZE_POPOUT} from '@fluxer/constants/src/MediaProxyAssetSizes';
-// import {StatusTypes} from '@fluxer/constants/src/StatusConstants'; // xmppcord: unused
-// import type {MessageDescriptor} from '@lingui/core'; // xmppcord: unused
+// import {StatusTypes} from '@fluxer/constants/src/StatusConstants'; // fluxmpp: unused
+// import type {MessageDescriptor} from '@lingui/core'; // fluxmpp: unused
 import {Trans, useLingui} from '@lingui/react/macro';
-// import {IdentificationBadgeIcon} from '@phosphor-icons/react'; // xmppcord: unused
-// import {SmileyIcon} from '@phosphor-icons/react'; // xmppcord: unused
+// import {IdentificationBadgeIcon} from '@phosphor-icons/react'; // fluxmpp: unused
+// import {SmileyIcon} from '@phosphor-icons/react'; // fluxmpp: unused
 import {CopyIcon, InfoIcon, PencilIcon, UsersThreeIcon} from '@phosphor-icons/react';
-// import {ChartLineIcon} from '@phosphor-icons/react'; // xmppcord: unused
+// import {ChartLineIcon} from '@phosphor-icons/react'; // fluxmpp: unused
 import clsx from 'clsx';
 import {observer} from 'mobx-react-lite';
 import React, {useCallback, useMemo, useRef} from 'react';
 
-// const STATUS_ORDER = [StatusTypes.ONLINE, StatusTypes.IDLE, StatusTypes.DND, StatusTypes.INVISIBLE]; // xmppcord: unused
+// const STATUS_ORDER = [StatusTypes.ONLINE, StatusTypes.IDLE, StatusTypes.DND, StatusTypes.INVISIBLE]; // fluxmpp: unused
 // const STATUS_EXPIRY_LABEL_MESSAGES: Record<TimeWindowKey, MessageDescriptor> = {
 // 	...TIME_WINDOW_FOR_LABEL_MESSAGES,
 // 	never: STATUS_UNTIL_I_CHANGE_IT_DESCRIPTOR,
-// }; // xmppcord: unused
+// }; // fluxmpp: unused
 
 // interface UserStatusExpiryOption {
 // 	id: TimeWindowKey;
 // 	key: TimeWindowKey;
 // 	label: MessageDescriptor;
 // 	durationMs: number | null;
-// } // xmppcord: unused
+// } // fluxmpp: unused
 
 // const STATUS_DESCRIPTIONS: Record<(typeof STATUS_ORDER)[number], React.ReactNode | null> = {
 // 	[StatusTypes.ONLINE]: null,
 // 	[StatusTypes.IDLE]: null,
 // 	[StatusTypes.DND]: <Trans>You won't receive notifications on desktop</Trans>,
 // 	[StatusTypes.INVISIBLE]: <Trans>You'll appear offline</Trans>,
-// }; // xmppcord: unused
+// }; // fluxmpp: unused
 
 // interface StatusMenuProps {
 // 	onSelectStatus: (status: (typeof STATUS_ORDER)[number], durationMs: number | null) => void;
 // 	onClose: () => void;
-// } // xmppcord: unused
+// } // fluxmpp: unused
 
 // const StatusMenu = observer(({onSelectStatus, onClose}: StatusMenuProps) => {
 // 	const {i18n} = useLingui();
@@ -225,7 +225,7 @@ import React, {useCallback, useMemo, useRef} from 'react';
 // 			})}
 // 		</div>
 // 	);
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 
 interface ActionButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 	icon: React.ReactNode;
@@ -309,7 +309,7 @@ export const UserAreaPopout = observer(() => {
 	});
 	const currentUser = Users.getCurrentUser();
 	const currentUserId = currentUser?.id ?? null;
-	// const status = currentUserId ? Presence.getStatus(currentUserId) : StatusTypes.ONLINE; // xmppcord: unused
+	// const status = currentUserId ? Presence.getStatus(currentUserId) : StatusTypes.ONLINE; // fluxmpp: unused
 	const openEditProfile = useCallback(() => {
 		ModalCommands.push(
 			modal(
@@ -349,19 +349,19 @@ export const UserAreaPopout = observer(() => {
 	// 		)),
 	// 	);
 	// 	PopoutCommands.close();
-	// }, []); // xmppcord: unused
+	// }, []); // fluxmpp: unused
 	// const handleStatusChange = useCallback((statusType: (typeof STATUS_ORDER)[number], durationMs: number | null) => {
 	// 	StatusExpiry.setActiveStatusExpiry({
 	// 		status: statusType,
 	// 		durationMs,
 	// 	});
-	// }, []); // xmppcord: unused
+	// }, []); // fluxmpp: unused
 	// const handleCopyUserId = useCallback(() => {
 	// 	if (!currentUserId) {
 	// 		return;
 	// 	}
 	// 	TextCopyCommands.copy(i18n, currentUserId);
-	// }, [currentUserId, i18n]); // xmppcord: unused
+	// }, [currentUserId, i18n]); // fluxmpp: unused
 	const handleCopyBuildInfo = useCallback(() => {
 		void getClientInfo()
 			.catch(() => getClientInfoSync())
@@ -371,7 +371,7 @@ export const UserAreaPopout = observer(() => {
 	}, [i18n]);
 	// const handleCopyStats = useCallback(() => {
 	// 	void copyVoiceDiagnostics(i18n);
-	// }, [i18n]); // xmppcord: unused
+	// }, [i18n]); // fluxmpp: unused
 	const handleCopyUserTag = useCallback(() => {
 		if (!currentUser) {
 			return;
@@ -404,7 +404,7 @@ export const UserAreaPopout = observer(() => {
 		}
 		return ProfileDisplayUtils.getProfileAvatarUrls(profileContext);
 	}, [profileContext]);
-	// const shouldAutoplayProfileAnimations = useAutoplayExpandedProfileAnimations(); // xmppcord: unused
+	// const shouldAutoplayProfileAnimations = useAutoplayExpandedProfileAnimations(); // fluxmpp: unused
 	const {bannerUrl, hoverBannerUrl} = useMemo(() => {
 		if (!profileContext) {
 			return {bannerUrl: null, hoverBannerUrl: null};
@@ -415,8 +415,8 @@ export const UserAreaPopout = observer(() => {
 	const borderColor = accentColor;
 	const bannerColor = accentColor;
 	const displayName = currentUser ? NicknameUtils.getNickname(currentUser, null) : '';
-	// const customStatus = currentUserId ? Presence.getCustomStatus(currentUserId) : null; // xmppcord: unused
-	// const hasCustomStatus = Boolean(normalizeCustomStatus(customStatus)); // xmppcord: unused
+	// const customStatus = currentUserId ? Presence.getCustomStatus(currentUserId) : null; // fluxmpp: unused
+	// const hasCustomStatus = Boolean(normalizeCustomStatus(customStatus)); // fluxmpp: unused
 	const popoutContainerRef = useRef<HTMLDivElement | null>(null);
 	if (!currentUser || !profile) {
 		return null;
@@ -475,7 +475,7 @@ export const UserAreaPopout = observer(() => {
 							}
 							data-flx="app.floating.user-area-popout.profile-card-user-info"
 						/>
-						{/* xmppcord: your status is not sent over xmpp yet
+						{/* fluxmpp: your status is not sent over xmpp yet
 						<div className={styles.customStatusRow} data-flx="app.floating.user-area-popout.custom-status-row">
 							{hasCustomStatus ? (
 								<CustomStatusDisplay
@@ -522,7 +522,7 @@ export const UserAreaPopout = observer(() => {
 					<ProfileCardFooter data-flx="app.floating.user-area-popout.profile-card-footer">
 						<div className={styles.footer} data-flx="app.floating.user-area-popout.footer">
 							<div className={styles.actionGroup} data-flx="app.floating.user-area-popout.action-group">
-								{/* xmppcord: your status is not sent over xmpp yet
+								{/* fluxmpp: your status is not sent over xmpp yet
 								<Popout
 									hoverDelay={0}
 									hoverCloseDelay={120}
@@ -614,7 +614,7 @@ export const UserAreaPopout = observer(() => {
 										/>
 									</Popout>
 								)}
-								{/* xmppcord: ids are different in each browser
+								{/* fluxmpp: ids are different in each browser
 								<div className={styles.actionDivider} data-flx="app.floating.user-area-popout.action-divider--2" /> */}
 								{/*
 								<ActionButton
@@ -644,7 +644,7 @@ export const UserAreaPopout = observer(() => {
 											onClick={handleCopyBuildInfo}
 											data-flx="app.floating.user-area-popout.action-button.copy-build-info"
 										/>
-										{/* xmppcord: no voice over xmpp
+										{/* fluxmpp: no voice over xmpp
 										<div className={styles.actionDivider} data-flx="app.floating.user-area-popout.action-divider--4" />
 										<ActionButton
 											icon={

@@ -1,4 +1,4 @@
--- throwaway xmpp server for debugging xmppcord, filled in by prosody.sh. plain text and no tls:
+-- throwaway xmpp server for debugging fluxmpp, filled in by prosody.sh. plain text and no tls:
 -- it only listens on localhost
 pidfile = "@STATE@/prosody.pid"
 data_path = "@STATE@/data"

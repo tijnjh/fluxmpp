@@ -474,7 +474,7 @@ export class PooledGatewayConnection {
 	): GatewaySocket {
 		LocalPresence.updatePresence();
 		const presence = LocalPresence.getGatewayPresence();
-		// xmppcord: the gateway is in this page, and the stand in for libfluxcore can not compress
+		// fluxmpp: the gateway is in this page, and the stand in for libfluxcore can not compress
 		// const compression: CompressionType = 'zstd-stream';
 		const compression: CompressionType = 'none';
 		logger.debug(`Using gateway compression: ${compression}`);

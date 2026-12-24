@@ -6,17 +6,17 @@ import {showGenericErrorModal} from '@app/features/app/components/alerts/Generic
 // 	REMOVE_FROM_FAVORITES_DESCRIPTOR as REMOVE_FROM_FAVORITES_COLLECTION_DESCRIPTOR,
 // } from '@app/features/favorites/components/FavoritesMessages';
 // import {useFavoriteToggle} from '@app/features/favorites/hooks/useFavoriteToggle';
-// import {mediaFavoriteTarget} from '@app/features/favorites/utils/FavoriteTargets'; // xmppcord: unused
+// import {mediaFavoriteTarget} from '@app/features/favorites/utils/FavoriteTargets'; // fluxmpp: unused
 import {isMediaDownloadHidden} from '@app/features/forum/utils/MediaDownloadPolicy';
-// import {ADD_TO_FAVORITES_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
-// import {REMOVE_FROM_FAVORITES_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
+// import {ADD_TO_FAVORITES_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // fluxmpp: unused
+// import {REMOVE_FROM_FAVORITES_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // fluxmpp: unused
 import {
 	COPY_LINK_DESCRIPTOR,
 	LINK_COPIED_TO_CLIPBOARD_DESCRIPTOR,
 	OPEN_LINK_DESCRIPTOR,
 	SOMETHING_WENT_WRONG_DESCRIPTOR,
 } from '@app/features/i18n/utils/CommonMessageDescriptors';
-// import {EditAltTextModal} from '@app/features/messaging/components/modals/EditAltTextModal'; // xmppcord: unused
+// import {EditAltTextModal} from '@app/features/messaging/components/modals/EditAltTextModal'; // fluxmpp: unused
 import type {Message} from '@app/features/messaging/models/MessagingMessage';
 import apiAttachmentFileTokens from '@app/features/messaging/state/ApiAttachmentFileTokens';
 import {fetchApiAttachmentBlob} from '@app/features/messaging/state/ApiAttachmentMedia';
@@ -28,29 +28,29 @@ import {
 } from '@app/features/messaging/utils/DesktopResourceUrl';
 import {createDownloadHandler} from '@app/features/messaging/utils/FileDownloadUtils';
 import {buildMediaProxyURL, stripMediaProxyParams} from '@app/features/messaging/utils/MediaProxyUtils';
-// import Permission from '@app/features/permissions/state/Permission'; // xmppcord: unused
+// import Permission from '@app/features/permissions/state/Permission'; // fluxmpp: unused
 import {Logger} from '@app/features/platform/utils/AppLogger';
-// import {remFromPx} from '@app/features/theme/layout/RemFromPx'; // xmppcord: unused
-// import {FavoriteIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
+// import {remFromPx} from '@app/features/theme/layout/RemFromPx'; // fluxmpp: unused
+// import {FavoriteIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // fluxmpp: unused
 import {
 	CopyLinkIcon,
 	CopyMediaIcon,
 	DownloadMediaIcon,
 	OpenMediaLinkIcon,
 } from '@app/features/ui/action_menu/ContextMenuIcons';
-// import * as ModalCommands from '@app/features/ui/commands/ModalCommands'; // xmppcord: unused
-// import {modal} from '@app/features/ui/commands/ModalCommands'; // xmppcord: unused
+// import * as ModalCommands from '@app/features/ui/commands/ModalCommands'; // fluxmpp: unused
+// import {modal} from '@app/features/ui/commands/ModalCommands'; // fluxmpp: unused
 import * as TextCopyCommands from '@app/features/ui/commands/TextCopyCommands';
 import * as ToastCommands from '@app/features/ui/commands/ToastCommands';
 import type {MenuGroupType} from '@app/features/ui/menu_bottom_sheet/MenuBottomSheet';
 import {getElectronAPI, openExternalUrl} from '@app/features/ui/utils/NativeUtils';
-// import Users from '@app/features/user/state/Users'; // xmppcord: unused
+// import Users from '@app/features/user/state/Users'; // fluxmpp: unused
 import type {ClipboardWriteFileMediaType} from '@app/types/electron.d';
-// import {Permissions} from '@fluxer/constants/src/ChannelConstants'; // xmppcord: unused
+// import {Permissions} from '@fluxer/constants/src/ChannelConstants'; // fluxmpp: unused
 import type {I18n, MessageDescriptor} from '@lingui/core';
 import {msg} from '@lingui/core/macro';
 import {useLingui} from '@lingui/react/macro';
-// import {PencilSimpleIcon} from '@phosphor-icons/react'; // xmppcord: unused
+// import {PencilSimpleIcon} from '@phosphor-icons/react'; // fluxmpp: unused
 import {useCallback, useMemo} from 'react';
 
 const COPY_IMAGE_DESCRIPTOR = msg({
@@ -172,7 +172,7 @@ const ATTACHMENT_ID_COPIED_TO_CLIPBOARD_DESCRIPTOR = msg({
 // const EDIT_ALT_TEXT_DESCRIPTOR = msg({
 // 	message: 'Edit alt text',
 // 	comment: 'Action that opens the modal for editing an image or video accessibility description.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 const logger = new Logger('MediaMenuData');
 
 function showMediaErrorModal(i18n: I18n, message: MessageDescriptor, dataFlx: string, defer = false): void {
@@ -261,7 +261,7 @@ async function fetchFirstPngBlob(urls: Array<string>): Promise<Blob> {
 	throw lastError ?? new Error('Failed to fetch and convert image');
 }
 
-/** xmppcord: a decrypted file only has an address in this browser, a link to it is of no use to others */
+/** fluxmpp: a decrypted file only has an address in this browser, a link to it is of no use to others */
 export function hasAddress(src: string | undefined): boolean {
 	return !/^(blob|data):/.test(src ?? '');
 }
@@ -526,12 +526,12 @@ export function useMediaMenuData(props: MediaMenuDataProps, options: MediaMenuDa
 		proxyURL,
 		type,
 		attachmentId,
-		// embedIndex, // xmppcord: unused
+		// embedIndex, // fluxmpp: unused
 		defaultName,
-		// defaultAltText, // xmppcord: unused
-		// naturalWidth, // xmppcord: unused
-		// naturalHeight, // xmppcord: unused
-		// snapshotIndex, // xmppcord: unused
+		// defaultAltText, // fluxmpp: unused
+		// naturalWidth, // fluxmpp: unused
+		// naturalHeight, // fluxmpp: unused
+		// snapshotIndex, // fluxmpp: unused
 	} = props;
 	// 	const snapshotAttachments =
 	// 		snapshotIndex !== undefined ? (message.messageSnapshots?.[snapshotIndex]?.attachments ?? []) : null;
@@ -603,7 +603,7 @@ export function useMediaMenuData(props: MediaMenuDataProps, options: MediaMenuDa
 	// 				/>
 	// 			)),
 	// 		);
-	// 	}, [canEditAltText, message, attachmentId, onClose, snapshotAttachments, snapshotIndex]); // xmppcord: unused
+	// 	}, [canEditAltText, message, attachmentId, onClose, snapshotAttachments, snapshotIndex]); // fluxmpp: unused
 	const handleCopyMedia = useCallback(async () => {
 		await copyMediaToClipboard({i18n, originalSrc, proxyURL, type, defaultName});
 		onClose();
@@ -667,7 +667,7 @@ export function useMediaMenuData(props: MediaMenuDataProps, options: MediaMenuDa
 			handleCopyLink,
 			handleOpenLink,
 			handleCopyAttachmentId,
-			canCopyAttachmentId: false, // Boolean(attachmentId), // xmppcord: ids mean nothing to others
+			canCopyAttachmentId: false, // Boolean(attachmentId), // fluxmpp: ids mean nothing to others
 			canCopyLink: hasAddress(originalSrc),
 			copyLinkLabel,
 			openLinkLabel,
@@ -683,7 +683,7 @@ export function useMediaMenuData(props: MediaMenuDataProps, options: MediaMenuDa
 	);
 	const groups = useMemo(() => {
 		const result: Array<MenuGroupType> = [];
-		// xmppcord: no favorites over xmpp
+		// fluxmpp: no favorites over xmpp
 		// 		if (favoriteTarget) {
 		// 			result.push({
 		// 				items: [
@@ -701,7 +701,7 @@ export function useMediaMenuData(props: MediaMenuDataProps, options: MediaMenuDa
 		// 				],
 		// 			});
 		// 		}
-		// xmppcord: a sent message can not be edited over xmpp
+		// fluxmpp: a sent message can not be edited over xmpp
 		// 		if (canEditAltText) {
 		// 			result.push({
 		// 				items: [

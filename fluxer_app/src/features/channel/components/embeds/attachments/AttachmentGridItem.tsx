@@ -328,7 +328,7 @@ export const AttachmentGridItem: FC<AttachmentGridItemProps> = observer(
 			return i18n._(OPEN_IMAGE_IN_FULL_VIEW_DESCRIPTOR);
 		}, [isAudio, isVideo, isGifv, isAnimatedGif, i18n.locale]);
 		const shouldRenderPlaceholder = !loaded || error;
-		// xmppcord: no favorites over xmpp
+		// fluxmpp: no favorites over xmpp
 		const canFavorite = false && !!(message?.channelId && message?.id);
 		const {showFavoriteButton, showDownloadButton, showDeleteButton} = getMediaButtonVisibility(
 			canFavorite,

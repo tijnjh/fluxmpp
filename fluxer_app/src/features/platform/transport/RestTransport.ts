@@ -739,7 +739,7 @@ function attachLocalUploadProgress(
 	return true;
 }
 
-/** xmppcord: a request the in page instance answers, as the reply an xhr would have given */
+/** fluxmpp: a request the in page instance answers, as the reply an xhr would have given */
 async function performLocalTransport(response: Promise<Response>): Promise<TransportOutcome> {
 	const reply = await response;
 	const headers: Record<string, string> = {};

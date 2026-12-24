@@ -12,7 +12,7 @@ import {
 	STICKERS_DESCRIPTOR,
 } from '@app/features/i18n/utils/CommonMessageDescriptors';
 import {getPermissionTitleDescriptor} from '@app/features/permissions/utils/PermissionLabelDescriptors';
-// import {isDesktop} from '@app/features/ui/utils/NativeUtils'; // xmppcord: no favorites over xmpp
+// import {isDesktop} from '@app/features/ui/utils/NativeUtils'; // fluxmpp: no favorites over xmpp
 import type {SectionDefinition} from '@app/features/user/components/settings_utils/section_registry/SectionRegistryTypes';
 import {
 	COLON_AUTOCOMPLETE_DESCRIPTOR,
@@ -281,7 +281,7 @@ export const chatSettingsSections = [
 			COMPOSER_BUTTONS_DESCRIPTOR,
 		],
 		isAdvanced: false,
-		// xmppcord: no favorites over xmpp
+		// fluxmpp: no favorites over xmpp
 		isVisible: () => false,
 		tags: ['chat'],
 	},
@@ -292,7 +292,7 @@ export const chatSettingsSections = [
 		keywords: [COPIES_ON_THIS_COMPUTER_DESCRIPTOR, FOLDER_KEYWORD_DESCRIPTOR, RESTORE_KEYWORD_DESCRIPTOR],
 		isAdvanced: false,
 		// isVisible: () => isDesktop(),
-		// xmppcord: no favorites over xmpp
+		// fluxmpp: no favorites over xmpp
 		isVisible: () => false,
 		tags: ['chat'],
 	},
@@ -302,7 +302,7 @@ export const chatSettingsSections = [
 		label: FAVORITES_TRANSFER_DESCRIPTOR,
 		keywords: [EXPORT_KEYWORD_DESCRIPTOR, IMPORT_KEYWORD_DESCRIPTOR],
 		isAdvanced: false,
-		// xmppcord: no favorites over xmpp
+		// fluxmpp: no favorites over xmpp
 		isVisible: () => false,
 		tags: ['chat'],
 	},
@@ -320,7 +320,7 @@ export const chatSettingsSections = [
 			IMPORT_KEYWORD_DESCRIPTOR,
 		],
 		isAdvanced: false,
-		// xmppcord: no favorites over xmpp
+		// fluxmpp: no favorites over xmpp
 		isVisible: () => false,
 		tags: ['chat'],
 	},

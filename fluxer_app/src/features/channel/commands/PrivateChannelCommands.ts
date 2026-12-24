@@ -26,7 +26,7 @@ function findExistingDm(userId: string): Channel | null {
 	return existingChannel?.toJSON() ?? null;
 }
 
-/** xmppcord: a chat can only be opened with someone it already exists with, a new one can not be made yet */
+/** fluxmpp: a chat can only be opened with someone it already exists with, a new one can not be made yet */
 export function canOpenDM(userId: string): boolean {
 	return findExistingDm(userId) !== null;
 }

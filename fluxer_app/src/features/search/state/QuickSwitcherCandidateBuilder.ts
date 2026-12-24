@@ -273,7 +273,7 @@ export function buildCandidateSets(i18n: I18n): CandidateSets {
 		}
 		for (const user of Users.getUsers()) {
 			if (user.id === currentUserId) continue;
-			// xmppcord: a chat with someone who is not on your list cannot be opened
+			// fluxmpp: a chat with someone who is not on your list cannot be opened
 			if (!canOpenDM(user.id)) continue;
 			if (!userCandidates.has(user.id)) {
 				const title = NicknameUtils.getNickname(user, null);

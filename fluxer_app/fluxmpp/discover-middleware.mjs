@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-// xmppcord: GET /__xmppcord/discover?domain=example.org gives {url} with the websocket of that
+// fluxmpp: GET /__fluxmpp/discover?domain=example.org gives {url} with the websocket of that
 // xmpp server (xep-0156). it runs in the dev server, because most xmpp servers publish host-meta
-// without cors headers. ported from discover.functions.ts of xmppcord
+// without cors headers. ported from discover.functions.ts of the earlier client
 
 const WEBSOCKET = 'urn:xmpp:alt-connections:websocket';
 const DOMAIN = /^[a-z0-9.-]+\.[a-z]{2,}$/i;
@@ -28,9 +28,9 @@ async function hostMeta(domain) {
 	return null;
 }
 
-export const xmppcordDiscoverMiddleware = {
-	name: 'xmppcord-discover',
-	path: '/__xmppcord/discover',
+export const fluxmppDiscoverMiddleware = {
+	name: 'fluxmpp-discover',
+	path: '/__fluxmpp/discover',
 	middleware: async (request, response) => {
 		const domain = new URL(request.url, 'http://localhost').searchParams.get('domain') ?? '';
 		response.setHeader('content-type', 'application/json');

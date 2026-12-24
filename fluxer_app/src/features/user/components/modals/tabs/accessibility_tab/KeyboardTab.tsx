@@ -3,7 +3,7 @@
 import * as AccessibilityCommands from '@app/features/accessibility/commands/AccessibilityCommands';
 import Accessibility from '@app/features/accessibility/state/Accessibility';
 import {Switch} from '@app/features/ui/components/form/FormSwitch';
-// import {CONFIRM_BEFORE_STARTING_CALLS_DESCRIPTOR} from '@app/features/user/utils/UserMessageDescriptors'; // xmppcord: unused
+// import {CONFIRM_BEFORE_STARTING_CALLS_DESCRIPTOR} from '@app/features/user/utils/UserMessageDescriptors'; // fluxmpp: unused
 import {
 	SHOW_CONTEXT_MENU_SHORTCUTS_DESCRIPTOR,
 	SHOW_FOCUS_RING_ON_CHAT_TEXTAREA_DESCRIPTOR,
@@ -15,7 +15,7 @@ export const KeyboardTabContent: React.FC = observer(() => {
 	const {i18n} = useLingui();
 	const showTextareaFocusRing = Accessibility.showTextareaFocusRing;
 	const showContextMenuShortcuts = Accessibility.showContextMenuShortcuts;
-	// const confirmBeforeStartingCalls = Accessibility.confirmBeforeStartingCalls; // xmppcord: unused
+	// const confirmBeforeStartingCalls = Accessibility.confirmBeforeStartingCalls; // fluxmpp: unused
 	return (
 		<>
 			<Switch
@@ -30,7 +30,7 @@ export const KeyboardTabContent: React.FC = observer(() => {
 				onChange={(value) => AccessibilityCommands.update({showContextMenuShortcuts: value})}
 				data-flx="user.accessibility-tab.keyboard-tab.keyboard-tab-content.switch.update--3"
 			/>
-			{/* xmppcord: no calls over xmpp
+			{/* fluxmpp: no calls over xmpp
 			<Switch
 				label={i18n._(CONFIRM_BEFORE_STARTING_CALLS_DESCRIPTOR)}
 				value={confirmBeforeStartingCalls}

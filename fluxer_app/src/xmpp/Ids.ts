@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 /*
- * xmppcord: fluxer knows everything by a snowflake, xmpp by a jid or a stanza id. contacts, their
+ * fluxmpp: fluxer knows everything by a snowflake, xmpp by a jid or a stanza id. contacts, their
  * direct message channels, and rooms with their one channel get a snowflake the first time we see
  * them, kept in local storage so they stay the same after a reload. a message gets one from its
  * time and a hash of its key, so a live copy, a carbon and the archived copy of one message all
@@ -9,9 +9,10 @@
  */
 
 import {getProtectedLocalStorage} from '@app/features/platform/state/ProtectedWebStorage';
+import {STORED_NAME} from '@app/xmpp/StoredName';
 import {createSnowflake, createSnowflakeGenerator} from '@fluxer/snowflake/src/Snowflake';
 
-const STORAGE_KEY = 'xmppcord:ids';
+const STORAGE_KEY = `${STORED_NAME}:ids`;
 const generator = createSnowflakeGenerator();
 
 interface Stored {

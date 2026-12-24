@@ -1,12 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 /*
- * xmppcord: a key value store of one xmpp account in indexeddb, for what must survive a reload and
+ * fluxmpp: a key value store of one xmpp account in indexeddb, for what must survive a reload and
  * may hold array buffers: the omemo keys and sessions, and the text of messages we decrypted or
  * sent encrypted, which the archive can only give back as ciphertext
  */
 
 import {getProtectedIndexedDB} from '@app/features/platform/state/ProtectedWebStorage';
+import {STORED_NAME} from '@app/xmpp/StoredName';
 
 export interface Kv {
 	get<T>(key: string): Promise<T | undefined>;
@@ -36,7 +37,7 @@ export function kvOf(jid: string): Kv {
 			reject(new Error('indexeddb is not available'));
 			return;
 		}
-		const open = factory.open(`xmppcord:${jid}`, 1);
+		const open = factory.open(`${STORED_NAME}:${jid}`, 1);
 		open.addEventListener('upgradeneeded', () => open.result.createObjectStore(STORE));
 		open.addEventListener('success', () => resolve(open.result));
 		open.addEventListener('error', () => reject(open.error));

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import {createNamedLoadableComponent} from '@app/features/platform/components/loadable/LoadableComponent';
-// import {createDefaultLoadableComponent} from '@app/features/platform/components/loadable/LoadableComponent'; // xmppcord: unused
+// import {createDefaultLoadableComponent} from '@app/features/platform/components/loadable/LoadableComponent'; // fluxmpp: unused
 import {
 	ChannelSettingsTabPending,
 	ChannelSettingsTabUnavailable,
@@ -10,7 +10,7 @@ import {Permissions} from '@fluxer/constants/src/ChannelConstants';
 import type {I18n, MessageDescriptor} from '@lingui/core';
 import {msg} from '@lingui/core/macro';
 import {GearIcon, type Icon} from '@phosphor-icons/react';
-// import {ShieldIcon, TicketIcon, WebhooksLogoIcon} from '@phosphor-icons/react'; // xmppcord: unused
+// import {ShieldIcon, TicketIcon, WebhooksLogoIcon} from '@phosphor-icons/react'; // fluxmpp: unused
 import type React from 'react';
 
 interface ChannelSettingsTabProps {
@@ -41,7 +41,7 @@ const ChannelOverviewTabForType = createNamedLoadableComponent<ChannelSettingsTa
 // 	LoadingComponent: ChannelSettingsTabPending,
 // 	ErrorComponent: ChannelSettingsTabUnavailable,
 // 	load: () => import('@app/features/channel/components/modals/channel_tabs/ChannelWebhooksTab'),
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 
 export function preloadChannelSettingsOverviewTab(): Promise<boolean> {
 	return ChannelOverviewTabForType.preload();
@@ -56,17 +56,17 @@ const OVERVIEW_DESCRIPTOR = msg({
 // 	message: 'Permissions',
 // 	context: 'channel-settings-tab',
 // 	comment: 'Channel settings tab for role and member permission overwrites.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 // const INVITES_DESCRIPTOR = msg({
 // 	message: 'Invites',
 // 	context: 'channel-settings-tab',
 // 	comment: 'Channel settings tab for invite management.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 // const WEBHOOKS_DESCRIPTOR = msg({
 // 	message: 'Webhooks',
 // 	context: 'channel-settings-tab',
 // 	comment: 'Channel settings tab for configuring channel webhooks.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 
 export type ChannelSettingsTabType = 'overview' | 'permissions' | 'invites' | 'webhooks';
 type ChannelSettingsTabCategories = 'channel_settings';
@@ -94,7 +94,7 @@ interface ChannelSettingsTabDescriptor {
 }
 
 const CHANNEL_SETTINGS_TABS_DESCRIPTORS: Array<ChannelSettingsTabDescriptor> = [
-	// xmppcord: a room has no channel permissions, invites or webhooks
+	// fluxmpp: a room has no channel permissions, invites or webhooks
 	{
 		type: 'overview',
 		category: 'channel_settings',

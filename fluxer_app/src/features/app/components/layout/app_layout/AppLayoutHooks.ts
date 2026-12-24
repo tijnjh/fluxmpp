@@ -200,14 +200,14 @@ export const useNagbarConditions = (): NagbarConditions => {
 	const canShowDesktopDownload = (() => {
 		if (nagbarState.forceHideDesktopDownload) return false;
 		if (nagbarState.forceDesktopDownload) return true;
-		// xmppcord: the apps of fluxer do not speak xmpp
+		// fluxmpp: the apps of fluxer do not speak xmpp
 		return false && isDesktopBrowser && syncedDismissalsLoaded && !nagbarState.desktopDownloadDismissed;
 	})();
 	const canShowMobileApp = (() => {
 		if (nagbarState.forceHideMobileApp) return false;
 		if (nagbarState.forceMobileApp) return true;
 		if (hasBrokenElectronNativeContext) return false;
-		// xmppcord: the apps of fluxer do not speak xmpp
+		// fluxmpp: the apps of fluxer do not speak xmpp
 		return false && syncedDismissalsLoaded && !nagbarState.mobileAppDismissed;
 	})();
 	const canShowVisionaryMfa = (() => {
@@ -385,7 +385,7 @@ export const useNagbarConditions = (): NagbarConditions => {
 export const useActiveNagbars = (conditions: NagbarConditions): Array<NagbarState> => {
 	return useMemo(() => {
 		const nagbars: Array<NagbarState> = [
-			// xmppcord: no fluxer account, terms, premium, maintenance, voice or app download notices over xmpp
+			// fluxmpp: no fluxer account, terms, premium, maintenance, voice or app download notices over xmpp
 			{
 				type: NagbarType.BUILD_ENVIRONMENT,
 				priority: -1000,

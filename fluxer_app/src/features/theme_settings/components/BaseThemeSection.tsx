@@ -2,12 +2,12 @@
 
 import {SettingsSection} from '@app/features/app/components/dialogs/shared/SettingsSection';
 import * as ThemeProfileCommands from '@app/features/theme/commands/ThemeProfileCommands';
-// import AccountTheme from '@app/features/theme/state/AccountTheme'; // xmppcord: unused
+// import AccountTheme from '@app/features/theme/state/AccountTheme'; // fluxmpp: unused
 import ThemeEditTarget from '@app/features/theme/state/ThemeEditTarget';
 import ThemeProfile from '@app/features/theme/state/ThemeProfile';
 import {ThemeSelector} from '@app/features/theme_settings/components/ThemeSelector';
 import styles from '@app/features/theme_settings/ThemesTab.module.css';
-// import {Switch} from '@app/features/ui/components/form/FormSwitch'; // xmppcord: unused
+// import {Switch} from '@app/features/ui/components/form/FormSwitch'; // fluxmpp: unused
 import {BASE_THEME_SECTION_DESCRIPTOR} from '@app/features/user/components/settings_utils/section_registry/ThemesSections';
 import type {ThemeType} from '@fluxer/constants/src/UserConstants';
 import {msg} from '@lingui/core/macro';
@@ -19,11 +19,11 @@ import {useCallback} from 'react';
 // const SYNC_THEME_ACROSS_DEVICES_DESCRIPTOR = msg({
 // 	message: 'Sync theme across devices',
 // 	comment: 'Label in the theme tab content.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 // const WHEN_ENABLED_THEME_CHANGES_WILL_SYNC_TO_ALL_DESCRIPTOR = msg({
 // 	message: 'Theme changes sync to all your devices. Off keeps this device on its own theme.',
 // 	comment: 'Label in the theme tab content.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 const DESKTOP_BASE_THEME_NOTE_DESCRIPTOR = msg({
 	message: 'Every account that uses the desktop app theme gets this base theme.',
 	comment: 'Shown under the base theme picker in Settings > Themes while editing the desktop app theme.',
@@ -51,7 +51,7 @@ export const BaseThemeSection: React.FC = observer(() => {
 				onChange={handleThemeChange}
 				data-flx="theme-settings.base-theme-section.theme-selector.theme-change"
 			/>
-			{/* xmppcord: settings stay in this browser, there is nothing to sync the theme with
+			{/* fluxmpp: settings stay in this browser, there is nothing to sync the theme with
 			{target === 'account' ? (
 				<Switch
 					label={i18n._(SYNC_THEME_ACROSS_DEVICES_DESCRIPTOR)}

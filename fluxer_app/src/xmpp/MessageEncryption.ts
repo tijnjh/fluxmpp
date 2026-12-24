@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-// xmppcord: which messages went over the wire with omemo, for the lock in their heading
+// fluxmpp: which messages went over the wire with omemo, for the lock in their heading
 
 import {observable, runInAction} from 'mobx';
 

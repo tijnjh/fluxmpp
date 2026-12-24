@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-// xmppcord: the omemo keys of the account and of the people it talks to, for the settings
+// fluxmpp: the omemo keys of the account and of the people it talks to, for the settings
 
 import type {Omemo} from '@app/xmpp/Omemo';
 import {xml} from '@xmpp/client';

@@ -4,7 +4,7 @@
 // 	SIGN_IN_WITH_A_PASSKEY_DESCRIPTOR,
 // 	SIGN_IN_WITH_BROWSER_DESCRIPTOR,
 // 	USE_A_PASSKEY_SAVED_FOR_HOST_DESCRIPTOR,
-// } from '@app/features/auth/AuthMessageDescriptors'; // xmppcord: unused
+// } from '@app/features/auth/AuthMessageDescriptors'; // fluxmpp: unused
 import loginStyles from '@app/features/auth/components/pages/LoginPage.module.css';
 import {
 	type AuthLoginMethodAction,
@@ -12,15 +12,15 @@ import {
 } from '@app/features/auth/flow/auth_login_core/AuthLoginMethodPicker';
 import styles from '@app/features/auth/flow/auth_login_core/AuthLoginMethodStep.module.css';
 import type {LoginIdentifierField} from '@app/features/auth/utils/AccountSignInIdentifier';
-// import {CHANGE_INSTANCE_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
+// import {CHANGE_INSTANCE_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // fluxmpp: unused
 import {remFromPx} from '@app/features/theme/layout/RemFromPx';
 import {ButtonVariant} from '@app/features/ui/button/Button';
-// import {Button} from '@app/features/ui/button/Button'; // xmppcord: unused
-// import {ArrowLeftIcon} from '@app/features/ui/icons/DirectionalIcons'; // xmppcord: unused
+// import {Button} from '@app/features/ui/button/Button'; // fluxmpp: unused
+// import {ArrowLeftIcon} from '@app/features/ui/icons/DirectionalIcons'; // fluxmpp: unused
 import {msg} from '@lingui/core/macro';
 import {useLingui} from '@lingui/react/macro';
 import {EnvelopeSimpleIcon, UserIcon, UserPlusIcon} from '@phosphor-icons/react';
-// import {BrowserIcon, KeyIcon} from '@phosphor-icons/react'; // xmppcord: unused
+// import {BrowserIcon, KeyIcon} from '@phosphor-icons/react'; // fluxmpp: unused
 import {clsx} from 'clsx';
 import {cloneElement, type ReactElement, type ReactNode} from 'react';
 
@@ -43,7 +43,7 @@ export interface AuthLoginSsoAction {
 	readonly onStart: () => void;
 }
 
-// xmppcord: unused while the passkey option is commented out
+// fluxmpp: unused while the passkey option is commented out
 // function resolveShowPasskeyAction(showPasskeyOption: boolean, passkeyAvailableForInstance: boolean): boolean {
 // 	return showPasskeyOption && passkeyAvailableForInstance;
 // }
@@ -74,20 +74,20 @@ export function AuthLoginMethodStep({
 	extraTopContent,
 	identifierField,
 	leadingAction,
-	// legacyPasskeyHost, // xmppcord: unused
-	// passkeyAvailableForInstance, // xmppcord: unused
+	// legacyPasskeyHost, // fluxmpp: unused
+	// passkeyAvailableForInstance, // fluxmpp: unused
 	registerLink,
-	// showBrowserOption, // xmppcord: unused
-	// showPasskeyOption, // xmppcord: unused
+	// showBrowserOption, // fluxmpp: unused
+	// showPasskeyOption, // fluxmpp: unused
 	showTitle,
-	// ssoAction, // xmppcord: unused
+	// ssoAction, // fluxmpp: unused
 	switchError,
 	title,
-	// onBrowserLogin, // xmppcord: unused
+	// onBrowserLogin, // fluxmpp: unused
 	onEmailLogin,
-	// onPasskeyLogin, // xmppcord: unused
-	// onLegacyPasskeyLogin, // xmppcord: unused
-	// onBackToInstance, // xmppcord: unused
+	// onPasskeyLogin, // fluxmpp: unused
+	// onLegacyPasskeyLogin, // fluxmpp: unused
+	// onBackToInstance, // fluxmpp: unused
 }: AuthLoginMethodStepProps) {
 	const {i18n} = useLingui();
 	const registerLinkProps = registerLink.props;
@@ -108,7 +108,7 @@ export function AuthLoginMethodStep({
 		),
 	});
 	const secondaryActions: Array<AuthLoginMethodAction> = [];
-	// xmppcord: xmpp signs in with a jid and password only, no passkey, browser or sso
+	// fluxmpp: xmpp signs in with a jid and password only, no passkey, browser or sso
 	// if (resolveShowPasskeyAction(showPasskeyOption, passkeyAvailableForInstance)) {
 	// 	secondaryActions.push({
 	// 		disabled,
@@ -184,7 +184,7 @@ export function AuthLoginMethodStep({
 		);
 	};
 	const renderFooterAction = () => {
-		// xmppcord: there is no other instance to change to
+		// fluxmpp: there is no other instance to change to
 		return null;
 		// if (onBackToInstance == null) {
 		// 	return null;

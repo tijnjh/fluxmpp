@@ -220,7 +220,7 @@ export function buildCommandArgOptions(ctx: CommandArgContext): Array<Autocomple
 		const users = ctx.channel.recipientIds.map((id) => Users.getUser(id)).filter((user): user is User => user != null);
 		return filterDMUsers(users, parsedQuery);
 	}
-	// xmppcord: a chat with someone who is not on your list cannot be opened
+	// fluxmpp: a chat with someone who is not on your list cannot be opened
 	const membersToUse =
 		ctx.commandName === 'msg'
 			? ctx.memberSearchResults.filter((member) => canOpenDM(member.user.id))

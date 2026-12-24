@@ -35,6 +35,7 @@ import {
 	DESKTOP_TABS_RAIL_DOCUMENT,
 	DESKTOP_TABS_STRIP_DOCUMENT,
 } from '../fluxer_common/js/fluxer-desktop-ipc/src/DesktopTabsContract.ts';
+import {fluxmppDiscoverMiddleware} from './fluxmpp/discover-middleware.mjs';
 import {getLinguiSwcPluginConfig} from './scripts/build/rspack/lingui.mjs';
 import {staticFilesPlugin} from './scripts/build/rspack/static-files.mjs';
 import {moduleMapPlugin} from './scripts/module-map/index.ts';
@@ -42,7 +43,6 @@ import * as BootStateBrowserFormat from './src/features/boot_state/BootStateBrow
 import {SNAPSHOT_SCHEMA_EPOCH} from './src/features/gateway/snapshot/SnapshotSchemaEpoch.ts';
 import {APP_SHELL_BUILD_META_NAME} from './src/features/platform/service_worker/WorkerCacheCleanup.ts';
 import * as AppStorageDatabase from './src/features/platform/state/AppStorageDatabase.ts';
-import {xmppcordDiscoverMiddleware} from './xmppcord/discover-middleware.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -952,8 +952,8 @@ export default () => {
 			},
 		},
 		plugins: [
-			// xmppcord: @xmpp/resolve looks up srv records for tcp, which a browser never connects over
-			new NormalModuleReplacementPlugin(/^node:dns$/, path.join(ROOT_DIR, 'xmppcord', 'empty-dns.js')),
+			// fluxmpp: @xmpp/resolve looks up srv records for tcp, which a browser never connects over
+			new NormalModuleReplacementPlugin(/^node:dns$/, path.join(ROOT_DIR, 'fluxmpp', 'empty-dns.js')),
 			...(isDesktopRenderer
 				? [
 						new NormalModuleReplacementPlugin(/^livekit-client$/, (resource) => {
@@ -1027,7 +1027,7 @@ export default () => {
 						to: DIST_DIR,
 						noErrorOnMissing: true,
 					},
-					// xmppcord serves the static CDN from the app origin.
+					// fluxmpp serves the static CDN from the app origin.
 					{
 						from: path.join(MONOREPO_ROOT, 'fluxer_static', 'emoji'),
 						to: path.join(DIST_DIR, 'emoji'),
@@ -1345,8 +1345,8 @@ export default () => {
 			webSocketServer: false,
 			historyApiFallback: true,
 			allowedHosts: 'all',
-			// xmppcord: finds the websocket of an xmpp server, see xmppcord/discover-middleware.mjs
-			setupMiddlewares: (middlewares) => [xmppcordDiscoverMiddleware, ...middlewares],
+			// fluxmpp: finds the websocket of an xmpp server, see fluxmpp/discover-middleware.mjs
+			setupMiddlewares: (middlewares) => [fluxmppDiscoverMiddleware, ...middlewares],
 			headers: isDevelopment ? devServerHeaders : devCorsHeaders,
 			static: {
 				directory: DIST_DIR,

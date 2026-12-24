@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 /*
- * xmppcord: files in messages. every xmpp client sends a file as a message that is only its link,
+ * fluxmpp: files in messages. every xmpp client sends a file as a message that is only its link,
  * uploaded with http upload (xep-0363), and in an encrypted chat as an aesgcm:// link whose key is
  * in the fragment (xep-0454). such a message becomes a fluxer message with an attachment, which
  * fluxer shows from its url: the link itself, or a blob url of the decrypted file. ported from
- * media.ts and sendFile of xmppcord
+ * media.ts and sendFile of the earlier client
  */
 
 import {buffer, concat, fromHex, toHex} from '@app/xmpp/Bytes';

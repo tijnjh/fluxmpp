@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # a throwaway prosody on localhost for debugging, with alice@localhost and bob@localhost (password
 # "password") as contacts of each other. needs prosody installed (apt install prosody), and runs as
-# you, not as the system service. state lives in fluxer_app/xmppcord/dev/.prosody; delete it to
+# you, not as the system service. state lives in fluxer_app/fluxmpp/dev/.prosody; delete it to
 # start over. sign in to the fork with alice@localhost: discovery maps localhost to this server
 set -euo pipefail
 
@@ -9,7 +9,7 @@ dev="$(cd "$(dirname "$0")" && pwd)"
 state="$dev/.prosody"
 config="$state/prosody.cfg.lua"
 # prosodyctl talks to the server over a unix socket, whose path has to stay short
-socket="/tmp/xmppcord-prosody-$(id -u).sock"
+socket="/tmp/fluxmpp-prosody-$(id -u).sock"
 mkdir -p "$state/data" "$state/certs"
 
 sed -e "s|@STATE@|$state|g" -e "s|@SOCKET@|$socket|g" "$dev/prosody.cfg.lua" >"$config"

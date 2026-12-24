@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// xmppcord: from xmppcord src/xmpp.d.ts. // xmpp.js ships no types. this covers the part of its api that the app uses
+// fluxmpp: from src/xmpp.d.ts of the earlier client. // xmpp.js ships no types. this covers the part of its api that the app uses
 
 declare module "@xmpp/xml" {
   export class Element {

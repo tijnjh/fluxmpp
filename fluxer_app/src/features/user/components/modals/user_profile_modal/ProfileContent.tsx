@@ -3,9 +3,9 @@
 import Permission from '@app/features/permissions/state/Permission';
 import * as ModalCommands from '@app/features/ui/commands/ModalCommands';
 import userProfileModalStyles from '@app/features/user/components/modals/UserProfileModal.module.css';
-// import {UserNoteEditor} from '@app/features/user/components/modals/user_profile_modal/UserNoteEditor'; // xmppcord: unused
+// import {UserNoteEditor} from '@app/features/user/components/modals/user_profile_modal/UserNoteEditor'; // fluxmpp: unused
 import type {ProfileContentProps} from '@app/features/user/components/modals/user_profile_modal/UserProfileModalShared';
-// import {UserProfileMembershipInfo} from '@app/features/user/components/popouts/UserProfileShared'; // xmppcord: unused
+// import {UserProfileMembershipInfo} from '@app/features/user/components/popouts/UserProfileShared'; // fluxmpp: unused
 import {
 	UserProfileBio,
 	UserProfileConnections,
@@ -42,7 +42,7 @@ export const ProfileContent: React.FC<ProfileContentProps> = observer(({profile,
 					profile={profile}
 					data-flx="user.user-profile-modal.profile-content.user-profile-timezone-info"
 				/>
-				{/* xmppcord: nobody knows when an account was made, the date was not true
+				{/* fluxmpp: nobody knows when an account was made, the date was not true
 					<UserProfileMembershipInfo
 						profile={profile}
 						user={user}
@@ -60,7 +60,7 @@ export const ProfileContent: React.FC<ProfileContentProps> = observer(({profile,
 					variant="cards"
 					data-flx="user.user-profile-modal.profile-content.user-profile-connections"
 				/>
-				{/* xmppcord: no notes over xmpp
+				{/* fluxmpp: no notes over xmpp
 					<UserNoteEditor
 						userId={user.id}
 						initialNote={userNote}

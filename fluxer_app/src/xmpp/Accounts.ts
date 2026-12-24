@@ -1,14 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 /*
- * xmppcord: the xmpp accounts signed in on this device, by the token fluxer holds for each. the
- * credentials stay in local storage so a reload signs in again, as xmppcord kept them before
+ * fluxmpp: the xmpp accounts signed in on this device, by the token fluxer holds for each. the
+ * credentials stay in local storage so a reload signs in again, as the earlier client kept them
  */
 
 import {getProtectedLocalStorage} from '@app/features/platform/state/ProtectedWebStorage';
+import {STORED_NAME} from '@app/xmpp/StoredName';
 import {type Account, discoverService, XmppSession} from '@app/xmpp/XmppSession';
 
-const STORAGE_KEY = 'xmppcord:accounts';
+const STORAGE_KEY = `${STORED_NAME}:accounts`;
 const sessions = new Map<string, XmppSession>();
 
 function loadAccounts(): Record<string, Account> {
@@ -43,7 +44,7 @@ export async function login(address: string, password: string) {
 		jid,
 		password,
 		service: await discoverService(domain),
-		resource: `xmppcord.${crypto.randomUUID().slice(0, 8)}`,
+		resource: `fluxmpp.${crypto.randomUUID().slice(0, 8)}`,
 	};
 	const session = new XmppSession(account);
 	try {

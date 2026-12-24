@@ -11,7 +11,7 @@ import {
 	requestMessagePin,
 	requestMessageQuote,
 	requestSpeakMessage,
-	// requestToggleBookmark, // xmppcord: no bookmarks over xmpp
+	// requestToggleBookmark, // fluxmpp: no bookmarks over xmpp
 	requestToggleSuppressEmbeds,
 	startAdjacentMessageEdit,
 	startMessageEdit,
@@ -84,7 +84,7 @@ export function registerMessageHandlers(host: HandlerHost, i18n: I18n): void {
 		if (!message) return;
 		requestMarkMessageUnread(message);
 	});
-	// xmppcord: no bookmarks over xmpp
+	// fluxmpp: no bookmarks over xmpp
 	// host.register('message_bookmark', ({type, context}) => {
 	// 	if (type !== 'press') return;
 	// 	const message = context?.focusedMessage ?? MessageFocus.getFocusedMessage();

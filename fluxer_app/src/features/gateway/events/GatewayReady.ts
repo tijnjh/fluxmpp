@@ -12,7 +12,7 @@ import UserConnection from '@app/features/connection/state/UserConnection';
 import Emoji from '@app/features/emoji/state/Emoji';
 import Sticker from '@app/features/emoji/state/EmojiSticker';
 import * as BookmarkCommands from '@app/features/favorites/commands/BookmarkCommands';
-// import * as FavoriteItemCommands from '@app/features/favorites/commands/FavoriteItemCommands'; // xmppcord: no favorites over xmpp
+// import * as FavoriteItemCommands from '@app/features/favorites/commands/FavoriteItemCommands'; // fluxmpp: no favorites over xmpp
 import FavoritesCopies from '@app/features/favorites/state/FavoritesCopies';
 import ForumPosts from '@app/features/forum/state/ForumPosts';
 import ForumReadState from '@app/features/forum/state/ForumReadState';
@@ -155,7 +155,7 @@ function handleReadyInternal(data: ReadyPayload, context: GatewayHandlerContext,
 	});
 	UserPinnedDM.setPinnedDMs(data.pinned_dms ?? []);
 	Relationships.loadRelationships(data.relationships ?? []);
-	// FavoriteItemCommands.handleReadyState(data.favorites); // xmppcord: no favorites over xmpp
+	// FavoriteItemCommands.handleReadyState(data.favorites); // fluxmpp: no favorites over xmpp
 	FavoritesCopies.start();
 	RtcRegions.setRegions(data.rtc_regions ?? []);
 	Users.handleGatewayReady(accountKey, data.user, {keepRestoredUsers: Initialization.isStale});

@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 /*
- * xmppcord: profile pictures. a pep avatar (xep-0084) when there is one, else the photo of the
+ * fluxmpp: profile pictures. a pep avatar (xep-0084) when there is one, else the photo of the
  * vcard (xep-0153), cached by hash so a reload shows them at once. fluxer knows a picture by its
  * hash, which these hashes are, and finds the picture through LocalMedia.ts. a key is a bare jid,
  * a room, or `room/nick` for someone in a room that hides who they are. ported from avatars.ts of
- * xmppcord
+ * the earlier client
  */
 
 import {buffer, fromBase64, toBase64, toHex} from '@app/xmpp/Bytes';

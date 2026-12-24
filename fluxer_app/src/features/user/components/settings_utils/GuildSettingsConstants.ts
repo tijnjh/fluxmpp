@@ -5,23 +5,23 @@ import {
 	INTEGRATIONS_DESCRIPTOR as INTEGRATIONS_CATEGORY_DESCRIPTOR,
 } from '@app/features/user/components/settings_utils/section_registry/SharedDescriptors';
 import {Permissions} from '@fluxer/constants/src/ChannelConstants';
-// import {GuildFeatures} from '@fluxer/constants/src/GuildConstants'; // xmppcord: unused
+// import {GuildFeatures} from '@fluxer/constants/src/GuildConstants'; // fluxmpp: unused
 import type {I18n, MessageDescriptor} from '@lingui/core';
 import {msg} from '@lingui/core/macro';
 import {GearIcon, type Icon, type IconWeight} from '@phosphor-icons/react';
 
-// import {BookOpenIcon, CompassIcon, HammerIcon, LinkIcon, ProhibitIcon, ShieldIcon, SmileyIcon, StickerIcon, TicketIcon, UserIcon, WebhooksLogoIcon} from '@phosphor-icons/react'; // xmppcord: unused
+// import {BookOpenIcon, CompassIcon, HammerIcon, LinkIcon, ProhibitIcon, ShieldIcon, SmileyIcon, StickerIcon, TicketIcon, UserIcon, WebhooksLogoIcon} from '@phosphor-icons/react'; // fluxmpp: unused
 
 // const EMOJI_DESCRIPTOR = msg({
 // 	message: 'Emoji',
 // 	context: 'community-settings-tab',
 // 	comment: 'Community settings tab for managing custom emoji uploaded to the community.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 // const STICKERS_DESCRIPTOR = msg({
 // 	message: 'Stickers',
 // 	context: 'community-settings-tab',
 // 	comment: 'Community settings tab for managing custom stickers uploaded to the community.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 const OVERVIEW_DESCRIPTOR = msg({
 	message: 'Overview',
 	context: 'community-settings-tab',
@@ -31,48 +31,48 @@ const OVERVIEW_DESCRIPTOR = msg({
 // 	message: 'Roles',
 // 	context: 'community-settings-tab',
 // 	comment: 'Community settings tab for role hierarchy and permission rules.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 // const MODERATION_DESCRIPTOR = msg({
 // 	message: 'Moderation',
 // 	context: 'community-settings-tab',
 // 	comment: 'Community settings tab for moderation and safety controls.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 // const ACTIVITY_LOG_DESCRIPTOR = msg({
 // 	message: 'Activity log',
 // 	context: 'community-settings-tab',
 // 	comment: 'Community settings tab showing activity log entries and moderation history.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 // const WEBHOOKS_DESCRIPTOR = msg({
 // 	message: 'Webhooks',
 // 	context: 'community-settings-tab',
 // 	comment: 'Community settings tab for configuring webhooks.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 // const VANITY_URL_DESCRIPTOR = msg({
 // 	message: 'Vanity URL',
 // 	context: 'community-settings-tab',
 // 	comment: 'Community settings tab for the community vanity/custom invite link.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 // const DISCOVERY_DESCRIPTOR = msg({
 // 	message: 'Explore',
 // 	context: 'community-settings-tab',
 // 	comment:
 // 		'Community settings tab for listing a community in Explore. Explore is the name of the feature, so use the same word as the Explore page heading.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 // const MEMBERS_DESCRIPTOR = msg({
 // 	message: 'Members',
 // 	context: 'community-settings-tab',
 // 	comment: 'Community settings tab for managing community members.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 // const INVITES_DESCRIPTOR = msg({
 // 	message: 'Invites',
 // 	context: 'community-settings-tab',
 // 	comment: 'Community settings tab for invite link management.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 // const BANS_DESCRIPTOR = msg({
 // 	message: 'Bans',
 // 	context: 'community-settings-tab',
 // 	comment: 'Community settings tab for banned users.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 
 export type GuildSettingsTabType =
 	| 'overview'
@@ -117,7 +117,7 @@ interface GuildSettingsTabDescriptor {
 }
 
 const GUILD_SETTINGS_TABS_DESCRIPTORS: Array<GuildSettingsTabDescriptor> = [
-	// xmppcord: a room has no roles, moderation, activity log, expressions, discovery, vanity url, webhooks, invites or bans
+	// fluxmpp: a room has no roles, moderation, activity log, expressions, discovery, vanity url, webhooks, invites or bans
 	{
 		type: 'overview',
 		category: 'guild_settings',

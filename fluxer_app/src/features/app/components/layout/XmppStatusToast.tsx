@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-// xmppcord: shows what the xmpp session does in the background, and when it is not connected. it
+// fluxmpp: shows what the xmpp session does in the background, and when it is not connected. it
 // floats over the page as a toast, so that the layout does not move when it comes and goes
 
 import styles from '@app/features/app/components/layout/XmppStatusToast.module.css';

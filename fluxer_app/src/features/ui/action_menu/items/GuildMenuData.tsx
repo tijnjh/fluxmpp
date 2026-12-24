@@ -7,7 +7,7 @@ import Authentication from '@app/features/auth/state/Authentication';
 import {CategoryCreateModal} from '@app/features/channel/components/modals/CategoryCreateModal';
 import {ChannelCreateModal} from '@app/features/channel/components/modals/ChannelCreateModal';
 import Channels from '@app/features/channel/state/Channels';
-// import {DELETE_MY_MESSAGES_DESCRIPTOR} from '@app/features/channel/utils/ChannelMessageDescriptors'; // xmppcord: unused
+// import {DELETE_MY_MESSAGES_DESCRIPTOR} from '@app/features/channel/utils/ChannelMessageDescriptors'; // fluxmpp: unused
 import {isLocationTabsActive} from '@app/features/desktop_tabs/state/DesktopTabsMode';
 import {COMMUNITY_RECORD_DESCRIPTOR, RecordDebugModal} from '@app/features/devtools/components/debug/RecordDebugModal';
 
@@ -24,7 +24,7 @@ import {useLeaveGuild} from '@app/features/guild/hooks/useLeaveGuild';
 import type {Guild} from '@app/features/guild/models/Guild';
 import GuildMatureContentAgree from '@app/features/guild/state/GuildMatureContentAgree';
 import {isStockCommunityGuild} from '@app/features/guild/utils/GuildCommunityUtils';
-// import {COPY_COMMUNITY_ID_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
+// import {COPY_COMMUNITY_ID_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // fluxmpp: unused
 import {
 	DEFAULT_UNREAD_BADGES_OPTION_DESCRIPTOR,
 	HIDE_MUTED_CHANNELS_DESCRIPTOR,
@@ -35,18 +35,18 @@ import {
 	RESET_MATURE_CONTENT_AGREE_STATE_DESCRIPTOR,
 	UNMUTE_COMMUNITY_DESCRIPTOR,
 } from '@app/features/i18n/utils/CommonMessageDescriptors';
-// import {CREATE_CATEGORY_DESCRIPTOR, CREATE_CHANNEL_DESCRIPTOR, PRIVACY_SETTINGS_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
+// import {CREATE_CATEGORY_DESCRIPTOR, CREATE_CHANNEL_DESCRIPTOR, PRIVACY_SETTINGS_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // fluxmpp: unused
 import {InviteModal} from '@app/features/invite/components/modals/InviteModal';
 import * as InviteUtils from '@app/features/invite/utils/InviteUtils';
-// import {REPORT_COMMUNITY_DESCRIPTOR} from '@app/features/moderation/utils/ModerationMessageDescriptors'; // xmppcord: unused
+// import {REPORT_COMMUNITY_DESCRIPTOR} from '@app/features/moderation/utils/ModerationMessageDescriptors'; // fluxmpp: unused
 import {openReportGuildModal} from '@app/features/moderation/utils/ReportActionUtils';
 import SelectedChannel from '@app/features/navigation/state/SelectedChannel';
-// import * as RouterUtils from '@app/features/navigation/utils/RouterUtils'; // xmppcord: unused
+// import * as RouterUtils from '@app/features/navigation/utils/RouterUtils'; // fluxmpp: unused
 import Permission from '@app/features/permissions/state/Permission';
 import * as ReadStateCommands from '@app/features/read_state/commands/ReadStateCommands';
 import ReadStates from '@app/features/read_state/state/ReadStates';
 import {getUnreadThreadIds} from '@app/features/threads/utils/ThreadViewUtils';
-// import {CopyIdIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
+// import {CopyIdIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // fluxmpp: unused
 import {
 	DebugChannelIcon,
 	LeaveIcon,
@@ -54,7 +54,7 @@ import {
 	MuteIcon,
 	NotificationSettingsIcon,
 } from '@app/features/ui/action_menu/ContextMenuIcons';
-// import {CreateCategoryIcon, CreateChannelIcon, DeleteIcon, EditProfileIcon, InviteIcon, PrivacySettingsIcon, ReportMessageIcon, SettingsIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
+// import {CreateCategoryIcon, CreateChannelIcon, DeleteIcon, EditProfileIcon, InviteIcon, PrivacySettingsIcon, ReportMessageIcon, SettingsIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // fluxmpp: unused
 import {openGuildInAdminPanel} from '@app/features/ui/action_menu/items/AdminPanelMenuItems';
 import {openInNewTabMenuItem} from '@app/features/ui/action_menu/items/OpenInNewTabMenuData';
 import {unreadBadgesSubmenu} from '@app/features/ui/action_menu/items/UnreadBadgesMenuData';
@@ -70,7 +70,7 @@ import type {
 } from '@app/features/ui/menu_bottom_sheet/MenuBottomSheet';
 import * as UserGuildSettingsCommands from '@app/features/user/commands/UserGuildSettingsCommands';
 import {getGuildSettingsTabs} from '@app/features/user/components/settings_utils/GuildSettingsConstants';
-// import {GUILD_SETTINGS_LABEL_DESCRIPTOR} from '@app/features/user/components/settings_utils/GuildSettingsConstants'; // xmppcord: unused
+// import {GUILD_SETTINGS_LABEL_DESCRIPTOR} from '@app/features/user/components/settings_utils/GuildSettingsConstants'; // fluxmpp: unused
 import AdvancedSettings from '@app/features/user/state/AdvancedSettings';
 import UserGuildSettings from '@app/features/user/state/UserGuildSettings';
 import UserSettings from '@app/features/user/state/UserSettings';
@@ -91,11 +91,11 @@ const COMMUNITY_DEBUG_DESCRIPTOR = msg({
 // const INVITE_MEMBERS_DESCRIPTOR = msg({
 // 	message: 'Invite members',
 // 	comment: 'Action label that opens the invite flow.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 // const EDIT_COMMUNITY_PROFILE_DESCRIPTOR = msg({
 // 	message: 'Edit community profile',
 // 	comment: 'Action that opens the community profile editor for the current member.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 const DEBUG_COMMUNITY_DESCRIPTOR = msg({
 	message: 'Debug community',
 	comment: 'Developer-mode action that opens the community debug modal.',
@@ -362,7 +362,7 @@ export function useGuildMenuData(guild: Guild, options: UseGuildMenuDataOptions)
 		}
 		const newTabItem = openInNewTabMenuItem(i18n, newTabRoute, onClose);
 		if (newTabItem !== null) quickActions.push(newTabItem);
-		// xmppcord: rooms have no fluxer invites, settings, channels, per community privacy or profiles, and can't be reported
+		// fluxmpp: rooms have no fluxer invites, settings, channels, per community privacy or profiles, and can't be reported
 		// 		if (canInvite) {
 		// 			quickActions.push({
 		// 				icon: <InviteIcon size={20} data-flx="ui.action-menu.items.guild-menu-data.groups.invite-icon" />,
@@ -474,7 +474,7 @@ export function useGuildMenuData(guild: Guild, options: UseGuildMenuDataOptions)
 		muteItems.push(hideMutedChannelsItem);
 		menuGroups.push({items: muteItems});
 		const dangerActions: Array<MenuItemType> = [
-			// xmppcord: messages in a room can't be deleted in bulk
+			// fluxmpp: messages in a room can't be deleted in bulk
 			// {
 			// 	icon: <DeleteIcon size={20} data-flx="ui.action-menu.items.guild-menu-data.groups.delete-icon" />,
 			// 	label: i18n._(DELETE_MY_MESSAGES_DESCRIPTOR),
@@ -520,7 +520,7 @@ export function useGuildMenuData(guild: Guild, options: UseGuildMenuDataOptions)
 			}
 			menuGroups.push({items: debugItems});
 		}
-		// xmppcord: ids mean nothing to others
+		// fluxmpp: ids mean nothing to others
 		// 		const utilityItems: Array<MenuItemType> = [
 		// 			{
 		// 				icon: <CopyIdIcon size={20} data-flx="ui.action-menu.items.guild-menu-data.groups.copy-id-icon" />,

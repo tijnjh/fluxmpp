@@ -20,9 +20,9 @@ import {EmojiPickerPopout} from '@app/features/emoji/components/popouts/EmojiPic
 import type {FlatEmoji} from '@app/features/emoji/types/EmojiTypes';
 import {buildCustomEmojiURL} from '@app/features/expressions/utils/CustomEmojiImageUrl';
 import {getEmojiDisplayData} from '@app/features/expressions/utils/SkinToneUtils';
-// import {COPY_MESSAGE_ID_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
-// import {COPY_MESSAGE_LINK_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
-// import {MARK_AS_UNREAD_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
+// import {COPY_MESSAGE_ID_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // fluxmpp: unused
+// import {COPY_MESSAGE_LINK_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // fluxmpp: unused
+// import {MARK_AS_UNREAD_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // fluxmpp: unused
 import {
 	ADD_REACTION_DESCRIPTOR,
 	DELETE_MESSAGE_DESCRIPTOR,
@@ -33,17 +33,17 @@ import {
 	TRY_AGAIN_DESCRIPTOR,
 	UNPIN_MESSAGE_DESCRIPTOR,
 } from '@app/features/i18n/utils/CommonMessageDescriptors';
-// import * as SavedMessageCommands from '@app/features/messaging/commands/SavedMessageCommands'; // xmppcord: unused
+// import * as SavedMessageCommands from '@app/features/messaging/commands/SavedMessageCommands'; // fluxmpp: unused
 import type {Message} from '@app/features/messaging/models/MessagingMessage';
-// import SavedMessageState from '@app/features/messaging/state/SavedMessageState'; // xmppcord: unused
+// import SavedMessageState from '@app/features/messaging/state/SavedMessageState'; // fluxmpp: unused
 import {createEnclosingMessageReturnFocusRef} from '@app/features/messaging/utils/MessageNodeSelectors';
 import {getEmojiNameWithColons, toReactionEmoji} from '@app/features/messaging/utils/ReactionUtils';
 import {ComponentBus} from '@app/features/platform/utils/ComponentBus';
 import {openCreateThread} from '@app/features/threads/commands/ThreadNavigation';
 import {CREATE_THREAD_DESCRIPTOR} from '@app/features/threads/utils/ThreadMessageDescriptors';
-// import {CopyIdIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
-// import {CopyLinkIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
-// import {MarkAsUnreadIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
+// import {CopyIdIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // fluxmpp: unused
+// import {CopyLinkIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // fluxmpp: unused
+// import {MarkAsUnreadIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // fluxmpp: unused
 import {
 	AddReactionIcon,
 	CreateThreadIcon,
@@ -302,7 +302,7 @@ const MessageActionBarCore: React.FC<MessageActionBarCoreProps> = observer(
 		const showsEditInTail = showFullActions
 			? canEditMessage || editBlock !== null
 			: canEditMessage || (editBlock !== null && !canReply);
-		// xmppcord: no bookmarks over xmpp
+		// fluxmpp: no bookmarks over xmpp
 		// 		const canBookmark = message.isUserMessage() && supportsInteractiveActions;
 		// 		const saved = SavedMessageState.get(message.id);
 		// 		useEffect(() => {
@@ -549,7 +549,7 @@ const MessageActionBarCore: React.FC<MessageActionBarCoreProps> = observer(
 												data-flx="channel.message-action-bar.message-action-bar-core.message-action-bar-button.debug-click"
 											/>
 										)}
-										{/* xmppcord: ids mean nothing to others
+										{/* fluxmpp: ids mean nothing to others
 										<MessageActionBarButton
 											icon={
 												<CopyIdIcon
@@ -561,7 +561,7 @@ const MessageActionBarCore: React.FC<MessageActionBarCoreProps> = observer(
 											onClick={handlers.handleCopyMessageId}
 											data-flx="channel.message-action-bar.message-action-bar-core.message-action-bar-button.copy-message-id"
 										/> */}
-										{/* xmppcord: a link to a message only works in this browser
+										{/* fluxmpp: a link to a message only works in this browser
 										{supportsInteractiveActions && (
 											<MessageActionBarButton
 												icon={
@@ -575,7 +575,7 @@ const MessageActionBarCore: React.FC<MessageActionBarCoreProps> = observer(
 												data-flx="channel.message-action-bar.message-action-bar-core.message-action-bar-button.copy-message-link"
 											/>
 										)} */}
-										{/* xmppcord: no read markers of fluxer over xmpp
+										{/* fluxmpp: no read markers of fluxer over xmpp
 										{!permissions.isPreviewing && (
 											<MessageActionBarButton
 												icon={
@@ -589,7 +589,7 @@ const MessageActionBarCore: React.FC<MessageActionBarCoreProps> = observer(
 												data-flx="channel.message-action-bar.message-action-bar-core.message-action-bar-button.mark-as-unread"
 											/>
 										)} */}
-										{/* xmppcord: no bookmarks over xmpp
+										{/* fluxmpp: no bookmarks over xmpp
 										{canBookmark && (
 											<MessageActionBarButton
 												icon={

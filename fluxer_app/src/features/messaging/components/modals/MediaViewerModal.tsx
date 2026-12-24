@@ -727,7 +727,7 @@ const MediaViewerModalComponent: FC = observer(() => {
 		);
 	};
 	const downloadHidden = isMediaDownloadHidden(channelId ?? message?.channelId, currentItem.type);
-	// xmppcord: no favorites over xmpp
+	// fluxmpp: no favorites over xmpp
 	const canFavoriteCurrentItem =
 		false &&
 		Boolean(channelId) &&

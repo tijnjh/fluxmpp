@@ -80,7 +80,7 @@ export function isNewMessageGroup(
 	if (timeDiff > MESSAGE_GROUP_TIMEOUT) {
 		return true;
 	}
-	// xmppcord: the lock in the heading is for every message below it
+	// fluxmpp: the lock in the heading is for every message below it
 	if (encryptionDiffers(prevMessage.id, currentMessage.id)) {
 		return true;
 	}

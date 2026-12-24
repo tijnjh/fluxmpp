@@ -65,7 +65,7 @@ function AuthLoginMethodButton({action}: AuthLoginMethodButtonProps) {
 export function AuthLoginMethodPicker({
 	footerAction,
 	primaryAction,
-	// registerAction, // xmppcord: unused
+	// registerAction, // fluxmpp: unused
 	secondaryActions,
 }: AuthLoginMethodPickerProps) {
 	const hasFooterAction = isAuthRenderableNode(footerAction);
@@ -116,7 +116,7 @@ export function AuthLoginMethodPicker({
 				/>
 			</flx-auth-login-method-picker-primary>
 			{renderSecondaryActions()}
-			{/* xmppcord: accounts are made on the xmpp server, not here */}
+			{/* fluxmpp: accounts are made on the xmpp server, not here */}
 			{/* {registerAction} */}
 			{renderFooter()}
 		</flx-auth-login-method-picker>

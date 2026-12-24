@@ -93,7 +93,7 @@ export function useMediaFavorite({
 		],
 	);
 	const {toggle: toggleFavoriteItem, isFavorited} = useFavoriteToggle(favoriteTarget);
-	// xmppcord: no favorites over xmpp
+	// fluxmpp: no favorites over xmpp
 	const canFavorite = false && favoriteTarget !== null;
 	const toggleFavorite = useCallback(
 		async (e?: React.MouseEvent) => {

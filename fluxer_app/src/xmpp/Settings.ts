@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 /*
- * xmppcord: the user settings that fluxer keeps on its server. xmpp has no place for them, so this
+ * fluxmpp: the user settings that fluxer keeps on its server. xmpp has no place for them, so this
  * browser keeps them, and answers as the server does. without this the app never says that the
  * settings are loaded, and then it does not save any preference
  */

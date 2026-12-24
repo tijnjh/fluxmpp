@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-// import Accessibility from '@app/features/accessibility/state/Accessibility'; // xmppcord: unused
-// import {ConfirmModal} from '@app/features/app/components/dialogs/ConfirmModal'; // xmppcord: unused
+// import Accessibility from '@app/features/accessibility/state/Accessibility'; // fluxmpp: unused
+// import {ConfirmModal} from '@app/features/app/components/dialogs/ConfirmModal'; // fluxmpp: unused
 import {SettingsSection} from '@app/features/app/components/dialogs/shared/SettingsSection';
-// import {CANCEL_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
+// import {CANCEL_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // fluxmpp: unused
 import Keybind from '@app/features/input/state/InputKeybind';
 import {formatKeyCombo} from '@app/features/input/utils/KeybindUtils';
 import {remFromPx} from '@app/features/theme/layout/RemFromPx';
@@ -13,12 +13,12 @@ import * as ThemeSettingsCommands from '@app/features/theme_settings/commands/Th
 import {TrustedSitesSettings} from '@app/features/theme_settings/components/TrustedSitesSettings';
 import {canTrustSites} from '@app/features/theme_settings/state/TrustedSites';
 import styles from '@app/features/theme_settings/ThemesTab.module.css';
-// import {SYNC_CUSTOM_CSS_ACROSS_DEVICES_DESCRIPTOR} from '@app/features/theme_settings/utils/ThemeSettingsMessageDescriptors'; // xmppcord: unused
+// import {SYNC_CUSTOM_CSS_ACROSS_DEVICES_DESCRIPTOR} from '@app/features/theme_settings/utils/ThemeSettingsMessageDescriptors'; // fluxmpp: unused
 import {OPEN_QUICK_CSS_EDITOR_DESCRIPTOR} from '@app/features/theme_settings/utils/ThemeSettingsMessageDescriptors';
 import {Button} from '@app/features/ui/button/Button';
-// import * as ModalCommands from '@app/features/ui/commands/ModalCommands'; // xmppcord: unused
-// import {modal} from '@app/features/ui/commands/ModalCommands'; // xmppcord: unused
-// import {Switch} from '@app/features/ui/components/form/FormSwitch'; // xmppcord: unused
+// import * as ModalCommands from '@app/features/ui/commands/ModalCommands'; // fluxmpp: unused
+// import {modal} from '@app/features/ui/commands/ModalCommands'; // fluxmpp: unused
+// import {Switch} from '@app/features/ui/components/form/FormSwitch'; // fluxmpp: unused
 import MobileLayout from '@app/features/ui/state/MobileLayout';
 import {QUICK_CSS_SECTION_DESCRIPTOR} from '@app/features/user/components/settings_utils/section_registry/ThemesSections';
 import {msg} from '@lingui/core/macro';
@@ -57,20 +57,20 @@ const OPEN_HINT_DESCRIPTOR = msg({
 // const SYNC_CUSTOM_CSS_ACROSS_DEVICES_DESCRIPTION_DESCRIPTOR = msg({
 // 	message: 'Only the CSS text is synced. Uploaded assets and local file references stay on this device.',
 // 	comment: 'Description of the "Sync custom CSS across devices" switch in Settings > Themes.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 // const SYNC_CUSTOM_CSS_DESCRIPTOR = msg({
 // 	message: 'Sync custom CSS?',
 // 	comment: 'Confirmation title before turning on custom CSS sync in Settings > Themes.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 // const SYNC_CUSTOM_CSS_CONFIRM_DESCRIPTION_DESCRIPTOR = msg({
 // 	message:
 // 		'Only the CSS text is synced across devices. Uploaded assets, desktop file references, fonts, and media stay on this device.',
 // 	comment: 'Confirmation text before turning on custom CSS sync in Settings > Themes.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 // const SYNC_CSS_TEXT_DESCRIPTOR = msg({
 // 	message: 'Sync CSS text',
 // 	comment: 'Confirm button that turns on custom CSS sync in Settings > Themes.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 
 function countLines(css: string | null): number {
 	if (!css || css.trim().length === 0) return 0;
@@ -100,7 +100,7 @@ export const QuickCssSection: React.FC = observer(() => {
 	// 			/>
 	// 		)),
 	// 	);
-	// }; // xmppcord: unused
+	// }; // fluxmpp: unused
 	return (
 		<SettingsSection
 			id="quick-css"
@@ -139,7 +139,7 @@ export const QuickCssSection: React.FC = observer(() => {
 					</div>
 				)}
 			</div>
-			{/* xmppcord: settings stay in this browser, there is nothing to sync the css with
+			{/* fluxmpp: settings stay in this browser, there is nothing to sync the css with
 			{target === 'account' ? (
 				<Switch
 					label={i18n._(SYNC_CUSTOM_CSS_ACROSS_DEVICES_DESCRIPTOR)}

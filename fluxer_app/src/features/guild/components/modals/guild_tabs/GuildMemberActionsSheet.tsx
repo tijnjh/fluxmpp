@@ -3,15 +3,15 @@
 import RuntimeConfig from '@app/features/app/state/RuntimeConfig';
 import Authentication from '@app/features/auth/state/Authentication';
 import * as PrivateChannelCommands from '@app/features/channel/commands/PrivateChannelCommands';
-// import {canReportMessage} from '@app/features/channel/components/MessageActionUtils'; // xmppcord: unused
+// import {canReportMessage} from '@app/features/channel/components/MessageActionUtils'; // fluxmpp: unused
 import styles from '@app/features/guild/components/modals/guild_tabs/GuildMemberActionsSheet.module.css';
 import {ManageRolesBottomSheet} from '@app/features/guild/components/RoleManagement';
 import {
 	resolveGuildScopedModerationActionKeys,
 	useGuildMemberModerationCapabilities,
 } from '@app/features/guild/utils/GuildModerationCapabilityUtils';
-// import {COPY_USER_ID_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
-// import {REPORT_MESSAGE_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
+// import {COPY_USER_ID_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // fluxmpp: unused
+// import {REPORT_MESSAGE_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // fluxmpp: unused
 import {
 	CHANGE_NICKNAME_DESCRIPTOR,
 	OPEN_DM_DESCRIPTOR,
@@ -24,18 +24,18 @@ import {BanMemberModal} from '@app/features/moderation/components/modals/BanMemb
 import {KickMemberModal} from '@app/features/moderation/components/modals/KickMemberModal';
 import {RemoveTimeoutModal} from '@app/features/moderation/components/modals/RemoveTimeoutModal';
 import {TimeoutMemberSheet} from '@app/features/moderation/components/modals/TimeoutMemberSheet';
-// import {BLOCK_DESCRIPTOR} from '@app/features/moderation/utils/ModerationMessageDescriptors'; // xmppcord: unused
+// import {BLOCK_DESCRIPTOR} from '@app/features/moderation/utils/ModerationMessageDescriptors'; // fluxmpp: unused
 import {
 	BAN_ACTION_DESCRIPTOR,
 	REMOVE_TIMEOUT_DESCRIPTOR,
 	TIMEOUT_DESCRIPTOR,
 } from '@app/features/moderation/utils/ModerationMessageDescriptors';
-// import {openReportMessageModal} from '@app/features/moderation/utils/ReportActionUtils'; // xmppcord: unused
+// import {openReportMessageModal} from '@app/features/moderation/utils/ReportActionUtils'; // fluxmpp: unused
 import * as PermissionUtils from '@app/features/permissions/utils/PermissionUtils';
 import {Logger} from '@app/features/platform/utils/AppLogger';
 import Relationships from '@app/features/relationship/state/Relationships';
 import * as RelationshipActionUtils from '@app/features/relationship/utils/RelationshipActionUtils';
-// import {UNBLOCK_USER_ACTION_DESCRIPTOR} from '@app/features/relationship/utils/RelationshipMessageDescriptors'; // xmppcord: unused
+// import {UNBLOCK_USER_ACTION_DESCRIPTOR} from '@app/features/relationship/utils/RelationshipMessageDescriptors'; // fluxmpp: unused
 import {
 	ACCEPT_FRIEND_REQUEST_DESCRIPTOR,
 	REMOVE_FRIEND_DESCRIPTOR,
@@ -43,7 +43,7 @@ import {
 import {canOpenUsersInAdminPanel, openUserInAdminPanel} from '@app/features/ui/action_menu/items/AdminPanelMenuItems';
 import * as ModalCommands from '@app/features/ui/commands/ModalCommands';
 import {modal} from '@app/features/ui/commands/ModalCommands';
-// import * as TextCopyCommands from '@app/features/ui/commands/TextCopyCommands'; // xmppcord: unused
+// import * as TextCopyCommands from '@app/features/ui/commands/TextCopyCommands'; // fluxmpp: unused
 import {StatusAwareAvatar} from '@app/features/ui/components/StatusAwareAvatar';
 import {MenuBottomSheet, type MenuGroupType} from '@app/features/ui/menu_bottom_sheet/MenuBottomSheet';
 import {ChangeNicknameModal} from '@app/features/user/components/modals/ChangeNicknameModal';
@@ -53,18 +53,18 @@ import Users from '@app/features/user/state/Users';
 import {canPerform} from '@app/features/user/utils/AccountGates';
 import {blockedDmConfirmModal} from '@app/features/user/utils/DMActionUtils';
 import * as NicknameUtils from '@app/features/user/utils/NicknameUtils';
-// import * as CallUtils from '@app/features/voice/utils/CallUtils'; // xmppcord: unused
-// import {hasActiveDirectCallWithUser} from '@app/features/voice/utils/PrivateCallMenuUtils'; // xmppcord: unused
-// import {VOICE_CALL_DESCRIPTOR} from '@app/features/voice/utils/VoiceMessageDescriptors'; // xmppcord: unused
+// import * as CallUtils from '@app/features/voice/utils/CallUtils'; // fluxmpp: unused
+// import {hasActiveDirectCallWithUser} from '@app/features/voice/utils/PrivateCallMenuUtils'; // fluxmpp: unused
+// import {VOICE_CALL_DESCRIPTOR} from '@app/features/voice/utils/VoiceMessageDescriptors'; // fluxmpp: unused
 import {TierGatedActions} from '@fluxer/constants/src/AccountTierConstants';
 import {Permissions} from '@fluxer/constants/src/ChannelConstants';
 import {RelationshipTypes} from '@fluxer/constants/src/UserConstants';
 import {msg} from '@lingui/core/macro';
 import {useLingui} from '@lingui/react/macro';
-// import {FlagIcon} from '@phosphor-icons/react'; // xmppcord: unused
-// import {IdentificationCardIcon} from '@phosphor-icons/react'; // xmppcord: unused
-// import {ProhibitIcon} from '@phosphor-icons/react'; // xmppcord: unused
-// import {VideoCameraIcon} from '@phosphor-icons/react'; // xmppcord: unused
+// import {FlagIcon} from '@phosphor-icons/react'; // fluxmpp: unused
+// import {IdentificationCardIcon} from '@phosphor-icons/react'; // fluxmpp: unused
+// import {ProhibitIcon} from '@phosphor-icons/react'; // fluxmpp: unused
+// import {VideoCameraIcon} from '@phosphor-icons/react'; // fluxmpp: unused
 import {
 	ArrowSquareOutIcon,
 	ChatTeardropIcon,
@@ -166,7 +166,7 @@ export const GuildMemberActionsSheet: FC<GuildMemberActionsSheetProps> = observe
 		// 			}
 		// 		})();
 		// 	});
-		// }; // xmppcord: unused
+		// }; // fluxmpp: unused
 		const handleChangeNickname = () => {
 			ModalCommands.pushAfterBottomSheetClose(
 				onClose,
@@ -198,12 +198,12 @@ export const GuildMemberActionsSheet: FC<GuildMemberActionsSheetProps> = observe
 		// 	ModalCommands.runAfterBottomSheetClose(onClose, () =>
 		// 		RelationshipActionUtils.showBlockUserConfirmation(i18n, user),
 		// 	);
-		// }; // xmppcord: unused
+		// }; // fluxmpp: unused
 		// const handleUnblockUser = () => {
 		// 	ModalCommands.runAfterBottomSheetClose(onClose, () =>
 		// 		RelationshipActionUtils.showUnblockUserConfirmation(i18n, user),
 		// 	);
-		// }; // xmppcord: unused
+		// }; // fluxmpp: unused
 		const handleKickMember = () => {
 			ModalCommands.pushAfterBottomSheetClose(
 				onClose,
@@ -231,7 +231,7 @@ export const GuildMemberActionsSheet: FC<GuildMemberActionsSheetProps> = observe
 		// const handleCopyUserId = () => {
 		// 	TextCopyCommands.copy(i18n, user.id, true);
 		// 	onClose();
-		// }; // xmppcord: unused
+		// }; // fluxmpp: unused
 		const handleOpenInAdminPanel = () => {
 			onClose();
 			openUserInAdminPanel(user.id);
@@ -244,7 +244,7 @@ export const GuildMemberActionsSheet: FC<GuildMemberActionsSheetProps> = observe
 		// 		return;
 		// 	}
 		// 	ModalCommands.runAfterBottomSheetClose(onClose, () => openReportMessageModal(message));
-		// }; // xmppcord: unused
+		// }; // fluxmpp: unused
 		const menuGroups: Array<MenuGroupType> = [];
 		const profileItems = [
 			{
@@ -261,7 +261,7 @@ export const GuildMemberActionsSheet: FC<GuildMemberActionsSheetProps> = observe
 				label: isBlocked ? i18n._(OPEN_DM_DESCRIPTOR) : i18n._(MESSAGE_DESCRIPTOR),
 				onClick: isBlocked ? handleOpenBlockedDm : handleMessage,
 			});
-			// xmppcord: no calls over xmpp
+			// fluxmpp: no calls over xmpp
 			// if (!isBot && relationshipType === RelationshipTypes.FRIEND && !hasActiveDirectCallWithUser(user.id)) {
 			// 	profileItems.push({
 			// 		icon: (
@@ -409,7 +409,7 @@ export const GuildMemberActionsSheet: FC<GuildMemberActionsSheetProps> = observe
 			}
 			menuGroups.push({items: moderationItems});
 		}
-		// xmppcord: contacts can not be blocked here yet, and there is nobody to report to
+		// fluxmpp: contacts can not be blocked here yet, and there is nobody to report to
 		// if (!isCurrentUser) {
 		// 	const reportBlockItems = [
 		// 		...(message && canReportMessage(message)
@@ -448,7 +448,7 @@ export const GuildMemberActionsSheet: FC<GuildMemberActionsSheetProps> = observe
 		// }
 		menuGroups.push({
 			items: [
-				// xmppcord: ids mean nothing to others
+				// fluxmpp: ids mean nothing to others
 				// {
 				// 	icon: (
 				// 		<IdentificationCardIcon

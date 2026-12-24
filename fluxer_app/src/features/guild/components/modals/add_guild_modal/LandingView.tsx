@@ -3,16 +3,16 @@
 import * as Modal from '@app/features/app/components/dialogs/Modal';
 import RuntimeConfig from '@app/features/app/state/RuntimeConfig';
 import styles from '@app/features/guild/components/modals/AddGuildModal.module.css';
-// import {IMPORT_THE_OTHER_PLATFORM_TEMPLATE_DESCRIPTOR} from '@app/features/guild/components/modals/add_guild_modal/shared'; // xmppcord: unused
+// import {IMPORT_THE_OTHER_PLATFORM_TEMPLATE_DESCRIPTOR} from '@app/features/guild/components/modals/add_guild_modal/shared'; // fluxmpp: unused
 import type {AddGuildModalView} from '@app/features/guild/components/modals/add_guild_modal/shared';
 import {
 	CREATE_COMMUNITY_DESCRIPTOR,
 	JOIN_COMMUNITY_DESCRIPTOR,
 } from '@app/features/i18n/utils/CommonMessageDescriptors';
 import {remFromPx} from '@app/features/theme/layout/RemFromPx';
-// import {THE_OTHER_PLATFORM} from '@fluxer/constants/src/ExternalPlatformConstants'; // xmppcord: unused
+// import {THE_OTHER_PLATFORM} from '@fluxer/constants/src/ExternalPlatformConstants'; // fluxmpp: unused
 import {Trans, useLingui} from '@lingui/react/macro';
-// import {DownloadSimpleIcon} from '@phosphor-icons/react'; // xmppcord: unused
+// import {DownloadSimpleIcon} from '@phosphor-icons/react'; // fluxmpp: unused
 import {HouseIcon, LinkIcon} from '@phosphor-icons/react';
 import {observer} from 'mobx-react-lite';
 import type React from 'react';
@@ -65,7 +65,7 @@ export const LandingView = observer(({onViewChange}: {onViewChange: (view: AddGu
 						data-flx="guild.add-guild-modal.landing-view.action-button.view-change--2"
 					/>
 				</div>
-				{/* xmppcord: a room has no template
+				{/* fluxmpp: a room has no template
 				<ActionButton
 					onClick={() => onViewChange('import_template')}
 					icon={

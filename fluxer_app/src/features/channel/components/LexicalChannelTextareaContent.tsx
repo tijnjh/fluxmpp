@@ -322,7 +322,7 @@ export const LexicalChannelTextareaContent = observer(
 			}
 			setIsFocused(false);
 		}, [inputSuppressed]);
-		// xmppcord: no gifs, saved media or stickers over xmpp
+		// fluxmpp: no gifs, saved media or stickers over xmpp
 		// const showGifButton = Accessibility.showGifButton && RuntimeConfig.gifEnabled;
 		// const showMemesButton = Accessibility.showMemesButton;
 		// const showStickersButton = Accessibility.showStickersButton;

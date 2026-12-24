@@ -1,21 +1,21 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-// import {GuildSettingsModal, UserSettingsModal} from '@app/features/app/components/dialogs/LoadableSettingsModals'; // xmppcord: unused
+// import {GuildSettingsModal, UserSettingsModal} from '@app/features/app/components/dialogs/LoadableSettingsModals'; // fluxmpp: unused
 import {useRovingFocusList} from '@app/features/app/hooks/useRovingFocusList';
-// import RuntimeConfig from '@app/features/app/state/RuntimeConfig'; // xmppcord: unused
+// import RuntimeConfig from '@app/features/app/state/RuntimeConfig'; // fluxmpp: unused
 import Authentication from '@app/features/auth/state/Authentication';
-// import {CategoryCreateModal} from '@app/features/channel/components/modals/CategoryCreateModal'; // xmppcord: unused
-// import {ChannelCreateModal} from '@app/features/channel/components/modals/ChannelCreateModal'; // xmppcord: unused
-// import {DELETE_MY_MESSAGES_DESCRIPTOR} from '@app/features/channel/utils/ChannelMessageDescriptors'; // xmppcord: unused
+// import {CategoryCreateModal} from '@app/features/channel/components/modals/CategoryCreateModal'; // fluxmpp: unused
+// import {ChannelCreateModal} from '@app/features/channel/components/modals/ChannelCreateModal'; // fluxmpp: unused
+// import {DELETE_MY_MESSAGES_DESCRIPTOR} from '@app/features/channel/utils/ChannelMessageDescriptors'; // fluxmpp: unused
 import {joinVisitedGuild, leaveVisit} from '@app/features/guild/commands/GuildVisitCommands';
 import {GuildNotificationSettingsModal} from '@app/features/guild/components/modals/GuildNotificationSettingsModal';
-// import {GuildPrivacySettingsModal} from '@app/features/guild/components/modals/GuildPrivacySettingsModal'; // xmppcord: unused
+// import {GuildPrivacySettingsModal} from '@app/features/guild/components/modals/GuildPrivacySettingsModal'; // fluxmpp: unused
 import styles from '@app/features/guild/components/popouts/GuildHeaderPopout.module.css';
 import {
 	JOIN_COMMUNITY_DESCRIPTOR,
 	STOP_PREVIEWING_DESCRIPTOR,
 } from '@app/features/guild/components/visits/GuildPreviewNagbar';
-// import {useDeleteMyMessagesInGuild} from '@app/features/guild/hooks/useDeleteMyMessagesInGuild'; // xmppcord: unused
+// import {useDeleteMyMessagesInGuild} from '@app/features/guild/hooks/useDeleteMyMessagesInGuild'; // fluxmpp: unused
 import {useLeaveGuild} from '@app/features/guild/hooks/useLeaveGuild';
 import type {Guild} from '@app/features/guild/models/Guild';
 import {isStockCommunityGuild} from '@app/features/guild/utils/GuildCommunityUtils';
@@ -24,10 +24,10 @@ import {
 	LEAVE_COMMUNITY_DESCRIPTOR,
 	NOTIFICATION_SETTINGS_DESCRIPTOR,
 } from '@app/features/i18n/utils/CommonMessageDescriptors';
-// import {CREATE_CATEGORY_DESCRIPTOR, CREATE_CHANNEL_DESCRIPTOR, PRIVACY_SETTINGS_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
+// import {CREATE_CATEGORY_DESCRIPTOR, CREATE_CHANNEL_DESCRIPTOR, PRIVACY_SETTINGS_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // fluxmpp: unused
 import {isKeyboardActivationKey} from '@app/features/input/utils/KeyboardUtils';
-// import {InviteModal} from '@app/features/invite/components/modals/InviteModal'; // xmppcord: unused
-// import * as InviteUtils from '@app/features/invite/utils/InviteUtils'; // xmppcord: unused
+// import {InviteModal} from '@app/features/invite/components/modals/InviteModal'; // fluxmpp: unused
+// import * as InviteUtils from '@app/features/invite/utils/InviteUtils'; // fluxmpp: unused
 import Permission from '@app/features/permissions/state/Permission';
 import {Checkbox} from '@app/features/ui/checkbox/Checkbox';
 import * as ModalCommands from '@app/features/ui/commands/ModalCommands';
@@ -35,15 +35,15 @@ import {modal} from '@app/features/ui/commands/ModalCommands';
 import * as PopoutCommands from '@app/features/ui/commands/PopoutCommands';
 import FocusRing from '@app/features/ui/focus_ring/FocusRing';
 import * as UserGuildSettingsCommands from '@app/features/user/commands/UserGuildSettingsCommands';
-// import {GUILD_SETTINGS_LABEL_DESCRIPTOR} from '@app/features/user/components/settings_utils/GuildSettingsConstants'; // xmppcord: unused
+// import {GUILD_SETTINGS_LABEL_DESCRIPTOR} from '@app/features/user/components/settings_utils/GuildSettingsConstants'; // fluxmpp: unused
 import UserGuildSettings from '@app/features/user/state/UserGuildSettings';
-// import Users from '@app/features/user/state/Users'; // xmppcord: unused
-// import {canOpenProfileEditor} from '@app/features/user/utils/ProfileEditAccess'; // xmppcord: unused
+// import Users from '@app/features/user/state/Users'; // fluxmpp: unused
+// import {canOpenProfileEditor} from '@app/features/user/utils/ProfileEditAccess'; // fluxmpp: unused
 import {Permissions} from '@fluxer/constants/src/ChannelConstants';
-// import {msg} from '@lingui/core/macro'; // xmppcord: unused
+// import {msg} from '@lingui/core/macro'; // fluxmpp: unused
 import {useLingui} from '@lingui/react/macro';
 import {BellIcon, DoorOpenIcon, type Icon, SignOutIcon} from '@phosphor-icons/react';
-// import {FolderPlusIcon, GearIcon, PlusCircleIcon, ShieldIcon, TrashIcon, UserCircleIcon, UserPlusIcon} from '@phosphor-icons/react'; // xmppcord: unused
+// import {FolderPlusIcon, GearIcon, PlusCircleIcon, ShieldIcon, TrashIcon, UserCircleIcon, UserPlusIcon} from '@phosphor-icons/react'; // fluxmpp: unused
 import {clsx} from 'clsx';
 import {observer} from 'mobx-react-lite';
 import type React from 'react';
@@ -52,11 +52,11 @@ import {useCallback} from 'react';
 // const INVITE_MEMBERS_DESCRIPTOR = msg({
 // 	message: 'Invite members',
 // 	comment: 'Button or menu action label in the guild header popout. Keep it concise.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 // const EDIT_COMMUNITY_PROFILE_DESCRIPTOR = msg({
 // 	message: 'Edit community profile',
 // 	comment: 'Button or menu action label in the guild header popout. Keep it concise.',
-// }); // xmppcord: unused
+// }); // fluxmpp: unused
 const releaseHoverFocus = (event: React.MouseEvent<HTMLElement>) => {
 	const item = event.currentTarget;
 	if (document.activeElement !== item) return;
@@ -153,10 +153,10 @@ export const GuildHeaderPopoutCheckboxItem = observer(
 );
 export const GuildHeaderPopout = observer(({guild}: {guild: Guild}) => {
 	const {i18n} = useLingui();
-	// const canManageGuild = Permission.can(Permissions.MANAGE_GUILD, {guildId: guild.id}); // xmppcord: unused
-	// const canManageChannels = Permission.can(Permissions.MANAGE_CHANNELS, {guildId: guild.id}); // xmppcord: unused
-	// const invitableChannelId = InviteUtils.getInvitableChannelId(guild.id); // xmppcord: unused
-	// const canInvite = InviteUtils.canInviteToChannel(invitableChannelId, guild.id); // xmppcord: unused
+	// const canManageGuild = Permission.can(Permissions.MANAGE_GUILD, {guildId: guild.id}); // fluxmpp: unused
+	// const canManageChannels = Permission.can(Permissions.MANAGE_CHANNELS, {guildId: guild.id}); // fluxmpp: unused
+	// const invitableChannelId = InviteUtils.getInvitableChannelId(guild.id); // fluxmpp: unused
+	// const canInvite = InviteUtils.canInviteToChannel(invitableChannelId, guild.id); // fluxmpp: unused
 	const canManageRoles = Permission.can(Permissions.MANAGE_ROLES, {guildId: guild.id});
 	const canViewAuditLog = Permission.can(Permissions.VIEW_AUDIT_LOG, {guildId: guild.id});
 	const canManageWebhooks = Permission.can(Permissions.MANAGE_WEBHOOKS, {guildId: guild.id});
@@ -164,9 +164,9 @@ export const GuildHeaderPopout = observer(({guild}: {guild: Guild}) => {
 	const canCreateExpressions = Permission.can(Permissions.CREATE_EXPRESSIONS, {guildId: guild.id});
 	const canBanMembers = Permission.can(Permissions.BAN_MEMBERS, {guildId: guild.id});
 	// const canAccessGuildSettings =
-	// 	canManageGuild || // xmppcord: unused
+	// 	canManageGuild || // fluxmpp: unused
 	canManageRoles || canViewAuditLog || canManageWebhooks || canManageEmojis || canCreateExpressions || canBanMembers;
-	// const canEditCommunityProfile = canOpenProfileEditor(Users.getCurrentUser()); // xmppcord: unused
+	// const canEditCommunityProfile = canOpenProfileEditor(Users.getCurrentUser()); // fluxmpp: unused
 	const settings = UserGuildSettings.getSettingsForScope(guild.id);
 	const hideMutedChannels = settings?.hide_muted_channels ?? false;
 	const handleToggleHideMutedChannels = useCallback(
@@ -182,7 +182,7 @@ export const GuildHeaderPopout = observer(({guild}: {guild: Guild}) => {
 		focusableSelector: '[data-roving-focus="true"]',
 	});
 	const leaveGuild = useLeaveGuild();
-	// const deleteMyMessagesInGuild = useDeleteMyMessagesInGuild(); // xmppcord: unused
+	// const deleteMyMessagesInGuild = useDeleteMyMessagesInGuild(); // fluxmpp: unused
 	if (guild.visiting) {
 		return (
 			<div
@@ -220,7 +220,7 @@ export const GuildHeaderPopout = observer(({guild}: {guild: Guild}) => {
 			data-autofocus
 			data-flx="guild.guild-header-popout.container"
 		>
-			{/* xmppcord: rooms have no fluxer invites, settings, channels, per community privacy or profiles
+			{/* fluxmpp: rooms have no fluxer invites, settings, channels, per community privacy or profiles
 			{canInvite && (
 				<GuildHeaderPopoutItem
 					icon={UserPlusIcon}
@@ -341,7 +341,7 @@ export const GuildHeaderPopout = observer(({guild}: {guild: Guild}) => {
 			/>
 			{!guild.isOwner(Authentication.currentUserId) && (
 				<>
-					{/* xmppcord: messages in a room can't be deleted in bulk
+					{/* fluxmpp: messages in a room can't be deleted in bulk
 					<GuildHeaderPopoutItem
 						danger={true}
 						icon={TrashIcon}

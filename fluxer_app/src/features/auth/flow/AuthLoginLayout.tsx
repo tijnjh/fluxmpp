@@ -538,7 +538,7 @@ export const AuthLoginLayout = observer(function AuthLoginLayout({
 		advancePermission: advanceClientPermission,
 		skipPermission: skipClientPermission,
 	} = useDesktopClientIntroFlow(shouldUseDesktopClientSetup);
-	// xmppcord: the instance runs in the page, there is no other to choose
+	// fluxmpp: the instance runs in the page, there is no other to choose
 	// const shouldShowInstanceStep = shouldShowInstanceSelector && !hasCompletedInstanceStep;
 	const shouldShowInstanceStep = false && shouldShowInstanceSelector && !hasCompletedInstanceStep;
 	const handleLoginSuccess = useCallback(
@@ -1119,7 +1119,7 @@ export const AuthLoginLayout = observer(function AuthLoginLayout({
 				isLoading={isLoading}
 				fieldErrors={fieldErrors}
 				submitLabel={i18n._(SIGN_IN_DESCRIPTOR)}
-				// xmppcord: passwords are reset on the xmpp server, not here
+				// fluxmpp: passwords are reset on the xmpp server, not here
 				// forgotPasswordLink={forgotPasswordLink}
 				forgotPasswordLink={false && forgotPasswordLink}
 				identifierField={identifierField}

@@ -9,7 +9,7 @@ import * as PrivateChannelCommands from '@app/features/channel/commands/PrivateC
 import {ActionButton} from '@app/features/channel/components/friends/ActionButton';
 import styles from '@app/features/channel/components/friends/FriendListItem.module.css';
 import {openInLocationTabFromEvent} from '@app/features/desktop_tabs/utils/OpenInLocationTab';
-// import {MORE_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
+// import {MORE_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // fluxmpp: unused
 import {CANCEL_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors';
 import {isKeyboardActivationKey, stopPropagationOnEnterSpace} from '@app/features/input/utils/KeyboardUtils';
 import {Logger} from '@app/features/platform/utils/AppLogger';
@@ -26,16 +26,16 @@ import {
 	OUTGOING_FRIEND_REQUEST_STATUS_DESCRIPTOR,
 } from '@app/features/relationship/utils/RelationshipMessageDescriptors';
 import {remFromPx} from '@app/features/theme/layout/RemFromPx';
-// import {StartVideoCallMenuItem, StartVoiceCallMenuItem} from '@app/features/ui/action_menu/items/CallMenuItems'; // xmppcord: unused
-// import {RemoveFriendMenuItem} from '@app/features/ui/action_menu/items/RelationshipMenuItems'; // xmppcord: unused
-// import {MenuGroup} from '@app/features/ui/action_menu/MenuGroup'; // xmppcord: unused
+// import {StartVideoCallMenuItem, StartVoiceCallMenuItem} from '@app/features/ui/action_menu/items/CallMenuItems'; // fluxmpp: unused
+// import {RemoveFriendMenuItem} from '@app/features/ui/action_menu/items/RelationshipMenuItems'; // fluxmpp: unused
+// import {MenuGroup} from '@app/features/ui/action_menu/MenuGroup'; // fluxmpp: unused
 import {UserContextMenu} from '@app/features/ui/action_menu/UserContextMenu';
 import * as ContextMenuCommands from '@app/features/ui/commands/ContextMenuCommands';
 import * as ModalCommands from '@app/features/ui/commands/ModalCommands';
 import {modal} from '@app/features/ui/commands/ModalCommands';
 import {StatusAwareAvatar} from '@app/features/ui/components/StatusAwareAvatar';
 import FocusRing from '@app/features/ui/focus_ring/FocusRing';
-// import {useContextMenuTrigger} from '@app/features/ui/hooks/useContextMenuTrigger'; // xmppcord: unused
+// import {useContextMenuTrigger} from '@app/features/ui/hooks/useContextMenuTrigger'; // fluxmpp: unused
 import ContextMenu, {isContextMenuNodeTarget} from '@app/features/ui/state/ContextMenu';
 import Users from '@app/features/user/state/Users';
 import * as NicknameUtils from '@app/features/user/utils/NicknameUtils';
@@ -44,7 +44,7 @@ import {isOfflineStatus} from '@fluxer/constants/src/StatusConstants';
 import {RelationshipTypes} from '@fluxer/constants/src/UserConstants';
 import {msg} from '@lingui/core/macro';
 import {useLingui} from '@lingui/react/macro';
-// import {DotsThreeVerticalIcon} from '@phosphor-icons/react'; // xmppcord: unused
+// import {DotsThreeVerticalIcon} from '@phosphor-icons/react'; // fluxmpp: unused
 import {ChatTeardropIcon, CheckIcon, XIcon} from '@phosphor-icons/react';
 import {clsx} from 'clsx';
 import {observer} from 'mobx-react-lite';
@@ -99,7 +99,7 @@ export const FriendListItem: React.FC<FriendListItemProps> = observer((props) =>
 	const contextMenuTarget = contextMenu?.target.target;
 	const contextMenuTargetElement = isContextMenuNodeTarget(contextMenuTarget) ? contextMenuTarget : null;
 	const contextMenuOpen = Boolean(contextMenuTargetElement && itemRef.current?.contains(contextMenuTargetElement));
-	// const {withTracking} = useContextMenuTrigger(); // xmppcord: unused
+	// const {withTracking} = useContextMenuTrigger(); // fluxmpp: unused
 	const getStatusText = useCallback(() => {
 		switch (relationshipType) {
 			case RelationshipTypes.INCOMING_REQUEST:
@@ -233,7 +233,7 @@ export const FriendListItem: React.FC<FriendListItemProps> = observer((props) =>
 	// 		);
 	// 	},
 	// 	[userId, withTracking],
-	// ); // xmppcord: unused
+	// ); // fluxmpp: unused
 	const handleUserContextMenu = useCallback(
 		(e: React.MouseEvent) => {
 			e.preventDefault();
@@ -270,7 +270,7 @@ export const FriendListItem: React.FC<FriendListItemProps> = observer((props) =>
 									className: styles.actionButtonMessage,
 								},
 							]),
-					// xmppcord: no calls over xmpp, and contacts can not be removed here yet
+					// fluxmpp: no calls over xmpp, and contacts can not be removed here yet
 					// {
 					// 	icon: (
 					// 		<DotsThreeVerticalIcon

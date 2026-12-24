@@ -12,9 +12,9 @@ import {
 import type {Channel} from '@app/features/channel/models/Channel';
 import {messageDebugRecordJson} from '@app/features/devtools/components/debug/MessageDebugModal';
 import type {FlatEmoji} from '@app/features/emoji/types/EmojiTypes';
-// import {FavoriteToggleMenuItem} from '@app/features/favorites/components/FavoriteItemMenu'; // xmppcord: no favorites over xmpp
-// import {autoFavoriteName} from '@app/features/favorites/utils/FavoriteAutofill'; // xmppcord: no favorites over xmpp
-// import {embedFavoriteTarget} from '@app/features/favorites/utils/FavoriteTargets'; // xmppcord: no favorites over xmpp
+// import {FavoriteToggleMenuItem} from '@app/features/favorites/components/FavoriteItemMenu'; // fluxmpp: no favorites over xmpp
+// import {autoFavoriteName} from '@app/features/favorites/utils/FavoriteAutofill'; // fluxmpp: no favorites over xmpp
+// import {embedFavoriteTarget} from '@app/features/favorites/utils/FavoriteTargets'; // fluxmpp: no favorites over xmpp
 import {COPY_TEXT_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors';
 import {getCachedNumberFormat} from '@app/features/i18n/utils/IntlCache';
 import * as ReactionCommands from '@app/features/messaging/commands/ReactionCommands';
@@ -788,7 +788,7 @@ export const MessageContextMenu: React.FC<MessageContextMenuProps> = observer(
 					onClose={onClose}
 					data-flx="ui.action-menu.message-context-menu.render-embedded-link-group.link-menu-items"
 				>
-					{/* xmppcord: no favorites over xmpp */}
+					{/* fluxmpp: no favorites over xmpp */}
 				</LinkMenuItems>
 			);
 		};

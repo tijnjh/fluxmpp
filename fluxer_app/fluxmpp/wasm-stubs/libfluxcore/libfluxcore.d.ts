@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// xmppcord: types for the stand in, see libfluxcore.js
+// fluxmpp: types for the stand in, see libfluxcore.js
 export type InitOutput = Record<string, unknown>;
 export default function init(input?: unknown): Promise<InitOutput>;
 export declare const __reset: () => void;

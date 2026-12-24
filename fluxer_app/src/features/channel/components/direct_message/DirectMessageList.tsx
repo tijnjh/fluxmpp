@@ -32,13 +32,13 @@ import {
 	shouldShowFluxerPremiumIcon,
 	shouldShowPremiumFeatures,
 } from '@app/features/premium/utils/PremiumUtils';
-// import {AddFriendSheet} from '@app/features/relationship/components/modals/AddFriendSheet'; // xmppcord: unused
+// import {AddFriendSheet} from '@app/features/relationship/components/modals/AddFriendSheet'; // fluxmpp: unused
 import Relationships from '@app/features/relationship/state/Relationships';
 import QuickSwitcher from '@app/features/search/state/QuickSwitcher';
 import {DeleteIcon} from '@app/features/ui/action_menu/ContextMenuIcons';
-// import {HideIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
-// import {MenuGroup} from '@app/features/ui/action_menu/MenuGroup'; // xmppcord: unused
-// import {MenuItem} from '@app/features/ui/action_menu/MenuItem'; // xmppcord: unused
+// import {HideIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // fluxmpp: unused
+// import {MenuGroup} from '@app/features/ui/action_menu/MenuGroup'; // fluxmpp: unused
+// import {MenuItem} from '@app/features/ui/action_menu/MenuItem'; // fluxmpp: unused
 import {PersonalNotesContextMenu} from '@app/features/ui/action_menu/PersonalNotesContextMenu';
 import * as ContextMenuCommands from '@app/features/ui/commands/ContextMenuCommands';
 import * as LayoutCommands from '@app/features/ui/commands/LayoutCommands';
@@ -61,7 +61,7 @@ import {ME} from '@fluxer/constants/src/AppConstants';
 import {RelationshipTypes} from '@fluxer/constants/src/UserConstants';
 import {msg} from '@lingui/core/macro';
 import {Trans, useLingui} from '@lingui/react/macro';
-// import {UserPlusIcon} from '@phosphor-icons/react'; // xmppcord: unused
+// import {UserPlusIcon} from '@phosphor-icons/react'; // fluxmpp: unused
 import {
 	AtomIcon,
 	CrownIcon,
@@ -154,7 +154,7 @@ export const DMList = observer(() => {
 	const dmChannels = Channels.dmChannels;
 	const location = useLocation();
 	const isFriendsTab = location.pathname === Routes.ME;
-	const friendsDisabled = false; // RuntimeConfig.friendsDisabled; // xmppcord: the list of contacts stays, only the requests are gone
+	const friendsDisabled = false; // RuntimeConfig.friendsDisabled; // fluxmpp: the list of contacts stays, only the requests are gone
 	const dmPickerAvailable = RuntimeConfig.dmPickerAvailable;
 	const currentUser = Users.currentUser;
 	const createDmRestriction = getCreateDmRestriction(currentUser);
@@ -162,7 +162,7 @@ export const DMList = observer(() => {
 	const isMobile = MobileLayout.isMobileLayout();
 	const relationships = Relationships.getRelationships();
 	const pendingCount = relationships.filter((relation) => relation.type === RelationshipTypes.INCOMING_REQUEST).length;
-	// const [addFriendSheetOpen, setAddFriendSheetOpen] = useState(false); // xmppcord: unused
+	// const [addFriendSheetOpen, setAddFriendSheetOpen] = useState(false); // fluxmpp: unused
 	const [newMessageSheetOpen, setNewMessageSheetOpen] = useState(false);
 	const [personalNotesSheetOpen, setPersonalNotesSheetOpen] = useState(false);
 	const selectedChannelId = SelectedChannel.selectedChannelIds.get(ME);
@@ -299,7 +299,7 @@ export const DMList = observer(() => {
 	// 			</MenuItem>
 	// 		</MenuGroup>
 	// 	));
-	// }; // xmppcord: unused
+	// }; // fluxmpp: unused
 	const displayedDmChannelCount = filteredDmChannels.length;
 	const dmRowsContainerRef = useRef<HTMLDivElement | null>(null);
 	const dmChannelListRef = useMergeRefs<HTMLDivElement>([dmListNavigationRef, dmRowsContainerRef]);
@@ -380,7 +380,7 @@ export const DMList = observer(() => {
 								/>
 							</button>
 						</FocusRing>
-						{/* xmppcord: contacts can not be added here yet
+						{/* fluxmpp: contacts can not be added here yet
 						{!friendsDisabled && (
 							<FocusRing offset={-2} data-flx="channel.direct-message.dm-list.focus-ring--2">
 								<button
@@ -537,7 +537,7 @@ export const DMList = observer(() => {
 						</button>
 					</FocusRing>
 				)}
-				{/* xmppcord: contacts can not be added here yet
+				{/* fluxmpp: contacts can not be added here yet
 				<AddFriendSheet
 					isOpen={addFriendSheetOpen}
 					onClose={() => setAddFriendSheetOpen(false)}
@@ -652,7 +652,7 @@ export const DMList = observer(() => {
 							</div>
 						</ClickableItem>
 					)}
-					{/* xmppcord: no premium over xmpp
+					{/* fluxmpp: no premium over xmpp
 					{showPremiumFeatures && (
 						<ClickableItem
 							isSelected={location.pathname === Routes.PLUTONIUM}

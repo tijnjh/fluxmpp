@@ -5,7 +5,7 @@ import * as AuthRouteRedirectPolicy from '@app/app/router/policy/AuthRouteRedire
 import * as ShortLinkRouteEnterPolicy from '@app/app/router/policy/ShortLinkRouteEnterPolicy';
 import * as ShortLinkAcceptModalOpener from '@app/app/router/ShortLinkAcceptModalOpener';
 import {AuthLayout} from '@app/features/app/components/layout/AuthLayout';
-// xmppcord: unused, see the commented out routes
+// fluxmpp: unused, see the commented out routes
 // import RuntimeConfig from '@app/features/app/state/RuntimeConfig';
 import {type AuthRoutePage, createAuthRoutePage} from '@app/features/auth/flow/AuthLoadableRoutePage';
 import {createRoute, type RouteBuilder} from '@app/features/platform/components/router/RouterBuilder';
@@ -14,7 +14,7 @@ import {type NotFound, Redirect, type RouteContext} from '@app/features/platform
 // import {planForCheckoutProduct, rememberPurchaseIntent} from '@app/features/premium/state/PurchaseIntent';
 // import {shouldShowPremiumFeatures} from '@app/features/premium/utils/PremiumUtils';
 
-// xmppcord: xmpp accounts sign in with a jid and password, so the pages for the rest of fluxer's account flows are unused
+// fluxmpp: xmpp accounts sign in with a jid and password, so the pages for the rest of fluxer's account flows are unused
 // const AuthorizeIPPage = createAuthRoutePage(
 // 	'AuthorizeIPPage',
 // 	() => import('@app/features/auth/components/pages/AuthorizeIPPage'),
@@ -173,7 +173,7 @@ const inviteRouteEnterHandlers = {
 	),
 	onLoginEnter: inviteShortLinkHandlers.onLoginEnter,
 };
-// xmppcord: no gifts or shared themes over xmpp
+// fluxmpp: no gifts or shared themes over xmpp
 // const giftShortLinkHandlers = ShortLinkRouteEnterPolicy.createHandlers({
 // 	paramName: 'code',
 // 	openAcceptModal: ShortLinkAcceptModalOpener.openGift,
@@ -209,7 +209,7 @@ const loginRoute = createAuthPageRoute({
 	dataFlx: 'app.router.auth-routes.login-page',
 	onEnter: AuthRouteRedirectPolicy.whenAuthenticated(AuthRouteRedirectPolicy.resolveAuthenticatedLoginEntry),
 });
-// xmppcord: unused, see the commented out pages above
+// fluxmpp: unused, see the commented out pages above
 // const ssoCallbackRoute = createAuthPageRoute({
 // 	id: 'ssoCallback',
 // 	path: Routes.SSO_CALLBACK,
@@ -330,7 +330,7 @@ const inviteRoutes = createShortLinkAuthRoutes({
 
 export const authRouteTree = authLayoutRoute.addChildren([
 	loginRoute,
-	// xmppcord: unused, see the commented out routes above
+	// fluxmpp: unused, see the commented out routes above
 	// ssoCallbackRoute,
 	// registerRoute,
 	// oauthAuthorizeRoute,

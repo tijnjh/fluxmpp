@@ -144,7 +144,7 @@ export function canDeleteAttachmentUtil(message: Message | undefined): boolean {
 	const channel = Channels.getChannel(message.channelId);
 	const guild = channel?.guildId ? Guilds.getGuild(channel.guildId) : null;
 	const sendMessageDisabled = guild ? (guild.disabledOperations & GuildOperations.SEND_MESSAGE) !== 0 : false;
-	return false && !sendMessageDisabled; // xmppcord: a file in a sent message can not be deleted over xmpp
+	return false && !sendMessageDisabled; // fluxmpp: a file in a sent message can not be deleted over xmpp
 }
 
 function messageElementSelector(messageId: string): string {
@@ -314,7 +314,7 @@ function getMessagePermissionsForChannel(message: Message, channel: Channel): Me
 	const shouldRenderSuppressEmbeds =
 		message.isUserMessage() && canSuppressEmbeds && (isEmbedsSuppressed(message) || message.embeds.length > 0);
 	const isThread = channel.isThread();
-	// xmppcord: a sent message can not be edited, deleted, pinned, forwarded or made a thread of over xmpp
+	// fluxmpp: a sent message can not be edited, deleted, pinned, forwarded or made a thread of over xmpp
 	return {
 		channel,
 		isDM,

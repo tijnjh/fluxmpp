@@ -2,10 +2,10 @@
 
 import {SettingsSection} from '@app/features/app/components/dialogs/shared/SettingsSection';
 import {SettingsTabContainer, SettingsTabContent} from '@app/features/app/components/dialogs/shared/SettingsTabLayout';
-// import {ACTIVE_NOW_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // xmppcord: unused
+// import {ACTIVE_NOW_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors'; // fluxmpp: unused
 import {APP_ZOOM_LEVEL_DESCRIPTOR, THEME_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors';
 import MobileLayout from '@app/features/ui/state/MobileLayout';
-// import {ActiveNowTabContent} from '@app/features/user/components/modals/tabs/appearance_tab/ActiveNowTab'; // xmppcord: unused
+// import {ActiveNowTabContent} from '@app/features/user/components/modals/tabs/appearance_tab/ActiveNowTab'; // fluxmpp: unused
 import {
 	HdrTabContent,
 	shouldShowHdrSettings,
@@ -91,7 +91,7 @@ const AppearanceSections = observer(() => {
 				<ChannelListTabContent data-flx="user.appearance-tab.channel-list-tab-content" />
 			</SettingsSection>
 
-			{/* xmppcord: no friends in calls and no activities over xmpp
+			{/* fluxmpp: no friends in calls and no activities over xmpp
 			<SettingsSection
 				id="active-now"
 				tabType="appearance"

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// xmppcord: stands in for the wasm build of fluxer_app/rust/libfluxcore, which needs a C to wasm
+// fluxmpp: stands in for the wasm build of fluxer_app/rust/libfluxcore, which needs a C to wasm
 // toolchain. its zstd is for the fluxer gateway, which xmpp replaces. calling it fails loudly
 const cut = (name) => () => {
 	throw new Error(`libfluxcore.${name} is not in this build`);
