@@ -41,7 +41,7 @@ const ROOM_PERMISSIONS =
 	Permissions.ADD_REACTIONS |
 	Permissions.USE_EXTERNAL_EMOJIS;
 
-/** how long login waits for the rooms to let us in, before READY goes out without the slow ones */
+/** how long we show that rooms are being joined, the slow ones go on after it */
 const START_WAIT = 5000;
 const JOIN_TIMEOUT = 15_000;
 
@@ -84,6 +84,8 @@ export interface Room {
 	joined: boolean;
 	/** members only with real jids visible, the rooms omemo can be used in */
 	secret: boolean;
+	/** a room of ours, which stays in the list also when it does not let us in */
+	bookmarked: boolean;
 	joinedAt: string;
 }
 
@@ -125,6 +127,8 @@ export class Rooms {
 	private readonly creating = new Map<string, string>();
 	/** the real jids behind nicknames, kept to name the authors of archived messages */
 	private readonly jids = new Map<string, Map<string, string>>();
+	/** the names rooms gave themselves, for the bookmarks that have none, kept so they do not change later */
+	private readonly titles = new Map<string, string>();
 	/** the member list ranges fluxer has open, by community */
 	private readonly lists = new Map<string, Array<[number, number]>>();
 	/** whether fluxer has had READY, after which a room we get into is a GUILD_CREATE */
@@ -144,9 +148,14 @@ export class Rooms {
 		return [...this.rooms.values()].filter((room) => room.joined).map((room) => room.jid);
 	}
 
+	nameOf(jid: string) {
+		const roomJid = bare(jid);
+		return this.rooms.get(roomJid)?.name ?? this.titles.get(roomJid) ?? localOf(roomJid);
+	}
+
 	// joining and leaving
 
-	/** joins the rooms the bookmarks say to, waiting a little so READY can hold them */
+	/** starts joining the rooms the bookmarks say to. READY lists them before they let us in */
 	async start() {
 		const items = await this.host
 			.client()
@@ -154,33 +163,44 @@ export class Rooms {
 			.then((result) => result.getChild('pubsub', NS.pubsub)?.getChild('items')?.getChildren('item') ?? [])
 			// no bookmarks yet
 			.catch(() => []);
+		const titles = await this.host.kv.entries<string>('room:title:').catch(() => []);
+		for (const [key, title] of titles) this.titles.set(key.slice('room:title:'.length), title);
 		// A fresh stream has lost the old room memberships.
-		const joins = this.joinedJids().map((jid) => {
+		for (const jid of this.joinedJids()) {
 			const room = this.rooms.get(jid)!;
 			room.joined = false;
-			return this.join(jid, room.nick, room.name);
+			this.joinInBackground(jid, room.nick, room.name);
+		}
+		this.applyBookmarks(items);
+	}
+
+	/** resolves once every room we are joining let us in, or after a while when some are slow */
+	async settled() {
+		await Promise.race([
+			Promise.allSettled([...this.joining.values()]),
+			new Promise((resolve) => setTimeout(resolve, START_WAIT)),
+		]);
+	}
+
+	private joinInBackground(jid: string, nick: string, name: string | null) {
+		void this.join(jid, nick, name).catch((error: unknown) => {
+			console.warn(`[Rooms] could not join ${jid}`, error);
 		});
-		const bookmarks = this.applyBookmarks(items);
-		await Promise.race([Promise.allSettled([...joins, ...bookmarks]), new Promise((resolve) => setTimeout(resolve, START_WAIT))]);
 	}
 
 	/** bookmarks that were added or changed, here or by another client of ours */
 	applyBookmarks(items: Array<Element>) {
-		const joins = [];
 		for (const item of items) {
 			const conference = item.getChild('conference', NS.bookmarks);
 			const jid = bare(item.attrs.id);
 			if (!conference || !jid) continue;
 			const autojoin = conference.attrs.autojoin === 'true' || conference.attrs.autojoin === '1';
-			if (!autojoin || this.rooms.has(jid)) continue;
+			if (!autojoin) continue;
 			const nick = conference.getChildText('nick') || localOf(this.host.me);
-			joins.push(
-				this.join(jid, nick, conference.attrs.name ?? null).catch((error: unknown) => {
-					console.warn(`[Rooms] could not join ${jid}`, error);
-				}),
-			);
+			this.joinInBackground(jid, nick, conference.attrs.name ?? null);
+			const room = this.rooms.get(jid);
+			if (room) room.bookmarked = true;
 		}
-		return joins;
 	}
 
 	/** bookmarks another client of ours removed */
@@ -201,12 +221,13 @@ export class Rooms {
 		const room: Room = {
 			jid: roomJid,
 			nick,
-			name,
+			name: name ?? existing?.name ?? null,
 			subject: null,
 			occupants: new Map(),
 			joined: false,
 			secret: false,
-			joinedAt: new Date().toISOString(),
+			bookmarked: existing?.bookmarked ?? false,
+			joinedAt: existing?.joinedAt ?? new Date().toISOString(),
 		};
 		this.rooms.set(roomJid, room);
 		const joined = new Promise<void>((resolve, reject) => {
@@ -217,11 +238,17 @@ export class Rooms {
 		});
 		const promise = withTimeout(joined, JOIN_TIMEOUT, `${roomJid} did not answer`).then(
 			() => {
-				if (this.announced) this.host.emit('GUILD_CREATE', this.guildOf(room));
+				if (this.announced) {
+					this.host.emit('GUILD_CREATE', this.guildOf(room));
+					this.listChanged(room);
+				}
 				return room;
 			},
 			(error: unknown) => {
-				if (!room.joined) this.rooms.delete(roomJid);
+				if (!room.joined && this.rooms.get(roomJid) === room) {
+					if (room.bookmarked) room.occupants.clear();
+					else this.rooms.delete(roomJid);
+				}
 				throw error;
 			},
 		);
@@ -231,6 +258,12 @@ export class Rooms {
 			this.waiters.delete(roomJid);
 		}).catch(() => {});
 		return promise;
+	}
+
+	/** resolves once we are in a room, joining it again when that failed before */
+	async whenJoined(jid: string) {
+		const room = this.rooms.get(bare(jid));
+		if (room && !room.joined) await this.join(room.jid, room.nick, room.name);
 	}
 
 	private sendJoin(room: Room) {
@@ -293,6 +326,7 @@ export class Rooms {
 	}
 
 	private async bookmark(room: Room) {
+		const name = room.name ?? this.titles.get(room.jid);
 		await this.host.client().iqCaller.request(
 			xml(
 				'iq',
@@ -308,7 +342,7 @@ export class Rooms {
 							{id: room.jid},
 							xml(
 								'conference',
-								{xmlns: NS.bookmarks, autojoin: 'true', ...(room.name ? {name: room.name} : {})},
+								{xmlns: NS.bookmarks, autojoin: 'true', ...(name ? {name} : {})},
 								xml('nick', {}, room.nick),
 							),
 						),
@@ -386,7 +420,12 @@ export class Rooms {
 		if (!query) return;
 		const features = new Set(query.getChildren('feature').map((feature) => feature.attrs.var));
 		room.secret = features.has('muc_membersonly') && features.has('muc_nonanonymous');
-		room.name ??= query.getChild('identity')?.attrs.name || null;
+		const title = query.getChild('identity')?.attrs.name;
+		if (!title || room.name) return;
+		this.titles.set(room.jid, title);
+		await this.host.kv.set(`room:title:${room.jid}`, title).catch((error: unknown) => {
+			console.warn(`[Rooms] could not keep the name of ${room.jid}`, error);
+		});
 	}
 
 	// occupants
@@ -487,7 +526,7 @@ export class Rooms {
 	/** the picture of a room changed, which is the icon of its community */
 	iconChanged(jid: string) {
 		const room = this.rooms.get(bare(jid));
-		if (room?.joined) this.host.emit('GUILD_UPDATE', this.guildOf(room).properties);
+		if (room && this.announced) this.host.emit('GUILD_UPDATE', this.guildOf(room).properties);
 	}
 
 	/** the picture of someone known only by `room/nick` changed */
@@ -644,11 +683,21 @@ export class Rooms {
 	guildOf(room: Room) {
 		const id = guildIdOf(room.jid);
 		const occupants = [...room.occupants.values()];
+		// we are a member from the start, also of a room that did not let us in yet
+		if (!occupants.some(({nick}) => nick === room.nick)) {
+			occupants.push({
+				nick: room.nick,
+				role: 'participant',
+				affiliation: 'none',
+				status: 'online',
+				jid: this.host.me,
+			});
+		}
 		return {
 			id,
 			properties: {
 				id,
-				name: room.name ?? localOf(room.jid),
+				name: this.nameOf(room.jid),
 				icon: this.host.avatarOf(room.jid),
 				banner: null,
 				splash: null,
@@ -718,11 +767,12 @@ export class Rooms {
 			.catch(() => null);
 		const query = info?.getChild('query', NS.discoInfo);
 		if (!query?.getChildren('identity').some((identity) => identity.attrs.category === 'conference')) return null;
-		const joined = this.rooms.get(jid);
+		const known = this.rooms.get(jid);
 		const fields = query.getChild('x', NS.form)?.getChildren('field') ?? [];
 		const occupants = Number(fields.find((one) => one.attrs.var === 'muc#roominfo_occupants')?.getChildText('value'));
-		const count = joined?.occupants.size ?? (Number.isFinite(occupants) ? occupants : 0);
-		const name = joined?.name ?? (query.getChild('identity')?.attrs.name || localOf(jid));
+		let count = Number.isFinite(occupants) ? occupants : 0;
+		if (known?.joined) count = known.occupants.size;
+		const name = known?.name ?? (query.getChild('identity')?.attrs.name || localOf(jid));
 		return {
 			jid,
 			wire: {
@@ -750,10 +800,10 @@ export class Rooms {
 		};
 	}
 
-	/** the communities for READY, after which rooms we get into are announced on their own */
+	/** the communities for READY. rooms that let us in after it are announced again, with their people */
 	guilds() {
 		this.announced = true;
-		return [...this.rooms.values()].filter((room) => room.joined).map((room) => this.guildOf(room));
+		return [...this.rooms.values()].map((room) => this.guildOf(room));
 	}
 
 	// the member list
@@ -764,12 +814,12 @@ export class Rooms {
 	) {
 		for (const [guildId, subscription] of Object.entries(subscriptions)) {
 			const room = [...this.rooms.values()].find((candidate) => guildIdOf(candidate.jid) === guildId);
-			if (!room?.joined) {
+			if (!room) {
 				this.lists.delete(guildId);
 				continue;
 			}
 			// fluxer asks again and again until it has this
-			if (subscription.sync) this.host.emit('GUILD_SYNC', this.guildOf(room));
+			if (subscription.sync && room.joined) this.host.emit('GUILD_SYNC', this.guildOf(room));
 			const channels = subscription.member_list_channels;
 			if (!channels) continue;
 			const ranges = Object.values(channels).flat();
@@ -778,7 +828,8 @@ export class Rooms {
 				continue;
 			}
 			this.lists.set(guildId, ranges);
-			this.host.emit('GUILD_MEMBER_LIST_UPDATE', this.memberList(room, ranges));
+			// a room we are still joining sends its list once we are in
+			if (room.joined) this.host.emit('GUILD_MEMBER_LIST_UPDATE', this.memberList(room, ranges));
 		}
 	}
 

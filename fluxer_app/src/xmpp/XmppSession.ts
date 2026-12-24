@@ -443,14 +443,15 @@ export class XmppSession {
 			if (!this.omemo) await this.enqueue(() => this.startOmemo());
 			// No "with" filter on the account archive, so new correspondents are included.
 			// a room is only fetched once it was opened. the others load when you open them
-			const chats = ['', ...this.rooms.joinedJids().filter((jid) => this.openedRooms.has(jid))];
+			const chats = ['', ...[...this.openedRooms].filter((jid) => this.rooms.has(jid))];
 			const failed: Array<string> = [];
 			for (const [index, jid] of chats.entries()) {
 				if (!this.ready || !this.listeners.size) return;
-				const name = jid ? (this.rooms.get(jid)?.name ?? localOf(jid)) : 'direct messages';
+				const name = jid ? this.rooms.nameOf(jid) : 'direct messages';
 				task.update(`syncing the messages you missed: ${name} (${index + 1} of ${chats.length})`);
 				// oxlint-disable-next-line no-await-in-loop -- keep archive traffic bounded
-				await this.replay(jid).catch((error: unknown) => {
+				const replay = this.rooms.whenJoined(jid).then(() => this.replay(jid));
+				await replay.catch((error: unknown) => {
 					console.warn('[XmppSession] archive sync failed', jid, error);
 					failed.push(name);
 				});
@@ -541,11 +542,14 @@ export class XmppSession {
 		await restored;
 		// contacts with a pep avatar push it to us, the others are asked
 		for (const jid of [this.me, ...this.roster.keys()]) this.avatars.want(jid);
+		// the rooms are joined while encryption starts, as neither needs the other
+		const rooms = this.rooms.start().catch((error: unknown) => {
+			console.warn('[XmppSession] rooms did not start', error);
+		});
 		// the archive may hold omemo messages, so the keys are ready before fluxer asks for history
 		await this.startOmemo();
-		await XmppActivity.track('joining your rooms', () => this.rooms.start()).catch((error: unknown) =>
-			console.warn('[XmppSession] rooms did not start', error),
-		);
+		await rooms;
+		void XmppActivity.track('joining your rooms', () => this.rooms.settled());
 	}
 
 	private async startOmemo() {
@@ -635,7 +639,7 @@ export class XmppSession {
 				const info = items.getChild('item')?.getChild('metadata', AVATAR_METADATA)?.getChild('info');
 				await this.avatars.announce(from, info?.attrs.id ?? null, 'pep');
 			} else if (items?.attrs.node === NS.bookmarks && from === this.me) {
-				void this.rooms.applyBookmarks(items.getChildren('item'));
+				this.rooms.applyBookmarks(items.getChildren('item'));
 				this.rooms.applyRetractions(items.getChildren('retract').map((retract) => retract.attrs.id ?? ''));
 			}
 			return;
@@ -1085,6 +1089,8 @@ export class XmppSession {
 			await this.kv.set(`archive-sync:${jid}`, Date.now());
 			this.openedRooms.add(jid);
 		}
+		// reading it needs who is in the room and whether it is private
+		if (room) await this.rooms.whenJoined(jid);
 		const limit = Math.min(Math.max(page.limit, 1), 100);
 		const timeOf = (id: string) => snowflakeToDate(BigInt(id)).toISOString();
 		const newer = (a: {id: string}, b: string) => BigInt(a.id) > BigInt(b);
@@ -1272,6 +1278,14 @@ export class XmppSession {
 		return {jid, room: this.rooms.get(jid)};
 	}
 
+	/** the chat of a channel, once we can say something in it */
+	private async openChat(channelId: string) {
+		const {jid} = this.chatOf(channelId);
+		await this.checkConnection();
+		await this.rooms.whenJoined(jid);
+		return this.chatOf(channelId);
+	}
+
 	readonly interactions = new Interactions();
 	readonly receipts = new ReadReceipts();
 	private audience(jid: string, room: Room | undefined, author: string, recipients?: string[] | null) {
@@ -1287,6 +1301,7 @@ export class XmppSession {
 		const target = this.interactions.find(channel, message);
 		if (!target || target.wire.author.id === userIdOf(this.me) || blocked(target.wire.author.id)) return;
 		const {jid, room} = this.chatOf(channel);
+		if (room && !room.joined) return;
 		const previous = this.sentMarkers.get(channel);
 		if (previous && BigInt(previous) >= BigInt(message)) return;
 		this.sentMarkers.set(channel, message);
@@ -1306,8 +1321,7 @@ export class XmppSession {
 	}
 
 	async react(channel: string, message: string, name: string, add: boolean) {
-		const {jid, room} = this.chatOf(channel);
-		await this.checkConnection();
+		const {jid, room} = await this.openChat(channel);
 		return this.enqueue(async () => {
 			const {id} = this.interactions.target(channel, message);
 			const user = this.userOf(this.me);
@@ -1327,8 +1341,7 @@ export class XmppSession {
 	}
 
 	async sendMessage(channelId: string, content: string, nonce?: string) {
-		const {jid, room} = this.chatOf(channelId);
-		await this.checkConnection();
+		const {jid, room} = await this.openChat(channelId);
 		return this.send(jid, room, content, {recipients: await this.recipientsOf(jid, room), nonce});
 	}
 
@@ -1337,8 +1350,7 @@ export class XmppSession {
 	 * text. fluxer shows its pending message where the first file lands, so they go in that order
 	 */
 	async sendFiles(channelId: string, files: Array<File>, content: string, nonce?: string) {
-		const {jid, room} = this.chatOf(channelId);
-		await this.checkConnection();
+		const {jid, room} = await this.openChat(channelId);
 		const recipients = await this.recipientsOf(jid, room);
 		let first = null;
 		for (const file of files) {
@@ -1399,8 +1411,7 @@ export class XmppSession {
 
 	/** xep-0308: the whole new message again, naming the one it replaces */
 	async editMessage(channelId: string, messageId: string, content: string) {
-		const {jid, room} = this.chatOf(channelId);
-		await this.checkConnection();
+		const {jid, room} = await this.openChat(channelId);
 		const known = this.ownMessage(channelId, messageId);
 		const current = this.revised(known.wire);
 		const [name] = known.names;
@@ -1425,8 +1436,7 @@ export class XmppSession {
 
 	/** xep-0424: asks everyone to take a message of ours back. the archive of the server may keep it */
 	async deleteMessage(channelId: string, messageId: string) {
-		const {jid, room} = this.chatOf(channelId);
-		await this.checkConnection();
+		const {jid, room} = await this.openChat(channelId);
 		const known = this.ownMessage(channelId, messageId);
 		// a room is told its own id of the message, a contact the one we gave it
 		const name = (room ? known.roomId : undefined) ?? known.names[0];
@@ -1504,7 +1514,7 @@ export class XmppSession {
 	/** fluxer posts typing every few seconds while you type, xmpp needs composing once per burst */
 	async sendTyping(channelId: string) {
 		const jid = jidOfChannel(channelId);
-		if (!jid) return;
+		if (!jid || this.rooms.get(jid)?.joined === false) return;
 		await this.client.send(
 			xml(
 				'message',
