@@ -33,10 +33,7 @@ import {
 import {createNetworkBlockError, type NetworkBlock} from '@app/api/enforcement/NetworkBlockError';
 import {getChannelThreadsConfig, isTainted, type ThreadViewer} from '@app/api/experiment/ChannelThreadsGate';
 import {hasExtensionUserData, withExtensionUserData} from '@app/api/extension/ExtensionUserData';
-import {mapFavoriteMemeToResponse} from '@app/api/favorite_meme/FavoriteMemeModel';
-import type {FavoriteMemeRepository} from '@app/api/favorite_meme/FavoriteMemeRepository';
 import {mapFavoriteItemToFavoriteMeme} from '@app/api/favorites/FavoriteItem';
-import {favoritesActiveForUser, favoritesIsTruth} from '@app/api/favorites/FavoritesConfig';
 import {getFavorites} from '@app/api/favorites/FavoritesModule';
 import {
 	mapGuildEmojiToResponse,
@@ -200,7 +197,7 @@ interface UserData {
 	guildIds: Array<GuildID>;
 	privateChannels: Array<Channel>;
 	relationships: Array<Relationship>;
-	favoriteMemes: Array<FavoriteMemeResponse>;
+	favoriteMemes: Array<FavoriteMemeResponse> | null;
 	favorites: FavoritesStateResponse | null;
 	pinnedDMs: Array<ChannelID>;
 	webAuthnCredentials: Array<WebAuthnCredential>;
@@ -238,7 +235,6 @@ export class RpcService {
 		private apiContext: ApiContext,
 		private gatewayService: IGatewayService,
 		private discriminatorService: DiscriminatorService,
-		private favoriteMemeRepository: FavoriteMemeRepository,
 		private botAuthService: BotAuthService,
 		private inviteRepository: InviteRepository,
 		private webhookRepository: WebhookRepository,
@@ -591,6 +587,22 @@ export class RpcService {
 					data: {success: true},
 				};
 			}
+			case 'prune_missing_guild_member': {
+				const pruned = await this.guildRepository.deleteMemberOfMissingGuild(
+					createGuildID(request.guild_id),
+					createUserID(request.user_id),
+				);
+				if (pruned) {
+					Logger.info(
+						{guildId: request.guild_id, userId: request.user_id},
+						'Removed a membership of a guild that no longer exists',
+					);
+				}
+				return {
+					type: 'prune_missing_guild_member',
+					data: {pruned},
+				};
+			}
 			case 'kick_temporary_member': {
 				const success = await this.kickTemporaryMember({
 					userId: createUserID(request.user_id),
@@ -667,13 +679,6 @@ export class RpcService {
 				const config = await this.instanceConfigRepository.getLegacyPushServiceDeliveryWire();
 				return {
 					type: 'get_push_service_delivery_config',
-					data: {config},
-				};
-			}
-			case 'get_channel_threads_config': {
-				const config = await this.instanceConfigRepository.getChannelThreadsConfig();
-				return {
-					type: 'get_channel_threads_config',
 					data: {config},
 				};
 			}
@@ -1005,7 +1010,6 @@ export class RpcService {
 					tokenType,
 					tokenHashPrefix,
 					...applicationIdField,
-					ip,
 					refused,
 					retryAfter: rateLimitResult.retryAfter,
 					limit: rateLimitResult.limit,
@@ -1049,7 +1053,6 @@ export class RpcService {
 					tokenHashPrefix,
 					...applicationIdField,
 					...(rejectionReason !== undefined ? {rejectionReason} : {}),
-					ip,
 				},
 				'RPC session token validation failed',
 			);
@@ -1164,6 +1167,7 @@ export class RpcService {
 			userData,
 			requestCache,
 			clientIp: ip ?? null,
+			authSession,
 		});
 		timings.record('process_session_start', sessionStartStartedAtNs, sessionStartResult.timings.steps);
 		user = sessionStartResult.user;
@@ -1313,7 +1317,7 @@ export class RpcService {
 			guilds,
 			private_channels: privateChannels,
 			relationships,
-			favorite_memes: userData.favoriteMemes,
+			...(userData.favoriteMemes !== null && {favorite_memes: userData.favoriteMemes}),
 			...(userData.favorites !== null && {favorites: userData.favorites}),
 			pinned_dms: timeRpcStepSync(responseBuildSteps, 'map_pinned_dms', () => userData.pinnedDMs?.map(String) ?? []),
 			country_code: countryCode,
@@ -1870,17 +1874,21 @@ export class RpcService {
 	private async loadSavedMedia(
 		user: User,
 		favoritesCapable: boolean,
-	): Promise<{memes: Array<FavoriteMemeResponse>; favorites: FavoritesStateResponse | null}> {
-		if (!favoritesIsTruth()) {
-			const memes = await this.favoriteMemeRepository.findByUserId(user.id);
-			return {memes: memes.map(mapFavoriteMemeToResponse), favorites: null};
+	): Promise<{memes: Array<FavoriteMemeResponse> | null; favorites: FavoritesStateResponse | null}> {
+		try {
+			const favorites = getFavorites();
+			if (favoritesCapable) {
+				return {memes: [], favorites: await favorites.service.getState(user)};
+			}
+			const rows = await favorites.legacy.memesView(user.id);
+			return {memes: rows.map(mapFavoriteItemToFavoriteMeme), favorites: null};
+		} catch (error) {
+			Logger.error(
+				{userId: user.id.toString(), favoritesCapable, error},
+				'Failed to load favorites for session, sending ready without them',
+			);
+			return {memes: favoritesCapable ? [] : null, favorites: null};
 		}
-		const favorites = getFavorites();
-		if (favoritesCapable && (await favoritesActiveForUser(user.id))) {
-			return {memes: [], favorites: await favorites.service.getState(user)};
-		}
-		const rows = await favorites.legacy.memesView(user.id);
-		return {memes: rows.map(mapFavoriteItemToFavoriteMeme), favorites: null};
 	}
 
 	private async ensurePrivateChannelsWithinLimit(params: {

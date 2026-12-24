@@ -4,7 +4,10 @@ use super::ResolveContext;
 use crate::allowed_hosts::ANY_HOST;
 use crate::http_fetch;
 use crate::oembed;
+use crate::types::EmbedMedia;
+use regex::Regex;
 use std::borrow::Cow;
+use std::sync::LazyLock;
 use std::time::Duration;
 use url::Url;
 
@@ -87,6 +90,120 @@ fn add_candidate(
             height: h,
         });
     }
+}
+
+const SIZE_AND_CACHE_PARAMS: [&str; 11] = [
+    "width", "height", "w", "h", "v", "crop", "format", "fm", "fit", "quality", "dpr",
+];
+
+static SIZE_SUFFIX: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"_(?:\d+x\d*|x\d+)(?:_crop_[a-z]+)?(?:@\dx)?(\.[a-z0-9]+)$")
+        .expect("valid size suffix pattern")
+});
+
+static MEDIAWIKI_THUMB_NAME: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"^\d+px-(.+)$").expect("valid mediawiki thumb pattern"));
+
+pub fn merge_same_pictures(media: Vec<EmbedMedia>) -> Vec<EmbedMedia> {
+    let mut merged: Vec<EmbedMedia> = Vec::new();
+    for item in media {
+        match merged.iter_mut().find(|kept| same_picture(kept, &item)) {
+            Some(kept) if picture_rank(&item) > picture_rank(kept) => *kept = item,
+            Some(_) => {}
+            None => merged.push(item),
+        }
+    }
+    merged
+}
+
+fn same_picture(a: &EmbedMedia, b: &EmbedMedia) -> bool {
+    let hash = |m: &EmbedMedia| m.content_hash.clone().filter(|h| !h.is_empty());
+    if let (Some(x), Some(y)) = (hash(a), hash(b))
+        && x == y
+    {
+        return true;
+    }
+    let parse = |m: &EmbedMedia| m.url.as_deref().and_then(|u| Url::parse(u).ok());
+    let (Some(x), Some(y)) = (parse(a), parse(b)) else {
+        return false;
+    };
+    if picture_query(&x) != picture_query(&y) {
+        return false;
+    }
+    let (x_path, y_path) = (picture_path(&x), picture_path(&y));
+    let same_host =
+        x.host_str() == y.host_str() && x.port_or_known_default() == y.port_or_known_default();
+    if same_host && picture_dir(&x_path) != picture_dir(&y_path) {
+        return false;
+    }
+    match (picture_file_name(&x_path), picture_file_name(&y_path)) {
+        (Some(x), Some(y)) => x == y,
+        _ => same_host && x_path == y_path,
+    }
+}
+
+fn picture_query(url: &Url) -> Vec<(String, String)> {
+    let mut pairs: Vec<(String, String)> = url
+        .query_pairs()
+        .filter(|(key, _)| {
+            let key = key.to_ascii_lowercase();
+            !key.starts_with("utm_") && !SIZE_AND_CACHE_PARAMS.contains(&key.as_str())
+        })
+        .map(|(key, value)| (key.into_owned(), value.into_owned()))
+        .collect();
+    pairs.sort();
+    pairs
+}
+
+fn picture_path(url: &Url) -> String {
+    let path = url.path().trim_end_matches('/');
+    let segments: Vec<&str> = path.split('/').collect();
+    let Some(thumb) = segments.iter().position(|segment| *segment == "thumb") else {
+        return path.to_owned();
+    };
+    let [.., original, thumb_name] = segments.as_slice() else {
+        return path.to_owned();
+    };
+    let is_mediawiki_thumb = thumb + 3 <= segments.len()
+        && MEDIAWIKI_THUMB_NAME
+            .captures(thumb_name)
+            .and_then(|captures| captures.get(1))
+            .is_some_and(|name| {
+                name.as_str()
+                    .strip_prefix(*original)
+                    .is_some_and(|rest| rest.is_empty() || rest.starts_with('.'))
+            });
+    if !is_mediawiki_thumb {
+        return path.to_owned();
+    }
+    segments[..thumb]
+        .iter()
+        .chain(&segments[thumb + 1..segments.len() - 1])
+        .copied()
+        .collect::<Vec<_>>()
+        .join("/")
+}
+
+fn picture_dir(path: &str) -> &str {
+    path.rsplit_once('/').map_or("", |(dir, _)| dir)
+}
+
+fn picture_file_name(path: &str) -> Option<String> {
+    let name = path.rsplit('/').next().filter(|name| name.contains('.'))?;
+    Some(
+        SIZE_SUFFIX
+            .replace(&name.to_ascii_lowercase(), "$1")
+            .into_owned(),
+    )
+}
+
+fn picture_rank(media: &EmbedMedia) -> (u64, bool) {
+    let area = u64::from(media.width.unwrap_or(0)) * u64::from(media.height.unwrap_or(0));
+    let https = media
+        .url
+        .as_deref()
+        .is_some_and(|url| url.starts_with("https://"));
+    (area, https)
 }
 
 pub fn resolve_media_url(base_url: &Url, value: &str) -> Option<String> {

@@ -106,7 +106,8 @@ export const KEPT_UNTIL_DESCRIPTOR = msg({
 });
 export const UPLOAD_AGAIN_DESCRIPTOR = msg({
 	message: 'Upload again',
-	comment: 'Button on a favorite whose kept file expired. It opens a file picker to upload the same file again.',
+	comment:
+		'Button on a favorite whose file is missing or whose kept file expired. It opens a file picker to upload the same file again.',
 });
 export const FAVORITE_META_DESCRIPTOR = msg({
 	message: '{kind}, {detail}',
@@ -141,6 +142,21 @@ export const TAGS_PLACEHOLDER_DESCRIPTOR = msg({
 	comment: 'Placeholder of the tags field of a favorite. Tags are typed as one line with commas between them.',
 });
 export const SORT_BY_DESCRIPTOR = msg({message: 'Sort by', comment: 'Menu that changes the order of favorites.'});
+export const SHOW_PROVIDER_GIFS_DESCRIPTOR = msg({
+	message: 'Show {gifProviderName} GIFs',
+	comment:
+		'Checkbox menu item and button in the Favorites picker. When off, favorite GIFs from the GIF provider are hidden from the picker. Preserve {gifProviderName}; it is inserted by code.',
+});
+export const PROVIDER_GIFS_HIDDEN_DESCRIPTOR = msg({
+	message: '{gifProviderName} GIFs are hidden',
+	comment:
+		'Empty-state title in the Favorites picker when every favorite is a GIF from the GIF provider and those are hidden. Preserve {gifProviderName}; it is inserted by code.',
+});
+export const EVERY_FAVORITE_IS_PROVIDER_GIF_DESCRIPTOR = msg({
+	message: 'All your favorites are {gifProviderName} GIFs.',
+	comment:
+		'Empty-state text in the Favorites picker when every favorite is a GIF from the GIF provider and those are hidden. Preserve {gifProviderName}; it is inserted by code.',
+});
 export const TYPE_DESCRIPTOR = msg({
 	message: 'Type',
 	comment: 'Menu that filters favorites by type, such as only GIFs. Used on phones.',

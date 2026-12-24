@@ -38,18 +38,18 @@
 		"about": "{target, select, message_community {Tvoje nahlásenie z {reportedAt, date, long} sa týkalo správy v kanáli #{channelName} v komunite „{communityName}“.} message_dm {Tvoje nahlásenie z {reportedAt, date, long} sa týkalo súkromnej správy.} message {Tvoje nahlásenie z {reportedAt, date, long} sa týkalo správy.} user {Tvoje nahlásenie z {reportedAt, date, long} sa týkalo účtu „{username}“.} community {Tvoje nahlásenie z {reportedAt, date, long} sa týkalo komunity „{communityName}“.} other {Tvoje nahlásenie sme dostali {reportedAt, date, long}.}}",
 		"comment_label": "Poznámka od nášho tímu",
 		"footer_reason": "Tento e-mail ti prišiel, pretože v {product_name} prišlo tvoje nahlásenie podľa aktu o digitálnych službách.",
-		"intro": "{outcome, select, removed {Odstránili sme to, pretože to porušovalo naše pravidlá.} restricted {Tento účet porušil naše pravidlá a prijali sme voči nemu opatrenie. Na ochranu súkromia všetkých nezverejňujeme, aké opatrenie to bolo.} action_taken {Porušovalo to naše pravidlá a prijali sme opatrenie. Na ochranu súkromia všetkých nezverejňujeme, aké opatrenie to bolo.} no_violation {{concern, select, self_harm {Ďakujeme, že ti na tejto osobe záleží. Náš tím to posúdil. Hovoriť o tom, že sa niekto cíti zle alebo nie je v bezpečí, naše pravidlá neporušuje, takže sme nič neodstránili, ale tejto osobe môžeme poslať kontakty na pomoc. Nikdy nezverejňujeme, kto nahlásenie poslal. Ak si myslíš, že je niekto v bezprostrednom ohrození, zavolaj na tiesňovú linku.} other {Náš tím to posúdil a zistil, že to naše pravidlá neporušuje, takže sme nič nepodnikli. Nahlásenie môže aj tak viesť k ďalším krokom, napríklad k tomu, že tejto osobe pošleme kontakty na pomoc. Nikdy nezverejňujeme, kto nahlásenie poslal.}}} other {Tvoje nahlásenie sme uzavreli.}}",
+		"intro": "{outcome, select, removed {Obsah sme odstránili, pretože porušoval naše pravidlá.} restricted {Tento účet porušil naše pravidlá a prijali sme voči nemu opatrenie. Na ochranu súkromia všetkých nezverejňujeme, aké opatrenie to bolo.} action_taken {Nahlásený obsah porušoval naše pravidlá, preto sme prijali opatrenie. Na ochranu súkromia všetkých nezverejňujeme, aké opatrenie to bolo.} no_violation {{concern, select, self_harm {Ďakujeme, že ti na tejto osobe záleží. Náš tím to posúdil. Hovoriť o tom, že sa niekto cíti zle alebo nie je v bezpečí, naše pravidlá neporušuje, takže sme nič neodstránili, ale tejto osobe môžeme poslať kontakty na pomoc. Nikdy nezverejňujeme, kto nahlásenie poslal. Ak si myslíš, že je niekto v bezprostrednom ohrození, zavolaj na tiesňovú linku.} other {Náš tím to posúdil a zistil, že to naše pravidlá neporušuje, takže sme nič nepodnikli. Nahlásenie môže aj tak viesť k ďalším krokom, napríklad k tomu, že tejto osobe pošleme kontakty na pomoc. Nikdy nezverejňujeme, kto nahlásenie poslal.}}} support_offered {{concern, select, self_harm {Ďakujeme, že ti na tejto osobe záleží. Náš tím jej poslal kontakty na pomoc. Nič sme neodstránili. Nikdy nezverejňujeme, kto nahlásenie poslal. Ak si myslíš, že je niekto v bezprostrednom ohrození, zavolaj na tiesňovú linku.} other {Náš tím poslal dotyčnej osobe kontakty na pomoc. Nič sme neodstránili. Nikdy nezverejňujeme, kto nahlásenie poslal.}}} other {Tvoje nahlásenie sme uzavreli.}}",
 		"note": "{reply, select, yes {Ak nesúhlasíš, odpovedz na tento e-mail do 60 dní.} other {{appeals_email, select, null {} other {Ak nesúhlasíš, napíš do 60 dní na <mail>{appeals_email}</mail> a uveď ID nahlásenia.}}}}{appeals_email, select, null {} other { V EÚ sa môžeš obrátiť aj na certifikovaný <dsa>orgán mimosúdneho riešenia sporov</dsa> alebo podať sťažnosť koordinátorovi digitálnych služieb vo svojej krajine.}}",
 		"report_label": "ID nahlásenia",
 		"signoff": "Tím {product_name}",
 		"subject": "Tvoje nahlásenie v {product_name} sme posúdili",
-		"thanks": "{outcome, select, removed {Ďakujeme za nahlásenie. Vďaka nahláseniam, ako je to tvoje, zostáva {product_name} bezpečný pre všetkých.} restricted {Ďakujeme za nahlásenie. Vďaka nahláseniam, ako je to tvoje, zostáva {product_name} bezpečný pre všetkých.} action_taken {Ďakujeme za nahlásenie. Vďaka nahláseniam, ako je to tvoje, zostáva {product_name} bezpečný pre všetkých.} other {Ďakujeme, že nám o tom dávaš vedieť. Nahlasuj aj naďalej všetko, čo ťa znepokojuje, aj keď sa ukáže, že je to v súlade s našimi pravidlami.}}"
+		"thanks": "{outcome, select, removed {Ďakujeme za nahlásenie. Vďaka nahláseniam, ako je to tvoje, zostáva {product_name} bezpečný pre všetkých.} restricted {Ďakujeme za nahlásenie. Vďaka nahláseniam, ako je to tvoje, zostáva {product_name} bezpečný pre všetkých.} action_taken {Ďakujeme za nahlásenie. Vďaka nahláseniam, ako je to tvoje, zostáva {product_name} bezpečný pre všetkých.} support_offered {Ďakujeme, že nám o tom dávaš vedieť. Nahlasuj aj naďalej všetko, čo ťa znepokojuje.} other {Ďakujeme, že nám o tom dávaš vedieť. Nahlasuj aj naďalej všetko, čo ťa znepokojuje, aj keď sa ukáže, že je to v súlade s našimi pravidlami.}}"
 	},
 	"dsa_report_verification": {
 		"expiry": "Platnosť tohto kódu vyprší o {minutes, plural, one {# minútu} few {# minúty} many {# minúty} other {# minút}}.",
 		"footer_reason": "Tento e-mail ti prišiel, pretože táto adresa bola zadaná vo formulári na nahlásenie podľa aktu o digitálnych službách v {product_name}.",
 		"intro": "Týmto kódom odošleš nahlásenie podľa aktu o digitálnych službách do {product_name}.",
-		"note": "Ak to nebola tvoja žiadosť, môžeš tento e-mail ignorovať.",
+		"note": "Ak to nebola tvoja žiadosť, môžeš tento e-mail ignorovať.\nNa tento e-mail nemusíš odpovedať.",
 		"signoff": "Bezpečnostný tím {product_name}",
 		"subject": "Tvoj kód pre {product_name} na nahlásenie podľa DSA"
 	},
@@ -57,7 +57,7 @@
 		"expiry": "Platnosť tohto kódu vyprší o {minutes, plural, one {# minútu} few {# minúty} many {# minúty} other {# minút}}.",
 		"footer_reason": "Tento e-mail ti prišiel, pretože táto adresa bola zadaná ako nový e-mail pre účet {product_name}.",
 		"intro": "Zadaj tento kód v aplikácii a potvrď tak svoju novú e-mailovú adresu.",
-		"note": "Ak to nebola tvoja žiadosť, môžeš tento e-mail ignorovať.",
+		"note": "Ak to nebola tvoja žiadosť, môžeš tento e-mail ignorovať.\nNa tento e-mail nemusíš odpovedať.",
 		"signoff": "Tím {product_name}",
 		"subject": "Potvrď svoju novú e-mailovú adresu pre {product_name}"
 	},
@@ -65,7 +65,7 @@
 		"expiry": "Platnosť tohto kódu vyprší o {minutes, plural, one {# minútu} few {# minúty} many {# minúty} other {# minút}}.",
 		"footer_reason": "Tento e-mail ti prišiel, pretože niekto požiadal o zmenu e-mailovej adresy tvojho účtu {product_name}.",
 		"intro": "Ak chceš zmeniť e-mailovú adresu svojho účtu {product_name}, zadaj tento kód v aplikácii.",
-		"note": "Ak to nebola tvoja žiadosť, hneď si zmeň heslo.",
+		"note": "Ak to nebola tvoja žiadosť, hneď si zmeň heslo.\nNa tento e-mail nemusíš odpovedať.",
 		"signoff": "Tím {product_name}",
 		"subject": "Potvrď zmenu e-mailu v {product_name}"
 	},
@@ -73,9 +73,9 @@
 		"cta": "Vrátiť zmenu a zabezpečiť účet",
 		"footer_reason": "Tento e-mail ti prišiel, pretože to bola e-mailová adresa tvojho účtu {product_name} pred zmenou.",
 		"intro": "E-mailová adresa tvojho účtu {product_name} bola zmenená.",
-		"lead": "Ak o tejto zmene nič nevieš, vráť ju späť a zabezpeč svoj účet.",
+		"lead": "Ak o tejto zmene nič nevieš, kliknutím na tlačidlo nižšie ju vrátiš späť a zabezpečíš svoj účet.",
 		"new_email_label": "Nová e-mailová adresa",
-		"note": "Obnoví sa tým tvoja predchádzajúca e-mailová adresa, odhlásiš sa zo všetkých zariadení, vypne sa dvojfaktorové overenie a zobrazí sa výzva na nastavenie nového hesla.",
+		"note": "Obnoví sa tým tvoja predchádzajúca e-mailová adresa, odhlásiš sa zo všetkých zariadení, vypne sa dvojfaktorové overenie a zobrazí sa výzva na nastavenie nového hesla.\nAk je táto zmena od teba, nemusíš nič robiť ani na tento e-mail odpovedať.",
 		"signoff": "Bezpečnostný tím {product_name}",
 		"subject": "E-mailová adresa tvojho účtu {product_name} bola zmenená"
 	},
@@ -83,8 +83,8 @@
 		"cta": "Potvrdiť e-mailovú adresu",
 		"expiry": "Platnosť tohto odkazu vyprší o 24 hodín.",
 		"footer_reason": "Tento e-mail ti prišiel, pretože táto adresa bola použitá pre účet {product_name}.",
-		"intro": "Potvrď túto e-mailovú adresu a dokonči tak nastavenie svojho účtu {product_name}.",
-		"note": "Ak si účet {product_name} nevytváraš ty, môžeš tento e-mail ignorovať.",
+		"intro": "Kliknutím na tlačidlo nižšie potvrdíš svoju e-mailovú adresu a dokončíš nastavenie svojho účtu {product_name}.",
+		"note": "Ak si účet {product_name} nevytváraš ty, môžeš tento e-mail ignorovať.\nNa tento e-mail nemusíš odpovedať.",
 		"signoff": "Tím {product_name}",
 		"subject": "Potvrď svoju e-mailovú adresu pre {product_name}"
 	},
@@ -92,7 +92,7 @@
 		"expiry": "Platnosť tohto kódu vyprší o {minutes, plural, one {# minútu} few {# minúty} many {# minúty} other {# minút}}.",
 		"footer_reason": "Tento e-mail ti prišiel, pretože táto adresa bola pridaná do účtu {product_name}.",
 		"intro": "Zadaj tento kód v aplikácii a potvrď tak svoju e-mailovú adresu.",
-		"note": "Tento kód nikomu neprezrádzaj. Tím {product_name} ťa oň nikdy nepožiada. Ak túto e-mailovú adresu do žiadneho účtu nepridávaš ty, môžeš tento e-mail ignorovať.",
+		"note": "Tento kód nikomu neprezrádzaj. Tím {product_name} ťa oň nikdy nepožiada. Ak túto e-mailovú adresu do žiadneho účtu nepridávaš ty, môžeš tento e-mail ignorovať.\nNa tento e-mail nemusíš odpovedať.",
 		"signoff": "Tím {product_name}",
 		"subject": "Tvoj kód na potvrdenie e-mailu pre {product_name}"
 	},
@@ -157,9 +157,9 @@
 		"footer_reason": "Tento e-mail ti prišiel, pretože sa niekto pokúsil prihlásiť do tvojho účtu {product_name} z novej IP adresy.",
 		"intro": "Niekto sa pokúsil prihlásiť do tvojho účtu {product_name} z novej IP adresy.",
 		"ip_label": "IP adresa",
-		"lead": "Ak to bolo tvoje prihlásenie, autorizuj túto IP adresu.",
+		"lead": "Ak to bolo tvoje prihlásenie, kliknutím na tlačidlo nižšie autorizuješ túto IP adresu a dokončíš prihlásenie.",
 		"location_label": "Poloha",
-		"note": "Ak to nebolo tvoje prihlásenie, hneď si zmeň heslo.",
+		"note": "Ak to nebolo tvoje prihlásenie, hneď si zmeň heslo.\nNa tento e-mail nemusíš odpovedať.",
 		"signoff": "Tím {product_name}",
 		"subject": "Autorizuj prihlásenie do {product_name} z novej IP adresy"
 	},
@@ -167,7 +167,7 @@
 		"expiry": "Platnosť tohto kódu vyprší o {minutes, plural, one {# minútu} few {# minúty} many {# minúty} other {# minút}}.",
 		"footer_reason": "Tento e-mail ti prišiel, pretože niekto požiadal o zobrazenie záložných kódov tvojho účtu {product_name}.",
 		"intro": "Ak si chceš pozrieť záložné kódy pre {product_name}, zadaj tento kód v aplikácii.",
-		"note": "Ak to nebola tvoja žiadosť, niekto môže mať prístup k tvojmu účtu. Hneď si zmeň heslo.",
+		"note": "Ak to nebola tvoja žiadosť, niekto môže mať prístup k tvojmu účtu. Hneď si zmeň heslo.\nNa tento e-mail nemusíš odpovedať.",
 		"signoff": "Tím {product_name}",
 		"subject": "Potvrď prístup k záložným kódom pre {product_name}"
 	},
@@ -175,7 +175,7 @@
 		"expiry": "Platnosť tohto kódu vyprší o {minutes, plural, one {# minútu} few {# minúty} many {# minúty} other {# minút}}.",
 		"footer_reason": "Tento e-mail ti prišiel, pretože niekto požiadal o zmenu hesla tvojho účtu {product_name}.",
 		"intro": "Ak chceš zmeniť heslo v {product_name}, zadaj tento kód v aplikácii.",
-		"note": "Ak to nebola tvoja žiadosť, niekto môže mať prístup k tvojmu účtu. Hneď si zmeň heslo a zapni dvojfaktorové overenie.",
+		"note": "Ak to nebola tvoja žiadosť, niekto môže mať prístup k tvojmu účtu. Hneď si zmeň heslo a zapni dvojfaktorové overenie.\nNa tento e-mail nemusíš odpovedať.",
 		"signoff": "Tím {product_name}",
 		"subject": "Potvrď zmenu hesla v {product_name}"
 	},
@@ -183,10 +183,10 @@
 		"cta": "Nastaviť nové heslo",
 		"expiry": "Platnosť tohto odkazu vyprší o 1 hodinu.",
 		"footer_reason": "Tento e-mail ti prišiel, pretože pre tvoj účet {product_name} prišla žiadosť o obnovenie hesla.",
-		"intro": "Dostali sme tvoju žiadosť o obnovenie hesla do {product_name}.",
+		"intro": "Dostali sme tvoju žiadosť o obnovenie hesla do {product_name}. Nové heslo si nastavíš kliknutím na tlačidlo nižšie.",
 		"ip_label": "IP adresa",
 		"location_label": "Poloha",
-		"note": "Ak to nebola tvoja žiadosť, môžeš tento e-mail ignorovať.",
+		"note": "Ak to nebola tvoja žiadosť, môžeš tento e-mail ignorovať.\nNa tento e-mail nemusíš odpovedať.",
 		"signoff": "Tím {product_name}",
 		"subject": "Obnov si heslo do {product_name}"
 	},
@@ -360,7 +360,7 @@
 		"expiry": "Platnosť tohto kódu vyprší o {minutes, plural, one {# minútu} few {# minúty} many {# minúty} other {# minút}}.",
 		"footer_reason": "Tento e-mail ti prišiel, pretože zmena v tvojom účte {product_name} vyžadovala potvrdzovací kód.",
 		"intro": "Pred zmenou účtu zadaj tento kód v aplikácii a potvrď tak, že ide o teba.",
-		"note": "Tento kód nikomu neprezrádzaj. Tím {product_name} ťa oň nikdy nepožiada. Ak to nebola tvoja žiadosť, niekto môže používať tvoj účet. Odhlás sa zo všetkých relácií a skontroluj zabezpečenie účtu.",
+		"note": "Tento kód nikomu neprezrádzaj. Tím {product_name} ťa oň nikdy nepožiada. Ak to nebola tvoja žiadosť, niekto môže používať tvoj účet. Odhlás sa zo všetkých relácií a skontroluj zabezpečenie účtu.\nNa tento e-mail nemusíš odpovedať.",
 		"signoff": "Tím {product_name}",
 		"subject": "Tvoj potvrdzovací kód pre {product_name}"
 	},
@@ -390,17 +390,17 @@
 		"about": "{target, select, message_community {Tvoje nahlásenie z {reportedAt, date, long} sa týkalo správy v kanáli #{channelName} v komunite „{communityName}“.} message_dm {Tvoje nahlásenie z {reportedAt, date, long} sa týkalo súkromnej správy.} message {Tvoje nahlásenie z {reportedAt, date, long} sa týkalo správy.} user {Tvoje nahlásenie z {reportedAt, date, long} sa týkalo účtu „{username}“.} community {Tvoje nahlásenie z {reportedAt, date, long} sa týkalo komunity „{communityName}“.} other {Tvoje nahlásenie sme dostali {reportedAt, date, long}.}}",
 		"comment_label": "Poznámka od nášho tímu",
 		"footer_reason": "Tento e-mail ti prišiel, pretože v {product_name} prišlo tvoje nahlásenie.",
-		"intro": "{outcome, select, removed {Odstránili sme to, pretože to porušovalo naše pravidlá.} restricted {Tento účet porušil naše pravidlá a prijali sme voči nemu opatrenie. Na ochranu súkromia všetkých nezverejňujeme, aké opatrenie to bolo.} action_taken {Porušovalo to naše pravidlá a prijali sme opatrenie. Na ochranu súkromia všetkých nezverejňujeme, aké opatrenie to bolo.} no_violation {{concern, select, self_harm {Ďakujeme, že ti na tejto osobe záleží. Náš tím to posúdil. Hovoriť o tom, že sa niekto cíti zle alebo nie je v bezpečí, naše pravidlá neporušuje, takže sme nič neodstránili, ale tejto osobe môžeme poslať kontakty na pomoc. Nikdy nezverejňujeme, kto nahlásenie poslal. Ak si myslíš, že je niekto v bezprostrednom ohrození, zavolaj na tiesňovú linku.} other {Náš tím to posúdil a zistil, že to naše pravidlá neporušuje, takže sme nič nepodnikli. Nahlásenie môže aj tak viesť k ďalším krokom, napríklad k tomu, že tejto osobe pošleme kontakty na pomoc. Nikdy nezverejňujeme, kto nahlásenie poslal.}}} other {Tvoje nahlásenie sme uzavreli.}}",
+		"intro": "{outcome, select, removed {Obsah sme odstránili, pretože porušoval naše pravidlá.} restricted {Tento účet porušil naše pravidlá a prijali sme voči nemu opatrenie. Na ochranu súkromia všetkých nezverejňujeme, aké opatrenie to bolo.} action_taken {Nahlásený obsah porušoval naše pravidlá, preto sme prijali opatrenie. Na ochranu súkromia všetkých nezverejňujeme, aké opatrenie to bolo.} no_violation {{concern, select, self_harm {Ďakujeme, že ti na tejto osobe záleží. Náš tím to posúdil. Hovoriť o tom, že sa niekto cíti zle alebo nie je v bezpečí, naše pravidlá neporušuje, takže sme nič neodstránili, ale tejto osobe môžeme poslať kontakty na pomoc. Nikdy nezverejňujeme, kto nahlásenie poslal. Ak si myslíš, že je niekto v bezprostrednom ohrození, zavolaj na tiesňovú linku.} other {Náš tím to posúdil a zistil, že to naše pravidlá neporušuje, takže sme nič nepodnikli. Nahlásenie môže aj tak viesť k ďalším krokom, napríklad k tomu, že tejto osobe pošleme kontakty na pomoc. Nikdy nezverejňujeme, kto nahlásenie poslal.}}} support_offered {{concern, select, self_harm {Ďakujeme, že ti na tejto osobe záleží. Náš tím jej poslal kontakty na pomoc. Nič sme neodstránili. Nikdy nezverejňujeme, kto nahlásenie poslal. Ak si myslíš, že je niekto v bezprostrednom ohrození, zavolaj na tiesňovú linku.} other {Náš tím poslal dotyčnej osobe kontakty na pomoc. Nič sme neodstránili. Nikdy nezverejňujeme, kto nahlásenie poslal.}}} other {Tvoje nahlásenie sme uzavreli.}}",
 		"note": "{reply, select, yes {Ak nesúhlasíš, odpovedz na tento e-mail do 60 dní.} other {{appeals_email, select, null {} other {Ak nesúhlasíš, napíš do 60 dní na <mail>{appeals_email}</mail> a uveď ID nahlásenia.}}}}{appeals_email, select, null {} other { V EÚ sa môžeš obrátiť aj na certifikovaný <dsa>orgán mimosúdneho riešenia sporov</dsa> alebo podať sťažnosť koordinátorovi digitálnych služieb vo svojej krajine.}}",
 		"report_label": "ID nahlásenia",
 		"signoff": "Tím {product_name}",
 		"subject": "Tvoje nahlásenie v {product_name} sme posúdili",
-		"thanks": "{outcome, select, removed {Ďakujeme za nahlásenie. Vďaka nahláseniam, ako je to tvoje, zostáva {product_name} bezpečný pre všetkých.} restricted {Ďakujeme za nahlásenie. Vďaka nahláseniam, ako je to tvoje, zostáva {product_name} bezpečný pre všetkých.} action_taken {Ďakujeme za nahlásenie. Vďaka nahláseniam, ako je to tvoje, zostáva {product_name} bezpečný pre všetkých.} other {Ďakujeme, že nám o tom dávaš vedieť. Nahlasuj aj naďalej všetko, čo ťa znepokojuje, aj keď sa ukáže, že je to v súlade s našimi pravidlami.}}"
+		"thanks": "{outcome, select, removed {Ďakujeme za nahlásenie. Vďaka nahláseniam, ako je to tvoje, zostáva {product_name} bezpečný pre všetkých.} restricted {Ďakujeme za nahlásenie. Vďaka nahláseniam, ako je to tvoje, zostáva {product_name} bezpečný pre všetkých.} action_taken {Ďakujeme za nahlásenie. Vďaka nahláseniam, ako je to tvoje, zostáva {product_name} bezpečný pre všetkých.} support_offered {Ďakujeme, že nám o tom dávaš vedieť. Nahlasuj aj naďalej všetko, čo ťa znepokojuje.} other {Ďakujeme, že nám o tom dávaš vedieť. Nahlasuj aj naďalej všetko, čo ťa znepokojuje, aj keď sa ukáže, že je to v súlade s našimi pravidlami.}}"
 	},
 	"self_deletion_scheduled": {
 		"footer_reason": "Tento e-mail ti prišiel, pretože prišla tvoja žiadosť o odstránenie účtu {product_name}.",
 		"intro": "Podľa tvojej žiadosti odstránime tvoj účet {product_name} {deletionDate, date, long}.",
-		"note": "Ak to nebola tvoja žiadosť, dovtedy sa prihlás, zruš odstránenie a zmeň si heslo.",
+		"note": "Ak to nebola tvoja žiadosť, dovtedy sa prihlás, zruš odstránenie a zmeň si heslo.\nAk to bola tvoja žiadosť, nemusíš nič robiť ani na tento e-mail odpovedať.",
 		"signoff": "Tím {product_name}",
 		"subject": "Tvoj účet {product_name} bude odstránený {deletionDate, date, long}"
 	},
@@ -410,7 +410,7 @@
 		"footer_reason": "Tento e-mail ti prišiel, pretože niekto požiadal o prihlásenie do {product_name} s touto adresou.",
 		"intro": "Týmto kódom sa prihlásiš do {product_name}.",
 		"location_label": "Vyžiadané z",
-		"note": "Tento kód nikomu neprezrádzaj. Tím {product_name} ťa oň nikdy nepožiada. Ak sa neprihlasuješ ty, môžeš tento e-mail ignorovať.",
+		"note": "Tento kód nikomu neprezrádzaj. Tím {product_name} ťa oň nikdy nepožiada. Ak sa neprihlasuješ ty, môžeš tento e-mail ignorovať.\nNa tento e-mail nemusíš odpovedať.",
 		"signoff": "Tím {product_name}",
 		"subject": "Tvoj prihlasovací kód pre {product_name}"
 	},
@@ -420,8 +420,21 @@
 		"footer_reason": "Tento e-mail ti prišiel, pretože niekto požiadal o vytvorenie účtu {product_name} s touto adresou.",
 		"intro": "Týmto kódom dokončíš vytvorenie účtu {product_name}.",
 		"location_label": "Vyžiadané z",
-		"note": "Tento kód nikomu neprezrádzaj. Tím {product_name} ťa oň nikdy nepožiada. Ak si účet nevytváraš ty, môžeš tento e-mail ignorovať.",
+		"note": "Tento kód nikomu neprezrádzaj. Tím {product_name} ťa oň nikdy nepožiada. Ak si účet nevytváraš ty, môžeš tento e-mail ignorovať.\nNa tento e-mail nemusíš odpovedať.",
 		"signoff": "Tím {product_name}",
 		"subject": "Tvoj registračný kód pre {product_name}"
+	},
+	"support_resources_dm": {
+		"emergency": "Ak si v bezprostrednom ohrození, zavolaj hneď na {emergency, select, null {miestne tiesňové číslo} other {{emergency}}}.",
+		"helpline_line": "**{name}**{phone, select, null {{sms, select, null {} other {: {keyword, select, null {pošli SMS na {sms}} other {pošli SMS s textom {keyword} na {sms}}}}}} other {: zavolaj na {phone}{sms, select, null {} other {{keyword, select, null { alebo pošli SMS na {sms}} other { alebo pošli SMS s textom {keyword} na {sms}}}}}}}{open, select, always {, nonstop} null {} other {, {hours}}}. {url}",
+		"helpline_link": "**{name}**: {url}",
+		"helplines_intro": "Tu nájdeš podporu:",
+		"hours_every_day": "denne {time}",
+		"hours_join": "{first} a {second}",
+		"hours_to_midnight": "od {time} do polnoci",
+		"intro": "{topic, select, suicide_self_harm {Ahoj, {username}. {reason, select, concern {Niekto mal o teba starosť a požiadal nás, aby sme sa ti ozvali.} other {Chceli sme sa ti ozvať.}} Ak je ti teraz ťažko, nemusíš to zvládať osamote.} mental_health {Ahoj, {username}. {reason, select, concern {Niekto mal o teba starosť a požiadal nás, aby sme sa ti ozvali.} other {Chceli sme sa ti ozvať.}} Ak prechádzaš ťažkým obdobím, môže ti pomôcť porozprávať sa s niekým.} eating_disorders {Ahoj, {username}. {reason, select, concern {Niekto mal o teba starosť a požiadal nás, aby sme sa ti ozvali.} other {Chceli sme sa ti ozvať.}} Ak ťa teraz trápi jedlo, stravovanie alebo to, ako vnímaš svoje telo, sú tu ľudia, ktorí ti môžu pomôcť.} abuse {Ahoj, {username}. {reason, select, concern {Niekto mal o teba starosť a požiadal nás, aby sme sa ti ozvali.} other {Chceli sme sa ti ozvať.}} Ak ti niekto ubližuje alebo sa kvôli niekomu necítiš v bezpečí, nie je to tvoja vina. Sú tu ľudia, ktorí ti môžu pomôcť.} child_exploitation {Ahoj, {username}. Chceli sme sa uistiť, že vieš, kde nájsť pomoc. Ak na teba niekto tlačil alebo ťa nútil posielať fotky či robiť veci proti tvojej vôli, nie je to tvoja vina. Za to, že požiadaš o pomoc, nebudeš mať žiadne problémy.} substance_use {Ahoj, {username}. {reason, select, concern {Niekto mal o teba starosť a požiadal nás, aby sme sa ti ozvali.} other {Chceli sme sa ti ozvať.}} Ak máš ťažkosti s drogami alebo alkoholom, sú tu ľudia, ktorí ti pomôžu a nebudú ťa odsudzovať.} other {Ahoj, {username}. {reason, select, concern {Niekto mal o teba starosť a požiadal nás, aby sme sa ti ozvali.} other {Chceli sme sa ti ozvať.}} Ak je ti teraz ťažko, sú tu ľudia, ktorí ti môžu pomôcť.}}",
+		"no_reply": "Na túto správu nemusíš odpovedať.",
+		"signoff": "Tím {product_name}",
+		"subject": "Správa od tímu {product_name}"
 	}
 }

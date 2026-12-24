@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import {Routes} from '@app/app/Routes';
 import Accessibility, {ChannelTypingIndicatorMode} from '@app/features/accessibility/state/Accessibility';
 import {ChannelSettingsModal} from '@app/features/app/components/dialogs/LoadableSettingsModals';
 import styles from '@app/features/app/components/layout/ChannelItem.module.css';
@@ -830,6 +831,7 @@ export const ChannelItem = observer(
 				aria-expanded={channelIsCategory ? !isCollapsed : undefined}
 				className={channelItemClassName}
 				onClick={handleSelect}
+				tabRoute={channelIsCategory || channelIsVoice ? null : Routes.guildChannel(guild.id, channel.id)}
 				onDoubleClick={handleDoubleClick}
 				onContextMenu={handleContextMenu}
 				onKeyDown={handleKeyDown}

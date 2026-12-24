@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import fs from 'node:fs';
 import {Readable} from 'node:stream';
 import type {ReadableStream as WebReadableStream} from 'node:stream/web';
 import {ownAttachmentLocation} from '@app/api/attachment/AttachmentPublicUrl';
@@ -27,10 +28,11 @@ import {
 	kindFor,
 	mapFavoriteItemToFavoriteMeme,
 	mapFavoriteItemToResponse,
+	parseMediaFormats,
 	referencedAttachmentId,
 	storedFileKey,
 } from '@app/api/favorites/FavoriteItem';
-import {favoritesIsTruth, favoritesIsWritten, getFavoritesConfig} from '@app/api/favorites/FavoritesConfig';
+import {FAVORITES_RAM_LIMIT, FAVORITES_SEARCH_SCAN_LIMIT} from '@app/api/favorites/FavoritesConfig';
 import {FavoritesCopyDecay, favoriteCopyGraceFloor} from '@app/api/favorites/FavoritesCopyDecay';
 import {
 	enqueueFavoritesGifMirror,
@@ -39,6 +41,7 @@ import {
 	enqueueFavoritesSourceCheck,
 } from '@app/api/favorites/FavoritesJobs';
 import {
+	attachmentIdFromStorageKey,
 	bucketForItemId,
 	compareBigInt,
 	filenameFromUrl,
@@ -51,11 +54,14 @@ import {favoritesSearchDocument, favoritesSearchFallback} from '@app/api/favorit
 import {type FavoritesStateStore, stateToResponse} from '@app/api/favorites/FavoritesStateStore';
 import {MessageMediaFinder} from '@app/api/favorites/MessageMediaFinder';
 import type {NatsGifProvider} from '@app/api/gif/NatsGifProvider';
-import {contentModerationService} from '@app/api/infrastructure/ContentModerationService';
+import type {IPurgeQueue} from '@app/api/infrastructure/CachePurgeQueue';
+import {contentModerationService, type ModerationContext} from '@app/api/infrastructure/ContentModerationService';
 import type {IGatewayService} from '@app/api/infrastructure/IGatewayService';
 import type {IMediaService, MediaProxyMetadataResponse} from '@app/api/infrastructure/IMediaService';
 import type {ISnowflakeService} from '@app/api/infrastructure/ISnowflakeService';
 import type {IStorageService} from '@app/api/infrastructure/IStorageService';
+import type {IUnfurlerService} from '@app/api/infrastructure/IUnfurlerService';
+import {hashFileSha256} from '@app/api/infrastructure/StorageObjectHelpers';
 import {isApiProxiedAttachments} from '@app/api/instance/AttachmentAccessMode';
 import {Logger} from '@app/api/Logger';
 import {resolveAttachmentMaxFileSize} from '@app/api/limits/AttachmentFileSizeLimit';
@@ -94,7 +100,9 @@ import {
 	attachmentStorageKeyFromUrl,
 	stripAttachmentSignature,
 } from '@pkgs/media_proxy_utils/src/AttachmentUrlSignature';
+import {isSupportedMediaContentType} from '@pkgs/mime_utils/src/ContentTypeUtils';
 import mime from 'mime';
+import {temporaryFile} from 'tempy';
 
 const EVENT_BATCH = 100;
 const RESYNC_THRESHOLD = 200;
@@ -159,13 +167,14 @@ export interface FavoritesServiceDeps {
 	snowflake: ISnowflakeService;
 	gateway: IGatewayService;
 	storage: IStorageService;
+	purgeQueue: IPurgeQueue;
 	media: IMediaService;
+	unfurler: IUnfurlerService;
 	gifService: NatsGifProvider;
 	limitConfigService: LimitConfigService;
 	channelService: ChannelService;
 	findUser: (userId: UserID) => Promise<User | null>;
 	ensureReady: (userId: UserID) => Promise<FavoritesStateRow>;
-	afterLegacyViewChange: (row: FavoriteItemRow, change: 'upsert' | 'delete') => Promise<void>;
 }
 
 function sortNewestFirst(rows: Array<FavoriteItemRow>): Array<FavoriteItemRow> {
@@ -374,16 +383,13 @@ export class FavoritesService {
 	}
 
 	private async afterLegacyMemeUpdate(row: FavoriteItemRow): Promise<void> {
-		if (!favoritesIsTruth() || !hasSurface(row, FavoritesSurface.MEMES)) return;
+		if (!hasSurface(row, FavoritesSurface.MEMES)) return;
 		await this.dispatch(row.user_id, 'FAVORITE_MEME_UPDATE', mapFavoriteItemToFavoriteMeme(row));
-		await this.deps.afterLegacyViewChange(row, 'upsert');
 	}
 
 	private async onSurfacesAdded(row: FavoriteItemRow, added: number): Promise<void> {
-		if (!favoritesIsTruth()) return;
 		if ((added & FavoritesSurface.MEMES) !== 0) {
 			await this.dispatch(row.user_id, 'FAVORITE_MEME_CREATE', mapFavoriteItemToFavoriteMeme(row));
-			await this.deps.afterLegacyViewChange(row, 'upsert');
 		}
 		if ((added & FavoritesSurface.GIFS) !== 0) enqueueFavoritesGifMirror(row.user_id);
 	}
@@ -430,6 +436,7 @@ export class FavoritesService {
 				const words = detected ? slugWords(detected.slug) : [];
 				return {
 					...previewFields,
+					proxy_url: previewFields.proxy_url === source.url ? null : previewFields.proxy_url,
 					source_type: detected ? 'provider' : 'url',
 					source_url: source.url,
 					provider: detected?.provider.meta.name ?? null,
@@ -508,11 +515,12 @@ export class FavoritesService {
 			contentType: next.content_type,
 			isGifv: next.is_gifv,
 			provider: next.provider,
-			current: row.kind,
+			current: patch.kind ?? row.kind,
 		});
 		const newKeys = keysForSource({
 			provider: next.provider,
 			slug: next.provider_slug,
+			urls: [next.source_url],
 			attachmentId: next.source_attachment_id,
 			contentHash: next.content_hash,
 		}).filter((key) => !(row.dedupe_keys ?? new Set()).has(key));
@@ -524,6 +532,8 @@ export class FavoritesService {
 		await this.deps.repository.patchItem(userId, itemId, {
 			status: Db.set(next.status),
 			kind: Db.set(next.kind),
+			source_url: Db.set(next.source_url),
+			filename: Db.set(next.filename),
 			content_type: Db.set(next.content_type),
 			content_hash: Db.set(next.content_hash),
 			size: Db.set(next.size),
@@ -587,12 +597,41 @@ export class FavoritesService {
 			};
 		}
 		if (!row.source_url) return {status: hasStoredFile(row) ? 'ready' : 'unavailable'};
+		const patch = await this.mediaPatch(row, row.source_url);
+		if (patch.status === 'unavailable' && neverHadFile(row)) return this.pagePatch(row, row.source_url);
+		return patch;
+	}
+
+	private async pagePatch(row: FavoriteItemRow, url: string): Promise<Partial<FavoriteItemRow>> {
+		const [embed] = await this.deps.unfurler.unfurl(url, 'allow').catch(() => []);
+		const media = embed?.type === 'gifv' ? (embed.image ?? embed.video ?? embed.thumbnail) : undefined;
+		if (media?.url) {
+			const gif = await this.mediaPatch({...row, source_url: media.url, proxy_url: null, is_gifv: true}, media.url);
+			if (gif.status === 'ready') {
+				return {...gif, source_url: media.url, filename: filenameFromUrl(media.url)?.slice(0, 200) ?? null};
+			}
+		}
+		const preview = embed?.image ?? embed?.thumbnail;
+		return {
+			status: 'ready',
+			kind: 'link',
+			content_type: null,
+			is_gifv: false,
+			nsfw: embed?.nsfw === true || row.nsfw === true,
+			proxy_url: preview?.proxy_url ?? null,
+			width: preview?.width ?? null,
+			height: preview?.height ?? null,
+			placeholder: preview?.placeholder ?? null,
+		};
+	}
+
+	private async mediaPatch(row: FavoriteItemRow, sourceUrl: string): Promise<Partial<FavoriteItemRow>> {
 		const ownKey = await this.readableSourceKey(row);
 		const metadata = ownKey
 			? await this.deps.media
 					.getMetadata({type: 's3', bucket: Config.s3.buckets.cdn, key: ownKey, nsfw: 'allow'})
 					.catch(() => null)
-			: await this.deps.media.getMetadata({type: 'external', url: row.source_url, nsfw: 'allow'}).catch(() => null);
+			: await this.deps.media.getMetadata({type: 'external', url: sourceUrl, nsfw: 'allow'}).catch(() => null);
 		if (!metadata) return {status: hasStoredFile(row) ? 'ready' : 'unavailable'};
 		return {
 			status: 'ready',
@@ -605,7 +644,7 @@ export class FavoritesService {
 			placeholder: metadata.placeholder ?? row.placeholder,
 			nsfw: metadata.nsfw === true || row.nsfw === true,
 			is_gifv: row.is_gifv === true || metadata.animated === true,
-			proxy_url: row.proxy_url ?? (ownKey ? null : this.deps.media.getExternalMediaProxyURL(row.source_url)),
+			proxy_url: row.proxy_url ?? (ownKey ? null : this.deps.media.getExternalMediaProxyURL(sourceUrl)),
 		};
 	}
 
@@ -763,23 +802,87 @@ export class FavoritesService {
 			await discard();
 			return null;
 		}
+		const moderation: ModerationContext = {
+			userId: user.id,
+			guildId: null,
+			channelId: null,
+			messageId: null,
+			surface: 'favorite_file',
+		};
 		try {
-			contentModerationService.scanSha256(metadata.content_hash, {
-				userId: user.id,
-				guildId: null,
-				channelId: null,
-				messageId: null,
-				surface: 'favorite_file',
-			});
+			contentModerationService.scanSha256(metadata.content_hash, moderation);
 		} catch (error) {
 			await discard();
 			throw error;
 		}
-		if (expectedHash !== null && metadata.content_hash !== expectedHash) {
+		if (expectedHash === null || metadata.content_hash === expectedHash) {
+			return {attachmentId, filename, key, metadata};
+		}
+		const stripped = await this.storeStrippedMatch(key, metadata.content_type, expectedHash, moderation).catch(
+			async (error) => {
+				if (!(error instanceof ContentBlockedError)) return null;
+				await discard();
+				throw error;
+			},
+		);
+		if (stripped === null) {
 			await discard();
 			return null;
 		}
-		return {attachmentId, filename, key, metadata};
+		return {attachmentId, filename, key, metadata: {...metadata, ...stripped}};
+	}
+
+	private async storeStrippedMatch(
+		key: string,
+		contentType: string,
+		expectedHash: string,
+		moderation: ModerationContext,
+	): Promise<Pick<MediaProxyMetadataResponse, 'content_hash' | 'content_type' | 'size'> | null> {
+		if (!isSupportedMediaContentType(contentType)) return null;
+		const bucket = Config.s3.buckets.cdn;
+		const strippedPath = temporaryFile();
+		try {
+			const stripped = await this.deps.media.stripObjectMetadata({bucket, key}, contentType, strippedPath);
+			if (!stripped) return null;
+			const [contentHash, {size}] = await Promise.all([hashFileSha256(strippedPath), fs.promises.stat(strippedPath)]);
+			if (contentHash !== expectedHash) return null;
+			contentModerationService.scanSha256(contentHash, moderation);
+			await this.deps.storage.uploadObjectFromFile({
+				bucket,
+				key,
+				filePath: strippedPath,
+				contentType: stripped.contentType,
+				contentLength: size,
+			});
+			return {content_hash: contentHash, content_type: stripped.contentType, size};
+		} finally {
+			await fs.promises.unlink(strippedPath).catch(() => undefined);
+		}
+	}
+
+	async keepOwnCopiesBeforeDelete(userId: UserID, storageKeys: Iterable<string>): Promise<void> {
+		const rows: Array<FavoriteItemRow> = [];
+		for (const key of new Set(storageKeys)) {
+			const raw = attachmentIdFromStorageKey(key);
+			if (raw === null) continue;
+			const attachmentId = createAttachmentID(raw);
+			for (const ref of await this.deps.repository.sourceRefs(attachmentId)) {
+				if (ref.user_id !== userId) continue;
+				const row = await this.deps.repository.getItem(userId, ref.item_id);
+				if (row !== null && referencedAttachmentId(row) === attachmentId) rows.push(row);
+			}
+		}
+		if (rows.length === 0) return;
+		const user = await this.deps.findUser(userId);
+		if (!user) return;
+		for (const row of rows) {
+			await this.keepCopy(user, row).catch((error) =>
+				Logger.warn(
+					{error, itemId: row.item_id.toString()},
+					'Failed to keep a favorite before its message was deleted',
+				),
+			);
+		}
 	}
 
 	async readableSourceKey(row: FavoriteItemRow): Promise<string | null> {
@@ -906,13 +1009,12 @@ export class FavoritesService {
 		await this.deps.storage.deleteObject(Config.s3.buckets.cdn, key).catch((error) => {
 			Logger.warn({error, itemId: row.item_id.toString()}, 'Failed to delete the stored file of a favorite');
 		});
+		await this.deps.purgeQueue.addUrls([`${Config.endpoints.media}/${key}`]);
 	}
 
 	private async onSurfacesRemoved(row: FavoriteItemRow, removed: number): Promise<void> {
-		if (!favoritesIsTruth()) return;
 		if ((removed & FavoritesSurface.MEMES) !== 0) {
 			await this.dispatch(row.user_id, 'FAVORITE_MEME_DELETE', {meme_id: row.item_id.toString()});
-			await this.deps.afterLegacyViewChange(row, 'delete');
 		}
 		if ((removed & FavoritesSurface.GIFS) !== 0) enqueueFavoritesGifMirror(row.user_id);
 	}
@@ -926,7 +1028,7 @@ export class FavoritesService {
 	}
 
 	async touchSentCopies(userId: UserID, content: string | null | undefined): Promise<void> {
-		if (!content?.includes(':') || !favoritesIsWritten()) return;
+		if (!content?.includes(':')) return;
 		const storageChannelId = userIdToChannelId(userId);
 		const attachmentIds = new Set<AttachmentID>();
 		const [refs] = await createMessageResponseDataService().analyzeContents([content], MESSAGE_MARKDOWN_PARSER_FLAGS);
@@ -1056,6 +1158,9 @@ export class FavoritesService {
 	async checkSources(userId: UserID): Promise<number> {
 		const missing: Array<FavoriteItemRow> = [];
 		for await (const page of this.deps.repository.walkItems(userId)) {
+			for (const row of page) {
+				if (row.status === 'unavailable' && neverHadFile(row)) enqueueFavoritesResolve(userId, row.item_id);
+			}
 			const referenced = page.filter((row) => row.status !== 'unavailable' && referencedAttachmentId(row) !== null);
 			const gone = await mapWithConcurrency(referenced, SOURCE_CHECK_CONCURRENCY, (row) => this.sourceGone(row));
 			await this.deps.repository.writeSourceRefs(referenced.filter((_, index) => !gone[index]));
@@ -1094,17 +1199,16 @@ export class FavoritesService {
 
 	async boot(userId: UserID, cursor: string | null): Promise<FavoriteItemListResponse> {
 		const state = await this.deps.ensureReady(userId);
-		const ramLimit = getFavoritesConfig().ram_limit;
 		const [beforeRaw, takenRaw] = (cursor ?? '').split(':');
 		const before = beforeRaw ? createFavoriteItemID(BigInt(beforeRaw)) : null;
 		const taken = takenRaw ? Number.parseInt(takenRaw, 10) || 0 : 0;
-		const budget = state.mode === 'server' ? Math.max(0, ramLimit - taken) : BOOT_PAGE;
+		const budget = state.mode === 'server' ? Math.max(0, FAVORITES_RAM_LIMIT - taken) : BOOT_PAGE;
 		const limit = Math.min(BOOT_PAGE, budget);
 		if (limit === 0) return {items: [], next_cursor: null};
 		const page = await this.deps.repository.pageItems(userId, {before, limit});
 		const rows = sortNewestFirst(page.rows);
 		const nextTaken = taken + rows.length;
-		const done = page.exhausted || rows.length === 0 || (state.mode === 'server' && nextTaken >= ramLimit);
+		const done = page.exhausted || rows.length === 0 || (state.mode === 'server' && nextTaken >= FAVORITES_RAM_LIMIT);
 		return {
 			items: rows.map(mapFavoriteItemToResponse),
 			next_cursor: done ? null : `${rows.at(-1)!.item_id}:${nextTaken}`,
@@ -1147,7 +1251,7 @@ export class FavoritesService {
 		return favoritesSearchFallback(this.deps.repository, userId, query.q, {
 			kinds: query.kinds,
 			limit,
-			scanLimit: getFavoritesConfig().search_scan_limit,
+			scanLimit: FAVORITES_SEARCH_SCAN_LIMIT,
 		});
 	}
 
@@ -1240,6 +1344,10 @@ export class FavoritesService {
 	}
 }
 
+function neverHadFile(row: FavoriteItemRow): boolean {
+	return row.source_type === 'url' && row.kind !== 'link' && !row.content_type && !hasStoredFile(row);
+}
+
 function defaultSurfaces(kind: FavoriteInput['kind'], draft: Partial<FavoriteItemRow>): number {
 	if (kind === 'link') return 0;
 	return draft.provider || draft.is_gifv ? FavoritesSurface.GIFS : FavoritesSurface.MEMES;
@@ -1291,7 +1399,8 @@ export async function streamFavoriteSource(
 	destKey: string,
 	maxBytes: number,
 ): Promise<void> {
-	const url = item.source_url;
+	const display = item.source_type === 'provider' ? pickDisplayFormat(parseMediaFormats(item.media_formats)) : null;
+	const url = display?.src ?? item.source_url;
 	if (!url) throw new FavoriteSourceGoneError();
 	const response = await fetch(media.getExternalMediaProxyURL(url), {signal: AbortSignal.timeout(60_000)});
 	if (response.status === 404 || response.status === 410 || !response.body) throw new FavoriteSourceGoneError();

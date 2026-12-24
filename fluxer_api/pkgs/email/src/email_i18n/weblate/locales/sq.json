@@ -38,18 +38,18 @@
 		"about": "{target, select, message_community {Raportove një mesazh në #{channelName} në „{communityName}“ më {reportedAt, date, long}.} message_dm {Raportove një mesazh në një mesazh direkt më {reportedAt, date, long}.} message {Raportove një mesazh më {reportedAt, date, long}.} user {Raportove llogarinë „{username}“ më {reportedAt, date, long}.} community {Raportove komunitetin „{communityName}“ më {reportedAt, date, long}.} other {Na dërgove një raportim më {reportedAt, date, long}.}}",
 		"comment_label": "Shënim nga ekipi ynë",
 		"footer_reason": "E more këtë email sepse dërgove një raportim sipas Aktit për Shërbimet Digjitale në {product_name}.",
-		"intro": "{outcome, select, removed {E hoqëm sepse shkelte rregullat tona.} restricted {Llogaria shkeli rregullat tona dhe morëm masa ndaj saj. Për të mbrojtur privatësinë e të gjithëve, nuk tregojmë se cilën masë.} action_taken {Shkeli rregullat tona dhe morëm masa. Për të mbrojtur privatësinë e të gjithëve, nuk tregojmë se cilën masë.} no_violation {{concern, select, self_harm {Faleminderit që u kujdese për këtë person. Ekipi ynë e shqyrtoi. Kur dikush thotë se ndihet keq ose i pasigurt, kjo nuk i shkel rregullat tona, prandaj nuk hoqëm asgjë, por mund t'i dërgojmë personit burime mbështetjeje. Nuk tregojmë kurrë kush e dërgoi një raportim. Nëse mendon se dikush është në rrezik të menjëhershëm, kontakto numrin vendor të urgjencës.} other {Ekipi ynë e shqyrtoi dhe gjeti se nuk i shkel rregullat tona, prandaj nuk morëm masa. Një raportim mund të çojë gjithsesi në hapa të tjerë, si dërgimi i burimeve të mbështetjes te personi. Nuk tregojmë kurrë kush e dërgoi një raportim.}}} other {E mbyllëm raportimin tënd.}}",
+		"intro": "{outcome, select, removed {E hoqëm sepse shkelte rregullat tona.} restricted {Llogaria shkeli rregullat tona dhe morëm masa ndaj saj. Për të mbrojtur privatësinë e të gjithëve, nuk tregojmë se cilën masë.} action_taken {Shkeli rregullat tona dhe morëm masa. Për të mbrojtur privatësinë e të gjithëve, nuk tregojmë se cilën masë.} no_violation {{concern, select, self_harm {Faleminderit që kujdesesh për këtë person. Ekipi ynë e shqyrtoi. Kur dikush thotë se ndihet keq ose në rrezik, kjo nuk i shkel rregullat tona, prandaj nuk hoqëm asgjë, por mund t'i dërgojmë personit burime mbështetjeje. Nuk tregojmë kurrë kush e dërgoi një raportim. Nëse mendon se dikush është në rrezik të menjëhershëm, kontakto numrin vendor të urgjencës.} other {Ekipi ynë e shqyrtoi dhe gjeti se nuk i shkel rregullat tona, prandaj nuk morëm masa. Një raportim mund të çojë gjithsesi në hapa të tjerë, si dërgimi i burimeve të mbështetjes te personi. Nuk tregojmë kurrë kush e dërgoi një raportim.}}} support_offered {{concern, select, self_harm {Faleminderit që kujdesesh për këtë person. Ekipi ynë i dërgoi personit burime mbështetjeje. Nuk hoqëm asgjë. Nuk tregojmë kurrë kush e dërgoi një raportim. Nëse mendon se dikush është në rrezik të menjëhershëm, kontakto numrin vendor të urgjencës.} other {Ekipi ynë i dërgoi personit burime mbështetjeje. Nuk hoqëm asgjë. Nuk tregojmë kurrë kush e dërgoi një raportim.}}} other {E mbyllëm raportimin tënd.}}",
 		"note": "{reply, select, yes {Nëse nuk je dakord, përgjigju këtij emaili brenda 60 ditëve.} other {{appeals_email, select, null {} other {Nëse nuk je dakord, shkruaj te <mail>{appeals_email}</mail> brenda 60 ditëve dhe përfshi ID-në e raportimit.}}}}{appeals_email, select, null {} other { Në BE, mund t'i drejtohesh edhe një <dsa>organi të certifikuar për zgjidhjen jashtëgjyqësore të mosmarrëveshjeve</dsa> ose të ankohesh te Koordinatori i Shërbimeve Digjitale në vendin tënd.}}",
 		"report_label": "ID-ja e raportimit",
 		"signoff": "Ekipi i {product_name}",
 		"subject": "E shqyrtuam raportimin tënd në {product_name}",
-		"thanks": "{outcome, select, removed {Faleminderit që e raportove. Raportimet si i yti ndihmojnë që {product_name} të mbetet i sigurt për të gjithë.} restricted {Faleminderit që e raportove. Raportimet si i yti ndihmojnë që {product_name} të mbetet i sigurt për të gjithë.} action_taken {Faleminderit që e raportove. Raportimet si i yti ndihmojnë që {product_name} të mbetet i sigurt për të gjithë.} other {Faleminderit që na njoftove. Të lutem vazhdo të raportosh çdo gjë që të shqetëson, edhe nëse rezulton se është brenda rregullave tona.}}"
+		"thanks": "{outcome, select, removed {Faleminderit që e raportove. Raportimet si i yti ndihmojnë që {product_name} të mbetet i sigurt për të gjithë.} restricted {Faleminderit që e raportove. Raportimet si i yti ndihmojnë që {product_name} të mbetet i sigurt për të gjithë.} action_taken {Faleminderit që e raportove. Raportimet si i yti ndihmojnë që {product_name} të mbetet i sigurt për të gjithë.} support_offered {Faleminderit që na njoftove. Të lutem vazhdo të raportosh çdo gjë që të shqetëson.} other {Faleminderit që na njoftove. Të lutem vazhdo të raportosh çdo gjë që të shqetëson, edhe nëse rezulton se është brenda rregullave tona.}}"
 	},
 	"dsa_report_verification": {
 		"expiry": "Ky kod skadon pas {minutes, plural, one {# minute} other {# minutash}}.",
 		"footer_reason": "E more këtë email sepse kjo adresë u vendos në një formular raportimi sipas Aktit për Shërbimet Digjitale në {product_name}.",
 		"intro": "Përdor këtë kod për t'ia dërguar {product_name} raportimin tënd sipas Aktit për Shërbimet Digjitale.",
-		"note": "Nëse nuk e kërkove ti këtë, mund ta shpërfillësh këtë email.",
+		"note": "Nëse nuk e kërkove ti këtë, mund ta shpërfillësh këtë email.\nNuk ke nevojë t'i përgjigjesh këtij emaili.",
 		"signoff": "Ekipi i sigurisë i {product_name}",
 		"subject": "Kodi yt në {product_name} për një raportim sipas DSA"
 	},
@@ -57,7 +57,7 @@
 		"expiry": "Ky kod skadon pas {minutes, plural, one {# minute} other {# minutash}}.",
 		"footer_reason": "E more këtë email sepse kjo adresë u vendos si emaili i ri i një llogarie në {product_name}.",
 		"intro": "Shkruaj këtë kod në aplikacion për të konfirmuar adresën tënde të re të emailit.",
-		"note": "Nëse nuk e kërkove ti këtë, mund ta shpërfillësh këtë email.",
+		"note": "Nëse nuk e kërkove ti këtë, mund ta shpërfillësh këtë email.\nNuk ke nevojë t'i përgjigjesh këtij emaili.",
 		"signoff": "Ekipi i {product_name}",
 		"subject": "Konfirmo adresën tënde të re të emailit në {product_name}"
 	},
@@ -65,7 +65,7 @@
 		"expiry": "Ky kod skadon pas {minutes, plural, one {# minute} other {# minutash}}.",
 		"footer_reason": "E more këtë email sepse dikush kërkoi të ndryshojë adresën e emailit të llogarisë sate në {product_name}.",
 		"intro": "Për të ndryshuar adresën e emailit të llogarisë sate në {product_name}, shkruaj këtë kod në aplikacion.",
-		"note": "Nëse nuk e kërkove ti këtë, ndrysho fjalëkalimin tani.",
+		"note": "Nëse nuk e kërkove ti këtë, ndrysho fjalëkalimin tani.\nNuk ke nevojë t'i përgjigjesh këtij emaili.",
 		"signoff": "Ekipi i {product_name}",
 		"subject": "Konfirmo ndryshimin e emailit në {product_name}"
 	},
@@ -73,9 +73,9 @@
 		"cta": "Anuloje dhe siguro llogarinë time",
 		"footer_reason": "E more këtë email sepse kjo ishte adresa e emailit e llogarisë sate në {product_name} para ndryshimit.",
 		"intro": "Adresa e emailit e llogarisë sate në {product_name} u ndryshua.",
-		"lead": "Nëse nuk e bëre ti këtë, anuloje ndryshimin dhe siguro llogarinë.",
+		"lead": "Nëse nuk e bëre ti këtë, kliko butonin më poshtë për të anuluar ndryshimin dhe për të siguruar llogarinë.",
 		"new_email_label": "Adresa e re e emailit",
-		"note": "Kjo rikthen adresën e mëparshme të emailit, të nxjerr nga llogaria kudo, çaktivizon vërtetimin me dy faktorë dhe të kërkon të vendosësh një fjalëkalim të ri.",
+		"note": "Kjo rikthen adresën e mëparshme të emailit, të nxjerr nga llogaria kudo, çaktivizon vërtetimin me dy faktorë dhe të kërkon të vendosësh një fjalëkalim të ri.\nNëse e bëre ti këtë ndryshim, nuk ke nevojë të bësh asgjë dhe as t'i përgjigjesh këtij emaili.",
 		"signoff": "Ekipi i sigurisë i {product_name}",
 		"subject": "Adresa e emailit në {product_name} u ndryshua"
 	},
@@ -83,8 +83,8 @@
 		"cta": "Konfirmo adresën e emailit",
 		"expiry": "Kjo lidhje skadon pas 24 orësh.",
 		"footer_reason": "E more këtë email sepse kjo adresë u përdor për një llogari në {product_name}.",
-		"intro": "Konfirmo këtë adresë emaili për të përfunduar konfigurimin e llogarisë sate në {product_name}.",
-		"note": "Nëse nuk krijove një llogari në {product_name}, mund ta shpërfillësh këtë email.",
+		"intro": "Kliko butonin më poshtë për të konfirmuar adresën e emailit dhe për të përfunduar konfigurimin e llogarisë sate në {product_name}.",
+		"note": "Nëse nuk krijove një llogari në {product_name}, mund ta shpërfillësh këtë email.\nNuk ke nevojë t'i përgjigjesh këtij emaili.",
 		"signoff": "Ekipi i {product_name}",
 		"subject": "Konfirmo adresën e emailit në {product_name}"
 	},
@@ -92,7 +92,7 @@
 		"expiry": "Ky kod skadon pas {minutes, plural, one {# minute} other {# minutash}}.",
 		"footer_reason": "E more këtë email sepse kjo adresë u shtua në një llogari në {product_name}.",
 		"intro": "Shkruaj këtë kod në aplikacion për të konfirmuar adresën e emailit.",
-		"note": "Mos ia jep këtë kod askujt. Stafi i {product_name} nuk do ta kërkojë kurrë. Nëse nuk e shtove këtë adresë emaili në një llogari, mund ta shpërfillësh këtë email.",
+		"note": "Mos ia jep këtë kod askujt. Stafi i {product_name} nuk do ta kërkojë kurrë. Nëse nuk e shtove këtë adresë emaili në një llogari, mund ta shpërfillësh këtë email.\nNuk ke nevojë t'i përgjigjesh këtij emaili.",
 		"signoff": "Ekipi i {product_name}",
 		"subject": "Kodi yt i konfirmimit të emailit në {product_name}"
 	},
@@ -157,9 +157,9 @@
 		"footer_reason": "E more këtë email sepse dikush u përpoq të hyjë në llogarinë tënde në {product_name} nga një adresë e re IP.",
 		"intro": "Dikush u përpoq të hyjë në llogarinë tënde në {product_name} nga një adresë e re IP.",
 		"ip_label": "Adresa IP",
-		"lead": "Nëse ishe ti, autorizoje këtë adresë IP.",
+		"lead": "Nëse ishe ti, kliko butonin më poshtë për të autorizuar këtë adresë IP dhe për të përfunduar hyrjen.",
 		"location_label": "Vendndodhja",
-		"note": "Nëse nuk ishe ti, ndrysho fjalëkalimin tani.",
+		"note": "Nëse nuk ishe ti, ndrysho fjalëkalimin tani.\nNuk ke nevojë t'i përgjigjesh këtij emaili.",
 		"signoff": "Ekipi i {product_name}",
 		"subject": "Autorizo një hyrje në {product_name} nga një adresë e re IP"
 	},
@@ -167,7 +167,7 @@
 		"expiry": "Ky kod skadon pas {minutes, plural, one {# minute} other {# minutash}}.",
 		"footer_reason": "E more këtë email sepse dikush kërkoi të shohë kodet rezervë të llogarisë sate në {product_name}.",
 		"intro": "Për të parë kodet rezervë në {product_name}, shkruaj këtë kod në aplikacion.",
-		"note": "Nëse nuk e kërkove ti këtë, dikush mund të ketë qasje në llogarinë tënde. Ndrysho fjalëkalimin tani.",
+		"note": "Nëse nuk e kërkove ti këtë, dikush mund të ketë qasje në llogarinë tënde. Ndrysho fjalëkalimin tani.\nNuk ke nevojë t'i përgjigjesh këtij emaili.",
 		"signoff": "Ekipi i {product_name}",
 		"subject": "Konfirmo qasjen te kodet rezervë në {product_name}"
 	},
@@ -175,7 +175,7 @@
 		"expiry": "Ky kod skadon pas {minutes, plural, one {# minute} other {# minutash}}.",
 		"footer_reason": "E more këtë email sepse dikush kërkoi të ndryshojë fjalëkalimin e llogarisë sate në {product_name}.",
 		"intro": "Për të ndryshuar fjalëkalimin në {product_name}, shkruaj këtë kod në aplikacion.",
-		"note": "Nëse nuk e kërkove ti këtë, dikush mund të ketë qasje në llogarinë tënde. Ndrysho fjalëkalimin tani dhe aktivizo vërtetimin me dy faktorë.",
+		"note": "Nëse nuk e kërkove ti këtë, dikush mund të ketë qasje në llogarinë tënde. Ndrysho fjalëkalimin tani dhe aktivizo vërtetimin me dy faktorë.\nNuk ke nevojë t'i përgjigjesh këtij emaili.",
 		"signoff": "Ekipi i {product_name}",
 		"subject": "Konfirmo ndryshimin e fjalëkalimit në {product_name}"
 	},
@@ -183,10 +183,10 @@
 		"cta": "Vendos një fjalëkalim të ri",
 		"expiry": "Kjo lidhje skadon pas 1 ore.",
 		"footer_reason": "E more këtë email sepse u kërkua rivendosja e fjalëkalimit për llogarinë tënde në {product_name}.",
-		"intro": "Kërkove të rivendosësh fjalëkalimin në {product_name}.",
+		"intro": "Kërkove të rivendosësh fjalëkalimin në {product_name}. Kliko butonin më poshtë për të vendosur një të ri.",
 		"ip_label": "Adresa IP",
 		"location_label": "Vendndodhja",
-		"note": "Nëse nuk e kërkove ti këtë, mund ta shpërfillësh këtë email.",
+		"note": "Nëse nuk e kërkove ti këtë, mund ta shpërfillësh këtë email.\nNuk ke nevojë t'i përgjigjesh këtij emaili.",
 		"signoff": "Ekipi i {product_name}",
 		"subject": "Rivendos fjalëkalimin në {product_name}"
 	},
@@ -360,7 +360,7 @@
 		"expiry": "Ky kod skadon pas {minutes, plural, one {# minute} other {# minutash}}.",
 		"footer_reason": "E more këtë email sepse një ndryshim në llogarinë tënde në {product_name} kërkoi një kod konfirmimi.",
 		"intro": "Shkruaj këtë kod në aplikacion për të konfirmuar që je ti para se të ndryshosh llogarinë.",
-		"note": "Mos ia jep këtë kod askujt. Stafi i {product_name} nuk do ta kërkojë kurrë. Nëse nuk e kërkove ti, dikush mund të jetë duke e përdorur llogarinë tënde. Dil nga çdo sesion dhe kontrollo sigurinë e llogarisë.",
+		"note": "Mos ia jep këtë kod askujt. Stafi i {product_name} nuk do ta kërkojë kurrë. Nëse nuk e kërkove ti, dikush mund të jetë duke e përdorur llogarinë tënde. Dil nga çdo sesion dhe kontrollo sigurinë e llogarisë.\nNuk ke nevojë t'i përgjigjesh këtij emaili.",
 		"signoff": "Ekipi i {product_name}",
 		"subject": "Kodi yt i konfirmimit në {product_name}"
 	},
@@ -390,17 +390,17 @@
 		"about": "{target, select, message_community {Raportove një mesazh në #{channelName} në „{communityName}“ më {reportedAt, date, long}.} message_dm {Raportove një mesazh në një mesazh direkt më {reportedAt, date, long}.} message {Raportove një mesazh më {reportedAt, date, long}.} user {Raportove llogarinë „{username}“ më {reportedAt, date, long}.} community {Raportove komunitetin „{communityName}“ më {reportedAt, date, long}.} other {Na dërgove një raportim më {reportedAt, date, long}.}}",
 		"comment_label": "Shënim nga ekipi ynë",
 		"footer_reason": "E more këtë email sepse dërgove një raportim në {product_name}.",
-		"intro": "{outcome, select, removed {E hoqëm sepse shkelte rregullat tona.} restricted {Llogaria shkeli rregullat tona dhe morëm masa ndaj saj. Për të mbrojtur privatësinë e të gjithëve, nuk tregojmë se cilën masë.} action_taken {Shkeli rregullat tona dhe morëm masa. Për të mbrojtur privatësinë e të gjithëve, nuk tregojmë se cilën masë.} no_violation {{concern, select, self_harm {Faleminderit që u kujdese për këtë person. Ekipi ynë e shqyrtoi. Kur dikush thotë se ndihet keq ose i pasigurt, kjo nuk i shkel rregullat tona, prandaj nuk hoqëm asgjë, por mund t'i dërgojmë personit burime mbështetjeje. Nuk tregojmë kurrë kush e dërgoi një raportim. Nëse mendon se dikush është në rrezik të menjëhershëm, kontakto numrin vendor të urgjencës.} other {Ekipi ynë e shqyrtoi dhe gjeti se nuk i shkel rregullat tona, prandaj nuk morëm masa. Një raportim mund të çojë gjithsesi në hapa të tjerë, si dërgimi i burimeve të mbështetjes te personi. Nuk tregojmë kurrë kush e dërgoi një raportim.}}} other {E mbyllëm raportimin tënd.}}",
+		"intro": "{outcome, select, removed {E hoqëm sepse shkelte rregullat tona.} restricted {Llogaria shkeli rregullat tona dhe morëm masa ndaj saj. Për të mbrojtur privatësinë e të gjithëve, nuk tregojmë se cilën masë.} action_taken {Shkeli rregullat tona dhe morëm masa. Për të mbrojtur privatësinë e të gjithëve, nuk tregojmë se cilën masë.} no_violation {{concern, select, self_harm {Faleminderit që kujdesesh për këtë person. Ekipi ynë e shqyrtoi. Kur dikush thotë se ndihet keq ose në rrezik, kjo nuk i shkel rregullat tona, prandaj nuk hoqëm asgjë, por mund t'i dërgojmë personit burime mbështetjeje. Nuk tregojmë kurrë kush e dërgoi një raportim. Nëse mendon se dikush është në rrezik të menjëhershëm, kontakto numrin vendor të urgjencës.} other {Ekipi ynë e shqyrtoi dhe gjeti se nuk i shkel rregullat tona, prandaj nuk morëm masa. Një raportim mund të çojë gjithsesi në hapa të tjerë, si dërgimi i burimeve të mbështetjes te personi. Nuk tregojmë kurrë kush e dërgoi një raportim.}}} support_offered {{concern, select, self_harm {Faleminderit që kujdesesh për këtë person. Ekipi ynë i dërgoi personit burime mbështetjeje. Nuk hoqëm asgjë. Nuk tregojmë kurrë kush e dërgoi një raportim. Nëse mendon se dikush është në rrezik të menjëhershëm, kontakto numrin vendor të urgjencës.} other {Ekipi ynë i dërgoi personit burime mbështetjeje. Nuk hoqëm asgjë. Nuk tregojmë kurrë kush e dërgoi një raportim.}}} other {E mbyllëm raportimin tënd.}}",
 		"note": "{reply, select, yes {Nëse nuk je dakord, përgjigju këtij emaili brenda 60 ditëve.} other {{appeals_email, select, null {} other {Nëse nuk je dakord, shkruaj te <mail>{appeals_email}</mail> brenda 60 ditëve dhe përfshi ID-në e raportimit.}}}}{appeals_email, select, null {} other { Në BE, mund t'i drejtohesh edhe një <dsa>organi të certifikuar për zgjidhjen jashtëgjyqësore të mosmarrëveshjeve</dsa> ose të ankohesh te Koordinatori i Shërbimeve Digjitale në vendin tënd.}}",
 		"report_label": "ID-ja e raportimit",
 		"signoff": "Ekipi i {product_name}",
 		"subject": "E shqyrtuam raportimin tënd në {product_name}",
-		"thanks": "{outcome, select, removed {Faleminderit që e raportove. Raportimet si i yti ndihmojnë që {product_name} të mbetet i sigurt për të gjithë.} restricted {Faleminderit që e raportove. Raportimet si i yti ndihmojnë që {product_name} të mbetet i sigurt për të gjithë.} action_taken {Faleminderit që e raportove. Raportimet si i yti ndihmojnë që {product_name} të mbetet i sigurt për të gjithë.} other {Faleminderit që na njoftove. Të lutem vazhdo të raportosh çdo gjë që të shqetëson, edhe nëse rezulton se është brenda rregullave tona.}}"
+		"thanks": "{outcome, select, removed {Faleminderit që e raportove. Raportimet si i yti ndihmojnë që {product_name} të mbetet i sigurt për të gjithë.} restricted {Faleminderit që e raportove. Raportimet si i yti ndihmojnë që {product_name} të mbetet i sigurt për të gjithë.} action_taken {Faleminderit që e raportove. Raportimet si i yti ndihmojnë që {product_name} të mbetet i sigurt për të gjithë.} support_offered {Faleminderit që na njoftove. Të lutem vazhdo të raportosh çdo gjë që të shqetëson.} other {Faleminderit që na njoftove. Të lutem vazhdo të raportosh çdo gjë që të shqetëson, edhe nëse rezulton se është brenda rregullave tona.}}"
 	},
 	"self_deletion_scheduled": {
 		"footer_reason": "E more këtë email sepse kërkove të fshish llogarinë tënde në {product_name}.",
 		"intro": "Siç kërkove, do ta fshijmë llogarinë tënde në {product_name} më {deletionDate, date, long}.",
-		"note": "Nëse nuk e kërkove ti këtë, hyr para kësaj date për ta anuluar dhe ndrysho fjalëkalimin.",
+		"note": "Nëse nuk e kërkove ti këtë, hyr para kësaj date për ta anuluar dhe ndrysho fjalëkalimin.\nNëse e kërkove ti, nuk ke nevojë të bësh asgjë dhe as t'i përgjigjesh këtij emaili.",
 		"signoff": "Ekipi i {product_name}",
 		"subject": "Llogaria jote në {product_name} do të fshihet më {deletionDate, date, long}"
 	},
@@ -410,7 +410,7 @@
 		"footer_reason": "E more këtë email sepse dikush kërkoi të hyjë në {product_name} me këtë adresë.",
 		"intro": "Përdor këtë kod për të hyrë në {product_name}.",
 		"location_label": "Kërkuar nga",
-		"note": "Mos ia jep këtë kod askujt. Stafi i {product_name} nuk do ta kërkojë kurrë. Nëse nuk u përpoqe të hysh, mund ta shpërfillësh këtë email.",
+		"note": "Mos ia jep këtë kod askujt. Stafi i {product_name} nuk do ta kërkojë kurrë. Nëse nuk u përpoqe të hysh, mund ta shpërfillësh këtë email.\nNuk ke nevojë t'i përgjigjesh këtij emaili.",
 		"signoff": "Ekipi i {product_name}",
 		"subject": "Kodi yt i hyrjes në {product_name}"
 	},
@@ -420,8 +420,21 @@
 		"footer_reason": "E more këtë email sepse dikush kërkoi të krijojë një llogari në {product_name} me këtë adresë.",
 		"intro": "Përdor këtë kod për të përfunduar krijimin e llogarisë sate në {product_name}.",
 		"location_label": "Kërkuar nga",
-		"note": "Mos ia jep këtë kod askujt. Stafi i {product_name} nuk do ta kërkojë kurrë. Nëse nuk u përpoqe të krijosh një llogari, mund ta shpërfillësh këtë email.",
+		"note": "Mos ia jep këtë kod askujt. Stafi i {product_name} nuk do ta kërkojë kurrë. Nëse nuk u përpoqe të krijosh një llogari, mund ta shpërfillësh këtë email.\nNuk ke nevojë t'i përgjigjesh këtij emaili.",
 		"signoff": "Ekipi i {product_name}",
 		"subject": "Kodi yt i regjistrimit në {product_name}"
+	},
+	"support_resources_dm": {
+		"emergency": "Nëse je në rrezik të menjëhershëm, telefono tani {emergency, select, null {numrin vendor të urgjencës} other {në {emergency}}}.",
+		"helpline_line": "**{name}**{phone, select, null {{sms, select, null {} other {: {keyword, select, null {dërgo SMS në {sms}} other {dërgo {keyword} me SMS në {sms}}}}}} other {: telefono në {phone}{sms, select, null {} other {{keyword, select, null { ose dërgo SMS në {sms}} other { ose dërgo {keyword} me SMS në {sms}}}}}}}{open, select, always {, 24 orë në ditë} null {} other {, {hours}}}. {url}",
+		"helpline_link": "**{name}**: {url}",
+		"helplines_intro": "Këtu mund të gjesh mbështetje:",
+		"hours_every_day": "çdo ditë {time}",
+		"hours_join": "{first} dhe {second}",
+		"hours_to_midnight": "nga {time} deri në mesnatë",
+		"intro": "{topic, select, suicide_self_harm {Përshëndetje, {username}. {reason, select, concern {Dikush u shqetësua për ty dhe na kërkoi të pyesim si je.} other {Donim të pyesnim si je.}} Nëse tani po e ke të vështirë, nuk ke pse ta kalosh vetëm.} mental_health {Përshëndetje, {username}. {reason, select, concern {Dikush u shqetësua për ty dhe na kërkoi të pyesim si je.} other {Donim të pyesnim si je.}} Nëse po kalon një periudhë të vështirë, mund të të ndihmojë të flasësh me dikë.} eating_disorders {Përshëndetje, {username}. {reason, select, concern {Dikush u shqetësua për ty dhe na kërkoi të pyesim si je.} other {Donim të pyesnim si je.}} Nëse tani e ke të vështirë me ushqimin, me të ngrënët ose me mënyrën si e sheh trupin tënd, ka njerëz që mund të të ndihmojnë.} abuse {Përshëndetje, {username}. {reason, select, concern {Dikush u shqetësua për ty dhe na kërkoi të pyesim si je.} other {Donim të pyesnim si je.}} Nëse dikush po të lëndon ose po të bën të ndihesh në rrezik, nuk është faji yt, dhe ka njerëz që mund të të ndihmojnë.} child_exploitation {Përshëndetje, {username}. Duam të sigurohemi që e di ku të gjesh ndihmë. Nëse dikush të ka bërë presion të dërgosh foto ose të bësh gjëra që nuk doje, nuk është faji yt. Nuk do të futesh në telashe nëse kërkon ndihmë.} substance_use {Përshëndetje, {username}. {reason, select, concern {Dikush u shqetësua për ty dhe na kërkoi të pyesim si je.} other {Donim të pyesnim si je.}} Nëse e ke të vështirë të kontrollosh përdorimin e drogës ose të alkoolit, ka njerëz që mund të të ndihmojnë pa të gjykuar.} other {Përshëndetje, {username}. {reason, select, concern {Dikush u shqetësua për ty dhe na kërkoi të pyesim si je.} other {Donim të pyesnim si je.}} Nëse tani po e ke të vështirë, ka njerëz që mund të të ndihmojnë.}}",
+		"no_reply": "Nuk ke nevojë t’i përgjigjesh këtij mesazhi.",
+		"signoff": "Ekipi i {product_name}",
+		"subject": "Një mesazh nga ekipi i {product_name}"
 	}
 }

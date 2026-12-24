@@ -19,7 +19,6 @@ import {
 import Channels from '@app/features/channel/state/Channels';
 import Guilds from '@app/features/guild/state/Guilds';
 import GuildMembers from '@app/features/member/state/GuildMembers';
-import PollsRollout from '@app/features/messaging/state/PollsRollout';
 import Permission from '@app/features/permissions/state/Permission';
 import PermissionLayout from '@app/features/permissions/state/PermissionLayout';
 import * as PermissionUtils from '@app/features/permissions/utils/PermissionUtils';
@@ -31,6 +30,7 @@ import * as UnsavedChangesCommands from '@app/features/ui/commands/UnsavedChange
 import LayerManager from '@app/features/ui/state/LayerManager';
 import MobileLayout from '@app/features/ui/state/MobileLayout';
 import SettingsSidebar from '@app/features/ui/state/SettingsSidebar';
+import {appZoomPx} from '@app/features/ui/utils/AppZoomUtils';
 import type {User} from '@app/features/user/models/User';
 import Users from '@app/features/user/state/Users';
 import * as NicknameUtils from '@app/features/user/utils/NicknameUtils';
@@ -96,7 +96,11 @@ const ChannelPermissionsTab: React.FC<{channelId: string}> = observer(({channelI
 		open: isAddOverrideOpen,
 		onOpenChange: setIsAddOverrideOpen,
 		placement: 'bottom-start',
-		middleware: [offset(8), flip(), shift({padding: 8})],
+		middleware: [
+			offset(({elements}) => appZoomPx(8, elements.floating.ownerDocument)),
+			flip(),
+			shift(({elements}) => ({padding: appZoomPx(8, elements.floating.ownerDocument)})),
+		],
 	});
 	const {getReferenceProps: getAddOverrideReferenceProps, getFloatingProps: getAddOverrideFloatingProps} =
 		useInteractions([
@@ -409,15 +413,13 @@ const ChannelPermissionsTab: React.FC<{channelId: string}> = observer(({channelI
 	);
 	const threadsActive = ThreadGuilds.isActive(channel?.guildId);
 	const stagesActive = StageChannels.isGuildEnabled(channel?.guildId);
-	const pollsActive = PollsRollout.isActiveIn(channel?.guildId);
 	const permissionSpecs = useMemo(() => {
 		if (!channel) return [];
 		return PermissionUtils.generateChannelPermissionSpecs(i18n, channel.type, {
 			threads: threadsActive,
 			stages: stagesActive,
-			polls: pollsActive,
 		});
-	}, [channel, i18n.locale, threadsActive, stagesActive, pollsActive]);
+	}, [channel, i18n.locale, threadsActive, stagesActive]);
 	const filteredPermissionSpecs = useMemo(() => {
 		if (!permissionSearchQuery) return permissionSpecs;
 		return permissionSpecs

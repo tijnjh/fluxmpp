@@ -266,16 +266,11 @@ export class GuildOperationsService {
 	): Promise<Array<GuildResponse>> {
 		let guilds = await this.guildRepository.listUserGuilds(userId);
 		guilds.sort((a, b) => (a.id < b.id ? -1 : 1));
-		if (options?.after) {
-			const index = guilds.findIndex((g) => g.id === options.after);
-			if (index !== -1) {
-				guilds = guilds.slice(index + 1);
-			}
-		} else if (options?.before) {
-			const index = guilds.findIndex((g) => g.id === options.before);
-			if (index !== -1) {
-				guilds = guilds.slice(0, index);
-			}
+		const {after, before} = options ?? {};
+		if (after != null) {
+			guilds = guilds.filter((g) => g.id > after);
+		} else if (before != null) {
+			guilds = guilds.filter((g) => g.id < before);
 		}
 		const limit = options?.limit ?? 200;
 		guilds = guilds.slice(0, limit);
@@ -1057,6 +1052,7 @@ export class GuildOperationsService {
 				unicode_emoji: null,
 				hoist: false,
 				mentionable: false,
+				managed_bot_id: null,
 				version: 1,
 			}),
 		);
@@ -1128,9 +1124,11 @@ export class GuildOperationsService {
 		const threadsActive = true;
 		const permissionMask = threadsActive ? THREAD_AWARE_ALL_PERMISSIONS : ALL_PERMISSIONS;
 		const templateEveryonePermissions =
-			this.parseTemplatePermissionBitfield(
-				everyoneRole?.permissions_new ?? everyoneRole?.permissions,
-				permissionMask,
+			this.withMemberListPermission(
+				this.parseTemplatePermissionBitfield(
+					everyoneRole?.permissions_new ?? everyoneRole?.permissions,
+					permissionMask,
+				),
 			) || DEFAULT_PERMISSIONS;
 		const everyonePermissions =
 			threadsActive &&
@@ -1151,6 +1149,7 @@ export class GuildOperationsService {
 				unicode_emoji: null,
 				hoist: false,
 				mentionable: false,
+				managed_bot_id: null,
 				version: 1,
 			}),
 		);
@@ -1165,7 +1164,9 @@ export class GuildOperationsService {
 					guild_id: guildId,
 					role_id: roleId,
 					name: normalizeString(role.name) || 'new role',
-					permissions: this.parseTemplatePermissionBitfield(role.permissions_new ?? role.permissions, permissionMask),
+					permissions: this.withMemberListPermission(
+						this.parseTemplatePermissionBitfield(role.permissions_new ?? role.permissions, permissionMask),
+					),
 					position: nextRolePosition,
 					hoist_position: null,
 					color: role.color ?? 0,
@@ -1174,6 +1175,7 @@ export class GuildOperationsService {
 						role.unicode_emoji != null && isValidSingleUnicodeEmoji(role.unicode_emoji) ? role.unicode_emoji : null,
 					hoist: role.hoist ?? false,
 					mentionable: role.mentionable ?? false,
+					managed_bot_id: null,
 					version: 1,
 				}),
 			);
@@ -1195,8 +1197,12 @@ export class GuildOperationsService {
 					if (overwrite.type !== 0) continue;
 					const mappedRoleId = roleIdMap.get(this.getTemplateEntityKey(overwrite.id));
 					if (!mappedRoleId) continue;
-					const allow = this.parseTemplatePermissionBitfield(overwrite.allow, permissionMask);
-					const deny = this.parseTemplatePermissionBitfield(overwrite.deny, permissionMask);
+					const allow = this.withMemberListPermission(
+						this.parseTemplatePermissionBitfield(overwrite.allow, permissionMask),
+					);
+					const deny = this.withMemberListPermission(
+						this.parseTemplatePermissionBitfield(overwrite.deny, permissionMask),
+					);
 					permissionOverwrites.set(mappedRoleId, {
 						type: overwrite.type,
 						allow_: allow,
@@ -1325,6 +1331,12 @@ export class GuildOperationsService {
 		} catch {
 			throw new GuildTemplateInvalidError();
 		}
+	}
+
+	private withMemberListPermission(permissions: bigint): bigint {
+		return (permissions & Permissions.VIEW_CHANNEL) !== 0n
+			? permissions | Permissions.VIEW_CHANNEL_MEMBERS
+			: permissions;
 	}
 
 	private getTemplateEntityKey(id: number | string): string {

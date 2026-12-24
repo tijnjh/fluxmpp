@@ -10,7 +10,6 @@ import MessageReactions from '@app/features/messaging/state/MessageReactions';
 import MessageReferences from '@app/features/messaging/state/MessageReferences';
 import Messages from '@app/features/messaging/state/MessagingMessages';
 import SavedMessageState from '@app/features/messaging/state/SavedMessageState';
-import SavedMessages from '@app/features/messaging/state/SavedMessages';
 import MentionFeed from '@app/features/notification/state/MentionFeed';
 import ReadStates from '@app/features/read_state/state/ReadStates';
 import Notification from '@app/features/ui/state/Notification';
@@ -22,7 +21,6 @@ interface MessageDeletePayload {
 }
 
 export function handleMessageDelete(data: MessageDeletePayload, _context: GatewayHandlerContext): void {
-	SavedMessages.handleMessageDelete(data.id);
 	SavedMessageState.handleMessagesDelete([data.id]);
 	BookmarkCommands.markMessagesGone([data.id]);
 	ChannelPins.handleMessageDelete(data.channel_id, data.id);

@@ -154,6 +154,8 @@ pub struct ReportEntry {
     pub resolved_at: Option<String>,
     pub resolved_by_admin_id: Option<String>,
     pub public_comment: Option<String>,
+    #[serde(default)]
+    pub reporter_outcome: Option<String>,
     pub mutual_dm_channel_id: Option<String>,
     pub message_context: Option<Vec<serde_json::Value>>,
     #[serde(default)]
@@ -176,6 +178,16 @@ pub struct ReportEntry {
     pub legal_hold_reason: Option<String>,
     #[serde(default)]
     pub notes: Vec<ReportNoteEntry>,
+    #[serde(default)]
+    pub review_claim: Option<ReportReviewClaim>,
+}
+
+#[derive(Clone, Debug, Deserialize, Serialize)]
+pub struct ReportReviewClaim {
+    pub admin_user_id: String,
+    pub admin_tag: String,
+    pub claimed_at: String,
+    pub expires_at: String,
 }
 
 #[derive(Clone, Debug, Deserialize, Serialize)]

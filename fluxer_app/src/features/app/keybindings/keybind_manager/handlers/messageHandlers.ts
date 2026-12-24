@@ -11,7 +11,7 @@ import {
 	requestMessagePin,
 	requestMessageQuote,
 	requestSpeakMessage,
-	requestToggleBookmark,
+	// requestToggleBookmark, // xmppcord: no bookmarks over xmpp
 	requestToggleSuppressEmbeds,
 	startAdjacentMessageEdit,
 	startMessageEdit,
@@ -84,12 +84,13 @@ export function registerMessageHandlers(host: HandlerHost, i18n: I18n): void {
 		if (!message) return;
 		requestMarkMessageUnread(message);
 	});
-	host.register('message_bookmark', ({type, context}) => {
-		if (type !== 'press') return;
-		const message = context?.focusedMessage ?? MessageFocus.getFocusedMessage();
-		if (!message) return;
-		void requestToggleBookmark(message, i18n);
-	});
+	// xmppcord: no bookmarks over xmpp
+	// host.register('message_bookmark', ({type, context}) => {
+	// 	if (type !== 'press') return;
+	// 	const message = context?.focusedMessage ?? MessageFocus.getFocusedMessage();
+	// 	if (!message) return;
+	// 	void requestToggleBookmark(message, i18n);
+	// });
 	host.register('message_toggle_embeds', ({type, context}) => {
 		if (type !== 'press') return;
 		const message = context?.focusedMessage ?? MessageFocus.getFocusedMessage();

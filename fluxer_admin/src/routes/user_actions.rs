@@ -242,6 +242,16 @@ pub async fn dispatch(
             "Email verified successfully",
             "Failed to verify email",
         ),
+        "clear_email_bounce" => {
+            let Some(internal_note) = get("internal_note") else {
+                return DispatchOutcome::error("Add an internal note");
+            };
+            DispatchOutcome::from_result(
+                client.clear_email_bounce(user_id, &internal_note).await,
+                "Email bounce cleared",
+                "Failed to clear the email bounce",
+            )
+        }
         "terminate_sessions" => DispatchOutcome::from_result(
             client.terminate_user_sessions(user_id).await,
             "User sessions terminated successfully",
@@ -498,6 +508,18 @@ pub async fn dispatch(
                 "Failed to delete WebAuthn credential",
             )
         }
+        "send_data_package" => match client.send_data_package(user_id).await {
+            Ok(_) => DispatchOutcome::success(
+                "Data package requested. The download link goes to the account's email address when the package is ready.",
+            ),
+            Err(ApiError::Http { status: 409, .. }) => DispatchOutcome::error(
+                "A data package for this user is still being built. Send another one when it is done.",
+            ),
+            Err(error) => {
+                tracing::warn!(%error, user_id, "admin API request failed: send data package");
+                DispatchOutcome::error(error.refusal_message("Failed to send the data package"))
+            }
+        },
         "send_password_reset" => DispatchOutcome::from_result(
             client.send_password_reset(user_id).await,
             "Password reset sent successfully",
@@ -556,6 +578,18 @@ pub async fn dispatch(
             "Bulk message deletion canceled successfully",
             "Failed to cancel bulk message deletion",
         ),
+        "show_hidden_messages" => {
+            let Some(internal_note) = get("internal_note") else {
+                return DispatchOutcome::error("Add an internal note");
+            };
+            DispatchOutcome::from_result(
+                client
+                    .show_hidden_messages(user_id, Some(&internal_note))
+                    .await,
+                "Hidden messages are shown again",
+                "Failed to show hidden messages",
+            )
+        }
         "message_shred" => message_shred(client, user_id, form).await,
         _ => DispatchOutcome::error(format!("Unknown user action: {action}")),
     }

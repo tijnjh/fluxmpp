@@ -83,6 +83,7 @@ pub const REPORT_DELETE: &str = "report:delete";
 pub const REPORT_RESOLVE: &str = "report:resolve";
 pub const REPORT_VIEW: &str = "report:view";
 pub const REPORT_VIEW_REPORTER_PII: &str = "report:view:reporter_pii";
+pub const SUPPORT_RESOURCES_SEND: &str = "support_resources:send";
 pub const SYSTEM_DM_SEND: &str = "system_dm:send";
 pub const USER_CANCEL_BULK_MESSAGE_DELETION: &str = "user:cancel:bulk_message_deletion";
 pub const USER_CREATE_PASSWORD_RESET_LINK: &str = "user:create:password_reset_link";
@@ -103,6 +104,7 @@ pub const USER_UPDATE_BADGES: &str = "user:update:badges";
 pub const USER_UPDATE_BOT_STATUS: &str = "user:update:bot_status";
 pub const USER_UPDATE_DOB: &str = "user:update:dob";
 pub const USER_UPDATE_EMAIL: &str = "user:update:email";
+pub const USER_UPDATE_EMAIL_BOUNCE: &str = "user:update:email_bounce";
 pub const USER_UPDATE_FLAGS: &str = "user:update:flags";
 pub const USER_UPDATE_MFA: &str = "user:update:mfa";
 pub const USER_UPDATE_PROFILE: &str = "user:update:profile";
@@ -203,6 +205,7 @@ pub const ALL_ACLS: &[&str] = &[
     REPORT_RESOLVE,
     REPORT_VIEW,
     REPORT_VIEW_REPORTER_PII,
+    SUPPORT_RESOURCES_SEND,
     SYSTEM_DM_SEND,
     USER_CANCEL_BULK_MESSAGE_DELETION,
     USER_CREATE_PASSWORD_RESET_LINK,
@@ -223,6 +226,7 @@ pub const ALL_ACLS: &[&str] = &[
     USER_UPDATE_BOT_STATUS,
     USER_UPDATE_DOB,
     USER_UPDATE_EMAIL,
+    USER_UPDATE_EMAIL_BOUNCE,
     USER_UPDATE_FLAGS,
     USER_UPDATE_MFA,
     USER_UPDATE_PROFILE,

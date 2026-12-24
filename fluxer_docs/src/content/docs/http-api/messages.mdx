@@ -447,7 +447,7 @@ An allowed mentions object picks which mentions in the text notify anyone.
 | roles? | array[snowflake] | The roles that can be mentioned (at most 100) |
 | replied_user? | boolean | Whether a reply mentions the author of the message it replies to (default true) |
 
-<sup>1</sup> Leaving out the whole object allows every value. Sending `users` or `roles` without `parse` allows none of them. You can't send `parse` together with `users` or `roles`
+<sup>1</sup> Leaving out the whole object allows every value, except on webhook messages, where it allows only `users`. Sending `users` or `roles` without `parse` allows none of them. You can't send `parse` together with `users` or `roles`
 
 :::caution
 Sending `allowed_mentions` as `{}` turns off every mention, `@everyone` and `@here` included.
@@ -1467,7 +1467,7 @@ Fluxer only returns this body during a slowmode cooldown, and only to a session 
 | 204 | empty | You're typing |
 | 400 | [error response](/http-api/#error-response) | `INVALID_CHANNEL_TYPE` for a forum or media channel |
 
-The rate limit is 20 requests per 10 seconds, on the `channel:typing::channel_id` bucket.
+The rate limit is 20 requests per 10 seconds, on the `channel:typing::channel_id` bucket. A user account also has a limit of 10 requests per 10 seconds across all channels, on the `channel:typing` bucket. Bots only have the limit for each channel.
 
 ## Acknowledge message
 

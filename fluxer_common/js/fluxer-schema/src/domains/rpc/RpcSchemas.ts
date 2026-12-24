@@ -7,7 +7,6 @@ import {
 } from '@fluxer/constants/src/LimitConstants';
 import {FORUM_UNREAD_COUNT_CAP, FORUM_UNREADS_MAX_THREADS} from '@fluxer/constants/src/ThreadConstants';
 import {AccountTierSchema} from '@fluxer/schema/src/domains/account/AccountTierSchemas';
-import {ChannelThreadsConfigResponse} from '@fluxer/schema/src/domains/admin/ChannelThreadsSchemas';
 import {GatewayRolloutConfigResponse} from '@fluxer/schema/src/domains/admin/GatewayRolloutSchemas';
 import {LegacyPushServiceDeliveryWire} from '@fluxer/schema/src/domains/admin/PushRelaySchemas';
 import {StageChannelsConfigResponse} from '@fluxer/schema/src/domains/admin/StageChannelsSchemas';
@@ -300,6 +299,13 @@ export const RpcRequest = z.discriminatedUnion('type', [
 		type: z.literal('get_stage_channels_config').describe('Request type for fetching stage channel settings'),
 	}),
 	z.object({
+		type: z
+			.literal('prune_missing_guild_member')
+			.describe('Request type for removing a membership whose guild no longer exists'),
+		guild_id: SnowflakeType.describe('ID of the guild the gateway could not find'),
+		user_id: SnowflakeType.describe('ID of the user whose membership to remove'),
+	}),
+	z.object({
 		type: z.literal('kick_temporary_member').describe('Request type for kicking temporary guild members'),
 		user_id: SnowflakeType.describe('ID of the user to kick'),
 		guild_ids: z.array(SnowflakeType).describe('IDs of guilds to kick the user from'),
@@ -376,9 +382,6 @@ export const RpcRequest = z.discriminatedUnion('type', [
 		type: z
 			.literal('get_push_service_delivery_config')
 			.describe('Request type for fetching push service delivery configuration'),
-	}),
-	z.object({
-		type: z.literal('get_channel_threads_config').describe('Request type for fetching channel threads configuration'),
 	}),
 	z.object({
 		type: z.literal('list_thread_members').describe('Request type for listing the members of a thread'),
@@ -494,7 +497,7 @@ export const RpcResponseSessionData = z.object({
 	read_states: z.array(ReadStateResponse).describe('Read state for each channel'),
 	private_channels: z.array(ChannelResponse).describe('List of DM and group DM channels'),
 	relationships: z.array(RelationshipResponse).describe('User relationships (friends, blocked, etc.)'),
-	favorite_memes: z.array(FavoriteMemeResponse).describe('List of user favorite memes'),
+	favorite_memes: z.array(FavoriteMemeResponse).optional().describe('List of user favorite memes'),
 	favorites: FavoritesStateResponse.nullish().describe('Favorites state, sent to sessions that read Favorites'),
 	guilds: z.array(GuildReadyResponse).describe('Guilds the user is a member of'),
 	pinned_dms: z.array(SnowflakeStringType).describe('IDs of pinned DM channels'),
@@ -694,6 +697,14 @@ export const RpcResponse = z.discriminatedUnion('type', [
 			.describe('Stage channel settings result'),
 	}),
 	z.object({
+		type: z
+			.literal('prune_missing_guild_member')
+			.describe('Response type for removing a membership of a missing guild'),
+		data: z.object({
+			pruned: z.boolean().describe('Whether the guild was confirmed missing and the membership was removed'),
+		}),
+	}),
+	z.object({
 		type: z.literal('kick_temporary_member').describe('Response type for temporary member kick'),
 		data: z
 			.object({
@@ -778,14 +789,6 @@ export const RpcResponse = z.discriminatedUnion('type', [
 				config: LegacyPushServiceDeliveryWire.describe('Push service delivery configuration'),
 			})
 			.describe('Push service delivery config result'),
-	}),
-	z.object({
-		type: z.literal('get_channel_threads_config').describe('Response type for channel threads configuration'),
-		data: z
-			.object({
-				config: ChannelThreadsConfigResponse.describe('Channel threads configuration'),
-			})
-			.describe('Channel threads config result'),
 	}),
 	z.object({
 		type: z.literal('list_thread_members').describe('Response type for a page of thread members'),

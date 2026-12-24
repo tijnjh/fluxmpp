@@ -5,8 +5,9 @@ import {UnclaimedAccountAlert} from '@app/features/app/components/dialogs/compon
 import {SettingsSection} from '@app/features/app/components/dialogs/shared/SettingsSection';
 import {SettingsTabContainer} from '@app/features/app/components/dialogs/shared/SettingsTabLayout';
 import {useFormSubmit} from '@app/features/app/hooks/useFormSubmit';
-import {LimitResolver} from '@app/features/app/utils/LimitResolverAdapter';
-import {isLimitToggleEnabled} from '@app/features/app/utils/LimitUtils';
+import RuntimeConfig from '@app/features/app/state/RuntimeConfig';
+// import {LimitResolver} from '@app/features/app/utils/LimitResolverAdapter'; // xmppcord: unused
+// import {isLimitToggleEnabled} from '@app/features/app/utils/LimitUtils'; // xmppcord: unused
 import type {FlatEmoji} from '@app/features/emoji/types/EmojiTypes';
 import {ExpressionPickerSheet} from '@app/features/expressions/components/modals/ExpressionPickerSheet';
 import Guilds from '@app/features/guild/state/Guilds';
@@ -72,6 +73,7 @@ import {PROFILE_CUSTOMIZATION_DESCRIPTOR} from '@app/features/user/utils/UserMes
 // import * as FormUtils from '@app/lib/forms'; // xmppcord: unused
 import {setMeaningfulFormValue} from '@app/lib/forms/MeaningfulFormValue';
 import {type RemoteFormResetReason, useRemoteFormReset} from '@app/lib/forms/RemoteFormReset';
+import {InteractionTierModes} from '@fluxer/constants/src/AccountConfigConstants';
 import {AccountTiers, AccountVerificationNeeds, TierGatedActions} from '@fluxer/constants/src/AccountTierConstants';
 import {isProfileBadgeKey} from '@fluxer/constants/src/BadgeConstants';
 // import {Permissions} from '@fluxer/constants/src/ChannelConstants'; // xmppcord: unused
@@ -437,14 +439,14 @@ const MyProfileTabComponent = observer(function MyProfileTabComponent({
 		},
 		[commitProfileRemoteValues],
 	);
-	const hasPerGuildProfiles = useMemo(
-		() =>
-			isLimitToggleEnabled(
-				{feature_per_guild_profiles: LimitResolver.resolve({key: 'feature_per_guild_profiles', fallback: 0})},
-				'feature_per_guild_profiles',
-			),
-		[],
-	);
+	// 	const hasPerGuildProfiles = useMemo(
+	// 		() =>
+	// 			isLimitToggleEnabled(
+	// 				{feature_per_guild_profiles: LimitResolver.resolve({key: 'feature_per_guild_profiles', fallback: 0})},
+	// 				'feature_per_guild_profiles',
+	// 			),
+	// 		[],
+	// 	); // xmppcord: unused
 	const actualBio = bioActualValue;
 	// const maxBioActualLength = user?.maxBioLength ?? 0; // xmppcord: unused
 	useEffect(() => {
@@ -640,71 +642,71 @@ const MyProfileTabComponent = observer(function MyProfileTabComponent({
 	const handleReset = useCallback(() => {
 		resetProfileToRemoteValues();
 	}, [resetProfileToRemoteValues]);
-	// const [isUsingGlobalProfile, setIsUsingGlobalProfile] = useState(false); // xmppcord: unused
-	// const remoteFormValues = profileRemoteValues?.formValues ?? null; // xmppcord: unused
-	// const handleUseGlobalProfile = useCallback(async () => {
-	// 	if (!selectedGuildId || !user || !remoteFormValues) return;
-	// 	setIsUsingGlobalProfile(true);
-	// 	try {
-	// 		const updatedMember = await GuildMemberCommands.updateProfile(selectedGuildId, {
-	// 			avatar: null,
-	// 			banner: null,
-	// 			bio: null,
-	// 			accent_color: null,
-	// 			profile_flags: null,
-	// 		});
-	// 		UserProfileCommands.invalidate(user.id, selectedGuildId);
-	// 		const formValues: FormInputs = {
-	// 			...remoteFormValues,
-	// 			bio: null,
-	// 			accent_color: typeof user.accentColor === 'number' ? user.accentColor : null,
-	// 		};
-	// 		if (activeProfileData) {
-	// 			setProfileData(
-	// 				activeProfileData.withUpdates({
-	// 					guild_member: updatedMember,
-	// 					guild_member_profile: createOptimisticGuildMemberProfile({
-	// 						currentProfile: activeProfileData,
-	// 						formValues,
-	// 						storedAccentColor: null,
-	// 						updatedMember,
+	// 	const [isUsingGlobalProfile, setIsUsingGlobalProfile] = useState(false);
+	// 	const remoteFormValues = profileRemoteValues?.formValues ?? null;
+	// 	const handleUseGlobalProfile = useCallback(async () => {
+	// 		if (!selectedGuildId || !user || !remoteFormValues) return;
+	// 		setIsUsingGlobalProfile(true);
+	// 		try {
+	// 			const updatedMember = await GuildMemberCommands.updateProfile(selectedGuildId, {
+	// 				banner: null,
+	// 				bio: null,
+	// 				accent_color: null,
+	// 				profile_flags: guildMember?.isAvatarUnset() ? GuildMemberProfileFlags.AVATAR_UNSET : null,
+	// 			});
+	// 			UserProfileCommands.invalidate(user.id, selectedGuildId);
+	// 			const formValues: FormInputs = {
+	// 				...remoteFormValues,
+	// 				bio: null,
+	// 				accent_color: typeof user.accentColor === 'number' ? user.accentColor : null,
+	// 			};
+	// 			if (activeProfileData) {
+	// 				setProfileData(
+	// 					activeProfileData.withUpdates({
+	// 						guild_member: updatedMember,
+	// 						guild_member_profile: createOptimisticGuildMemberProfile({
+	// 							currentProfile: activeProfileData,
+	// 							formValues,
+	// 							storedAccentColor: null,
+	// 							updatedMember,
+	// 						}),
 	// 					}),
-	// 				}),
-	// 			);
+	// 				);
+	// 			}
+	// 			commitProfileFormValues(formValues, createSavedGuildMemberAssets(profileIdentityKey, updatedMember));
+	// 			ToastCommands.createToast({type: 'success', children: i18n._(COMMUNITY_PROFILE_UPDATED_DESCRIPTOR)});
+	// 		} catch (error) {
+	// 			if (!isAbortError(error)) {
+	// 				FormUtils.handleError(i18n, form, error as RestResponse, 'bio');
+	// 			}
+	// 		} finally {
+	// 			setIsUsingGlobalProfile(false);
 	// 		}
-	// 		commitProfileFormValues(formValues, createSavedGuildMemberAssets(profileIdentityKey, updatedMember));
-	// 		ToastCommands.createToast({type: 'success', children: i18n._(COMMUNITY_PROFILE_UPDATED_DESCRIPTOR)});
-	// 	} catch (error) {
-	// 		if (!isAbortError(error)) {
-	// 			FormUtils.handleError(i18n, form, error as RestResponse, 'bio');
-	// 		}
-	// 	} finally {
-	// 		setIsUsingGlobalProfile(false);
-	// 	}
-	// }, [
-	// 	selectedGuildId,
-	// 	user,
-	// 	remoteFormValues,
-	// 	activeProfileData,
-	// 	commitProfileFormValues,
-	// 	profileIdentityKey,
-	// 	i18n,
-	// 	form,
-	// ]); // xmppcord: unused
-	// const handleBadgeVariantToggle = useCallback(
-	// 	(field: ProfileBadgeVariantField, value: boolean) => {
-	// 		form.setValue(field, value, {shouldDirty: true});
-	// 	},
-	// 	[form],
-	// ); // xmppcord: unused
-	// const handleBadgeHiddenToggle = useCallback(
-	// 	(key: string, hidden: boolean) => {
-	// 		const current = form.getValues('hidden_profile_badges') ?? [];
-	// 		const next = hidden ? [...new Set([...current, key])] : current.filter((entry) => entry !== key);
-	// 		form.setValue('hidden_profile_badges', next, {shouldDirty: true});
-	// 	},
-	// 	[form],
-	// ); // xmppcord: unused
+	// 	}, [
+	// 		selectedGuildId,
+	// 		user,
+	// 		guildMember,
+	// 		remoteFormValues,
+	// 		activeProfileData,
+	// 		commitProfileFormValues,
+	// 		profileIdentityKey,
+	// 		i18n,
+	// 		form,
+	// 	]);
+	// 	const handleBadgeVariantToggle = useCallback(
+	// 		(field: ProfileBadgeVariantField, value: boolean) => {
+	// 			form.setValue(field, value, {shouldDirty: true});
+	// 		},
+	// 		[form],
+	// 	);
+	// 	const handleBadgeHiddenToggle = useCallback(
+	// 		(key: string, hidden: boolean) => {
+	// 			const current = form.getValues('hidden_profile_badges') ?? [];
+	// 			const next = hidden ? [...new Set([...current, key])] : current.filter((entry) => entry !== key);
+	// 			form.setValue('hidden_profile_badges', next, {shouldDirty: true});
+	// 		},
+	// 		[form],
+	// 	); // xmppcord: unused
 	const handleAvatarChange = useCallback(
 		(base64: string) => {
 			form.setValue('avatar', base64);
@@ -798,19 +800,26 @@ const MyProfileTabComponent = observer(function MyProfileTabComponent({
 	if (!user) return null;
 	const guilds = Guilds.getGuilds();
 	const selectedGuild = selectedGuildId ? guilds.find((g) => g.id === selectedGuildId) : null;
-	const isPerGuildProfileCustomizationDisabled = isPerGuildProfile && !hasPerGuildProfiles;
-	const guildMemberProfile = activeProfileData?.guildMemberProfile;
-	// const hasLeftoverGuildProfileCustomization =
-	// 	isPerGuildProfileCustomizationDisabled && // xmppcord: unused
-	Boolean(
-		guildMember?.avatar ||
-			guildMember?.banner ||
-			guildMemberProfile?.banner ||
-			guildMemberProfile?.bio ||
-			guildMemberProfile?.accent_color != null,
-	);
-	const isAvatarCustomizationDisabled = isProfileCustomizationLocked || isPerGuildProfileCustomizationDisabled;
-	// const isPronounsDisabled = isProfileCustomizationLocked; // xmppcord: unused
+	// const isPerGuildProfileCustomizationDisabled = isPerGuildProfile && !hasPerGuildProfiles; // xmppcord: unused
+	// const guildMemberProfile = activeProfileData?.guildMemberProfile; // xmppcord: unused
+	// 	const hasLeftoverGuildProfileCustomization =
+	// 		isPerGuildProfileCustomizationDisabled &&
+	// 		Boolean(
+	// 			guildMember?.banner ||
+	// 				guildMemberProfile?.banner ||
+	// 				guildMemberProfile?.bio ||
+	// 				guildMemberProfile?.accent_color != null,
+	// 		); // xmppcord: unused
+	const isGuildAvatarRestricted =
+		isPerGuildProfile &&
+		RuntimeConfig.interactionTier === InteractionTierModes.ENFORCED &&
+		user.accountTier !== AccountTiers.VERIFIED;
+	const isAvatarCustomizationDisabled = isProfileCustomizationLocked || isGuildAvatarRestricted;
+	const guildAvatarRestrictedReason =
+		isGuildAvatarRestricted && !isProfileCustomizationLocked && user.verificationNeed
+			? accountGateReason(i18n, {action: TierGatedActions.PROFILE_CUSTOMIZE, need: user.verificationNeed})
+			: undefined;
+	// 	const isPronounsDisabled = isProfileCustomizationLocked; // xmppcord: unused
 	let profileCustomizationDescription: string;
 	if (isProfileEmailLocked) {
 		if (isPerGuildProfile) {
@@ -998,7 +1007,7 @@ const MyProfileTabComponent = observer(function MyProfileTabComponent({
 											disabled={isAvatarCustomizationDisabled}
 											disableModeSelection={isProfileCustomizationLocked}
 											isPerGuildProfile={isPerGuildProfile}
-											errorMessage={form.formState.errors.avatar?.message}
+											errorMessage={form.formState.errors.avatar?.message ?? guildAvatarRestrictedReason}
 											avatarMode={avatarAsset.mode}
 											onAvatarModeChange={handleAvatarModeChange}
 											data-flx="user.my-profile-tab.my-profile-tab-component.avatar-uploader"

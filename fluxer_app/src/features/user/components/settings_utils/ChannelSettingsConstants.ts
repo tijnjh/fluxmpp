@@ -28,14 +28,14 @@ const ChannelOverviewTabForType = createNamedLoadableComponent<ChannelSettingsTa
 // 	displayName: 'ChannelPermissionsTab',
 // 	LoadingComponent: ChannelSettingsTabPending,
 // 	ErrorComponent: ChannelSettingsTabUnavailable,
-// 	load: () => import('@app/features/channel/components/modals/channel_tabs/ChannelPermissionsTab'),
-// }); // xmppcord: unused
+// 	load: () => import('@app/features/channel/components/modals/channel_tabs/ChannelPermissionsTabGate'),
+// });
 // const ChannelInvitesTab = createDefaultLoadableComponent<ChannelSettingsTabProps>({
 // 	displayName: 'ChannelInvitesTab',
 // 	LoadingComponent: ChannelSettingsTabPending,
 // 	ErrorComponent: ChannelSettingsTabUnavailable,
 // 	load: () => import('@app/features/channel/components/modals/channel_tabs/ChannelInvitesTab'),
-// }); // xmppcord: unused
+// });
 // const ChannelWebhooksTab = createDefaultLoadableComponent<ChannelSettingsTabProps>({
 // 	displayName: 'ChannelWebhooksTab',
 // 	LoadingComponent: ChannelSettingsTabPending,

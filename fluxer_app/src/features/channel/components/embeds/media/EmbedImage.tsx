@@ -411,7 +411,6 @@ export const EmbedImage: FC<EmbedImageProps> = observer(
 						originalSrc={originalSrc}
 						proxyURL={src}
 						type="image"
-						contentHash={contentHash}
 						attachmentId={attachmentId}
 						embedIndex={embedIndex}
 						defaultName={alt || defaultName}
@@ -482,7 +481,7 @@ export const EmbedImage: FC<EmbedImageProps> = observer(
 												alt=""
 												aria-hidden={true}
 												loading="eager"
-												style={{filter: 'blur(40px)'}}
+												style={{filter: 'blur(2.5rem)'}}
 												data-flx="channel.embeds.media.embed-image.thumb-hash-image"
 											/>
 										</div>
@@ -624,7 +623,6 @@ export const EmbedImage: FC<EmbedImageProps> = observer(
 						originalSrc={originalSrc}
 						proxyURL={src}
 						type={animated ? 'gif' : 'image'}
-						contentHash={contentHash}
 						attachmentId={attachmentId}
 						embedIndex={embedIndex}
 						defaultName={alt || defaultName}

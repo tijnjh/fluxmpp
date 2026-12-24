@@ -20,7 +20,6 @@ interface MessageSubmitData {
 	nonce: string;
 	currentUser: User;
 	stickers?: Array<MessageStickerItem>;
-	favoriteMemeId?: string;
 	poll?: MessageCreatePoll;
 }
 

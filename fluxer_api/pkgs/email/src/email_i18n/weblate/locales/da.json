@@ -38,18 +38,18 @@
 		"about": "{target, select, message_community {Du anmeldte en besked i #{channelName} i \"{communityName}\" den {reportedAt, date, long}.} message_dm {Du anmeldte en besked i en direkte besked den {reportedAt, date, long}.} message {Du anmeldte en besked den {reportedAt, date, long}.} user {Du anmeldte kontoen \"{username}\" den {reportedAt, date, long}.} community {Du anmeldte fællesskabet \"{communityName}\" den {reportedAt, date, long}.} other {Du sendte os en anmeldelse den {reportedAt, date, long}.}}",
 		"comment_label": "Besked fra vores team",
 		"footer_reason": "Du modtog denne e-mail, fordi du indsendte en anmeldelse i henhold til Digital Services Act på {product_name}.",
-		"intro": "{outcome, select, removed {Vi har fjernet det, fordi det brød vores regler.} restricted {Kontoen brød vores regler, og vi har grebet ind over for den. Af hensyn til alles privatliv fortæller vi ikke, hvad vi gjorde.} action_taken {Det brød vores regler, og vi har grebet ind. Af hensyn til alles privatliv fortæller vi ikke, hvad vi gjorde.} no_violation {{concern, select, self_harm {Tak, fordi du passer på personen. Vores team har kigget på det. Det er ikke imod vores regler at tale om at have det skidt eller føle sig utryg, så vi har ikke fjernet noget, men vi kan sende personen information om, hvor man kan få støtte. Vi fortæller aldrig, hvem der har sendt en anmeldelse. Hvis du tror, at nogen er i akut fare, så ring til dit lokale alarmnummer.} other {Vores team har kigget på det og fandt, at det ikke er imod vores regler, så vi har ikke grebet ind. En anmeldelse kan stadig føre til andre skridt, for eksempel at vi sender personen information om, hvor man kan få støtte. Vi fortæller aldrig, hvem der har sendt en anmeldelse.}}} other {Vi har lukket din anmeldelse.}}",
+		"intro": "{outcome, select, removed {Vi har fjernet det, fordi det brød vores regler.} restricted {Kontoen brød vores regler, og vi har grebet ind over for den. Af hensyn til alles privatliv fortæller vi ikke, hvad vi gjorde.} action_taken {Det brød vores regler, og vi har grebet ind. Af hensyn til alles privatliv fortæller vi ikke, hvad vi gjorde.} no_violation {{concern, select, self_harm {Tak, fordi du tænker på personen. Vores team har kigget på det. Det er ikke imod vores regler at tale om at have det skidt eller føle sig utryg, så vi har ikke fjernet noget, men vi kan sende personen information om, hvor man kan få støtte. Vi fortæller aldrig, hvem der har sendt en anmeldelse. Hvis du tror, at nogen er i akut fare, så ring til dit lokale alarmnummer.} other {Vores team har kigget på det og vurderet, at det ikke er imod vores regler, så vi har ikke grebet ind. En anmeldelse kan stadig føre til andre skridt, for eksempel at vi sender personen information om, hvor man kan få støtte. Vi fortæller aldrig, hvem der har sendt en anmeldelse.}}} support_offered {{concern, select, self_harm {Tak, fordi du tænker på personen. Vores team har sendt personen information om, hvor man kan få støtte. Vi har ikke fjernet noget. Vi fortæller aldrig, hvem der har sendt en anmeldelse. Hvis du tror, at nogen er i akut fare, så ring til dit lokale alarmnummer.} other {Vores team har sendt personen information om, hvor man kan få støtte. Vi har ikke fjernet noget. Vi fortæller aldrig, hvem der har sendt en anmeldelse.}}} other {Vi har lukket din anmeldelse.}}",
 		"note": "{reply, select, yes {Hvis du er uenig, så svar på denne e-mail inden for 60 dage.} other {{appeals_email, select, null {} other {Hvis du er uenig, så skriv til <mail>{appeals_email}</mail> inden for 60 dage, og angiv anmeldelses-ID'et.}}}}{appeals_email, select, null {} other { I EU kan du også gå til et certificeret <dsa>organ for udenretslig tvistbilæggelse</dsa> eller klage til koordinatoren for digitale tjenester i dit land.}}",
 		"report_label": "Anmeldelses-ID",
 		"signoff": "Teamet bag {product_name}",
 		"subject": "Vi har gennemgået din anmeldelse på {product_name}",
-		"thanks": "{outcome, select, removed {Tak, fordi du anmeldte det. Anmeldelser som din er med til at holde {product_name} sikkert for alle.} restricted {Tak, fordi du anmeldte det. Anmeldelser som din er med til at holde {product_name} sikkert for alle.} action_taken {Tak, fordi du anmeldte det. Anmeldelser som din er med til at holde {product_name} sikkert for alle.} other {Tak, fordi du sagde det til os. Bliv ved med at anmelde alt, der bekymrer dig, også selvom det viser sig at være inden for vores regler.}}"
+		"thanks": "{outcome, select, removed {Tak, fordi du anmeldte det. Anmeldelser som din er med til at holde {product_name} sikkert for alle.} restricted {Tak, fordi du anmeldte det. Anmeldelser som din er med til at holde {product_name} sikkert for alle.} action_taken {Tak, fordi du anmeldte det. Anmeldelser som din er med til at holde {product_name} sikkert for alle.} support_offered {Tak, fordi du gav os besked. Bliv ved med at anmelde alt, der bekymrer dig.} other {Tak, fordi du gav os besked. Bliv ved med at anmelde alt, der bekymrer dig, også selvom det viser sig at være inden for vores regler.}}"
 	},
 	"dsa_report_verification": {
 		"expiry": "Denne kode udløber om {minutes, plural, one {# minut} other {# minutter}}.",
 		"footer_reason": "Du har modtaget denne e-mail, fordi denne adresse blev indtastet i en formular til en anmeldelse i henhold til Digital Services Act på {product_name}.",
 		"intro": "Brug denne kode til at sende din anmeldelse i henhold til Digital Services Act til {product_name}.",
-		"note": "Hvis du ikke har bedt om dette, kan du ignorere denne e-mail.",
+		"note": "Hvis du ikke har bedt om dette, kan du ignorere denne e-mail.\nDu behøver ikke at svare på denne e-mail.",
 		"signoff": "Sikkerhedsteamet hos {product_name}",
 		"subject": "Din {product_name}-kode til en DSA-anmeldelse"
 	},
@@ -57,7 +57,7 @@
 		"expiry": "Denne kode udløber om {minutes, plural, one {# minut} other {# minutter}}.",
 		"footer_reason": "Du modtog denne e-mail, fordi denne adresse blev indtastet som den nye e-mail til en {product_name}-konto.",
 		"intro": "Indtast denne kode i appen for at bekræfte din nye e-mailadresse.",
-		"note": "Hvis du ikke har bedt om dette, kan du ignorere denne e-mail.",
+		"note": "Hvis du ikke har bedt om dette, kan du ignorere denne e-mail.\nDu behøver ikke at svare på denne e-mail.",
 		"signoff": "Teamet bag {product_name}",
 		"subject": "Bekræft din nye e-mailadresse til {product_name}"
 	},
@@ -65,7 +65,7 @@
 		"expiry": "Denne kode udløber om {minutes, plural, one {# minut} other {# minutter}}.",
 		"footer_reason": "Du har modtaget denne e-mail, fordi nogen har anmodet om at ændre e-mailadressen på din {product_name}-konto.",
 		"intro": "Indtast denne kode i appen for at ændre e-mailadressen på din {product_name}-konto.",
-		"note": "Hvis du ikke har bedt om dette, så skift din adgangskode nu.",
+		"note": "Hvis du ikke har bedt om dette, så skift din adgangskode nu.\nDu behøver ikke at svare på denne e-mail.",
 		"signoff": "Teamet bag {product_name}",
 		"subject": "Bekræft ændringen af din e-mailadresse til {product_name}"
 	},
@@ -73,9 +73,9 @@
 		"cta": "Fortryd og beskyt min konto",
 		"footer_reason": "Du modtog denne e-mail, fordi det var e-mailadressen på din {product_name}-konto før ændringen.",
 		"intro": "E-mailadressen på din {product_name}-konto blev ændret.",
-		"lead": "Hvis det ikke var dig, så fortryd ændringen og beskyt din konto.",
+		"lead": "Hvis det ikke var dig, så klik på knappen nedenfor for at fortryde ændringen og beskytte din konto.",
 		"new_email_label": "Ny e-mailadresse",
-		"note": "Det giver dig din tidligere e-mailadresse tilbage, logger dig ud overalt, slår tofaktorgodkendelse fra og beder dig vælge en ny adgangskode.",
+		"note": "Det giver dig din tidligere e-mailadresse tilbage, logger dig ud overalt, slår tofaktorgodkendelse fra og beder dig vælge en ny adgangskode.\nHvis du selv har foretaget ændringen, behøver du ikke at gøre noget eller svare på denne e-mail.",
 		"signoff": "Sikkerhedsteamet hos {product_name}",
 		"subject": "E-mailadressen på din {product_name}-konto er ændret"
 	},
@@ -83,8 +83,8 @@
 		"cta": "Bekræft e-mailadresse",
 		"expiry": "Dette link udløber om 24 timer.",
 		"footer_reason": "Du har modtaget denne e-mail, fordi denne adresse blev brugt til en {product_name}-konto.",
-		"intro": "Bekræft denne e-mailadresse for at gøre oprettelsen af din {product_name}-konto færdig.",
-		"note": "Hvis du ikke har oprettet en {product_name}-konto, kan du ignorere denne e-mail.",
+		"intro": "Klik på knappen nedenfor for at bekræfte din e-mailadresse og gøre oprettelsen af din {product_name}-konto færdig.",
+		"note": "Hvis du ikke har oprettet en {product_name}-konto, kan du ignorere denne e-mail.\nDu behøver ikke at svare på denne e-mail.",
 		"signoff": "Teamet bag {product_name}",
 		"subject": "Bekræft din e-mailadresse til {product_name}"
 	},
@@ -92,7 +92,7 @@
 		"expiry": "Denne kode udløber om {minutes, plural, one {# minut} other {# minutter}}.",
 		"footer_reason": "Du modtog denne e-mail, fordi denne adresse blev tilføjet til en {product_name}-konto.",
 		"intro": "Indtast denne kode i appen for at bekræfte din e-mailadresse.",
-		"note": "Del ikke denne kode med nogen. Medarbejdere hos {product_name} vil aldrig bede om den. Hvis du ikke har tilføjet denne e-mailadresse til en konto, kan du ignorere denne e-mail.",
+		"note": "Del ikke denne kode med nogen. Medarbejdere hos {product_name} vil aldrig bede om den. Hvis du ikke har tilføjet denne e-mailadresse til en konto, kan du ignorere denne e-mail.\nDu behøver ikke at svare på denne e-mail.",
 		"signoff": "Teamet bag {product_name}",
 		"subject": "Din kode til bekræftelse af e-mail på {product_name}"
 	},
@@ -157,9 +157,9 @@
 		"footer_reason": "Du har modtaget denne e-mail, fordi nogen forsøgte at logge ind på din {product_name}-konto fra en ny IP-adresse.",
 		"intro": "Nogen forsøgte at logge ind på din {product_name}-konto fra en ny IP-adresse.",
 		"ip_label": "IP-adresse",
-		"lead": "Hvis det var dig, så godkend denne IP-adresse.",
+		"lead": "Hvis det var dig, så klik på knappen nedenfor for at godkende denne IP-adresse og fuldføre login.",
 		"location_label": "Sted",
-		"note": "Hvis det ikke var dig, så skift din adgangskode nu.",
+		"note": "Hvis det ikke var dig, så skift din adgangskode nu.\nDu behøver ikke at svare på denne e-mail.",
 		"signoff": "Teamet bag {product_name}",
 		"subject": "Godkend et login på {product_name} fra en ny IP-adresse"
 	},
@@ -167,7 +167,7 @@
 		"expiry": "Denne kode udløber om {minutes, plural, one {# minut} other {# minutter}}.",
 		"footer_reason": "Du har modtaget denne e-mail, fordi nogen har anmodet om at se backupkoderne på din {product_name}-konto.",
 		"intro": "Indtast denne kode i appen for at se dine {product_name}-backupkoder.",
-		"note": "Hvis du ikke har bedt om dette, kan nogen have adgang til din konto. Skift din adgangskode nu.",
+		"note": "Hvis du ikke har bedt om dette, kan nogen have adgang til din konto. Skift din adgangskode nu.\nDu behøver ikke at svare på denne e-mail.",
 		"signoff": "Teamet bag {product_name}",
 		"subject": "Bekræft adgang til dine {product_name}-backupkoder"
 	},
@@ -175,7 +175,7 @@
 		"expiry": "Denne kode udløber om {minutes, plural, one {# minut} other {# minutter}}.",
 		"footer_reason": "Du har modtaget denne e-mail, fordi nogen har anmodet om at ændre adgangskoden på din {product_name}-konto.",
 		"intro": "Indtast denne kode i appen for at ændre din {product_name}-adgangskode.",
-		"note": "Hvis du ikke har bedt om dette, kan nogen have adgang til din konto. Skift din adgangskode nu, og slå tofaktorgodkendelse til.",
+		"note": "Hvis du ikke har bedt om dette, kan nogen have adgang til din konto. Skift din adgangskode nu, og slå tofaktorgodkendelse til.\nDu behøver ikke at svare på denne e-mail.",
 		"signoff": "Teamet bag {product_name}",
 		"subject": "Bekræft ændringen af din adgangskode til {product_name}"
 	},
@@ -183,10 +183,10 @@
 		"cta": "Vælg ny adgangskode",
 		"expiry": "Dette link udløber om 1 time.",
 		"footer_reason": "Du har modtaget denne e-mail, fordi der blev anmodet om nulstilling af adgangskode til din {product_name}-konto.",
-		"intro": "Du har bedt om at nulstille din {product_name}-adgangskode.",
+		"intro": "Du har bedt om at nulstille din {product_name}-adgangskode. Klik på knappen nedenfor for at vælge en ny.",
 		"ip_label": "IP-adresse",
 		"location_label": "Sted",
-		"note": "Hvis du ikke har bedt om dette, kan du ignorere denne e-mail.",
+		"note": "Hvis du ikke har bedt om dette, kan du ignorere denne e-mail.\nDu behøver ikke at svare på denne e-mail.",
 		"signoff": "Teamet bag {product_name}",
 		"subject": "Nulstil din {product_name}-adgangskode"
 	},
@@ -360,7 +360,7 @@
 		"expiry": "Denne kode udløber om {minutes, plural, one {# minut} other {# minutter}}.",
 		"footer_reason": "Du modtog denne e-mail, fordi en ændring af din {product_name}-konto krævede en bekræftelseskode.",
 		"intro": "Indtast denne kode i appen for at bekræfte, at det er dig, før du ændrer din konto.",
-		"note": "Del ikke denne kode med nogen. Medarbejdere hos {product_name} vil aldrig bede om den. Hvis du ikke har bedt om den, bruger nogen måske din konto. Log ud af alle sessioner, og tjek din kontos sikkerhed.",
+		"note": "Del ikke denne kode med nogen. Medarbejdere hos {product_name} vil aldrig bede om den. Hvis du ikke har bedt om den, bruger nogen måske din konto. Log ud af alle sessioner, og tjek din kontos sikkerhed.\nDu behøver ikke at svare på denne e-mail.",
 		"signoff": "Teamet bag {product_name}",
 		"subject": "Din bekræftelseskode til {product_name}"
 	},
@@ -390,17 +390,17 @@
 		"about": "{target, select, message_community {Du anmeldte en besked i #{channelName} i \"{communityName}\" den {reportedAt, date, long}.} message_dm {Du anmeldte en besked i en direkte besked den {reportedAt, date, long}.} message {Du anmeldte en besked den {reportedAt, date, long}.} user {Du anmeldte kontoen \"{username}\" den {reportedAt, date, long}.} community {Du anmeldte fællesskabet \"{communityName}\" den {reportedAt, date, long}.} other {Du sendte os en anmeldelse den {reportedAt, date, long}.}}",
 		"comment_label": "Besked fra vores team",
 		"footer_reason": "Du har modtaget denne e-mail, fordi du har indsendt en anmeldelse på {product_name}.",
-		"intro": "{outcome, select, removed {Vi har fjernet det, fordi det brød vores regler.} restricted {Kontoen brød vores regler, og vi har grebet ind over for den. Af hensyn til alles privatliv fortæller vi ikke, hvad vi gjorde.} action_taken {Det brød vores regler, og vi har grebet ind. Af hensyn til alles privatliv fortæller vi ikke, hvad vi gjorde.} no_violation {{concern, select, self_harm {Tak, fordi du passer på personen. Vores team har kigget på det. Det er ikke imod vores regler at tale om at have det skidt eller føle sig utryg, så vi har ikke fjernet noget, men vi kan sende personen information om, hvor man kan få støtte. Vi fortæller aldrig, hvem der har sendt en anmeldelse. Hvis du tror, at nogen er i akut fare, så ring til dit lokale alarmnummer.} other {Vores team har kigget på det og fandt, at det ikke er imod vores regler, så vi har ikke grebet ind. En anmeldelse kan stadig føre til andre skridt, for eksempel at vi sender personen information om, hvor man kan få støtte. Vi fortæller aldrig, hvem der har sendt en anmeldelse.}}} other {Vi har lukket din anmeldelse.}}",
+		"intro": "{outcome, select, removed {Vi har fjernet det, fordi det brød vores regler.} restricted {Kontoen brød vores regler, og vi har grebet ind over for den. Af hensyn til alles privatliv fortæller vi ikke, hvad vi gjorde.} action_taken {Det brød vores regler, og vi har grebet ind. Af hensyn til alles privatliv fortæller vi ikke, hvad vi gjorde.} no_violation {{concern, select, self_harm {Tak, fordi du tænker på personen. Vores team har kigget på det. Det er ikke imod vores regler at tale om at have det skidt eller føle sig utryg, så vi har ikke fjernet noget, men vi kan sende personen information om, hvor man kan få støtte. Vi fortæller aldrig, hvem der har sendt en anmeldelse. Hvis du tror, at nogen er i akut fare, så ring til dit lokale alarmnummer.} other {Vores team har kigget på det og vurderet, at det ikke er imod vores regler, så vi har ikke grebet ind. En anmeldelse kan stadig føre til andre skridt, for eksempel at vi sender personen information om, hvor man kan få støtte. Vi fortæller aldrig, hvem der har sendt en anmeldelse.}}} support_offered {{concern, select, self_harm {Tak, fordi du tænker på personen. Vores team har sendt personen information om, hvor man kan få støtte. Vi har ikke fjernet noget. Vi fortæller aldrig, hvem der har sendt en anmeldelse. Hvis du tror, at nogen er i akut fare, så ring til dit lokale alarmnummer.} other {Vores team har sendt personen information om, hvor man kan få støtte. Vi har ikke fjernet noget. Vi fortæller aldrig, hvem der har sendt en anmeldelse.}}} other {Vi har lukket din anmeldelse.}}",
 		"note": "{reply, select, yes {Hvis du er uenig, så svar på denne e-mail inden for 60 dage.} other {{appeals_email, select, null {} other {Hvis du er uenig, så skriv til <mail>{appeals_email}</mail> inden for 60 dage, og angiv anmeldelses-ID'et.}}}}{appeals_email, select, null {} other { I EU kan du også gå til et certificeret <dsa>organ for udenretslig tvistbilæggelse</dsa> eller klage til koordinatoren for digitale tjenester i dit land.}}",
 		"report_label": "Anmeldelses-ID",
 		"signoff": "Teamet bag {product_name}",
 		"subject": "Vi har gennemgået din anmeldelse på {product_name}",
-		"thanks": "{outcome, select, removed {Tak, fordi du anmeldte det. Anmeldelser som din er med til at holde {product_name} sikkert for alle.} restricted {Tak, fordi du anmeldte det. Anmeldelser som din er med til at holde {product_name} sikkert for alle.} action_taken {Tak, fordi du anmeldte det. Anmeldelser som din er med til at holde {product_name} sikkert for alle.} other {Tak, fordi du sagde det til os. Bliv ved med at anmelde alt, der bekymrer dig, også selvom det viser sig at være inden for vores regler.}}"
+		"thanks": "{outcome, select, removed {Tak, fordi du anmeldte det. Anmeldelser som din er med til at holde {product_name} sikkert for alle.} restricted {Tak, fordi du anmeldte det. Anmeldelser som din er med til at holde {product_name} sikkert for alle.} action_taken {Tak, fordi du anmeldte det. Anmeldelser som din er med til at holde {product_name} sikkert for alle.} support_offered {Tak, fordi du gav os besked. Bliv ved med at anmelde alt, der bekymrer dig.} other {Tak, fordi du gav os besked. Bliv ved med at anmelde alt, der bekymrer dig, også selvom det viser sig at være inden for vores regler.}}"
 	},
 	"self_deletion_scheduled": {
 		"footer_reason": "Du modtog denne e-mail, fordi du anmodede om at slette din {product_name}-konto.",
 		"intro": "Som du bad om, sletter vi din {product_name}-konto den {deletionDate, date, long}.",
-		"note": "Hvis du ikke har bedt om dette, så log ind inden da for at annullere det, og skift din adgangskode.",
+		"note": "Hvis du ikke har bedt om dette, så log ind inden da for at annullere det, og skift din adgangskode.\nHvis du har bedt om det, behøver du ikke at gøre noget eller svare på denne e-mail.",
 		"signoff": "Teamet bag {product_name}",
 		"subject": "Din {product_name}-konto bliver slettet den {deletionDate, date, long}"
 	},
@@ -410,7 +410,7 @@
 		"footer_reason": "Du modtog denne e-mail, fordi nogen bad om at logge ind på {product_name} med denne adresse.",
 		"intro": "Brug denne kode til at logge ind på {product_name}.",
 		"location_label": "Anmodet fra",
-		"note": "Del ikke denne kode med nogen. Medarbejdere hos {product_name} vil aldrig bede om den. Hvis du ikke forsøgte at logge ind, kan du ignorere denne e-mail.",
+		"note": "Del ikke denne kode med nogen. Medarbejdere hos {product_name} vil aldrig bede om den. Hvis du ikke forsøgte at logge ind, kan du ignorere denne e-mail.\nDu behøver ikke at svare på denne e-mail.",
 		"signoff": "Teamet bag {product_name}",
 		"subject": "Din loginkode til {product_name}"
 	},
@@ -420,8 +420,21 @@
 		"footer_reason": "Du modtog denne e-mail, fordi nogen bad om at oprette en {product_name}-konto med denne adresse.",
 		"intro": "Brug denne kode til at gøre oprettelsen af din {product_name}-konto færdig.",
 		"location_label": "Anmodet fra",
-		"note": "Del ikke denne kode med nogen. Medarbejdere hos {product_name} vil aldrig bede om den. Hvis du ikke forsøgte at oprette en konto, kan du ignorere denne e-mail.",
+		"note": "Del ikke denne kode med nogen. Medarbejdere hos {product_name} vil aldrig bede om den. Hvis du ikke forsøgte at oprette en konto, kan du ignorere denne e-mail.\nDu behøver ikke at svare på denne e-mail.",
 		"signoff": "Teamet bag {product_name}",
 		"subject": "Din tilmeldingskode til {product_name}"
+	},
+	"support_resources_dm": {
+		"emergency": "Hvis du er i akut fare, så ring {emergency, select, null {dit lokale alarmnummer} other {{emergency}}} nu.",
+		"helpline_line": "**{name}**{phone, select, null {{sms, select, null {} other {: {keyword, select, null {sms {sms}} other {sms {keyword} til {sms}}}}}} other {: ring {phone}{sms, select, null {} other {{keyword, select, null { eller sms {sms}} other { eller sms {keyword} til {sms}}}}}}}{open, select, always {, døgnet rundt} null {} other {, {hours}}}. {url}",
+		"helpline_link": "**{name}**: {url}",
+		"helplines_intro": "Her kan du få støtte:",
+		"hours_every_day": "alle dage {time}",
+		"hours_join": "{first} og {second}",
+		"hours_to_midnight": "{time} til midnat",
+		"intro": "{topic, select, suicide_self_harm {Hej {username}. {reason, select, concern {Nogen var bekymret for dig og bad os om at høre, hvordan du har det.} other {Vi ville gerne høre, hvordan du har det.}} Hvis alt føles svært lige nu, behøver du ikke at stå alene med det.} mental_health {Hej {username}. {reason, select, concern {Nogen var bekymret for dig og bad os om at høre, hvordan du har det.} other {Vi ville gerne høre, hvordan du har det.}} Hvis du har det svært, kan det hjælpe at tale med nogen.} eating_disorders {Hej {username}. {reason, select, concern {Nogen var bekymret for dig og bad os om at høre, hvordan du har det.} other {Vi ville gerne høre, hvordan du har det.}} Hvis mad, at spise eller den måde, du ser din krop på, føles svært lige nu, er der nogen, der kan hjælpe.} abuse {Hej {username}. {reason, select, concern {Nogen var bekymret for dig og bad os om at høre, hvordan du har det.} other {Vi ville gerne høre, hvordan du har det.}} Hvis nogen gør dig fortræd eller får dig til at føle dig utryg, er det ikke din skyld, og der er nogen, der kan hjælpe.} child_exploitation {Hej {username}. Vi vil gerne sikre os, at du ved, hvor du kan få hjælp. Hvis nogen har presset dig til at sende billeder eller gøre ting, du ikke ville, er det ikke din skyld. Du kommer ikke i problemer, hvis du beder om hjælp.} substance_use {Hej {username}. {reason, select, concern {Nogen var bekymret for dig og bad os om at høre, hvordan du har det.} other {Vi ville gerne høre, hvordan du har det.}} Hvis stoffer eller alkohol føles svære at håndtere, er der nogen, der kan hjælpe dig uden at dømme dig.} other {Hej {username}. {reason, select, concern {Nogen var bekymret for dig og bad os om at høre, hvordan du har det.} other {Vi ville gerne høre, hvordan du har det.}} Hvis alt føles svært lige nu, er der nogen, der kan hjælpe.}}",
+		"no_reply": "Du behøver ikke at svare på denne besked.",
+		"signoff": "Teamet bag {product_name}",
+		"subject": "En besked fra teamet bag {product_name}"
 	}
 }

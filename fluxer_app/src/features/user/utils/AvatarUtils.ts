@@ -10,8 +10,7 @@ import {
 	snapMediaProxyImageSize,
 } from '@app/features/messaging/utils/MediaProxyUtils';
 import {mediaUrl, setPathQueryParams} from '@app/features/messaging/utils/MessagingUrlUtils';
-import {getAppRemScale} from '@app/features/ui/utils/AppZoomUtils';
-import {localMediaUrl} from '@app/xmpp/LocalMedia';
+import {appZoomPx} from '@app/features/ui/utils/AppZoomUtils';
 import type {User} from '@app/features/user/models/User';
 import avatar0 from '@app/media/images/avatars/0.png';
 import avatar1 from '@app/media/images/avatars/1.png';
@@ -25,6 +24,7 @@ import neutralAvatar2 from '@app/media/images/avatars/neutral/2.png';
 import neutralAvatar3 from '@app/media/images/avatars/neutral/3.png';
 import neutralAvatar4 from '@app/media/images/avatars/neutral/4.png';
 import neutralAvatar5 from '@app/media/images/avatars/neutral/5.png';
+import {localMediaUrl} from '@app/xmpp/LocalMedia';
 import {FLUXERBOT_ID} from '@fluxer/constants/src/AppConstants';
 import {
 	MEDIA_PROXY_AVATAR_SIZE_DEFAULT,
@@ -341,7 +341,7 @@ export function getGuildIconURL(
 }
 
 export function getGuildRailIconURL(guild: IconOptions, animated = false) {
-	return getGuildIconURL(guild, animated, GUILD_RAIL_ICON_CSS_SIZE * getAppRemScale());
+	return getGuildIconURL(guild, animated, appZoomPx(GUILD_RAIL_ICON_CSS_SIZE));
 }
 
 export function getRoleIconURL({id, icon}: {id: string; icon: string | null}, cssSize: number): string {
@@ -356,7 +356,7 @@ export function getRoleIconURL({id, icon}: {id: string; icon: string | null}, cs
 		id,
 		hash: icon,
 		size: snapImageSizeWithinServerRange(
-			cssSize * getAppRemScale() * Math.max(2, window.devicePixelRatio || 1),
+			appZoomPx(cssSize) * Math.max(2, window.devicePixelRatio || 1),
 			MEDIA_PROXY_ROLE_ICON_SERVER_MIN_DIMENSION,
 			MEDIA_PROXY_ROLE_ICON_SERVER_MAX_DIMENSION,
 		),

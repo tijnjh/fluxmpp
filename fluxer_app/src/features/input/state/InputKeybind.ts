@@ -2,7 +2,11 @@
 
 import type {HoldAction} from '@app/features/app/keybindings/utils/RuntimeKeybinds';
 import RuntimeConfig from '@app/features/app/state/RuntimeConfig';
-import FavoritesRollout from '@app/features/favorites/state/FavoritesRollout';
+import {
+	isDesktopTabsActive,
+	isGlobalStripActive,
+	isLocationTabsActive,
+} from '@app/features/desktop_tabs/state/DesktopTabsMode';
 import {
 	COPY_TEXT_DESCRIPTOR,
 	DELETE_MESSAGE_DESCRIPTOR,
@@ -18,6 +22,7 @@ import {
 	isKeybindCommand,
 	type KeybindCommand,
 	resolveKeybindCommand,
+	TAB_SLOT_ACTIONS,
 } from '@app/features/input/state/input_keybind/KeybindCommands';
 import {
 	clampReleaseDelay,
@@ -104,7 +109,6 @@ import {
 	TOGGLE_MUTE_DESCRIPTOR,
 	TOGGLE_PINNED_MESSAGES_DESCRIPTOR,
 	TOGGLE_QUICK_SWITCHER_DESCRIPTOR,
-	TOGGLE_SAVED_MEDIA_DESCRIPTOR,
 	TOGGLE_THE_DOWNLOADS_PANEL_DESCRIPTOR,
 	TOGGLE_THE_EMOJI_PICKER_DESCRIPTOR,
 	TOGGLE_THE_GIF_PICKER_DESCRIPTOR,
@@ -149,6 +153,7 @@ import {isSystemTitleBarActive} from '@app/features/window/hooks/useNativeTitleB
 import {create} from '@bufbuild/protobuf';
 import {KeybindSettingsSchema} from '@fluxer/schema/src/gen/fluxer/user/preferences/v1/preferences_pb';
 import type {I18n} from '@lingui/core';
+import {msg} from '@lingui/core/macro';
 import {computed, makeAutoObservable, observableRef, runInAction} from 'mobx';
 
 const KEYBIND_STORE_NAME = 'Keybind';
@@ -259,7 +264,7 @@ function accountKeybindLabel(i18n: KeybindLabelI18n, action: KeybindCommand): st
 }
 
 const getAccountKeybindConfigs = (i18n: KeybindLabelI18n): ReadonlyArray<KeybindConfig> =>
-	getAccountKeybindDefaults(isApplePlatform()).map(({action, combo}) => ({
+	getAccountKeybindDefaults(isApplePlatform(), isDesktopTabsActive()).map(({action, combo}) => ({
 		action,
 		label: accountKeybindLabel(i18n, action),
 		combo,
@@ -267,6 +272,140 @@ const getAccountKeybindConfigs = (i18n: KeybindLabelI18n): ReadonlyArray<Keybind
 		assignable: true,
 		...(action === 'system_open_account_switcher' ? {allowGlobal: true} : {}),
 	}));
+
+const OPEN_NEW_TAB_DESCRIPTOR = msg({
+	message: 'Open new tab',
+	comment: 'Keyboard shortcut label for desktop tabs. Opens a new tab with the quick switcher.',
+});
+const CLOSE_TAB_DESCRIPTOR = msg({
+	message: 'Close tab',
+	comment: 'Keyboard shortcut label for desktop tabs. Closes the current tab.',
+});
+const NEXT_TAB_DESCRIPTOR = msg({
+	message: 'Next tab',
+	comment: 'Keyboard shortcut label for desktop tabs. Moves to the next tab.',
+});
+const PREVIOUS_TAB_DESCRIPTOR = msg({
+	message: 'Previous tab',
+	comment: 'Keyboard shortcut label for desktop tabs. Moves to the previous tab.',
+});
+const GO_TO_TAB_DESCRIPTOR = msg({
+	message: 'Go to tab {number}',
+	comment: 'Keyboard shortcut label for desktop tabs. {number} is the tab position from 1 to 9.',
+});
+const PIN_OR_UNPIN_TAB_DESCRIPTOR = msg({
+	message: 'Pin or unpin tab',
+	comment: 'Keyboard shortcut label for desktop tabs. Pins or unpins the current tab.',
+});
+const OPEN_OR_CLOSE_SPLIT_VIEW_DESCRIPTOR = msg({
+	message: 'Open or close split view',
+	comment:
+		'Keyboard shortcut label for desktop tabs. Shows the current tab next to the nearest conversation tab, or ends split view when it is open.',
+});
+const MOVE_TAB_LEFT_DESCRIPTOR = msg({
+	message: 'Move tab left',
+	comment: 'Keyboard shortcut label for desktop tabs. Moves the current tab one place to the left in the tab strip.',
+});
+const MOVE_TAB_RIGHT_DESCRIPTOR = msg({
+	message: 'Move tab right',
+	comment: 'Keyboard shortcut label for desktop tabs. Moves the current tab one place to the right in the tab strip.',
+});
+const SHOW_OR_HIDE_ACCOUNT_BAR_DESCRIPTOR = msg({
+	message: 'Show or hide account bar',
+	comment:
+		'Keyboard shortcut label for desktop tabs. Shows or hides the bar of signed-in accounts on the left edge of the window.',
+});
+
+const FOCUS_TAB_BAR_DESCRIPTOR = msg({
+	message: 'Move focus to the tab bar',
+	comment:
+		'Keyboard shortcut label for desktop tabs when tabs from all accounts share one bar. Moves keyboard focus from the page to the tab bar at the top of the window.',
+});
+
+const DESKTOP_TABS_CLEARED_DEFAULT_ACTIONS: ReadonlySet<KeybindCommand> = new Set<KeybindCommand>([
+	'nav_guild_tab_prev',
+	'nav_guild_tab_next',
+]);
+
+function withDesktopTabsDefaults(config: KeybindConfig): KeybindConfig {
+	if (!isLocationTabsActive() || !DESKTOP_TABS_CLEARED_DEFAULT_ACTIONS.has(config.action)) return config;
+	return {...config, combo: {key: ''}};
+}
+
+function isDesktopTabsKeybindAvailable(config: KeybindConfig): boolean {
+	if (config.action === 'tabs_toggle_account_bar') return isDesktopTabsActive();
+	if (config.action === 'tabs_focus_strip') return isGlobalStripActive();
+	return isLocationTabsActive();
+}
+
+const getDesktopTabsKeybindConfigs = (i18n: KeybindLabelI18n): ReadonlyArray<KeybindConfig> => {
+	const configs: ReadonlyArray<KeybindConfig> = [
+		{
+			action: 'tabs_new',
+			label: i18n._(OPEN_NEW_TAB_DESCRIPTOR),
+			combo: {key: 't', ctrlOrMeta: true},
+			section: 'navigation',
+		},
+		{
+			action: 'tabs_close',
+			label: i18n._(CLOSE_TAB_DESCRIPTOR),
+			combo: {key: 'w', ctrlOrMeta: true},
+			section: 'navigation',
+		},
+		{action: 'tabs_next', label: i18n._(NEXT_TAB_DESCRIPTOR), combo: {key: 'Tab', ctrl: true}, section: 'navigation'},
+		{
+			action: 'tabs_prev',
+			label: i18n._(PREVIOUS_TAB_DESCRIPTOR),
+			combo: {key: 'Tab', ctrl: true, shift: true},
+			section: 'navigation',
+		},
+		{
+			action: 'tabs_toggle_pin',
+			label: i18n._(PIN_OR_UNPIN_TAB_DESCRIPTOR),
+			combo: {key: 'p', ctrlOrMeta: true, shift: true},
+			section: 'navigation',
+		},
+		{
+			action: 'tabs_move_left',
+			label: i18n._(MOVE_TAB_LEFT_DESCRIPTOR),
+			combo: {key: 'PageUp', ctrl: true, shift: true},
+			section: 'navigation',
+		},
+		{
+			action: 'tabs_move_right',
+			label: i18n._(MOVE_TAB_RIGHT_DESCRIPTOR),
+			combo: {key: 'PageDown', ctrl: true, shift: true},
+			section: 'navigation',
+		},
+		{
+			action: 'tabs_toggle_split',
+			label: i18n._(OPEN_OR_CLOSE_SPLIT_VIEW_DESCRIPTOR),
+			combo: {key: '', code: 'Backslash', ctrlOrMeta: true, shift: true},
+			section: 'navigation',
+		},
+		{
+			action: 'tabs_focus_strip',
+			label: i18n._(FOCUS_TAB_BAR_DESCRIPTOR),
+			combo: {key: ''},
+			section: 'navigation',
+		},
+		{
+			action: 'tabs_toggle_account_bar',
+			label: i18n._(SHOW_OR_HIDE_ACCOUNT_BAR_DESCRIPTOR),
+			combo: {key: 'b', ctrlOrMeta: true, alt: true},
+			section: 'accounts',
+		},
+		...TAB_SLOT_ACTIONS.map(
+			(action, index): KeybindConfig => ({
+				action,
+				label: i18n._(GO_TO_TAB_DESCRIPTOR, {number: index + 1}),
+				combo: {key: '', code: `Digit${index + 1}`, ctrl: true, shift: true},
+				section: 'navigation',
+			}),
+		),
+	];
+	return configs.filter(isDesktopTabsKeybindAvailable);
+};
 
 const WEB_BROWSER_RESERVED_DEFAULT_ACTIONS: ReadonlySet<KeybindCommand> = new Set<KeybindCommand>([
 	'nav_guild_tab_prev',
@@ -925,8 +1064,8 @@ const getDefaultKeybinds = (
 		},
 		{
 			action: 'chat_toggle_saved_media',
-			label: i18n._(FavoritesRollout.enabled ? TOGGLE_FAVORITES_DESCRIPTOR : TOGGLE_SAVED_MEDIA_DESCRIPTOR),
-			combo: {key: FavoritesRollout.enabled ? 'f' : 'g', ctrlOrMeta: true, shift: true},
+			label: i18n._(TOGGLE_FAVORITES_DESCRIPTOR),
+			combo: {key: 'f', ctrlOrMeta: true, shift: true},
 			section: 'chat',
 		},
 		{
@@ -1010,7 +1149,10 @@ const getDefaultKeybinds = (
 			hideFromDefaults: true,
 		},
 		...getAccountKeybindConfigs(i18n),
-	]).map(withoutKey);
+		...getDesktopTabsKeybindConfigs(i18n),
+	])
+		.map(withDesktopTabsDefaults)
+		.map(withoutKey);
 
 class Keybind {
 	customKeybinds: Array<CustomKeybindEntry> = [];

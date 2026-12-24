@@ -37,10 +37,6 @@ import {
 	DomainMigrationConfigUpdateRequest,
 } from '@fluxer/schema/src/domains/admin/DomainMigrationSchemas';
 import {
-	FavoritesConfigResponse,
-	FavoritesConfigUpdateRequest,
-} from '@fluxer/schema/src/domains/admin/FavoritesConfigSchemas';
-import {
 	GatewayRolloutConfigResponse,
 	GatewayRolloutConfigUpdateRequest,
 } from '@fluxer/schema/src/domains/admin/GatewayRolloutSchemas';
@@ -56,6 +52,10 @@ import {
 	DistributionPricingConfigResponse,
 	DistributionPricingUpdateRequest,
 } from '@fluxer/schema/src/domains/admin/InstanceDistributionPricingSchemas';
+import {
+	PublicStatsConfigResponse,
+	PublicStatsConfigUpdateRequest,
+} from '@fluxer/schema/src/domains/admin/PublicStatsSchemas';
 import {PushRelayConfigResponse, PushRelayConfigUpdateRequest} from '@fluxer/schema/src/domains/admin/PushRelaySchemas';
 import {
 	SelfAssignableRolesConfigResponse,
@@ -321,6 +321,7 @@ const ReportItemOutcomeEnum = createNamedStringLiteralUnion(
 		['restricted', 'restricted', 'The reported account was restricted and the content was left up'],
 		['action_taken', 'action_taken', 'Action was taken under the rules, and the reporter is not told which'],
 		['no_violation', 'no_violation', 'The reported content or account does not break the rules and was left as it is'],
+		['support_offered', 'support_offered', 'The team sent the person support resources and left the content as it is'],
 	],
 	'What happened to the reported item',
 );
@@ -338,7 +339,7 @@ export const UpdateReportRequest = z.object({
 		),
 	resolution: ReportResolutionEnum.describe('How the report was resolved'),
 	outcome: ReportItemOutcomeEnum.optional().describe(
-		'What happened to the reported content or account. Required for actioned, where no_violation is refused. Optional for no_violation, where it can only be no_violation. Refused for duplicate. The reporter is told it',
+		'What happened to the reported content or account. Required for actioned, where no_violation and support_offered are refused. Optional for no_violation, where it can be no_violation or support_offered. Refused for duplicate. The reporter is told it',
 	),
 	duplicate_of: SnowflakeType.optional().describe(
 		'The report this one repeats. Required for duplicate and refused otherwise. The reporter is told the outcome of that report, or nothing while it has none',
@@ -627,6 +628,21 @@ const SsoGroupsClaimSchema = z
 	.max(128)
 	.describe("The claim that lists a member's groups, with groups used when it is empty");
 
+const SsoSessionLifetimeModeSchema = z
+	.enum(['inactivity', 'fixed', 'never'])
+	.describe(
+		'When single sign-on sessions end: after the set number of days without use, that many days after sign-in, or never',
+	);
+
+const SsoSessionLifetimeDaysSchema = z
+	.number()
+	.int()
+	.min(1)
+	.max(3650)
+	.describe(
+		'Days before a single sign-on session ends, counted as the lifetime mode says, and unused when it is never',
+	);
+
 const SsoConfigResponse = z.object({
 	enabled: z.boolean(),
 	enforced: z.boolean(),
@@ -650,11 +666,14 @@ const SsoConfigResponse = z.object({
 	redirect_uri: z.string().nullable(),
 	groups_claim: SsoGroupsClaimSchema.nullable(),
 	group_role_mappings: SsoGroupRoleMappingsSchema,
+	session_lifetime_mode: SsoSessionLifetimeModeSchema,
+	session_lifetime_days: SsoSessionLifetimeDaysSchema,
 });
 
 const InstanceRegistrationConfigResponse = z.object({
 	mode: InstanceRegistrationModeSchema,
 	admin_registration_urls_enabled: z.boolean(),
+	pending_approval_message: z.string().nullable(),
 	allowed_email_domains: RegistrationAllowedEmailDomainsSchema.describe(
 		'Email domains that public sign-ups and email changes must use, where an empty list allows any domain',
 	),
@@ -745,6 +764,8 @@ function isAbsoluteHttpUrl(value: string): boolean {
 }
 
 export const UPLOAD_LIMIT_MESSAGE_MAX_LENGTH = 500;
+
+const PENDING_APPROVAL_MESSAGE_MAX_LENGTH = 500;
 
 export const TRUSTED_DOMAINS_MAX = 50;
 
@@ -1083,6 +1104,14 @@ const InstanceIntegrationsResponse = z.object({
 		.describe('Profile connection providers. Always empty outside self-hosted instances'),
 });
 
+const TagStyleMigrationResponse = z.object({
+	job_id: SnowflakeStringType.nullable().describe(
+		'The job that moves accounts to the new tag style, or null before it is queued',
+	),
+	to: TagStyleSchema.describe('The tag style accounts are moving to'),
+	started_at: z.string().describe('When the change started'),
+});
+
 const InstanceAccountIdentityConfigResponse = z.object({
 	mode: AccountIdentityModeSchema.describe('Sign-in method in effect on this instance'),
 	locked: z.boolean().describe('Whether the sign-in method can no longer change'),
@@ -1090,6 +1119,21 @@ const InstanceAccountIdentityConfigResponse = z.object({
 	lock_reason: AccountIdentityLockReasonSchema.nullable().describe(
 		'Why the sign-in method can no longer change, or null while it still can',
 	),
+	tag_style_migration: TagStyleMigrationResponse.nullable().describe(
+		'The tag style change that has not finished, or null when there is none',
+	),
+});
+
+export const TagStyleChangeRequest = z.object({
+	tag_style: TagStyleSchema.describe('The tag style to move every account to'),
+	dry_run: z.boolean().describe('Whether to only count and sample the accounts that would change'),
+	preview_job_id: SnowflakeStringType.optional().describe(
+		'A finished preview for the same tag style, used as the progress total of the change',
+	),
+});
+
+export const TagStyleChangeResponse = z.object({
+	job_id: SnowflakeStringType.describe('The job that previews or applies the change'),
 });
 
 export const InstanceConfigResponse = z.object({
@@ -1108,7 +1152,7 @@ export const InstanceConfigResponse = z.object({
 	guild_visits: GuildVisitsConfigResponse,
 	self_assignable_roles: SelfAssignableRolesConfigResponse,
 	stage_channels: StageChannelsConfigResponse,
-	favorites: FavoritesConfigResponse,
+	public_stats: PublicStatsConfigResponse,
 	experiment_delivery: ExperimentDeliveryConfigResponse,
 	registration: InstanceRegistrationResponse,
 	self_hosted: z.boolean(),
@@ -1211,7 +1255,7 @@ export const InstanceConfigUpdateRequest = z.object({
 	guild_visits: GuildVisitsConfigUpdateRequest.nullish(),
 	self_assignable_roles: SelfAssignableRolesConfigUpdateRequest.nullish(),
 	stage_channels: StageChannelsConfigUpdateRequest.nullish(),
-	favorites: FavoritesConfigUpdateRequest.nullish(),
+	public_stats: PublicStatsConfigUpdateRequest.nullish(),
 	experiment_delivery: ExperimentDeliveryConfigUpdateRequest.nullish(),
 	registration: z
 		.object({
@@ -1222,8 +1266,17 @@ export const InstanceConfigUpdateRequest = z.object({
 				.boolean()
 				.optional()
 				.describe('Whether registration links that admins made still create accounts'),
+			pending_approval_message: z
+				.string()
+				.trim()
+				.max(PENDING_APPROVAL_MESSAGE_MAX_LENGTH)
+				.nullish()
+				.describe(
+					`Plain text on one line, up to ${PENDING_APPROVAL_MESSAGE_MAX_LENGTH} characters, that people see when their new account waits for an admin to approve it, or empty for the default text`,
+				),
 			allowed_email_domains: RegistrationAllowedEmailDomainsSchema.optional(),
 		})
+		.register(schemaMetadata, {preserveNullFields: true})
 		.nullish(),
 	sso: z
 		.object({
@@ -1285,6 +1338,8 @@ export const InstanceConfigUpdateRequest = z.object({
 				),
 			groups_claim: SsoGroupsClaimSchema.nullish(),
 			group_role_mappings: SsoGroupRoleMappingsSchema.optional(),
+			session_lifetime_mode: SsoSessionLifetimeModeSchema.optional(),
+			session_lifetime_days: SsoSessionLifetimeDaysSchema.optional(),
 			migrate_identities: z
 				.boolean()
 				.optional()
@@ -2045,6 +2100,7 @@ const AdminGuildRoleSummarySchema = z.object({
 	mentionable: z.boolean(),
 	icon: z.string().nullable().describe('The hash of the role icon image, or null'),
 	unicode_emoji: z.string().nullable().describe('The Unicode emoji used as the role icon, or null'),
+	managed: z.boolean().describe('Whether this role belongs to a bot'),
 });
 const AdminLookupGuildSchema = z.object({
 	id: SnowflakeStringType,
@@ -2143,6 +2199,25 @@ const AdminMessageAttachmentSchema = z.object({
 	height: Int32Type.nullable(),
 	size: NonNegativeSafeIntegerType.nullable().optional(),
 });
+const AdminMessageUserSchema = z.object({
+	id: SnowflakeStringType,
+	username: z.string().nullable(),
+	global_name: z.string().nullable(),
+});
+const AdminMessageStickerSchema = z.object({
+	id: SnowflakeStringType,
+	name: z.string(),
+});
+const AdminMessageSystemFields = {
+	type: Int32Type.optional().describe('The message type, 0 for a default message'),
+	flags: Int32Type.optional().describe('The message flags'),
+	mention_everyone: z.boolean().optional().describe('Whether the message mentions everyone'),
+	mentions: z
+		.array(AdminMessageUserSchema)
+		.optional()
+		.describe('The users the message mentions, such as the person added to or removed from a group'),
+	stickers: z.array(AdminMessageStickerSchema).optional().describe('The stickers sent with the message'),
+};
 export const AdminMessageSchema = z.object({
 	id: SnowflakeStringType,
 	channel_id: SnowflakeStringType,
@@ -2168,6 +2243,15 @@ export const AdminMessageSchema = z.object({
 	attachments: z.array(AdminMessageAttachmentSchema).max(10),
 	embeds: z.array(MessageEmbedResponse).optional(),
 	poll: MessagePollResponse.optional(),
+	...AdminMessageSystemFields,
+	call: z
+		.object({
+			participants: z.array(AdminMessageUserSchema).describe('The people who joined the call'),
+			ended_timestamp: z.string().nullable().describe('When the call ended, null while it is ongoing'),
+		})
+		.nullable()
+		.optional()
+		.describe('Call details when the message is a call message'),
 });
 export const LookupMessageResponse = z.object({
 	messages: z.array(AdminMessageSchema).max(100),
@@ -2240,6 +2324,20 @@ const ReportMessageContextSchema = z.object({
 		.array(ReportMissingAttachmentSchema)
 		.optional()
 		.describe('Attachments of the message that could not be copied into the report when it was filed'),
+	embeds: z
+		.array(
+			z.object({
+				title: z.string().nullable(),
+				url: z.string().nullable(),
+				description: z.string().nullable(),
+				author: z.object({name: z.string().nullable()}).nullable(),
+				footer: z.object({text: z.string().nullable()}).nullable(),
+				fields: z.array(z.object({name: z.string().nullable(), value: z.string().nullable(), inline: z.boolean()})),
+			}),
+		)
+		.optional()
+		.describe('The text of the embeds in the message, without their images or videos'),
+	...AdminMessageSystemFields,
 });
 const ReportProfileSnapshotAssetSchema = z.object({
 	hash: z.string().describe('The asset hash at the time the report was filed'),
@@ -2301,6 +2399,13 @@ const ReportFlowAnswersSchema = z.object({
 	locale: z.string().nullable(),
 	steps: z.array(ReportFlowAnswerStepSchema),
 });
+export const ReportReviewClaimResponse = z.object({
+	admin_user_id: SnowflakeStringType.describe('The staff member reviewing the report'),
+	admin_tag: z.string().describe('The username of the staff member reviewing the report'),
+	claimed_at: z.string().describe('When the staff member started reviewing the report'),
+	expires_at: z.string().describe('When the review claim lapses unless it is renewed'),
+});
+export type ReportReviewClaimResponse = z.infer<typeof ReportReviewClaimResponse>;
 export const ReportAdminResponseSchema = z.object({
 	report_id: SnowflakeStringType,
 	reporter_id: SnowflakeStringType.nullable(),
@@ -2368,6 +2473,11 @@ export const ReportAdminResponseSchema = z.object({
 	resolved_at: z.string().nullable(),
 	resolved_by_admin_id: SnowflakeStringType.nullable(),
 	public_comment: z.string().nullable(),
+	reporter_outcome: ReportItemOutcomeEnum.nullable()
+		.optional()
+		.describe(
+			'What happened to the reported item, as recorded when the report was resolved. Null while the report is open, and for a duplicate of a report that had no outcome yet',
+		),
 	mutual_dm_channel_id: SnowflakeStringType.nullable().optional(),
 	message_context: z.array(ReportMessageContextSchema).optional(),
 	message_responses: z.array(MessageResponseSchema).optional(),
@@ -2397,6 +2507,9 @@ export const ReportAdminResponseSchema = z.object({
 	reason_highest_priority: z.boolean().nullable().optional(),
 	flow: ReportFlowAnswersSchema.nullable().optional(),
 	reporter_good_faith_confirmed: z.boolean().nullable().optional(),
+	review_claim: ReportReviewClaimResponse.nullable()
+		.optional()
+		.describe('The staff member reviewing the report right now. Null when nobody has opened it in the report queue.'),
 });
 export const ResolveReportResponse = z.object({
 	report_id: SnowflakeStringType,

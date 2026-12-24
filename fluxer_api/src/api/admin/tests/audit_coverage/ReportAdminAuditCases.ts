@@ -6,6 +6,7 @@ import type {
 } from '@app/api/admin/tests/audit_coverage/AdminAuditCoverage';
 import {createTestAccount} from '@app/api/auth/tests/AuthTestUtils';
 import {createReportID} from '@app/api/BrandedTypes';
+import {markSupportSent} from '@app/api/enforcement/tests/EnforcementTestUtils';
 import {getReportRepository} from '@app/api/middleware/ServiceSingletons';
 import {listReportReasons} from '@app/api/report/flows/ReportReasonCatalog';
 import {createBuilder} from '@app/api/test/TestRequestBuilder';
@@ -331,6 +332,36 @@ export const ReportAdminAuditCases: ReadonlyArray<AdminAuditCoverageCase> = [
 			},
 		}),
 	),
+	{
+		method: 'PATCH',
+		route: '/admin/reports/:report_id',
+		name: 'support offered',
+		async prepare(context) {
+			const {reportId, reportedUserId} = await fileUserReport(context);
+			await markSupportSent(reportedUserId);
+			return {
+				request: {
+					path: `/admin/reports/${reportId}`,
+					body: {status: 'resolved', resolution: 'no_violation', outcome: 'support_offered', notify_reporter: false},
+				},
+				expected: {
+					action: 'resolve_report',
+					targetType: 'report',
+					targetId: reportId,
+					metadata: {
+						report_id: reportId,
+						report_type: '1',
+						notify_reporter: 'false',
+						reporter_dm_sent: 'true',
+						reporter_email_sent: 'true',
+						reporter_dsa_email_sent: 'false',
+						resolution: 'no_violation',
+						outcome: 'support_offered',
+					},
+				},
+			};
+		},
+	},
 	...([true, false] as const).map(
 		(originalResolved): AdminAuditCoverageCase => ({
 			method: 'PATCH',
@@ -411,6 +442,41 @@ export const ReportAdminAuditCases: ReadonlyArray<AdminAuditCoverageCase> = [
 					targetType: 'report',
 					targetId: reportId,
 					metadata: {report_id: reportId, note_id: expect.any(String)},
+				},
+			};
+		},
+	},
+	{
+		method: 'POST',
+		route: '/admin/reports/:report_id/review-claim',
+		async prepare(context) {
+			const {reportId} = await fileUserReport(context);
+			return {
+				request: {path: `/admin/reports/${reportId}/review-claim`},
+				expected: {
+					action: 'claim_report_review',
+					targetType: 'report',
+					targetId: reportId,
+					metadata: {report_id: reportId, held_by: context.admin.userId},
+				},
+			};
+		},
+	},
+	{
+		method: 'DELETE',
+		route: '/admin/reports/:report_id/review-claim',
+		async prepare(context) {
+			const {reportId} = await fileUserReport(context);
+			await createBuilder(context.harness, context.admin.token)
+				.post(`/admin/reports/${reportId}/review-claim`)
+				.execute();
+			return {
+				request: {path: `/admin/reports/${reportId}/review-claim`, expectStatus: 204},
+				expected: {
+					action: 'release_report_review',
+					targetType: 'report',
+					targetId: reportId,
+					metadata: {report_id: reportId},
 				},
 			};
 		},

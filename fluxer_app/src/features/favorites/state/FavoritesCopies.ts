@@ -9,7 +9,6 @@ import {
 } from '@app/features/favorites/components/FavoritesMessages';
 import type {FavoriteItem, FavoriteItemWire} from '@app/features/favorites/models/FavoriteItem';
 import FavoriteItems from '@app/features/favorites/state/FavoriteItems';
-import FavoritesRollout from '@app/features/favorites/state/FavoritesRollout';
 import {archivePathFor, fetchableFileUrl, manifestItemFor} from '@app/features/favorites/utils/FavoritesFiles';
 import {openFilePicker} from '@app/features/messaging/utils/FilePickerUtils';
 import {favoritesLocalCopiesKey} from '@app/features/platform/state/AppStorageKeys';
@@ -27,7 +26,7 @@ import {
 	OFF_STATUS,
 } from '@fluxer/desktop_ipc/src/FavoritesCopiesContract';
 import {type I18n, i18n} from '@lingui/core';
-import {computed, makeAutoObservable, reaction, runInAction, when} from 'mobx';
+import {computed, makeAutoObservable, reaction, runInAction} from 'mobx';
 
 const SYNC_DELAY_MS = 1500;
 const PREVIEW_CACHE_SIZE = 200;
@@ -47,6 +46,10 @@ export function maxUploadBytes(): number {
 
 function bridge(): DesktopFavoritesCopiesAPI | null {
 	return getElectronAPI()?.favoritesCopies ?? null;
+}
+
+function hasFileAgain(outcome: FavoriteItemCommands.RestoreOutcome): boolean {
+	return outcome === 'restored' || outcome === 'unchanged';
 }
 
 class FavoritesCopiesState {
@@ -105,8 +108,7 @@ class FavoritesCopiesState {
 	}
 
 	get missingWithCopy(): Array<FavoriteItem> {
-		const local = this.localIds;
-		return FavoriteItems.items.filter((item) => item.isUnavailable && local.has(item.id));
+		return FavoriteItems.items.filter((item) => this.canRestore(item));
 	}
 
 	get showsStatus(): boolean {
@@ -122,11 +124,17 @@ class FavoritesCopiesState {
 	}
 
 	canRestore(item: FavoriteItem): boolean {
-		return item.isUnavailable && this.hasLocalCopy(item.id);
+		return item.isUnavailable && this.hasLocalCopy(item.id) && !this.restoreFailedIds.has(item.id);
 	}
 
 	sendsFromLocalCopy(item: FavoriteItem): boolean {
 		return item.copyExpired && this.hasLocalCopy(item.id) && !this.restoreFailedIds.has(item.id);
+	}
+
+	canUploadAgain(item: FavoriteItem): boolean {
+		return (
+			item.isUnavailable && item.kind !== 'link' && (!this.hasLocalCopy(item.id) || this.restoreFailedIds.has(item.id))
+		);
 	}
 
 	isSending(itemId: string): boolean {
@@ -154,7 +162,7 @@ class FavoritesCopiesState {
 			{data: new Uint8Array(await file.arrayBuffer()), name: file.name, contentType: file.type},
 			{maxBytes: maxUploadBytes()},
 		);
-		if (outcome === 'restored') runInAction(() => this.restoreFailedIds.delete(item.id));
+		if (hasFileAgain(outcome)) runInAction(() => this.restoreFailedIds.delete(item.id));
 	}
 
 	private async restoreAndSend(
@@ -166,7 +174,7 @@ class FavoritesCopiesState {
 		try {
 			const outcome = await this.restore(i18n, item, true);
 			const restored = FavoriteItems.get(item.id);
-			if ((outcome === 'restored' || outcome === 'unchanged') && restored && !restored.isUnavailable) {
+			if (hasFileAgain(outcome) && restored && !restored.isUnavailable) {
 				FavoriteItemCommands.send(restored, options);
 				return;
 			}
@@ -181,10 +189,7 @@ class FavoritesCopiesState {
 		const api = bridge();
 		if (this.started || api === null) return;
 		this.started = true;
-		when(
-			() => FavoritesRollout.enabled,
-			() => this.attach(api),
-		);
+		this.attach(api);
 	}
 
 	private attach(api: DesktopFavoritesCopiesAPI): void {
@@ -192,8 +197,8 @@ class FavoritesCopiesState {
 		window.addEventListener('online', () => api.setOnline(true));
 		window.addEventListener('offline', () => api.setOnline(false));
 		reaction(
-			() => [SessionManager.userId, FavoritesRollout.enabled] as const,
-			([userId, enabled]) => void this.loadFor(enabled ? userId : null),
+			() => SessionManager.userId,
+			(userId) => void this.loadFor(userId),
 			{fireImmediately: true},
 		);
 		reaction(
@@ -342,8 +347,14 @@ class FavoritesCopiesState {
 
 	async restore(i18n: I18n, item: FavoriteItem, quiet = false): Promise<FavoriteItemCommands.RestoreOutcome> {
 		const file = await bridge()?.readFile(item.id);
-		if (!file) return 'failed';
-		return FavoriteItemCommands.restoreFile(i18n, item, file, {maxBytes: maxUploadBytes(), quiet});
+		const outcome = file
+			? await FavoriteItemCommands.restoreFile(i18n, item, file, {maxBytes: maxUploadBytes(), quiet})
+			: 'failed';
+		runInAction(() => {
+			if (hasFileAgain(outcome)) this.restoreFailedIds.delete(item.id);
+			else if (!file || outcome === 'mismatch') this.restoreFailedIds.add(item.id);
+		});
+		return outcome;
 	}
 
 	async restoreAll(i18n: I18n): Promise<number> {
@@ -356,7 +367,7 @@ class FavoritesCopiesState {
 			for (const item of queue) {
 				if (generation !== this.restoreGeneration) break;
 				const outcome = await this.restore(i18n, item, true);
-				if (outcome === 'restored' || outcome === 'unchanged') restored++;
+				if (hasFileAgain(outcome)) restored++;
 				runInAction(() => {
 					if (this.restoring) this.restoring = {...this.restoring, done: this.restoring.done + 1};
 				});

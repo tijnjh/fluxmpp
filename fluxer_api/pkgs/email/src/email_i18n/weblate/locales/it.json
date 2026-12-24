@@ -38,18 +38,18 @@
 		"about": "{target, select, message_community {Hai segnalato un messaggio in #{channelName} in \"{communityName}\" il {reportedAt, date, long}.} message_dm {Hai segnalato un messaggio diretto il {reportedAt, date, long}.} message {Hai segnalato un messaggio il {reportedAt, date, long}.} user {Hai segnalato l'account \"{username}\" il {reportedAt, date, long}.} community {Hai segnalato la community \"{communityName}\" il {reportedAt, date, long}.} other {Ci hai inviato una segnalazione il {reportedAt, date, long}.}}",
 		"comment_label": "Nota del nostro team",
 		"footer_reason": "Hai ricevuto questa email perché hai presentato una segnalazione ai sensi del Digital Services Act su {product_name}.",
-		"intro": "{outcome, select, removed {Abbiamo rimosso il contenuto perché violava le nostre regole.} restricted {L'account violava le nostre regole e abbiamo preso provvedimenti. Per proteggere la privacy di tutti, non comunichiamo quali.} action_taken {Ciò che hai segnalato violava le nostre regole e abbiamo preso provvedimenti. Per proteggere la privacy di tutti, non comunichiamo quali.} no_violation {{concern, select, self_harm {Grazie per l'attenzione che hai avuto verso questa persona. Il nostro team ha esaminato la segnalazione. Parlare di sentirsi giù o di non sentirsi al sicuro non viola le nostre regole, quindi non abbiamo rimosso nulla, ma potremmo inviare a questa persona delle risorse di supporto. Non riveliamo mai chi ha inviato una segnalazione. Se pensi che qualcuno sia in pericolo immediato, contatta il numero di emergenza locale.} other {Il nostro team ha esaminato la segnalazione e non ha riscontrato violazioni delle nostre regole, quindi non abbiamo preso provvedimenti. Una segnalazione può comunque portare ad altri interventi, come inviare alla persona delle risorse di supporto. Non riveliamo mai chi ha inviato una segnalazione.}}} other {Abbiamo chiuso la tua segnalazione.}}",
+		"intro": "{outcome, select, removed {Abbiamo rimosso il contenuto perché violava le nostre regole.} restricted {L'account violava le nostre regole e abbiamo preso provvedimenti. Per proteggere la privacy di tutti, non comunichiamo quali.} action_taken {Ciò che hai segnalato violava le nostre regole e abbiamo preso provvedimenti. Per proteggere la privacy di tutti, non comunichiamo quali.} no_violation {{concern, select, self_harm {Grazie per l'attenzione che hai avuto verso questa persona. Il nostro team ha esaminato la segnalazione. Parlare di sentirsi giù o di non sentirsi al sicuro non viola le nostre regole, quindi non abbiamo rimosso nulla, ma potremmo inviare a questa persona delle risorse di supporto. Non riveliamo mai chi ha inviato una segnalazione. Se pensi che qualcuno sia in pericolo immediato, contatta il numero di emergenza locale.} other {Il nostro team ha esaminato la segnalazione e non ha riscontrato violazioni delle nostre regole, quindi non abbiamo preso provvedimenti. Una segnalazione può comunque portare ad altri interventi, come inviare alla persona delle risorse di supporto. Non riveliamo mai chi ha inviato una segnalazione.}}} support_offered {{concern, select, self_harm {Grazie per l'attenzione che hai avuto verso questa persona. Il nostro team le ha inviato delle risorse di supporto. Non abbiamo rimosso nulla. Non riveliamo mai chi ha inviato una segnalazione. Se pensi che qualcuno sia in pericolo immediato, contatta il numero di emergenza locale.} other {Il nostro team ha inviato delle risorse di supporto alla persona. Non abbiamo rimosso nulla. Non riveliamo mai chi ha inviato una segnalazione.}}} other {Abbiamo chiuso la tua segnalazione.}}",
 		"note": "{reply, select, yes {Se non sei d'accordo, rispondi a questa email entro 60 giorni.} other {{appeals_email, select, null {} other {Se non sei d'accordo, scrivi a <mail>{appeals_email}</mail> entro 60 giorni indicando l'ID della segnalazione.}}}}{appeals_email, select, null {} other { Nell'UE puoi anche rivolgerti a un <dsa>organismo di risoluzione extragiudiziale delle controversie</dsa> certificato o presentare un reclamo al coordinatore dei servizi digitali del tuo paese.}}",
 		"report_label": "ID segnalazione",
 		"signoff": "Il team di {product_name}",
 		"subject": "Abbiamo esaminato la tua segnalazione su {product_name}",
-		"thanks": "{outcome, select, removed {Grazie per la segnalazione. Segnalazioni come la tua aiutano a mantenere {product_name} sicuro per tutti.} restricted {Grazie per la segnalazione. Segnalazioni come la tua aiutano a mantenere {product_name} sicuro per tutti.} action_taken {Grazie per la segnalazione. Segnalazioni come la tua aiutano a mantenere {product_name} sicuro per tutti.} other {Grazie per avercelo fatto sapere. Continua a segnalare tutto ciò che ti preoccupa, anche se poi risulta conforme alle nostre regole.}}"
+		"thanks": "{outcome, select, removed {Grazie per la segnalazione. Segnalazioni come la tua aiutano a mantenere {product_name} sicuro per tutti.} restricted {Grazie per la segnalazione. Segnalazioni come la tua aiutano a mantenere {product_name} sicuro per tutti.} action_taken {Grazie per la segnalazione. Segnalazioni come la tua aiutano a mantenere {product_name} sicuro per tutti.} support_offered {Grazie per avercelo fatto sapere. Continua a segnalare tutto ciò che ti preoccupa.} other {Grazie per avercelo fatto sapere. Continua a segnalare tutto ciò che ti preoccupa, anche se poi risulta conforme alle nostre regole.}}"
 	},
 	"dsa_report_verification": {
 		"expiry": "Questo codice scade tra {minutes, plural, one {# minuto} other {# minuti}}.",
 		"footer_reason": "Hai ricevuto questa email perché questo indirizzo è stato inserito in un modulo di segnalazione ai sensi del Digital Services Act su {product_name}.",
 		"intro": "Usa questo codice per inviare a {product_name} la tua segnalazione ai sensi del Digital Services Act.",
-		"note": "Se non l'hai chiesto tu, puoi ignorare questa email.",
+		"note": "Se non l'hai chiesto tu, puoi ignorare questa email.\nNon è necessario rispondere a questa email.",
 		"signoff": "Il team per la sicurezza di {product_name}",
 		"subject": "Il tuo codice {product_name} per una segnalazione DSA"
 	},
@@ -57,15 +57,15 @@
 		"expiry": "Questo codice scade tra {minutes, plural, one {# minuto} other {# minuti}}.",
 		"footer_reason": "Hai ricevuto questa email perché questo indirizzo è stato inserito come nuovo indirizzo email per un account {product_name}.",
 		"intro": "Inserisci questo codice nell'app per confermare il tuo nuovo indirizzo email.",
-		"note": "Se non l'hai chiesto tu, puoi ignorare questa email.",
+		"note": "Se non l'hai chiesto tu, puoi ignorare questa email.\nNon è necessario rispondere a questa email.",
 		"signoff": "Il team di {product_name}",
 		"subject": "Conferma il tuo nuovo indirizzo email di {product_name}"
 	},
 	"email_change_original": {
 		"expiry": "Questo codice scade tra {minutes, plural, one {# minuto} other {# minuti}}.",
 		"footer_reason": "Hai ricevuto questa email perché qualcuno ha chiesto di cambiare l'indirizzo email del tuo account {product_name}.",
-		"intro": "Per cambiare l'indirizzo email del tuo account {product_name}, inserisci questo codice nell'app.",
-		"note": "Se non l'hai chiesto tu, cambia subito la password.",
+		"intro": "Inserisci questo codice nell'app per cambiare l'indirizzo email del tuo account {product_name}.",
+		"note": "Se non l'hai chiesto tu, cambia subito la password.\nNon è necessario rispondere a questa email.",
 		"signoff": "Il team di {product_name}",
 		"subject": "Conferma la modifica della tua email di {product_name}"
 	},
@@ -73,9 +73,9 @@
 		"cta": "Annulla e proteggi l'account",
 		"footer_reason": "Hai ricevuto questa email perché era l'indirizzo email del tuo account {product_name} prima della modifica.",
 		"intro": "L'indirizzo email del tuo account {product_name} è stato modificato.",
-		"lead": "Se non hai fatto tu questa modifica, annullala e proteggi il tuo account.",
+		"lead": "Se non hai fatto tu questa modifica, fai clic sul pulsante qui sotto per annullarla e proteggere il tuo account.",
 		"new_email_label": "Nuovo indirizzo email",
-		"note": "Così ripristini l'indirizzo email precedente, esci da tutti i dispositivi, disattivi l'autenticazione a due fattori e ti verrà chiesto di impostare una nuova password.",
+		"note": "Così ripristini l'indirizzo email precedente, esci da tutti i dispositivi, disattivi l'autenticazione a due fattori e ti verrà chiesto di impostare una nuova password.\nSe hai fatto tu questa modifica, non devi fare nulla né rispondere a questa email.",
 		"signoff": "Il team per la sicurezza di {product_name}",
 		"subject": "L'indirizzo email del tuo account {product_name} è stato cambiato"
 	},
@@ -83,8 +83,8 @@
 		"cta": "Conferma indirizzo email",
 		"expiry": "Questo link scade tra 24 ore.",
 		"footer_reason": "Hai ricevuto questa email perché questo indirizzo è stato usato per un account {product_name}.",
-		"intro": "Conferma questo indirizzo email per completare la configurazione del tuo account {product_name}.",
-		"note": "Se non hai creato un account {product_name}, puoi ignorare questa email.",
+		"intro": "Fai clic sul pulsante qui sotto per confermare il tuo indirizzo email e completare la configurazione del tuo account {product_name}.",
+		"note": "Se non hai creato un account {product_name}, puoi ignorare questa email.\nNon è necessario rispondere a questa email.",
 		"signoff": "Il team di {product_name}",
 		"subject": "Conferma il tuo indirizzo email di {product_name}"
 	},
@@ -92,7 +92,7 @@
 		"expiry": "Questo codice scade tra {minutes, plural, one {# minuto} other {# minuti}}.",
 		"footer_reason": "Hai ricevuto questa email perché questo indirizzo è stato aggiunto a un account {product_name}.",
 		"intro": "Inserisci questo codice nell'app per confermare il tuo indirizzo email.",
-		"note": "Non condividere questo codice con nessuno. Lo staff di {product_name} non te lo chiederà mai. Se non hai aggiunto questo indirizzo email a un account, puoi ignorare questa email.",
+		"note": "Non condividere questo codice con nessuno. Lo staff di {product_name} non te lo chiederà mai. Se non hai aggiunto questo indirizzo email a un account, puoi ignorare questa email.\nNon è necessario rispondere a questa email.",
 		"signoff": "Il team di {product_name}",
 		"subject": "Il tuo codice di conferma email {product_name}"
 	},
@@ -157,25 +157,25 @@
 		"footer_reason": "Hai ricevuto questa email perché qualcuno ha provato ad accedere al tuo account {product_name} da un nuovo indirizzo IP.",
 		"intro": "Qualcuno ha provato ad accedere al tuo account {product_name} da un nuovo indirizzo IP.",
 		"ip_label": "Indirizzo IP",
-		"lead": "Se eri tu, autorizza questo indirizzo IP.",
+		"lead": "Se eri tu, fai clic sul pulsante qui sotto per autorizzare questo indirizzo IP e completare l'accesso.",
 		"location_label": "Posizione",
-		"note": "Se non eri tu, cambia subito la password.",
+		"note": "Se non eri tu, cambia subito la password.\nNon è necessario rispondere a questa email.",
 		"signoff": "Il team di {product_name}",
 		"subject": "Autorizza un accesso a {product_name} da un nuovo indirizzo IP"
 	},
 	"mfa_backup_codes_view": {
 		"expiry": "Questo codice scade tra {minutes, plural, one {# minuto} other {# minuti}}.",
 		"footer_reason": "Hai ricevuto questa email perché qualcuno ha richiesto di visualizzare i codici di backup del tuo account {product_name}.",
-		"intro": "Per vedere i tuoi codici di backup di {product_name}, inserisci questo codice nell'app.",
-		"note": "Se non l'hai chiesto tu, qualcuno potrebbe avere accesso al tuo account. Cambia subito la password.",
+		"intro": "Inserisci questo codice nell'app per vedere i tuoi codici di backup di {product_name}.",
+		"note": "Se non l'hai chiesto tu, qualcuno potrebbe avere accesso al tuo account. Cambia subito la password.\nNon è necessario rispondere a questa email.",
 		"signoff": "Il team di {product_name}",
 		"subject": "Conferma l'accesso ai tuoi codici di backup di {product_name}"
 	},
 	"password_change_verification": {
 		"expiry": "Questo codice scade tra {minutes, plural, one {# minuto} other {# minuti}}.",
 		"footer_reason": "Hai ricevuto questa email perché qualcuno ha richiesto di cambiare la password del tuo account {product_name}.",
-		"intro": "Per cambiare la password di {product_name}, inserisci questo codice nell'app.",
-		"note": "Se non l'hai chiesto tu, qualcuno potrebbe avere accesso al tuo account. Cambia subito la password e attiva l'autenticazione a due fattori.",
+		"intro": "Inserisci questo codice nell'app per cambiare la password di {product_name}.",
+		"note": "Se non l'hai chiesto tu, qualcuno potrebbe avere accesso al tuo account. Cambia subito la password e attiva l'autenticazione a due fattori.\nNon è necessario rispondere a questa email.",
 		"signoff": "Il team di {product_name}",
 		"subject": "Conferma la modifica della password di {product_name}"
 	},
@@ -183,10 +183,10 @@
 		"cta": "Imposta una nuova password",
 		"expiry": "Questo link scade tra 1 ora.",
 		"footer_reason": "Hai ricevuto questa email perché è stata richiesta la reimpostazione della password per il tuo account {product_name}.",
-		"intro": "Hai chiesto di reimpostare la password di {product_name}.",
+		"intro": "Hai chiesto di reimpostare la password di {product_name}. Fai clic sul pulsante qui sotto per impostarne una nuova.",
 		"ip_label": "Indirizzo IP",
 		"location_label": "Posizione",
-		"note": "Se non l'hai chiesto tu, puoi ignorare questa email.",
+		"note": "Se non l'hai chiesto tu, puoi ignorare questa email.\nNon è necessario rispondere a questa email.",
 		"signoff": "Il team di {product_name}",
 		"subject": "Reimposta la password di {product_name}"
 	},
@@ -360,7 +360,7 @@
 		"expiry": "Questo codice scade tra {minutes, plural, one {# minuto} other {# minuti}}.",
 		"footer_reason": "Hai ricevuto questa email perché una modifica al tuo account {product_name} ha richiesto un codice di conferma.",
 		"intro": "Inserisci questo codice nell'app per confermare che sei tu prima di modificare il tuo account.",
-		"note": "Non condividere questo codice con nessuno. Lo staff di {product_name} non te lo chiederà mai. Se non l'hai chiesto tu, qualcuno potrebbe usare il tuo account. Esci da tutte le sessioni e controlla la sicurezza del tuo account.",
+		"note": "Non condividere questo codice con nessuno. Lo staff di {product_name} non te lo chiederà mai. Se non l'hai chiesto tu, qualcuno potrebbe usare il tuo account. Esci da tutte le sessioni e controlla la sicurezza del tuo account.\nNon è necessario rispondere a questa email.",
 		"signoff": "Il team di {product_name}",
 		"subject": "Il tuo codice di conferma {product_name}"
 	},
@@ -390,17 +390,17 @@
 		"about": "{target, select, message_community {Hai segnalato un messaggio in #{channelName} in \"{communityName}\" il {reportedAt, date, long}.} message_dm {Hai segnalato un messaggio diretto il {reportedAt, date, long}.} message {Hai segnalato un messaggio il {reportedAt, date, long}.} user {Hai segnalato l'account \"{username}\" il {reportedAt, date, long}.} community {Hai segnalato la community \"{communityName}\" il {reportedAt, date, long}.} other {Ci hai inviato una segnalazione il {reportedAt, date, long}.}}",
 		"comment_label": "Nota del nostro team",
 		"footer_reason": "Hai ricevuto questa email perché hai inviato una segnalazione su {product_name}.",
-		"intro": "{outcome, select, removed {Abbiamo rimosso il contenuto perché violava le nostre regole.} restricted {L'account violava le nostre regole e abbiamo preso provvedimenti. Per proteggere la privacy di tutti, non comunichiamo quali.} action_taken {Ciò che hai segnalato violava le nostre regole e abbiamo preso provvedimenti. Per proteggere la privacy di tutti, non comunichiamo quali.} no_violation {{concern, select, self_harm {Grazie per l'attenzione che hai avuto verso questa persona. Il nostro team ha esaminato la segnalazione. Parlare di sentirsi giù o di non sentirsi al sicuro non viola le nostre regole, quindi non abbiamo rimosso nulla, ma potremmo inviare a questa persona delle risorse di supporto. Non riveliamo mai chi ha inviato una segnalazione. Se pensi che qualcuno sia in pericolo immediato, contatta il numero di emergenza locale.} other {Il nostro team ha esaminato la segnalazione e non ha riscontrato violazioni delle nostre regole, quindi non abbiamo preso provvedimenti. Una segnalazione può comunque portare ad altri interventi, come inviare alla persona delle risorse di supporto. Non riveliamo mai chi ha inviato una segnalazione.}}} other {Abbiamo chiuso la tua segnalazione.}}",
+		"intro": "{outcome, select, removed {Abbiamo rimosso il contenuto perché violava le nostre regole.} restricted {L'account violava le nostre regole e abbiamo preso provvedimenti. Per proteggere la privacy di tutti, non comunichiamo quali.} action_taken {Ciò che hai segnalato violava le nostre regole e abbiamo preso provvedimenti. Per proteggere la privacy di tutti, non comunichiamo quali.} no_violation {{concern, select, self_harm {Grazie per l'attenzione che hai avuto verso questa persona. Il nostro team ha esaminato la segnalazione. Parlare di sentirsi giù o di non sentirsi al sicuro non viola le nostre regole, quindi non abbiamo rimosso nulla, ma potremmo inviare a questa persona delle risorse di supporto. Non riveliamo mai chi ha inviato una segnalazione. Se pensi che qualcuno sia in pericolo immediato, contatta il numero di emergenza locale.} other {Il nostro team ha esaminato la segnalazione e non ha riscontrato violazioni delle nostre regole, quindi non abbiamo preso provvedimenti. Una segnalazione può comunque portare ad altri interventi, come inviare alla persona delle risorse di supporto. Non riveliamo mai chi ha inviato una segnalazione.}}} support_offered {{concern, select, self_harm {Grazie per l'attenzione che hai avuto verso questa persona. Il nostro team le ha inviato delle risorse di supporto. Non abbiamo rimosso nulla. Non riveliamo mai chi ha inviato una segnalazione. Se pensi che qualcuno sia in pericolo immediato, contatta il numero di emergenza locale.} other {Il nostro team ha inviato delle risorse di supporto alla persona. Non abbiamo rimosso nulla. Non riveliamo mai chi ha inviato una segnalazione.}}} other {Abbiamo chiuso la tua segnalazione.}}",
 		"note": "{reply, select, yes {Se non sei d'accordo, rispondi a questa email entro 60 giorni.} other {{appeals_email, select, null {} other {Se non sei d'accordo, scrivi a <mail>{appeals_email}</mail> entro 60 giorni indicando l'ID della segnalazione.}}}}{appeals_email, select, null {} other { Nell'UE puoi anche rivolgerti a un <dsa>organismo di risoluzione extragiudiziale delle controversie</dsa> certificato o presentare un reclamo al coordinatore dei servizi digitali del tuo paese.}}",
 		"report_label": "ID segnalazione",
 		"signoff": "Il team di {product_name}",
 		"subject": "Abbiamo esaminato la tua segnalazione su {product_name}",
-		"thanks": "{outcome, select, removed {Grazie per la segnalazione. Segnalazioni come la tua aiutano a mantenere {product_name} sicuro per tutti.} restricted {Grazie per la segnalazione. Segnalazioni come la tua aiutano a mantenere {product_name} sicuro per tutti.} action_taken {Grazie per la segnalazione. Segnalazioni come la tua aiutano a mantenere {product_name} sicuro per tutti.} other {Grazie per avercelo fatto sapere. Continua a segnalare tutto ciò che ti preoccupa, anche se poi risulta conforme alle nostre regole.}}"
+		"thanks": "{outcome, select, removed {Grazie per la segnalazione. Segnalazioni come la tua aiutano a mantenere {product_name} sicuro per tutti.} restricted {Grazie per la segnalazione. Segnalazioni come la tua aiutano a mantenere {product_name} sicuro per tutti.} action_taken {Grazie per la segnalazione. Segnalazioni come la tua aiutano a mantenere {product_name} sicuro per tutti.} support_offered {Grazie per avercelo fatto sapere. Continua a segnalare tutto ciò che ti preoccupa.} other {Grazie per avercelo fatto sapere. Continua a segnalare tutto ciò che ti preoccupa, anche se poi risulta conforme alle nostre regole.}}"
 	},
 	"self_deletion_scheduled": {
 		"footer_reason": "Hai ricevuto questa email perché hai richiesto di eliminare il tuo account {product_name}.",
 		"intro": "Come hai chiesto, elimineremo il tuo account {product_name} il {deletionDate, date, long}.",
-		"note": "Se non l'hai chiesto tu, accedi prima di quella data per annullare l'eliminazione e cambia la password.",
+		"note": "Se non l'hai chiesto tu, accedi prima di quella data per annullare l'eliminazione e cambia la password.\nSe l'hai chiesto tu, non devi fare nulla né rispondere a questa email.",
 		"signoff": "Il team di {product_name}",
 		"subject": "Il tuo account {product_name} verrà eliminato il {deletionDate, date, long}"
 	},
@@ -410,7 +410,7 @@
 		"footer_reason": "Hai ricevuto questa email perché qualcuno ha richiesto di accedere a {product_name} con questo indirizzo.",
 		"intro": "Usa questo codice per accedere a {product_name}.",
 		"location_label": "Luogo della richiesta",
-		"note": "Non condividere questo codice con nessuno. Lo staff di {product_name} non te lo chiederà mai. Se non hai provato ad accedere, puoi ignorare questa email.",
+		"note": "Non condividere questo codice con nessuno. Lo staff di {product_name} non te lo chiederà mai. Se non hai provato ad accedere, puoi ignorare questa email.\nNon è necessario rispondere a questa email.",
 		"signoff": "Il team di {product_name}",
 		"subject": "Il tuo codice di accesso a {product_name}"
 	},
@@ -420,8 +420,21 @@
 		"footer_reason": "Hai ricevuto questa email perché qualcuno ha richiesto la creazione di un account {product_name} con questo indirizzo.",
 		"intro": "Usa questo codice per completare la creazione del tuo account {product_name}.",
 		"location_label": "Luogo della richiesta",
-		"note": "Non condividere questo codice con nessuno. Lo staff di {product_name} non te lo chiederà mai. Se non hai provato a creare un account, puoi ignorare questa email.",
+		"note": "Non condividere questo codice con nessuno. Lo staff di {product_name} non te lo chiederà mai. Se non hai provato a creare un account, puoi ignorare questa email.\nNon è necessario rispondere a questa email.",
 		"signoff": "Il team di {product_name}",
 		"subject": "Il tuo codice di registrazione a {product_name}"
+	},
+	"support_resources_dm": {
+		"emergency": "Se sei in pericolo immediato, chiama subito {emergency, select, null {il numero di emergenza locale} other {il {emergency}}}.",
+		"helpline_line": "**{name}**{phone, select, null {{sms, select, null {} other {: {keyword, select, null {invia un SMS al {sms}} other {invia {keyword} via SMS al {sms}}}}}} other {: chiama il {phone}{sms, select, null {} other {{keyword, select, null { o invia un SMS al {sms}} other { o invia {keyword} via SMS al {sms}}}}}}}{open, select, always {, 24 ore su 24} null {} other {, {hours}}}. {url}",
+		"helpline_link": "**{name}**: {url}",
+		"helplines_intro": "Ecco dove puoi trovare supporto:",
+		"hours_every_day": "tutti i giorni {time}",
+		"hours_join": "{first} e {second}",
+		"hours_to_midnight": "dalle {time} a mezzanotte",
+		"intro": "{topic, select, suicide_self_harm {Ciao {username}. {reason, select, concern {Qualcuno era preoccupato per te e ci ha chiesto di contattarti.} other {Volevamo sapere come stai.}} Se in questo momento è tutto difficile, non devi affrontarlo senza nessuno al tuo fianco.} mental_health {Ciao {username}. {reason, select, concern {Qualcuno era preoccupato per te e ci ha chiesto di contattarti.} other {Volevamo sapere come stai.}} Se stai passando un momento difficile, parlarne con qualcuno può aiutare.} eating_disorders {Ciao {username}. {reason, select, concern {Qualcuno era preoccupato per te e ci ha chiesto di contattarti.} other {Volevamo sapere come stai.}} Se in questo momento il rapporto con il cibo, con i pasti o con il tuo corpo è difficile, ci sono persone che possono aiutarti.} abuse {Ciao {username}. {reason, select, concern {Qualcuno era preoccupato per te e ci ha chiesto di contattarti.} other {Volevamo sapere come stai.}} Se qualcuno ti fa del male o ti fa sentire in pericolo, non è colpa tua, e ci sono persone che possono aiutarti.} child_exploitation {Ciao {username}. Vogliamo essere sicuri che tu sappia dove trovare aiuto. Se qualcuno ti ha messo sotto pressione per mandare foto o fare cose che non volevi, non è colpa tua. Non finirai nei guai se chiedi aiuto.} substance_use {Ciao {username}. {reason, select, concern {Qualcuno era preoccupato per te e ci ha chiesto di contattarti.} other {Volevamo sapere come stai.}} Se fai fatica a gestire alcol o droghe, ci sono persone che possono aiutarti senza giudicarti.} other {Ciao {username}. {reason, select, concern {Qualcuno era preoccupato per te e ci ha chiesto di contattarti.} other {Volevamo sapere come stai.}} Se in questo momento è tutto difficile, ci sono persone che possono aiutarti.}}",
+		"no_reply": "Non è necessario rispondere a questo messaggio.",
+		"signoff": "Il team di {product_name}",
+		"subject": "Un messaggio dal team di {product_name}"
 	}
 }

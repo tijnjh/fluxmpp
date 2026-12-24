@@ -27,8 +27,12 @@ import {
 } from '@app/features/channel/components/channel_textarea/shared';
 import lexicalStyles from '@app/features/channel/components/LexicalChannelTextareaContent.module.css';
 import {
+	getMentionConfirmLabel,
 	getMentionDescription,
 	getMentionTitle,
+	getTokenWarningConfirmLabel,
+	getTokenWarningDescription,
+	getTokenWarningTitle,
 	MentionEveryonePopout,
 } from '@app/features/channel/components/MentionEveryonePopout';
 import {getMessagePermissions} from '@app/features/channel/components/MessageActionUtils';
@@ -93,7 +97,6 @@ import {
 import MessageEdit from '@app/features/messaging/state/MessageEdit';
 import MessageEditMobile from '@app/features/messaging/state/MessageEditMobile';
 import Messages from '@app/features/messaging/state/MessagingMessages';
-import PollsRollout from '@app/features/messaging/state/PollsRollout';
 import {CloudUpload} from '@app/features/messaging/upload/CloudUpload';
 import {canAttachFilesInChannel} from '@app/features/messaging/utils/AttachmentPermissionUtils';
 import {openFilePicker} from '@app/features/messaging/utils/FilePickerUtils';
@@ -429,17 +432,11 @@ export const LexicalChannelTextareaContent = observer(
 					sendOptimisticMessage(messageData, sendOptions);
 					return;
 				}
-				onSubmitOverride(
-					messageData.content,
-					sendOptions.hasAttachments,
-					messageData.stickers ?? [],
-					sendOptions.favoriteMemeId,
-				);
+				onSubmitOverride(messageData.content, sendOptions.hasAttachments, messageData.stickers ?? []);
 			},
 			[onSubmitOverride, sendOptimisticMessage],
 		);
 		const canCreatePolls =
-			PollsRollout.isActiveIn(channel.guildId) &&
 			onSubmitOverride == null &&
 			draftChannelId == null &&
 			POLL_CHANNEL_TYPES.has(channel.type) &&
@@ -465,6 +462,7 @@ export const LexicalChannelTextareaContent = observer(
 		const currentMentionConfirmationSourceContentRef = useRef(currentMentionConfirmationSourceContent);
 		const pendingMentionConfirmationRef = useRef<MentionConfirmationInfo | null>(pendingMentionConfirmation);
 		const handleSendMessageRef = useRef(handleSendMessage);
+		const submitAfterTokenWarningRef = useRef<(sourceContent: string) => void>(() => {});
 		currentMentionConfirmationSourceContentRef.current = currentMentionConfirmationSourceContent;
 		pendingMentionConfirmationRef.current = pendingMentionConfirmation;
 		handleSendMessageRef.current = handleSendMessage;
@@ -490,6 +488,11 @@ export const LexicalChannelTextareaContent = observer(
 		const handleMentionConfirm = useCallback(() => {
 			const pending = pendingMentionConfirmationRef.current;
 			if (!pending) {
+				return;
+			}
+			if (pending.kind === 'token') {
+				sendMentionConfirmationEvent({type: 'mentionConfirmation.confirmed'});
+				submitAfterTokenWarningRef.current(pending.sourceContent);
 				return;
 			}
 			const pendingSticker = ChannelSticker.getPendingSticker(channel.id);
@@ -519,20 +522,24 @@ export const LexicalChannelTextareaContent = observer(
 			if (!pendingMentionConfirmation) {
 				return;
 			}
+			const isTokenWarning = pendingMentionConfirmation.kind === 'token';
+			const title = isTokenWarning
+				? getTokenWarningTitle()
+				: getMentionTitle(i18n, pendingMentionConfirmation.mentionType, pendingMentionConfirmation.roleName);
+			const description = isTokenWarning
+				? getTokenWarningDescription(pendingMentionConfirmation.tokenKind)
+				: getMentionDescription(
+						pendingMentionConfirmation.mentionType,
+						pendingMentionConfirmation.memberCount,
+						pendingMentionConfirmation.roleName,
+					);
 			if (mobileLayout.enabled) {
-				const index = pendingMentionConfirmation.mentionType;
-				const title = getMentionTitle(i18n, index, pendingMentionConfirmation.roleName);
-				const description = getMentionDescription(
-					index,
-					pendingMentionConfirmation.memberCount,
-					pendingMentionConfirmation.roleName,
-				);
 				ModalCommands.pushWithKey(
 					modal(() => (
 						<ConfirmModal
 							title={title}
 							description={description}
-							primaryText={i18n._(CONTINUE_DESCRIPTOR)}
+							primaryText={isTokenWarning ? getTokenWarningConfirmLabel() : i18n._(CONTINUE_DESCRIPTOR)}
 							secondaryText={i18n._(CANCEL_DESCRIPTOR)}
 							onPrimary={() => {
 								handleMentionConfirm();
@@ -558,9 +565,9 @@ export const LexicalChannelTextareaContent = observer(
 				{
 					render: ({onClose}) => (
 						<MentionEveryonePopout
-							mentionType={pendingMentionConfirmation.mentionType}
-							memberCount={pendingMentionConfirmation.memberCount}
-							roleName={pendingMentionConfirmation.roleName}
+							title={title}
+							description={description}
+							confirmLabel={isTokenWarning ? getTokenWarningConfirmLabel() : getMentionConfirmLabel()}
 							onConfirm={() => {
 								handleMentionConfirm();
 								onClose();
@@ -672,12 +679,12 @@ export const LexicalChannelTextareaContent = observer(
 			if (textareaInputDisabled) {
 				return;
 			}
-			const files = await openFilePicker({multiple: true});
-			if (files.length === 0) {
-				return;
-			}
 			if (!canAttachFilesInChannel(channel)) {
 				showAttachmentPermissionDeniedModal(channel);
+				return;
+			}
+			const files = await openFilePicker({multiple: true});
+			if (files.length === 0) {
 				return;
 			}
 			const result = await FileUploadUtils.handleFileUpload(
@@ -827,7 +834,7 @@ export const LexicalChannelTextareaContent = observer(
 			hasPendingSticker,
 			isEditingMessageOnMobile,
 		});
-		const {onSubmit} = useTextareaSubmit({
+		const {onSubmit, submitAfterTokenWarning} = useTextareaSubmit({
 			draftOwner: accountKey,
 			channelId: channel.id,
 			guildId: channel.guildId === undefined ? null : channel.guildId,
@@ -846,6 +853,7 @@ export const LexicalChannelTextareaContent = observer(
 			commandsEnabled: enableSlashCommands,
 			i18n: i18n,
 		});
+		submitAfterTokenWarningRef.current = submitAfterTokenWarning;
 		const handleClearSlashCommand = useCallback(() => {
 			const handle = handleRef.current;
 			if (handle !== null) {

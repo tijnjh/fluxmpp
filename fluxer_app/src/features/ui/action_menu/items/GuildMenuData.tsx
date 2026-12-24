@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-// import {Routes} from '@app/app/Routes'; // xmppcord: unused
+import {Routes} from '@app/app/Routes';
 import {GuildSettingsModal, UserSettingsModal} from '@app/features/app/components/dialogs/LoadableSettingsModals';
 import RuntimeConfig from '@app/features/app/state/RuntimeConfig';
 import Authentication from '@app/features/auth/state/Authentication';
@@ -8,6 +8,7 @@ import {CategoryCreateModal} from '@app/features/channel/components/modals/Categ
 import {ChannelCreateModal} from '@app/features/channel/components/modals/ChannelCreateModal';
 import Channels from '@app/features/channel/state/Channels';
 // import {DELETE_MY_MESSAGES_DESCRIPTOR} from '@app/features/channel/utils/ChannelMessageDescriptors'; // xmppcord: unused
+import {isLocationTabsActive} from '@app/features/desktop_tabs/state/DesktopTabsMode';
 import {COMMUNITY_RECORD_DESCRIPTOR, RecordDebugModal} from '@app/features/devtools/components/debug/RecordDebugModal';
 
 import {hasForumUnread} from '@app/features/forum/state/ForumReadState';
@@ -39,6 +40,7 @@ import {InviteModal} from '@app/features/invite/components/modals/InviteModal';
 import * as InviteUtils from '@app/features/invite/utils/InviteUtils';
 // import {REPORT_COMMUNITY_DESCRIPTOR} from '@app/features/moderation/utils/ModerationMessageDescriptors'; // xmppcord: unused
 import {openReportGuildModal} from '@app/features/moderation/utils/ReportActionUtils';
+import SelectedChannel from '@app/features/navigation/state/SelectedChannel';
 // import * as RouterUtils from '@app/features/navigation/utils/RouterUtils'; // xmppcord: unused
 import Permission from '@app/features/permissions/state/Permission';
 import * as ReadStateCommands from '@app/features/read_state/commands/ReadStateCommands';
@@ -53,6 +55,8 @@ import {
 	NotificationSettingsIcon,
 } from '@app/features/ui/action_menu/ContextMenuIcons';
 // import {CreateCategoryIcon, CreateChannelIcon, DeleteIcon, EditProfileIcon, InviteIcon, PrivacySettingsIcon, ReportMessageIcon, SettingsIcon} from '@app/features/ui/action_menu/ContextMenuIcons'; // xmppcord: unused
+import {openGuildInAdminPanel} from '@app/features/ui/action_menu/items/AdminPanelMenuItems';
+import {openInNewTabMenuItem} from '@app/features/ui/action_menu/items/OpenInNewTabMenuData';
 import {unreadBadgesSubmenu} from '@app/features/ui/action_menu/items/UnreadBadgesMenuData';
 import * as ModalCommands from '@app/features/ui/commands/ModalCommands';
 import {modal} from '@app/features/ui/commands/ModalCommands';
@@ -270,6 +274,10 @@ export function useGuildMenuData(guild: Guild, options: UseGuildMenuDataOptions)
 				void TextCopyCommands.copy(i18n, guild.id);
 				onClose();
 			},
+			handleOpenGuildInAdminPanel: () => {
+				onClose();
+				openGuildInAdminPanel(guild.id);
+			},
 			handleDebugGuild: () => {
 				ModalCommands.pushAfterBottomSheetClose(
 					onClose,
@@ -315,6 +323,9 @@ export function useGuildMenuData(guild: Guild, options: UseGuildMenuDataOptions)
 			return true;
 		});
 	}, [discoveryEnabled, guild.features, guild.id, i18n.locale]);
+	const newTabRoute = isLocationTabsActive()
+		? Routes.guildChannel(guild.id, SelectedChannel.selectedChannelIds.get(guild.id))
+		: null;
 	const groups = useMemo(() => {
 		if (guild.visiting) {
 			return [
@@ -349,63 +360,65 @@ export function useGuildMenuData(guild: Guild, options: UseGuildMenuDataOptions)
 				onClick: handlers.handleMarkAsRead,
 			});
 		}
+		const newTabItem = openInNewTabMenuItem(i18n, newTabRoute, onClose);
+		if (newTabItem !== null) quickActions.push(newTabItem);
 		// xmppcord: rooms have no fluxer invites, settings, channels, per community privacy or profiles, and can't be reported
-		// if (canInvite) {
-		// 	quickActions.push({
-		// 		icon: <InviteIcon size={20} data-flx="ui.action-menu.items.guild-menu-data.groups.invite-icon" />,
-		// 		label: i18n._(INVITE_MEMBERS_DESCRIPTOR),
-		// 		onClick: handlers.handleInviteMembers,
-		// 	});
-		// }
-		// if (canAccessGuildSettings) {
-		// 	const settingsSubItems: Array<MenuItemType> = availableSettingsTabs.map((tab) => ({
-		// 		id: tab.type,
-		// 		label: tab.label,
-		// 		onClick: () => {
-		// 			if (tab.type === 'members') {
-		// 				ModalCommands.runAfterBottomSheetClose(onClose, () =>
-		// 					RouterUtils.transitionTo(Routes.guildMembers(guild.id)),
-		// 				);
-		// 				return;
-		// 			}
-		// 			ModalCommands.pushAfterBottomSheetClose(
-		// 				onClose,
-		// 				modal(
-		// 					() => (
-		// 						<GuildSettingsModal
-		// 						guildId={guild.id}
-		// 							initialTab={tab.type}
-		// 							data-flx="ui.action-menu.items.guild-menu-data.on-click.guild-settings-modal"
-		// 						/>
-		// 					),
-		// 					'guild-settings',
+		// 		if (canInvite) {
+		// 			quickActions.push({
+		// 				icon: <InviteIcon size={20} data-flx="ui.action-menu.items.guild-menu-data.groups.invite-icon" />,
+		// 				label: i18n._(INVITE_MEMBERS_DESCRIPTOR),
+		// 				onClick: handlers.handleInviteMembers,
+		// 			});
+		// 		}
+		// 		if (canAccessGuildSettings) {
+		// 			const settingsSubItems: Array<MenuItemType> = availableSettingsTabs.map((tab) => ({
+		// 				id: tab.type,
+		// 				label: tab.label,
+		// 				onClick: () => {
+		// 					if (tab.type === 'members') {
+		// 						ModalCommands.runAfterBottomSheetClose(onClose, () =>
+		// 							RouterUtils.transitionTo(Routes.guildMembers(guild.id)),
+		// 						);
+		// 						return;
+		// 					}
+		// 					ModalCommands.pushAfterBottomSheetClose(
+		// 						onClose,
+		// 						modal(
+		// 							() => (
+		// 								<GuildSettingsModal
+		// 									guildId={guild.id}
+		// 									initialTab={tab.type}
+		// 									data-flx="ui.action-menu.items.guild-menu-data.on-click.guild-settings-modal"
+		// 								/>
+		// 							),
+		// 							'guild-settings',
+		// 						),
+		// 					);
+		// 				},
+		// 			}));
+		// 			quickActions.push({
+		// 				icon: <SettingsIcon size={20} data-flx="ui.action-menu.items.guild-menu-data.groups.settings-icon" />,
+		// 				label: i18n._(GUILD_SETTINGS_LABEL_DESCRIPTOR),
+		// 				items: settingsSubItems,
+		// 				onTriggerSelect: handlers.handleCommunitySettings,
+		// 			});
+		// 		}
+		// 		if (canManageChannels) {
+		// 			quickActions.push({
+		// 				icon: (
+		// 					<CreateChannelIcon size={20} data-flx="ui.action-menu.items.guild-menu-data.groups.create-channel-icon" />
 		// 				),
-		// 			);
-		// 		},
-		// 	}));
-		// 	quickActions.push({
-		// 		icon: <SettingsIcon size={20} data-flx="ui.action-menu.items.guild-menu-data.groups.settings-icon" />,
-		// 		label: i18n._(GUILD_SETTINGS_LABEL_DESCRIPTOR),
-		// 		items: settingsSubItems,
-		// 		onTriggerSelect: handlers.handleCommunitySettings,
-		// 	});
-		// }
-		// if (canManageChannels) {
-		// 	quickActions.push({
-		// 		icon: (
-		// 			<CreateChannelIcon size={20} data-flx="ui.action-menu.items.guild-menu-data.groups.create-channel-icon" />
-		// 		),
-		// 		label: i18n._(CREATE_CHANNEL_DESCRIPTOR),
-		// 		onClick: handlers.handleCreateChannel,
-		// 	});
-		// 	quickActions.push({
-		// 		icon: (
-		// 			<CreateCategoryIcon size={20} data-flx="ui.action-menu.items.guild-menu-data.groups.create-category-icon" />
-		// 		),
-		// 		label: i18n._(CREATE_CATEGORY_DESCRIPTOR),
-		// 		onClick: handlers.handleCreateCategory,
-		// 	});
-		// }
+		// 				label: i18n._(CREATE_CHANNEL_DESCRIPTOR),
+		// 				onClick: handlers.handleCreateChannel,
+		// 			});
+		// 			quickActions.push({
+		// 				icon: (
+		// 					<CreateCategoryIcon size={20} data-flx="ui.action-menu.items.guild-menu-data.groups.create-category-icon" />
+		// 				),
+		// 				label: i18n._(CREATE_CATEGORY_DESCRIPTOR),
+		// 				onClick: handlers.handleCreateCategory,
+		// 			});
+		// 		}
 		if (quickActions.length > 0) {
 			menuGroups.push({items: quickActions});
 		}
@@ -508,17 +521,24 @@ export function useGuildMenuData(guild: Guild, options: UseGuildMenuDataOptions)
 			menuGroups.push({items: debugItems});
 		}
 		// xmppcord: ids mean nothing to others
-		// const utilityItems: Array<MenuItemType> = [
-		// 	{
-		// 		icon: <CopyIdIcon size={20} data-flx="ui.action-menu.items.guild-menu-data.groups.copy-id-icon" />,
-		// 		label: i18n._(COPY_COMMUNITY_ID_DESCRIPTOR),
-		// 		onClick: handlers.handleCopyGuildId,
-		// 	},
-		// ];
-		// xmppcord: ids mean nothing to others
-		// menuGroups.push({items: utilityItems});
+		// 		const utilityItems: Array<MenuItemType> = [
+		// 			{
+		// 				icon: <CopyIdIcon size={20} data-flx="ui.action-menu.items.guild-menu-data.groups.copy-id-icon" />,
+		// 				label: i18n._(COPY_COMMUNITY_ID_DESCRIPTOR),
+		// 				onClick: handlers.handleCopyGuildId,
+		// 			},
+		// 		];
+		// 		if (canOpenGuildsInAdminPanel()) {
+		// 			utilityItems.push({
+		// 				icon: <OpenLinkIcon size={20} data-flx="ui.action-menu.items.guild-menu-data.groups.open-link-icon" />,
+		// 				label: i18n._(OPEN_IN_ADMIN_PANEL_DESCRIPTOR),
+		// 				onClick: handlers.handleOpenGuildInAdminPanel,
+		// 			});
+		// 		}
+		// 		menuGroups.push({items: utilityItems});
 		return menuGroups;
 	}, [
+		newTabRoute,
 		hasGuildUnread,
 		canInvite,
 		canAccessGuildSettings,

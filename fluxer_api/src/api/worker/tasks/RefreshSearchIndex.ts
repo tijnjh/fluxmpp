@@ -3,7 +3,6 @@
 import {AttachmentDecayRepository} from '@app/api/attachment/AttachmentDecayRepository';
 import type {ChannelID, GuildID, ReportID, UserID} from '@app/api/BrandedTypes';
 import {createGuildID} from '@app/api/BrandedTypes';
-import {favoritesIsWritten} from '@app/api/favorites/FavoritesConfig';
 import {getFavorites} from '@app/api/favorites/FavoritesModule';
 import {reindexAllFavorites} from '@app/api/favorites/FavoritesSearch';
 import {GuildDiscoveryRepository} from '@app/api/guild/repositories/GuildDiscoveryRepository';
@@ -31,10 +30,12 @@ import {
 } from '@app/api/search/SearchReindexAllRun';
 import {backfillThreadSearch} from '@app/api/search/thread/ThreadSearchService';
 import {mapWithConcurrency} from '@app/api/utils/ConcurrencyUtils';
+import {JOBS_STREAM_MAX_AGE_SECONDS} from '@app/api/worker/JetStreamWorkerQueue';
 import {indexChannelMessageHistory} from '@app/api/worker/tasks/IndexChannelMessages';
 import {getWorkerDependencies} from '@app/api/worker/WorkerContext';
 import {DiscoveryApplicationStatus} from '@fluxer/constants/src/DiscoveryConstants';
 import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
+import {snowflakeToDate} from '@fluxer/snowflake/src/Snowflake';
 import type {IKVProvider} from '@pkgs/kv_client/src/IKVProvider';
 import {
 	JobCancelledError,
@@ -90,6 +91,30 @@ function requireSearchService<T>(service: T | null): T {
 		throw new Error('Search is not enabled');
 	}
 	return service;
+}
+
+function completionStampKey(indexType: IndexType, guildId: string | undefined): string {
+	return guildId === undefined ? `index_refresh:done:${indexType}` : `index_refresh:done:${indexType}:${guildId}`;
+}
+
+async function coveredByLaterRefresh(kvClient: IKVProvider, payload: RefreshSearchIndexPayload): Promise<boolean> {
+	const queuedAt = snowflakeToDate(BigInt(payload.job_id)).getTime();
+	const stamps = await kvClient.mget(
+		completionStampKey(payload.index_type, payload.guild_id),
+		completionStampKey('all', undefined),
+	);
+	return stamps.some((stamp) => stamp !== null && Number(stamp) >= queuedAt);
+}
+
+async function stampCompletion(
+	kvClient: IKVProvider,
+	payload: RefreshSearchIndexPayload,
+	startedAt: number,
+): Promise<void> {
+	const key = completionStampKey(payload.index_type, payload.guild_id);
+	const current = await kvClient.get(key);
+	if (current !== null && Number(current) >= startedAt) return;
+	await kvClient.set(key, startedAt.toString(), 'EX', JOBS_STREAM_MAX_AGE_SECONDS);
 }
 
 async function setProgress(kvClient: IKVProvider, progressKey: string, data: Record<string, unknown>): Promise<void> {
@@ -431,7 +456,7 @@ const refreshAll: IndexHandler = async (payload, helpers, report) => {
 		);
 	}
 	const favoritesSearch = getFavoritesSearchService();
-	if (favoritesSearch && favoritesIsWritten()) {
+	if (favoritesSearch) {
 		await favoritesSearch.ready();
 		await favoritesSearch.deleteAllDocuments();
 		indexed += await reindexAllFavorites(
@@ -440,9 +465,7 @@ const refreshAll: IndexHandler = async (payload, helpers, report) => {
 			() => throwIfCancelled(helpers),
 		);
 	}
-	if (favoritesIsWritten()) {
-		indexed += await reindexAllSavedMessages(() => throwIfCancelled(helpers));
-	}
+	indexed += await reindexAllSavedMessages(() => throwIfCancelled(helpers));
 	const messageSearch = getMessageSearchService();
 	if (messageSearch) {
 		indexed += await refreshEveryChannel(messageSearch, helpers, (done, total) => report(done, total, 'messages'));
@@ -481,8 +504,10 @@ async function runRefresh(
 		});
 	};
 	await report(0);
+	const startedAt = Date.now();
 	try {
 		const indexedCount = await INDEX_HANDLERS[indexType](payload, helpers, report);
+		await stampCompletion(kvClient, payload, startedAt);
 		await setProgress(kvClient, progressKey, {
 			status: 'completed',
 			index_type: indexType,
@@ -510,6 +535,10 @@ const refreshSearchIndex: WorkerTaskHandler = async (payload, helpers) => {
 	const validated = PayloadSchema.parse(payload);
 	helpers.logger.debug({payload: validated}, 'Processing refreshSearchIndex task');
 	const {kvClient} = getWorkerDependencies();
+	if (await coveredByLaterRefresh(kvClient, validated)) {
+		helpers.logger.info({jobId: validated.job_id}, 'A newer search reindex already finished, skipping this one');
+		return {superseded: true};
+	}
 	if (validated.index_type !== 'all') {
 		return {indexed: await runRefresh(validated, helpers, kvClient)};
 	}

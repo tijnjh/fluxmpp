@@ -38,18 +38,18 @@
 		"about": "{target, select, message_community {Chodzi o Twoje zgłoszenie z {reportedAt, date, long} dotyczące wiadomości na kanale #{channelName} w społeczności „{communityName}”.} message_dm {Chodzi o Twoje zgłoszenie z {reportedAt, date, long} dotyczące wiadomości w rozmowie prywatnej.} message {Chodzi o Twoje zgłoszenie z {reportedAt, date, long} dotyczące wiadomości.} user {Chodzi o Twoje zgłoszenie z {reportedAt, date, long} dotyczące konta „{username}”.} community {Chodzi o Twoje zgłoszenie z {reportedAt, date, long} dotyczące społeczności „{communityName}”.} other {Chodzi o Twoje zgłoszenie z {reportedAt, date, long}.}}",
 		"comment_label": "Komentarz naszego zespołu",
 		"footer_reason": "Otrzymujesz tę wiadomość w związku z Twoim zgłoszeniem w ramach aktu o usługach cyfrowych w {product_name}.",
-		"intro": "{outcome, select, removed {Usunęliśmy zgłoszone treści, ponieważ naruszały nasze zasady.} restricted {Konto naruszyło nasze zasady, więc podjęliśmy wobec niego działania. Aby chronić prywatność wszystkich, nie informujemy, jakie to były działania.} action_taken {Doszło do naruszenia naszych zasad, więc podjęliśmy działania. Aby chronić prywatność wszystkich, nie informujemy, jakie to były działania.} no_violation {{concern, select, self_harm {Dziękujemy, że troszczysz się o tę osobę. Nasz zespół sprawdził zgłoszenie. Mówienie o przygnębieniu lub o tym, że ktoś nie czuje się bezpiecznie, nie narusza naszych zasad, więc niczego nie usunęliśmy, ale możemy przekazać tej osobie informacje o tym, gdzie szukać wsparcia. Nigdy nie ujawniamy, kto wysłał zgłoszenie. Jeśli uważasz, że komuś grozi bezpośrednie niebezpieczeństwo, zadzwoń pod lokalny numer alarmowy.} other {Nasz zespół sprawdził zgłoszenie i nie stwierdził naruszenia naszych zasad, więc nie podjęliśmy w tej sprawie działań. Zgłoszenie może jednak prowadzić do innych kroków, na przykład przekazania tej osobie informacji o tym, gdzie szukać wsparcia. Nigdy nie ujawniamy, kto wysłał zgłoszenie.}}} other {Zamknęliśmy Twoje zgłoszenie.}}",
+		"intro": "{outcome, select, removed {Usunęliśmy zgłoszone treści, ponieważ naruszały nasze zasady.} restricted {Konto naruszyło nasze zasady, więc podjęliśmy wobec niego działania. Aby chronić prywatność wszystkich, nie informujemy, jakie to były działania.} action_taken {Doszło do naruszenia naszych zasad, więc podjęliśmy działania. Aby chronić prywatność wszystkich, nie informujemy, jakie to były działania.} no_violation {{concern, select, self_harm {Dziękujemy, że troszczysz się o tę osobę. Nasz zespół sprawdził zgłoszenie. Mówienie o przygnębieniu lub o tym, że ktoś nie czuje się bezpiecznie, nie narusza naszych zasad, więc niczego nie usunęliśmy, ale możemy przekazać tej osobie informacje o tym, gdzie szukać wsparcia. Nigdy nie ujawniamy, kto wysłał zgłoszenie. Jeśli uważasz, że komuś grozi bezpośrednie niebezpieczeństwo, zadzwoń pod lokalny numer alarmowy.} other {Nasz zespół sprawdził zgłoszenie i nie stwierdził naruszenia naszych zasad, więc nie podjęliśmy w tej sprawie działań. Zgłoszenie może jednak prowadzić do innych kroków, na przykład przekazania tej osobie informacji o tym, gdzie szukać wsparcia. Nigdy nie ujawniamy, kto wysłał zgłoszenie.}}} support_offered {{concern, select, self_harm {Dziękujemy, że troszczysz się o tę osobę. Nasz zespół przekazał tej osobie informacje o tym, gdzie szukać wsparcia. Niczego nie usunęliśmy. Nigdy nie ujawniamy, kto wysłał zgłoszenie. Jeśli uważasz, że komuś grozi bezpośrednie niebezpieczeństwo, zadzwoń pod lokalny numer alarmowy.} other {Nasz zespół przekazał tej osobie informacje o tym, gdzie szukać wsparcia. Niczego nie usunęliśmy. Nigdy nie ujawniamy, kto wysłał zgłoszenie.}}} other {Zamknęliśmy Twoje zgłoszenie.}}",
 		"note": "{reply, select, yes {Jeśli się nie zgadzasz, odpowiedz na tę wiadomość w ciągu 60 dni.} other {{appeals_email, select, null {} other {Jeśli się nie zgadzasz, napisz na adres <mail>{appeals_email}</mail> w ciągu 60 dni i podaj ID zgłoszenia.}}}}{appeals_email, select, null {} other { W UE możesz też zwrócić się do certyfikowanego <dsa>organu pozasądowego rozstrzygania sporów</dsa> lub złożyć skargę do koordynatora ds. usług cyfrowych w swoim kraju.}}",
 		"report_label": "ID zgłoszenia",
 		"signoff": "Zespół {product_name}",
 		"subject": "Rozpatrzyliśmy Twoje zgłoszenie w {product_name}",
-		"thanks": "{outcome, select, removed {Dziękujemy za zgłoszenie. Takie zgłoszenia jak Twoje pomagają dbać o bezpieczeństwo wszystkich w {product_name}.} restricted {Dziękujemy za zgłoszenie. Takie zgłoszenia jak Twoje pomagają dbać o bezpieczeństwo wszystkich w {product_name}.} action_taken {Dziękujemy za zgłoszenie. Takie zgłoszenia jak Twoje pomagają dbać o bezpieczeństwo wszystkich w {product_name}.} other {Dziękujemy za informację. Zgłaszaj nadal wszystko, co Cię niepokoi, nawet jeśli okaże się, że nie narusza naszych zasad.}}"
+		"thanks": "{outcome, select, removed {Dziękujemy za zgłoszenie. Takie zgłoszenia jak Twoje pomagają dbać o bezpieczeństwo wszystkich w {product_name}.} restricted {Dziękujemy za zgłoszenie. Takie zgłoszenia jak Twoje pomagają dbać o bezpieczeństwo wszystkich w {product_name}.} action_taken {Dziękujemy za zgłoszenie. Takie zgłoszenia jak Twoje pomagają dbać o bezpieczeństwo wszystkich w {product_name}.} support_offered {Dziękujemy, że dajesz nam znać. Nadal zgłaszaj wszystko, co Cię niepokoi.} other {Dziękujemy, że dajesz nam znać. Nadal zgłaszaj wszystko, co Cię niepokoi, nawet jeśli okaże się, że nie narusza naszych zasad.}}"
 	},
 	"dsa_report_verification": {
 		"expiry": "Ten kod wygaśnie za {minutes, plural, one {# minutę} few {# minuty} many {# minut} other {# minuty}}.",
 		"footer_reason": "Otrzymujesz tę wiadomość, ponieważ ten adres został podany w formularzu zgłoszenia na podstawie aktu o usługach cyfrowych w {product_name}.",
 		"intro": "Użyj tego kodu, aby wysłać do {product_name} zgłoszenie na podstawie aktu o usługach cyfrowych.",
-		"note": "Jeśli ta prośba nie pochodzi od Ciebie, możesz zignorować tę wiadomość.",
+		"note": "Jeśli ta prośba nie pochodzi od Ciebie, możesz zignorować tę wiadomość.\nNie musisz odpowiadać na tę wiadomość.",
 		"signoff": "Zespół ds. bezpieczeństwa {product_name}",
 		"subject": "Twój kod {product_name} do zgłoszenia DSA"
 	},
@@ -57,7 +57,7 @@
 		"expiry": "Ten kod wygaśnie za {minutes, plural, one {# minutę} few {# minuty} many {# minut} other {# minuty}}.",
 		"footer_reason": "Otrzymujesz tę wiadomość, ponieważ ten adres został podany jako nowy adres e-mail konta {product_name}.",
 		"intro": "Wpisz ten kod w aplikacji, aby potwierdzić nowy adres e-mail.",
-		"note": "Jeśli ta prośba nie pochodzi od Ciebie, możesz zignorować tę wiadomość.",
+		"note": "Jeśli ta prośba nie pochodzi od Ciebie, możesz zignorować tę wiadomość.\nNie musisz odpowiadać na tę wiadomość.",
 		"signoff": "Zespół {product_name}",
 		"subject": "Potwierdź nowy adres e-mail w {product_name}"
 	},
@@ -65,7 +65,7 @@
 		"expiry": "Ten kod wygaśnie za {minutes, plural, one {# minutę} few {# minuty} many {# minut} other {# minuty}}.",
 		"footer_reason": "Otrzymujesz tę wiadomość, ponieważ ktoś poprosił o zmianę adresu e-mail Twojego konta {product_name}.",
 		"intro": "Aby zmienić adres e-mail konta {product_name}, wpisz ten kod w aplikacji.",
-		"note": "Jeśli ta prośba nie pochodzi od Ciebie, od razu zmień hasło.",
+		"note": "Jeśli ta prośba nie pochodzi od Ciebie, od razu zmień hasło.\nNie musisz odpowiadać na tę wiadomość.",
 		"signoff": "Zespół {product_name}",
 		"subject": "Potwierdź zmianę adresu e-mail w {product_name}"
 	},
@@ -73,9 +73,9 @@
 		"cta": "Cofnij i zabezpiecz konto",
 		"footer_reason": "Otrzymujesz tę wiadomość, ponieważ był to adres e-mail Twojego konta {product_name} przed zmianą.",
 		"intro": "Adres e-mail przypisany do Twojego konta {product_name} został zmieniony.",
-		"lead": "Jeśli to nie Ty, cofnij zmianę i zabezpiecz konto.",
+		"lead": "Jeśli to nie Ty, kliknij przycisk poniżej, aby cofnąć zmianę i zabezpieczyć konto.",
 		"new_email_label": "Nowy adres e-mail",
-		"note": "Przywrócimy Twój poprzedni adres e-mail, wylogujemy Cię ze wszystkich urządzeń, wyłączymy uwierzytelnianie dwuskładnikowe i poprosimy o ustawienie nowego hasła.",
+		"note": "Przywrócimy Twój poprzedni adres e-mail, wylogujemy Cię ze wszystkich urządzeń, wyłączymy uwierzytelnianie dwuskładnikowe i poprosimy o ustawienie nowego hasła.\nJeśli ta zmiana pochodzi od Ciebie, nie musisz nic robić ani odpowiadać na tę wiadomość.",
 		"signoff": "Zespół ds. bezpieczeństwa {product_name}",
 		"subject": "Adres e-mail Twojego konta {product_name} został zmieniony"
 	},
@@ -83,8 +83,8 @@
 		"cta": "Potwierdź adres e-mail",
 		"expiry": "Ten link wygaśnie za 24 godziny.",
 		"footer_reason": "Otrzymujesz tę wiadomość, ponieważ ten adres został użyty dla konta {product_name}.",
-		"intro": "Potwierdź ten adres e-mail, aby dokończyć konfigurację konta {product_name}.",
-		"note": "Jeśli to nie Ty zakładasz konto {product_name}, możesz zignorować tę wiadomość.",
+		"intro": "Kliknij przycisk poniżej, aby potwierdzić adres e-mail i dokończyć konfigurację konta {product_name}.",
+		"note": "Jeśli to nie Ty zakładasz konto {product_name}, możesz zignorować tę wiadomość.\nNie musisz odpowiadać na tę wiadomość.",
 		"signoff": "Zespół {product_name}",
 		"subject": "Potwierdź adres e-mail w {product_name}"
 	},
@@ -92,7 +92,7 @@
 		"expiry": "Ten kod wygaśnie za {minutes, plural, one {# minutę} few {# minuty} many {# minut} other {# minuty}}.",
 		"footer_reason": "Otrzymujesz tę wiadomość, ponieważ ten adres został dodany do konta {product_name}.",
 		"intro": "Wpisz ten kod w aplikacji, aby potwierdzić adres e-mail.",
-		"note": "Nie udostępniaj nikomu tego kodu. Pracownicy {product_name} nigdy o niego nie poproszą. Jeśli to nie Ty dodajesz ten adres e-mail do konta, możesz zignorować tę wiadomość.",
+		"note": "Nie udostępniaj nikomu tego kodu. Pracownicy {product_name} nigdy o niego nie poproszą. Jeśli to nie Ty dodajesz ten adres e-mail do konta, możesz zignorować tę wiadomość.\nNie musisz odpowiadać na tę wiadomość.",
 		"signoff": "Zespół {product_name}",
 		"subject": "Twój kod weryfikacyjny {product_name} do potwierdzenia adresu e-mail"
 	},
@@ -157,9 +157,9 @@
 		"footer_reason": "Otrzymujesz tę wiadomość, ponieważ ktoś próbował zalogować się na Twoje konto {product_name} z nowego adresu IP.",
 		"intro": "Ktoś próbował zalogować się na Twoje konto {product_name} z nowego adresu IP.",
 		"ip_label": "Adres IP",
-		"lead": "Jeśli to Ty, autoryzuj ten adres IP.",
+		"lead": "Jeśli to Ty, kliknij przycisk poniżej, aby autoryzować ten adres IP i dokończyć logowanie.",
 		"location_label": "Lokalizacja",
-		"note": "Jeśli to nie Ty, od razu zmień hasło.",
+		"note": "Jeśli to nie Ty, od razu zmień hasło.\nNie musisz odpowiadać na tę wiadomość.",
 		"signoff": "Zespół {product_name}",
 		"subject": "Autoryzuj logowanie do {product_name} z nowego adresu IP"
 	},
@@ -167,7 +167,7 @@
 		"expiry": "Ten kod wygaśnie za {minutes, plural, one {# minutę} few {# minuty} many {# minut} other {# minuty}}.",
 		"footer_reason": "Otrzymujesz tę wiadomość, ponieważ ktoś poprosił o wyświetlenie kodów zapasowych na Twoim koncie {product_name}.",
 		"intro": "Aby wyświetlić kody zapasowe {product_name}, wpisz ten kod w aplikacji.",
-		"note": "Jeśli ta prośba nie pochodzi od Ciebie, ktoś może mieć dostęp do Twojego konta. Od razu zmień hasło.",
+		"note": "Jeśli ta prośba nie pochodzi od Ciebie, ktoś może mieć dostęp do Twojego konta. Od razu zmień hasło.\nNie musisz odpowiadać na tę wiadomość.",
 		"signoff": "Zespół {product_name}",
 		"subject": "Potwierdź dostęp do kodów zapasowych w {product_name}"
 	},
@@ -175,7 +175,7 @@
 		"expiry": "Ten kod wygaśnie za {minutes, plural, one {# minutę} few {# minuty} many {# minut} other {# minuty}}.",
 		"footer_reason": "Otrzymujesz tę wiadomość, ponieważ ktoś poprosił o zmianę hasła do Twojego konta {product_name}.",
 		"intro": "Aby zmienić hasło do {product_name}, wpisz ten kod w aplikacji.",
-		"note": "Jeśli ta prośba nie pochodzi od Ciebie, ktoś może mieć dostęp do Twojego konta. Od razu zmień hasło i włącz uwierzytelnianie dwuskładnikowe.",
+		"note": "Jeśli ta prośba nie pochodzi od Ciebie, ktoś może mieć dostęp do Twojego konta. Od razu zmień hasło i włącz uwierzytelnianie dwuskładnikowe.\nNie musisz odpowiadać na tę wiadomość.",
 		"signoff": "Zespół {product_name}",
 		"subject": "Potwierdź zmianę hasła w {product_name}"
 	},
@@ -183,10 +183,10 @@
 		"cta": "Ustaw nowe hasło",
 		"expiry": "Ten link wygaśnie za 1 godzinę.",
 		"footer_reason": "Otrzymujesz tę wiadomość, ponieważ wpłynęła prośba o zresetowanie hasła do Twojego konta {product_name}.",
-		"intro": "Otrzymaliśmy prośbę o zresetowanie Twojego hasła do {product_name}.",
+		"intro": "Otrzymaliśmy prośbę o zresetowanie Twojego hasła do {product_name}. Kliknij przycisk poniżej, aby ustawić nowe.",
 		"ip_label": "Adres IP",
 		"location_label": "Lokalizacja",
-		"note": "Jeśli ta prośba nie pochodzi od Ciebie, możesz zignorować tę wiadomość.",
+		"note": "Jeśli ta prośba nie pochodzi od Ciebie, możesz zignorować tę wiadomość.\nNie musisz odpowiadać na tę wiadomość.",
 		"signoff": "Zespół {product_name}",
 		"subject": "Zresetuj hasło w {product_name}"
 	},
@@ -360,7 +360,7 @@
 		"expiry": "Ten kod wygaśnie za {minutes, plural, one {# minutę} few {# minuty} many {# minut} other {# minuty}}.",
 		"footer_reason": "Otrzymujesz tę wiadomość, ponieważ zmiana na Twoim koncie {product_name} wymagała kodu weryfikacyjnego.",
 		"intro": "Wpisz ten kod w aplikacji, aby potwierdzić, że to Ty, zanim zmienisz coś na koncie.",
-		"note": "Nie udostępniaj nikomu tego kodu. Pracownicy {product_name} nigdy o niego nie poproszą. Jeśli ta prośba nie pochodzi od Ciebie, ktoś może korzystać z Twojego konta. Wyloguj się ze wszystkich sesji i sprawdź zabezpieczenia konta.",
+		"note": "Nie udostępniaj nikomu tego kodu. Pracownicy {product_name} nigdy o niego nie poproszą. Jeśli ta prośba nie pochodzi od Ciebie, ktoś może korzystać z Twojego konta. Wyloguj się ze wszystkich sesji i sprawdź zabezpieczenia konta.\nNie musisz odpowiadać na tę wiadomość.",
 		"signoff": "Zespół {product_name}",
 		"subject": "Twój kod weryfikacyjny {product_name}"
 	},
@@ -390,17 +390,17 @@
 		"about": "{target, select, message_community {Chodzi o Twoje zgłoszenie z {reportedAt, date, long} dotyczące wiadomości na kanale #{channelName} w społeczności „{communityName}”.} message_dm {Chodzi o Twoje zgłoszenie z {reportedAt, date, long} dotyczące wiadomości w rozmowie prywatnej.} message {Chodzi o Twoje zgłoszenie z {reportedAt, date, long} dotyczące wiadomości.} user {Chodzi o Twoje zgłoszenie z {reportedAt, date, long} dotyczące konta „{username}”.} community {Chodzi o Twoje zgłoszenie z {reportedAt, date, long} dotyczące społeczności „{communityName}”.} other {Chodzi o Twoje zgłoszenie z {reportedAt, date, long}.}}",
 		"comment_label": "Komentarz naszego zespołu",
 		"footer_reason": "Otrzymujesz tę wiadomość, ponieważ dotyczy ona Twojego zgłoszenia w {product_name}.",
-		"intro": "{outcome, select, removed {Usunęliśmy zgłoszone treści, ponieważ naruszały nasze zasady.} restricted {Konto naruszyło nasze zasady, więc podjęliśmy wobec niego działania. Aby chronić prywatność wszystkich, nie informujemy, jakie to były działania.} action_taken {Doszło do naruszenia naszych zasad, więc podjęliśmy działania. Aby chronić prywatność wszystkich, nie informujemy, jakie to były działania.} no_violation {{concern, select, self_harm {Dziękujemy, że troszczysz się o tę osobę. Nasz zespół sprawdził zgłoszenie. Mówienie o przygnębieniu lub o tym, że ktoś nie czuje się bezpiecznie, nie narusza naszych zasad, więc niczego nie usunęliśmy, ale możemy przekazać tej osobie informacje o tym, gdzie szukać wsparcia. Nigdy nie ujawniamy, kto wysłał zgłoszenie. Jeśli uważasz, że komuś grozi bezpośrednie niebezpieczeństwo, zadzwoń pod lokalny numer alarmowy.} other {Nasz zespół sprawdził zgłoszenie i nie stwierdził naruszenia naszych zasad, więc nie podjęliśmy w tej sprawie działań. Zgłoszenie może jednak prowadzić do innych kroków, na przykład przekazania tej osobie informacji o tym, gdzie szukać wsparcia. Nigdy nie ujawniamy, kto wysłał zgłoszenie.}}} other {Zamknęliśmy Twoje zgłoszenie.}}",
+		"intro": "{outcome, select, removed {Usunęliśmy zgłoszone treści, ponieważ naruszały nasze zasady.} restricted {Konto naruszyło nasze zasady, więc podjęliśmy wobec niego działania. Aby chronić prywatność wszystkich, nie informujemy, jakie to były działania.} action_taken {Doszło do naruszenia naszych zasad, więc podjęliśmy działania. Aby chronić prywatność wszystkich, nie informujemy, jakie to były działania.} no_violation {{concern, select, self_harm {Dziękujemy, że troszczysz się o tę osobę. Nasz zespół sprawdził zgłoszenie. Mówienie o przygnębieniu lub o tym, że ktoś nie czuje się bezpiecznie, nie narusza naszych zasad, więc niczego nie usunęliśmy, ale możemy przekazać tej osobie informacje o tym, gdzie szukać wsparcia. Nigdy nie ujawniamy, kto wysłał zgłoszenie. Jeśli uważasz, że komuś grozi bezpośrednie niebezpieczeństwo, zadzwoń pod lokalny numer alarmowy.} other {Nasz zespół sprawdził zgłoszenie i nie stwierdził naruszenia naszych zasad, więc nie podjęliśmy w tej sprawie działań. Zgłoszenie może jednak prowadzić do innych kroków, na przykład przekazania tej osobie informacji o tym, gdzie szukać wsparcia. Nigdy nie ujawniamy, kto wysłał zgłoszenie.}}} support_offered {{concern, select, self_harm {Dziękujemy, że troszczysz się o tę osobę. Nasz zespół przekazał tej osobie informacje o tym, gdzie szukać wsparcia. Niczego nie usunęliśmy. Nigdy nie ujawniamy, kto wysłał zgłoszenie. Jeśli uważasz, że komuś grozi bezpośrednie niebezpieczeństwo, zadzwoń pod lokalny numer alarmowy.} other {Nasz zespół przekazał tej osobie informacje o tym, gdzie szukać wsparcia. Niczego nie usunęliśmy. Nigdy nie ujawniamy, kto wysłał zgłoszenie.}}} other {Zamknęliśmy Twoje zgłoszenie.}}",
 		"note": "{reply, select, yes {Jeśli się nie zgadzasz, odpowiedz na tę wiadomość w ciągu 60 dni.} other {{appeals_email, select, null {} other {Jeśli się nie zgadzasz, napisz na adres <mail>{appeals_email}</mail> w ciągu 60 dni i podaj ID zgłoszenia.}}}}{appeals_email, select, null {} other { W UE możesz też zwrócić się do certyfikowanego <dsa>organu pozasądowego rozstrzygania sporów</dsa> lub złożyć skargę do koordynatora ds. usług cyfrowych w swoim kraju.}}",
 		"report_label": "ID zgłoszenia",
 		"signoff": "Zespół {product_name}",
 		"subject": "Rozpatrzyliśmy Twoje zgłoszenie w {product_name}",
-		"thanks": "{outcome, select, removed {Dziękujemy za zgłoszenie. Takie zgłoszenia jak Twoje pomagają dbać o bezpieczeństwo wszystkich w {product_name}.} restricted {Dziękujemy za zgłoszenie. Takie zgłoszenia jak Twoje pomagają dbać o bezpieczeństwo wszystkich w {product_name}.} action_taken {Dziękujemy za zgłoszenie. Takie zgłoszenia jak Twoje pomagają dbać o bezpieczeństwo wszystkich w {product_name}.} other {Dziękujemy za informację. Zgłaszaj nadal wszystko, co Cię niepokoi, nawet jeśli okaże się, że nie narusza naszych zasad.}}"
+		"thanks": "{outcome, select, removed {Dziękujemy za zgłoszenie. Takie zgłoszenia jak Twoje pomagają dbać o bezpieczeństwo wszystkich w {product_name}.} restricted {Dziękujemy za zgłoszenie. Takie zgłoszenia jak Twoje pomagają dbać o bezpieczeństwo wszystkich w {product_name}.} action_taken {Dziękujemy za zgłoszenie. Takie zgłoszenia jak Twoje pomagają dbać o bezpieczeństwo wszystkich w {product_name}.} support_offered {Dziękujemy, że dajesz nam znać. Nadal zgłaszaj wszystko, co Cię niepokoi.} other {Dziękujemy, że dajesz nam znać. Nadal zgłaszaj wszystko, co Cię niepokoi, nawet jeśli okaże się, że nie narusza naszych zasad.}}"
 	},
 	"self_deletion_scheduled": {
 		"footer_reason": "Otrzymujesz tę wiadomość, ponieważ wpłynęła Twoja prośba o usunięcie konta {product_name}.",
 		"intro": "Zgodnie z Twoją prośbą usuniemy Twoje konto {product_name} dnia {deletionDate, date, long}.",
-		"note": "Jeśli ta prośba nie pochodzi od Ciebie, zaloguj się przed tym terminem, aby anulować usunięcie, i zmień hasło.",
+		"note": "Jeśli ta prośba nie pochodzi od Ciebie, zaloguj się przed tym terminem, aby anulować usunięcie, i zmień hasło.\nJeśli ta prośba pochodzi od Ciebie, nie musisz nic robić ani odpowiadać na tę wiadomość.",
 		"signoff": "Zespół {product_name}",
 		"subject": "Twoje konto {product_name} zostanie usunięte {deletionDate, date, long}"
 	},
@@ -410,7 +410,7 @@
 		"footer_reason": "Otrzymujesz tę wiadomość, ponieważ ktoś poprosił o zalogowanie się do {product_name} przy użyciu tego adresu.",
 		"intro": "Użyj tego kodu, aby zalogować się do {product_name}.",
 		"location_label": "Prośba wysłana z",
-		"note": "Nie udostępniaj nikomu tego kodu. Pracownicy {product_name} nigdy o niego nie poproszą. Jeśli to nie Ty próbujesz się zalogować, możesz zignorować tę wiadomość.",
+		"note": "Nie udostępniaj nikomu tego kodu. Pracownicy {product_name} nigdy o niego nie poproszą. Jeśli to nie Ty próbujesz się zalogować, możesz zignorować tę wiadomość.\nNie musisz odpowiadać na tę wiadomość.",
 		"signoff": "Zespół {product_name}",
 		"subject": "Twój kod logowania do {product_name}"
 	},
@@ -420,8 +420,21 @@
 		"footer_reason": "Otrzymujesz tę wiadomość, ponieważ ktoś poprosił o utworzenie konta {product_name} przy użyciu tego adresu.",
 		"intro": "Użyj tego kodu, aby dokończyć tworzenie konta {product_name}.",
 		"location_label": "Prośba wysłana z",
-		"note": "Nie udostępniaj nikomu tego kodu. Pracownicy {product_name} nigdy o niego nie poproszą. Jeśli to nie Ty próbujesz utworzyć konto, możesz zignorować tę wiadomość.",
+		"note": "Nie udostępniaj nikomu tego kodu. Pracownicy {product_name} nigdy o niego nie poproszą. Jeśli to nie Ty próbujesz utworzyć konto, możesz zignorować tę wiadomość.\nNie musisz odpowiadać na tę wiadomość.",
 		"signoff": "Zespół {product_name}",
 		"subject": "Twój kod rejestracyjny {product_name}"
+	},
+	"support_resources_dm": {
+		"emergency": "Jeśli grozi Ci bezpośrednie niebezpieczeństwo, od razu zadzwoń pod {emergency, select, null {lokalny numer alarmowy} other {{emergency}}}.",
+		"helpline_line": "**{name}**{phone, select, null {{sms, select, null {} other {: {keyword, select, null {wyślij SMS pod numer {sms}} other {wyślij SMS o treści {keyword} pod numer {sms}}}}}} other {: zadzwoń pod numer {phone}{sms, select, null {} other {{keyword, select, null { albo wyślij SMS pod numer {sms}} other { albo wyślij SMS o treści {keyword} pod numer {sms}}}}}}}{open, select, always {, całą dobę} null {} other {, {hours}}}. {url}",
+		"helpline_link": "**{name}**: {url}",
+		"helplines_intro": "Oto miejsca, w których możesz znaleźć wsparcie:",
+		"hours_every_day": "codziennie {time}",
+		"hours_join": "{first} i {second}",
+		"hours_to_midnight": "od {time} do północy",
+		"intro": "{topic, select, suicide_self_harm {Cześć, {username}. {reason, select, concern {Ktoś się o Ciebie martwi i poprosił nas, żebyśmy się do Ciebie odezwali.} other {Chcieliśmy zapytać, jak się masz.}} Jeśli teraz jest Ci ciężko, nie musisz radzić sobie z tym w pojedynkę.} mental_health {Cześć, {username}. {reason, select, concern {Ktoś się o Ciebie martwi i poprosił nas, żebyśmy się do Ciebie odezwali.} other {Chcieliśmy zapytać, jak się masz.}} Jeśli przechodzisz trudny czas, rozmowa z kimś może pomóc.} eating_disorders {Cześć, {username}. {reason, select, concern {Ktoś się o Ciebie martwi i poprosił nas, żebyśmy się do Ciebie odezwali.} other {Chcieliśmy zapytać, jak się masz.}} Jeśli jedzenie albo to, jak postrzegasz swoje ciało, jest teraz dla Ciebie trudne, są ludzie, którzy mogą Ci pomóc.} abuse {Cześć, {username}. {reason, select, concern {Ktoś się o Ciebie martwi i poprosił nas, żebyśmy się do Ciebie odezwali.} other {Chcieliśmy zapytać, jak się masz.}} Jeśli ktoś robi Ci krzywdę albo sprawia, że nie czujesz się bezpiecznie, to nie Twoja wina. Są ludzie, którzy mogą Ci pomóc.} child_exploitation {Cześć, {username}. Chcieliśmy się upewnić, że wiesz, gdzie szukać pomocy. Jeśli ktoś naciskał na Ciebie albo zmuszał Cię do wysyłania zdjęć lub robienia czegoś wbrew Twojej woli, to nie Twoja wina. Nie będziesz mieć kłopotów przez to, że poprosisz o pomoc.} substance_use {Cześć, {username}. {reason, select, concern {Ktoś się o Ciebie martwi i poprosił nas, żebyśmy się do Ciebie odezwali.} other {Chcieliśmy zapytać, jak się masz.}} Jeśli trudno Ci zapanować nad alkoholem lub narkotykami, są ludzie, którzy pomogą Ci bez oceniania.} other {Cześć, {username}. {reason, select, concern {Ktoś się o Ciebie martwi i poprosił nas, żebyśmy się do Ciebie odezwali.} other {Chcieliśmy zapytać, jak się masz.}} Jeśli teraz jest Ci ciężko, są ludzie, którzy mogą Ci pomóc.}}",
+		"no_reply": "Nie musisz odpowiadać na tę wiadomość.",
+		"signoff": "Zespół {product_name}",
+		"subject": "Wiadomość od zespołu {product_name}"
 	}
 }

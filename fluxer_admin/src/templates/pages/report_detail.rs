@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 use crate::templates::components::report_category::{
-    message_lookup_href, report_status, report_type, reported_guild_icon,
+    ACTIONED_OUTCOMES, message_lookup_href, report_outcome_label, report_queue_next_href,
+    report_queue_view_switch, report_status, report_target_key, report_type, reported_guild_icon,
 };
 
 use crate::{
@@ -19,6 +20,7 @@ use crate::{
     middleware::auth::AuthContext,
     templates::{
         components::{
+            alert::{AlertVariant, alert},
             badge::{BadgeVariant, badge},
             custom_status::{CUSTOM_STATUS_ID, CustomStatusForm, custom_status_body},
             data_field::{
@@ -48,6 +50,7 @@ use crate::{
             resource_link::{ResourceType, resource_link},
             section_card::section_card,
             staff_notes::{StaffNote, StaffNoteForm, staff_notes_section},
+            support::{SupportOrigin, can_offer_support, support_href},
             user_display::user_link,
         },
         layout::admin_layout,
@@ -500,6 +503,12 @@ fn status_card(config: &AdminConfig, report: &ReportEntry) -> Markup {
                     (format_admin_timestamp(resolved_at))
                 }
             }
+            @if let Some(label) = report.reporter_outcome.as_deref().and_then(report_outcome_label) {
+                p class="text-sm text-neutral-500" data-report-outcome=[report.reporter_outcome.as_deref()] {
+                    span class="font-medium" { "Outcome: " }
+                    (label)
+                }
+            }
             @if let Some(ref resolved_by) = report.resolved_by_admin_id {
                 p class="text-sm text-neutral-500" {
                     span class="font-medium" { "Resolved by: " }
@@ -527,11 +536,68 @@ fn take_action_subject(report: &ReportEntry) -> Option<&str> {
     }
 }
 
+fn review_claim_notice(auth: &AuthContext, report: &ReportEntry) -> Markup {
+    let me = auth.admin_user.as_ref().map(|admin| admin.id.as_str());
+    match report.review_claim.as_ref() {
+        Some(claim) if report.status == 0 && Some(claim.admin_user_id.as_str()) != me => html! {
+            div data-review-claim=(claim.admin_user_id) {
+                (alert(AlertVariant::Warning, Some(&format!("Being reviewed by {}", claim.admin_tag)), html! {
+                    p class="text-sm" {
+                        "They opened this report from the queue at " (format_admin_timestamp(&claim.claimed_at))
+                        ". The queue skips it for others until " (format_admin_timestamp(&claim.expires_at))
+                        " unless they keep working on it."
+                    }
+                }))
+            }
+        },
+        _ => html! {},
+    }
+}
+
+fn queue_card(base: &str, report: &ReportEntry, csrf_token: &str) -> Markup {
+    let mine = report.review_claim.as_ref();
+    html! {
+        (section_card(Some("Report queue"), None, None, html! {
+            div class="flex flex-col gap-3" data-report-queue-bar="" {
+                (report_queue_view_switch(base, false, Some(&report.report_id), &report_target_key(report)))
+                @if report.status == 0 {
+                    p class="text-neutral-600 text-sm" {
+                        "When you resolve this report, the next pending one opens."
+                        @if let Some(claim) = mine {
+                            " Others see it as being reviewed by you until " (format_admin_timestamp(&claim.expires_at)) "."
+                        }
+                    }
+                    form method="post" action={(base) "/reports/" (report.report_id) "/queue-skip"} {
+                        (csrf_input(csrf_token))
+                        button type="submit"
+                            class="inline-flex w-full items-center justify-center rounded-lg border \
+                                   border-neutral-300 bg-white px-4 py-2 font-medium text-neutral-800 \
+                                   text-sm hover:bg-neutral-50" {
+                            "Skip for now"
+                        }
+                    }
+                } @else {
+                    p class="text-neutral-600 text-sm" { "This report is already resolved." }
+                    a href=(report_queue_next_href(base)) hx-boost="false"
+                        class="inline-flex w-full items-center justify-center rounded-lg bg-neutral-900 \
+                               px-4 py-2 font-medium text-sm text-white" {
+                        "Next report"
+                    }
+                }
+                a href={(base) "/reports"} class="text-center text-blue-600 text-sm hover:underline" {
+                    "Stop the queue"
+                }
+            }
+        }))
+    }
+}
+
 fn actions_card(
     config: &AdminConfig,
     auth: &AuthContext,
     report: &ReportEntry,
     csrf_token: &str,
+    in_queue: bool,
 ) -> Markup {
     let base = &config.base_path;
     let reported_message = report
@@ -542,13 +608,23 @@ fn actions_card(
         (section_card(Some("Actions"), None, None, html! {
             div class="flex flex-col gap-3" {
                 @if report.status == 0 {
-                    (resolve_report_form(base, &report.report_id, csrf_token))
+                    (resolve_report_form(base, auth.acls(), report, csrf_token, in_queue))
                 }
                 @if let Some(reported_id) = take_action_subject(report) {
                     @if can_take_action(auth.acls()) {
                         (nav_link(
                             &take_action_href(base, reported_id, Some(&report.report_id), reported_message),
                             "Take action",
+                        ))
+                    }
+                    @if can_offer_support(auth.acls()) {
+                        (nav_link(
+                            &support_href(base, &SupportOrigin {
+                                user_id: reported_id,
+                                report_id: Some(&report.report_id),
+                                message: reported_message,
+                            }),
+                            "Offer support",
                         ))
                     }
                     (nav_link(&format!("{base}/users/{reported_id}"), "View Reported User"))
@@ -693,27 +769,71 @@ fn custom_status_card(
     }
 }
 
-const RESOLUTION_CHOICES: [(UpdateReportRequestResolution, &str); 3] = [
-    (UpdateReportRequestResolution::Actioned, "Action taken"),
-    (UpdateReportRequestResolution::NoViolation, "No violation"),
-    (UpdateReportRequestResolution::Duplicate, "Duplicate"),
-];
-
-pub fn resolution_choice(
-    value: Option<&str>,
-) -> Option<(UpdateReportRequestResolution, &'static str)> {
-    let value = value?.trim();
-    RESOLUTION_CHOICES
-        .into_iter()
-        .find(|(resolution, _)| resolution.to_string() == value)
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum ResolutionChoice {
+    Actioned,
+    NoViolation,
+    SupportOffered,
+    Duplicate,
 }
 
-fn resolve_report_form(base: &str, report_id: &str, csrf_token: &str) -> Markup {
+impl ResolutionChoice {
+    const ALL: [Self; 4] = [
+        Self::Actioned,
+        Self::NoViolation,
+        Self::SupportOffered,
+        Self::Duplicate,
+    ];
+
+    pub fn value(self) -> &'static str {
+        match self {
+            Self::Actioned => "actioned",
+            Self::NoViolation => "no_violation",
+            Self::SupportOffered => "support_offered",
+            Self::Duplicate => "duplicate",
+        }
+    }
+
+    pub fn label(self) -> &'static str {
+        match self {
+            Self::Actioned => "Action taken",
+            Self::NoViolation => "No violation",
+            Self::SupportOffered => "Support offered",
+            Self::Duplicate => "Duplicate",
+        }
+    }
+
+    pub fn resolution(self) -> UpdateReportRequestResolution {
+        match self {
+            Self::Actioned => UpdateReportRequestResolution::Actioned,
+            Self::NoViolation | Self::SupportOffered => UpdateReportRequestResolution::NoViolation,
+            Self::Duplicate => UpdateReportRequestResolution::Duplicate,
+        }
+    }
+}
+
+pub fn resolution_choice(value: Option<&str>) -> Option<ResolutionChoice> {
+    let value = value?.trim();
+    ResolutionChoice::ALL
+        .into_iter()
+        .find(|choice| choice.value() == value)
+}
+
+fn resolve_report_form(
+    base: &str,
+    admin_acls: &[String],
+    report: &ReportEntry,
+    csrf_token: &str,
+    in_queue: bool,
+) -> Markup {
     html! {
-        form method="post" action={(base) "/reports/" (report_id) "/resolve"} class="flex flex-col gap-3"
+        form method="post" action={(base) "/reports/" (report.report_id) "/resolve"} class="flex flex-col gap-3"
             data-admin-refresh-on-success="#report-detail" {
             (csrf_input(csrf_token))
-            (resolve_fields(""))
+            @if in_queue {
+                input type="hidden" name="queue" value="1";
+            }
+            (resolve_fields("", offers_support(admin_acls, &[report])))
             button type="submit"
                 class="inline-flex w-full items-center justify-center gap-2 \
                        font-medium rounded-lg bg-neutral-900 text-white \
@@ -724,7 +844,20 @@ fn resolve_report_form(base: &str, report_id: &str, csrf_token: &str) -> Markup 
     }
 }
 
-pub(crate) fn resolve_fields(id_prefix: &str) -> Markup {
+pub(crate) fn offers_support(admin_acls: &[String], reports: &[&ReportEntry]) -> bool {
+    can_offer_support(admin_acls)
+        && reports.iter().all(|report| {
+            report.report_type != 2
+                && !matches!(
+                    report.category.as_deref(),
+                    Some("child_safety" | "underage_user")
+                )
+                && (report.reason.as_deref() == Some("wellbeing_concern")
+                    || report.reason_highest_priority != Some(true))
+        })
+}
+
+pub(crate) fn resolve_fields(id_prefix: &str, offers_support: bool) -> Markup {
     let id = |name: &str| format!("{id_prefix}{name}");
     html! {
         label for=(id("resolution")) class=(FORM_LABEL_CLASS) { "Resolution" }
@@ -732,8 +865,10 @@ pub(crate) fn resolve_fields(id_prefix: &str) -> Markup {
             select id=(id("resolution")) name="resolution" required
                 class={(FORM_CONTROL_CLASS) " h-8 appearance-none px-3 py-1.5 pr-10"} {
                 option value="" selected disabled { "Choose one" }
-                @for (resolution, label) in RESOLUTION_CHOICES {
-                    option value=(resolution) { (label) }
+                @for choice in ResolutionChoice::ALL {
+                    @if offers_support || choice != ResolutionChoice::SupportOffered {
+                        option value=(choice.value()) { (choice.label()) }
+                    }
                 }
             }
             (select_chevron())
@@ -744,15 +879,19 @@ pub(crate) fn resolve_fields(id_prefix: &str) -> Markup {
                 select id=(id("outcome")) name="outcome" required
                     class={(FORM_CONTROL_CLASS) " h-8 appearance-none px-3 py-1.5 pr-10"} {
                     option value="" selected disabled { "Choose one" }
-                    option value="removed" { "Content removed" }
-                    option value="warned" { "Warning given" }
-                    option value="restricted" { "Account restricted" }
-                    option value="action_taken" { "Other action taken" }
+                    @for outcome in ACTIONED_OUTCOMES {
+                        option value=(outcome) { (report_outcome_label(outcome).unwrap_or(outcome)) }
+                    }
                 }
                 (select_chevron())
             }
             p class="text-neutral-500 text-xs" {
                 "What happened to the reported content or account. The reporter is told it. Warning given and other action taken tell them we acted but not how."
+            }
+        }
+        @if offers_support {
+            p class="text-neutral-500 text-xs" data-show-for-resolution="support_offered" hidden {
+                "Use this within a day of sending them a support message with Offer support. Nothing is removed, and the reporter is told our team sent them support resources."
             }
         }
         fieldset class="flex flex-col gap-3" data-show-for-resolution="duplicate" hidden disabled {
@@ -883,10 +1022,11 @@ fn snapshot_group(title: &str, note: Option<&str>, rows: Markup) -> Markup {
     }
 }
 
-fn profile_snapshot_section(
+pub(crate) fn profile_snapshot_section(
     config: &AdminConfig,
     report: &ReportEntry,
     live: &LiveProfile,
+    title: &str,
 ) -> Markup {
     let Some(snapshot) = report.reported_profile_snapshot.as_ref() else {
         return html! {};
@@ -907,7 +1047,7 @@ fn profile_snapshot_section(
             "Fields marked as changed differ from the live profile. Image links expire after 5 minutes. Reload the page for new ones.".to_owned()
         });
     html! {
-        (section_card(Some("At Report Time"), Some(&description), None, html! {
+        (section_card(Some(title), Some(&description), None, html! {
             div class="space-y-6" data-report-profile-snapshot="" {
                 (snapshot_user_group(config, snapshot, live))
                 (snapshot_member_group(snapshot))
@@ -1324,6 +1464,12 @@ fn message_context_section(
     }
 }
 
+#[derive(Clone, Copy)]
+pub struct ReportDetailView {
+    pub is_htmx: bool,
+    pub in_queue: bool,
+}
+
 pub fn report_detail_page(
     config: &AdminConfig,
     auth: &AuthContext,
@@ -1331,8 +1477,9 @@ pub fn report_detail_page(
     live: &LiveProfile,
     note_authors: &[AdminUser],
     csrf_token: &str,
-    is_htmx: bool,
+    view: ReportDetailView,
 ) -> Markup {
+    let ReportDetailView { is_htmx, in_queue } = view;
     let base = &config.base_path;
     let content = html! {
         div id="report-detail" class="space-y-6" {
@@ -1342,19 +1489,23 @@ pub fn report_detail_page(
                 &format!("{base}/reports"),
                 Some("Back to Reports"),
             ))
+            (review_claim_notice(auth, report))
             div class="grid grid-cols-1 gap-6 lg:grid-cols-3" {
             div class="space-y-6 lg:col-span-2" {
                 (basic_info_section(config, report, has_acl(auth, acl::REPORT_VIEW_REPORTER_PII)))
                 (report_answers_section(report))
                 (reported_entity_section(config, report))
-                (profile_snapshot_section(config, report, live))
+                (profile_snapshot_section(config, report, live, "At Report Time"))
                 (message_context_section(config, report, can_take_action(auth.acls())))
                 (additional_info_section(report))
                 (notes_card(config, auth, report, note_authors, csrf_token))
             }
             div class="space-y-6" {
+                @if in_queue {
+                    (queue_card(base, report, csrf_token))
+                }
                 (status_card(config, report))
-                (actions_card(config, auth, report, csrf_token))
+                (actions_card(config, auth, report, csrf_token, in_queue))
                 (custom_status_card(config, auth, report, live, csrf_token))
                 (clear_member_fields_card(config, auth, report, csrf_token))
                 (legal_hold_card(config, auth, report, csrf_token))

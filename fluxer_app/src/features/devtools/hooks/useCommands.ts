@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import RuntimeConfig from '@app/features/app/state/RuntimeConfig';
-// import FavoritesRollout from '@app/features/favorites/state/FavoritesRollout'; // xmppcord: unused
 // import {BAN_DELETE_MESSAGE_OPTIONS} from '@app/features/moderation/constants/BanDeleteMessageOptions'; // xmppcord: unused
 // import {Permissions} from '@fluxer/constants/src/ChannelConstants'; // xmppcord: unused
 import {msg} from '@lingui/core/macro';
@@ -50,18 +49,14 @@ const SEND_A_DIRECT_MESSAGE_TO_A_USER_DESCRIPTOR = msg({
 	message: 'Send a direct message to a user.',
 	comment: 'Slash-command description for /dm. Sends a direct message to a user.',
 });
-// const SEND_A_SAVED_MEDIA_ITEM_DESCRIPTOR = msg({
-// 	message: 'Send a saved media item.',
-// 	comment: 'Slash-command description for /favorites. Sends a saved / favorited media item.',
-// }); // xmppcord: unused
 // const SEND_A_FAVORITE_DESCRIPTOR = msg({
 // 	message: 'Send a favorite.',
 // 	comment: 'Slash-command description for /favorites. Sends an image, GIF, video, sticker or link from Favorites.',
-// }); // xmppcord: unused
+// });
 // const SEND_A_STICKER_DESCRIPTOR = msg({
 // 	message: 'Send a sticker.',
 // 	comment: 'Slash-command description for /sticker. Sends a sticker.',
-// }); // xmppcord: unused
+// });
 // const SEARCH_FOR_AND_SEND_A_GIF_DESCRIPTOR = msg({
 // 	message: 'Search for and send a GIF.',
 // 	comment: 'Slash-command description for /gif. Searches for and sends a GIF.',
@@ -122,7 +117,6 @@ export type Command = SimpleCommand | ActionCommand;
 export function useCommands(): Array<Command> {
 	const {i18n} = useLingui();
 	const directMessagesDisabled = RuntimeConfig.directMessagesDisabled;
-	// const favoritesEnabled = FavoritesRollout.enabled; // xmppcord: unused
 	return useMemo(() => {
 		const commands: Array<Command> = [
 			{type: 'simple', name: '/shrug', content: '¯\\_(ツ)_/¯', description: i18n._(APPENDS_TO_YOUR_MESSAGE_DESCRIPTOR)},
@@ -287,51 +281,51 @@ export function useCommands(): Array<Command> {
 				],
 			},
 			// xmppcord: no saved media, stickers or gifs
-			// {
-			// 	type: 'action',
-			// 	name: favoritesEnabled ? '/favorites' : '/saved',
-			// 	description: i18n._(favoritesEnabled ? SEND_A_FAVORITE_DESCRIPTOR : SEND_A_SAVED_MEDIA_ITEM_DESCRIPTOR),
-			// 	options: [
-			// 		{
-			// 			name: 'query',
-			// 			description: i18n._(COMMAND_QUERY_OPTION_DESCRIPTOR),
-			// 			type: 'string',
-			// 			required: true,
-			// 			allowEmpty: false,
-			// 			choices: EMPTY_COMMAND_CHOICES,
-			// 		},
-			// 	],
-			// },
-			// {
-			// 	type: 'action',
-			// 	name: '/sticker',
-			// 	description: i18n._(SEND_A_STICKER_DESCRIPTOR),
-			// 	options: [
-			// 		{
-			// 			name: 'query',
-			// 			description: i18n._(COMMAND_QUERY_OPTION_DESCRIPTOR),
-			// 			type: 'string',
-			// 			required: true,
-			// 			allowEmpty: false,
-			// 			choices: EMPTY_COMMAND_CHOICES,
-			// 		},
-			// 	],
-			// },
-			// {
-			// 	type: 'action',
-			// 	name: '/gif',
-			// 	description: i18n._(SEARCH_FOR_AND_SEND_A_GIF_DESCRIPTOR),
-			// 	options: [
-			// 		{
-			// 			name: 'query',
-			// 			description: i18n._(COMMAND_QUERY_OPTION_DESCRIPTOR),
-			// 			type: 'string',
-			// 			required: true,
-			// 			allowEmpty: false,
-			// 			choices: EMPTY_COMMAND_CHOICES,
-			// 		},
-			// 	],
-			// },
+			// 			{
+			// 				type: 'action',
+			// 				name: '/favorites',
+			// 				description: i18n._(SEND_A_FAVORITE_DESCRIPTOR),
+			// 				options: [
+			// 					{
+			// 						name: 'query',
+			// 						description: i18n._(COMMAND_QUERY_OPTION_DESCRIPTOR),
+			// 						type: 'string',
+			// 						required: true,
+			// 						allowEmpty: false,
+			// 						choices: EMPTY_COMMAND_CHOICES,
+			// 					},
+			// 				],
+			// 			},
+			// 			{
+			// 				type: 'action',
+			// 				name: '/sticker',
+			// 				description: i18n._(SEND_A_STICKER_DESCRIPTOR),
+			// 				options: [
+			// 					{
+			// 						name: 'query',
+			// 						description: i18n._(COMMAND_QUERY_OPTION_DESCRIPTOR),
+			// 						type: 'string',
+			// 						required: true,
+			// 						allowEmpty: false,
+			// 						choices: EMPTY_COMMAND_CHOICES,
+			// 					},
+			// 				],
+			// 			},
+			// 			{
+			// 				type: 'action',
+			// 				name: '/gif',
+			// 				description: i18n._(SEARCH_FOR_AND_SEND_A_GIF_DESCRIPTOR),
+			// 				options: [
+			// 					{
+			// 						name: 'query',
+			// 						description: i18n._(COMMAND_QUERY_OPTION_DESCRIPTOR),
+			// 						type: 'string',
+			// 						required: true,
+			// 						allowEmpty: false,
+			// 						choices: EMPTY_COMMAND_CHOICES,
+			// 					},
+			// 				],
+			// 			},
 		];
 		return directMessagesDisabled ? commands.filter((command) => command.name !== '/msg') : commands;
 	}, [i18n.locale, directMessagesDisabled]);

@@ -46,6 +46,18 @@ async function buildAdminProfileBadges(
 	});
 }
 
+function mapEmailBounce(user: User): UserAdminResponse['email_bounce'] {
+	if (!user.emailBounced && user.emailBouncedAt === null) return null;
+	const provider = user.emailBouncedProvider;
+	return {
+		bounced_at: user.emailBouncedAt?.toISOString() ?? null,
+		reason: user.emailBouncedReason,
+		provider: provider === 'sweego' || provider === 'sendgrid' ? provider : null,
+		details: user.emailBouncedDetails,
+		delivered_after_bounce_at: user.emailDeliveredAfterBounceAt?.toISOString() ?? null,
+	};
+}
+
 export async function mapUserToAdminResponse(
 	user: User,
 	cacheService?: ICacheService,
@@ -88,6 +100,7 @@ export async function mapUserToAdminResponse(
 		email: canViewEmail ? (user.email ?? null) : null,
 		email_verified: canViewEmail ? user.emailVerified : false,
 		email_bounced: canViewEmail ? user.emailBounced : false,
+		email_bounce: canViewEmail ? mapEmailBounce(user) : null,
 		date_of_birth: canViewDob ? user.dateOfBirth : null,
 		locale: user.locale,
 		premium_type: user.premiumType,
@@ -100,6 +113,7 @@ export async function mapUserToAdminResponse(
 			user.tempBannedUntil && user.tempBannedUntil.getTime() > Date.now() ? user.tempBannedUntil.toISOString() : null,
 		pending_deletion_at: user.pendingDeletionAt?.toISOString() ?? null,
 		pending_bulk_message_deletion_at: user.pendingBulkMessageDeletionAt?.toISOString() ?? null,
+		content_hidden_since: user.contentHiddenSince?.toISOString() ?? null,
 		deletion_reason_code: deletionReasonCode(user.deletionReasonCode),
 		deletion_public_reason: user.deletionPublicReason,
 		deletion_audit_log_reason: canViewAuditLog ? user.deletionAuditLogReason : null,

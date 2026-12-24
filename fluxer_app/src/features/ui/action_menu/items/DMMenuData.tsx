@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import {Routes} from '@app/app/Routes';
 import Accessibility from '@app/features/accessibility/state/Accessibility';
 // import {showDmActionErrorModal} from '@app/features/app/components/alerts/DmActionErrorModal'; // xmppcord: unused
 // import {showGenericErrorModal} from '@app/features/app/components/alerts/GenericErrorModalCommands'; // xmppcord: unused
@@ -23,6 +24,7 @@ import {
 	MUTE_CONVERSATION_DESCRIPTOR,
 	UNMUTE_CONVERSATION_DESCRIPTOR,
 } from '@app/features/channel/utils/ChannelMessageDescriptors';
+import {isLocationTabsActive} from '@app/features/desktop_tabs/state/DesktopTabsMode';
 import {
 	CHANNEL_RECORD_DESCRIPTOR,
 	RecordDebugModal,
@@ -98,6 +100,7 @@ import {
 	MuteIcon,
 	ViewProfileIcon,
 } from '@app/features/ui/action_menu/ContextMenuIcons';
+import {openInNewTabMenuItem} from '@app/features/ui/action_menu/items/OpenInNewTabMenuData';
 // import {
 // 	CHANNEL_ID_COPIED_DESCRIPTOR,
 // 	FAILED_TO_PIN_DM_DESCRIPTOR,
@@ -422,23 +425,28 @@ export function useDMMenuData(
 			)),
 		);
 	}, [channel.id, onClose]);
-	// const handleCopyChannelId = useCallback(async () => {
-	// 	await TextCopyCommands.copy(i18n, channel.id, true);
-	// 	ToastCommands.createToast({
-	// 		type: 'success',
-	// 		children: i18n._(CHANNEL_ID_COPIED_DESCRIPTOR),
-	// 	});
-	// 	onClose();
-	// }, [channel.id, i18n, onClose]); // xmppcord: unused
-	// const handleCopyUserId = useCallback(async () => {
-	// 	if (!recipient) return;
-	// 	await TextCopyCommands.copy(i18n, recipient.id, true);
-	// 	ToastCommands.createToast({
-	// 		type: 'success',
-	// 		children: i18n._(USER_ID_COPIED_DESCRIPTOR),
-	// 	});
-	// 	onClose();
-	// }, [recipient, i18n, onClose]); // xmppcord: unused
+	// 	const handleCopyChannelId = useCallback(async () => {
+	// 		await TextCopyCommands.copy(i18n, channel.id, true);
+	// 		ToastCommands.createToast({
+	// 			type: 'success',
+	// 			children: i18n._(CHANNEL_ID_COPIED_DESCRIPTOR),
+	// 		});
+	// 		onClose();
+	// 	}, [channel.id, i18n, onClose]);
+	// 	const handleCopyUserId = useCallback(async () => {
+	// 		if (!recipient) return;
+	// 		await TextCopyCommands.copy(i18n, recipient.id, true);
+	// 		ToastCommands.createToast({
+	// 			type: 'success',
+	// 			children: i18n._(USER_ID_COPIED_DESCRIPTOR),
+	// 		});
+	// 		onClose();
+	// 	}, [recipient, i18n, onClose]);
+	// 	const handleOpenUserInAdminPanel = useCallback(() => {
+	// 		if (!recipient) return;
+	// 		onClose();
+	// 		openUserInAdminPanel(recipient.id);
+	// 	}, [recipient, onClose]); // xmppcord: unused
 	const handleDebugUser = useCallback(() => {
 		if (!recipient) return;
 		ModalCommands.pushAfterBottomSheetClose(
@@ -466,30 +474,25 @@ export function useDMMenuData(
 			)),
 		);
 	}, [channel, onClose]);
+	const newTabRoute = isLocationTabsActive() ? Routes.dmChannel(channel.id) : null;
 	const groups = useMemo(() => {
 		const menuGroups: Array<MenuGroupType> = [];
+		const openItems: Array<MenuItemType> = [];
 		if (showMarkAsReadItem) {
-			menuGroups.push({
-				items: [
-					{
-						icon: <MarkAsReadIcon size={20} data-flx="ui.action-menu.items.dm-menu-data.groups.mark-as-read-icon" />,
-						label: i18n._(MARK_AS_READ_DESCRIPTOR),
-						onClick: handleMarkAsRead,
-					},
-				],
+			openItems.push({
+				icon: <MarkAsReadIcon size={20} data-flx="ui.action-menu.items.dm-menu-data.groups.mark-as-read-icon" />,
+				label: i18n._(MARK_AS_READ_DESCRIPTOR),
+				onClick: handleMarkAsRead,
 			});
 		}
+		const newTabItem = openInNewTabMenuItem(i18n, newTabRoute, onClose);
+		if (newTabItem !== null) openItems.push(newTabItem);
+		if (openItems.length > 0) menuGroups.push({items: openItems});
 		if (Accessibility.showFavorites) {
 			menuGroups.push({
 				items: [
 					{
-						icon: (
-							<FavoriteIcon
-								size={20}
-								filled={isFavorited}
-								data-flx="ui.action-menu.items.dm-menu-data.groups.favorite-icon"
-							/>
-						),
+						icon: <FavoriteIcon size={20} data-flx="ui.action-menu.items.dm-menu-data.groups.favorite-icon" />,
 						label: isFavorited
 							? i18n._(removeFromFavoriteChannelsDescriptor())
 							: i18n._(addToFavoriteChannelsDescriptor()),
@@ -697,25 +700,30 @@ export function useDMMenuData(
 			menuGroups.push({items: advancedItems});
 		}
 		// xmppcord: ids mean nothing to others
-		// const copyItems: Array<MenuItemType> = [];
-		// xmppcord: ids mean nothing to others
-		// if (recipient) {
-		// 	copyItems.push({
-		// 		icon: <CopyIdIcon size={20} data-flx="ui.action-menu.items.dm-menu-data.groups.copy-id-icon" />,
-		// 		label: i18n._(COPY_USER_ID_DESCRIPTOR),
-		// 		onClick: handleCopyUserId,
-		// 	});
-		// }
-		// xmppcord: ids mean nothing to others
-		// copyItems.push({
-		// 	icon: <CopyIdIcon size={20} data-flx="ui.action-menu.items.dm-menu-data.groups.copy-id-icon--2" />,
-		// 	label: i18n._(COPY_CHANNEL_ID_DESCRIPTOR),
-		// 	onClick: handleCopyChannelId,
-		// });
-		// xmppcord: ids mean nothing to others
-		// menuGroups.push({items: copyItems});
+		// 		const copyItems: Array<MenuItemType> = [];
+		// 		if (recipient) {
+		// 			copyItems.push({
+		// 				icon: <CopyIdIcon size={20} data-flx="ui.action-menu.items.dm-menu-data.groups.copy-id-icon" />,
+		// 				label: i18n._(COPY_USER_ID_DESCRIPTOR),
+		// 				onClick: handleCopyUserId,
+		// 			});
+		// 			if (canOpenUsersInAdminPanel()) {
+		// 				copyItems.push({
+		// 					icon: <OpenLinkIcon size={20} data-flx="ui.action-menu.items.dm-menu-data.groups.open-link-icon" />,
+		// 					label: i18n._(OPEN_IN_ADMIN_PANEL_DESCRIPTOR),
+		// 					onClick: handleOpenUserInAdminPanel,
+		// 				});
+		// 			}
+		// 		}
+		// 		copyItems.push({
+		// 			icon: <CopyIdIcon size={20} data-flx="ui.action-menu.items.dm-menu-data.groups.copy-id-icon--2" />,
+		// 			label: i18n._(COPY_CHANNEL_ID_DESCRIPTOR),
+		// 			onClick: handleCopyChannelId,
+		// 		});
+		// 		menuGroups.push({items: copyItems});
 		return menuGroups;
 	}, [
+		newTabRoute,
 		showMarkAsReadItem,
 		isFavorited,
 		recipient,

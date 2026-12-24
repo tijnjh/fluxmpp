@@ -64,7 +64,7 @@ type Pending {
 type Shard {
   Shard(
     index: Int,
-    self: Subject(Message),
+    replies: Subject(Message),
     pending: Dict(Int, Pending),
     next_token: Int,
     sessions: Dict(Monitor, SessionRef),
@@ -107,13 +107,15 @@ fn start(index: Int) -> actor.StartResult(Nil) {
     leases.create_table()
     leases.sweep()
     sweep_registry()
+    let replies = process.new_subject()
     let selector =
       process.new_selector()
       |> process.select(self)
+      |> process.select(replies)
       |> process.select_monitors(Watched)
     actor.initialised(Shard(
       index:,
-      self:,
+      replies:,
       pending: dict.new(),
       next_token: 1,
       sessions: dict.new(),
@@ -205,10 +207,10 @@ fn begin(
   settled: Subject(Nil),
 ) -> Shard {
   let token = shard.next_token
-  let self = shard.self
+  let replies = shard.replies
   let #(_, worker_monitor) =
     spawn.monitored(fn() {
-      process.send(self, Fetched(token, fetch(session_id, identify, peer)))
+      process.send(replies, Fetched(token, fetch(session_id, identify, peer)))
     })
   let pending =
     Pending(
@@ -291,7 +293,7 @@ fn fetch_seed(
       fields,
       clock.deadline_in(fetch_timeout_ms()),
     )
-  log_fetch(reply, clock.monotonic_ms() - started, peer)
+  log_fetch(reply, clock.monotonic_ms() - started)
   case reply {
     Error(api.ApiHttp(401)) -> Error(StartAuthFailed)
     Error(api.ApiHttp(429)) | Error(api.ApiRejected(403, _)) ->
@@ -328,11 +330,7 @@ fn add_flag(
   }
 }
 
-fn log_fetch(
-  reply: Result(a, api.ApiError),
-  latency_ms: Int,
-  peer: Peer,
-) -> Nil {
+fn log_fetch(reply: Result(a, api.ApiError), latency_ms: Int) -> Nil {
   case reply {
     Ok(_) -> Nil
     Error(reason) ->
@@ -341,9 +339,7 @@ fn log_fetch(
         "Session RPC failed: reason="
           <> api.describe(reason)
           <> " latency_ms="
-          <> int.to_string(latency_ms)
-          <> " peer_ip="
-          <> peer.ip,
+          <> int.to_string(latency_ms),
       )
   }
 }

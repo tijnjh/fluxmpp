@@ -30,6 +30,7 @@ import {
 	ListReportGroupsQuery,
 	ListReportsQuery,
 	ReportAdminResponseSchema,
+	ReportReviewClaimResponse,
 	ResolveReportResponse,
 	ResolveReportsRequest,
 	ResolveReportsResponse,
@@ -185,7 +186,8 @@ export function ReportAdminController(app: HonoApp) {
 		OpenAPI({
 			operationId: 'resolve_admin_reports',
 			summary: 'Resolve several reports',
-			description: 'Resolves several reports with the same outcome. Requires the REPORT_RESOLVE permission.',
+			description:
+				'Resolves several reports with the same outcome. Requires the REPORT_RESOLVE permission, and SUPPORT_RESOURCES_SEND for the outcome support offered.',
 			responseSchema: ResolveReportsResponse,
 			statusCode: 200,
 			security: 'adminApiKey',
@@ -196,6 +198,7 @@ export function ReportAdminController(app: HonoApp) {
 			return ctx.json(
 				await ctx.get('adminService').reportServiceAggregate.resolveReports(report_ids.map(createReportID), {
 					adminUserId: ctx.get('adminUserId'),
+					acls: ctx.get('adminUserAcls'),
 					publicComment: public_comment || null,
 					auditLogReason: ctx.get('auditLogReason'),
 					notifyReporter: notify_reporter,
@@ -271,7 +274,8 @@ export function ReportAdminController(app: HonoApp) {
 		OpenAPI({
 			operationId: 'update_admin_report',
 			summary: 'Update report',
-			description: 'Resolves a report and notifies the reporter. Requires the REPORT_RESOLVE permission.',
+			description:
+				'Resolves a report and notifies the reporter. Requires the REPORT_RESOLVE permission, and SUPPORT_RESOURCES_SEND for the outcome support offered.',
 			responseSchema: ResolveReportResponse,
 			statusCode: 200,
 			security: 'adminApiKey',
@@ -286,6 +290,7 @@ export function ReportAdminController(app: HonoApp) {
 			return ctx.json(
 				await adminService.reportServiceAggregate.resolveReport(createReportID(report_id), {
 					adminUserId,
+					acls: ctx.get('adminUserAcls'),
 					publicComment: public_comment || null,
 					auditLogReason,
 					notifyReporter: notify_reporter,
@@ -350,6 +355,64 @@ export function ReportAdminController(app: HonoApp) {
 				metadata: {report_id: reportId.toString(), note_id: note.note_id},
 			});
 			return ctx.json(note);
+		},
+	);
+	app.post(
+		'/admin/reports/:report_id/review-claim',
+		RateLimitMiddleware(RateLimitConfigs.ADMIN_LOOKUP),
+		requireAdminACL(AdminACLs.REPORT_RESOLVE),
+		Validator('param', ReportIdParam),
+		OpenAPI({
+			operationId: 'claim_admin_report_review',
+			summary: 'Claim a report for review',
+			description:
+				'Marks a pending report as being reviewed by the calling staff member for 10 minutes, or renews their claim. When someone else already reviews the report, returns their claim unchanged. Requires the REPORT_RESOLVE permission.',
+			responseSchema: ReportReviewClaimResponse,
+			statusCode: 200,
+			security: 'adminApiKey',
+			tags: 'Admin',
+		}),
+		async (ctx) => {
+			const {report_id} = ctx.req.valid('param');
+			const claim = await ctx
+				.get('adminService')
+				.reportServiceAggregate.claimReview(createReportID(report_id), ctx.get('adminUserId'));
+			await recordAdminWrite(ctx, {
+				targetType: 'report',
+				targetId: report_id,
+				action: 'claim_report_review',
+				metadata: {report_id: report_id.toString(), held_by: claim.admin_user_id},
+			});
+			return ctx.json(claim);
+		},
+	);
+	app.delete(
+		'/admin/reports/:report_id/review-claim',
+		RateLimitMiddleware(RateLimitConfigs.ADMIN_LOOKUP),
+		requireAdminACL(AdminACLs.REPORT_RESOLVE),
+		Validator('param', ReportIdParam),
+		OpenAPI({
+			operationId: 'release_admin_report_review',
+			summary: 'Release a report review claim',
+			description:
+				'Ends the review claim of the calling staff member on a report. A claim held by someone else stays. Requires the REPORT_RESOLVE permission.',
+			responseSchema: null,
+			statusCode: 204,
+			security: 'adminApiKey',
+			tags: 'Admin',
+		}),
+		async (ctx) => {
+			const {report_id} = ctx.req.valid('param');
+			await ctx
+				.get('adminService')
+				.reportServiceAggregate.releaseReview(createReportID(report_id), ctx.get('adminUserId'));
+			await recordAdminWrite(ctx, {
+				targetType: 'report',
+				targetId: report_id,
+				action: 'release_report_review',
+				metadata: {report_id: report_id.toString()},
+			});
+			return ctx.body(null, 204);
 		},
 	);
 	app.post(

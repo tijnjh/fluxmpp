@@ -2,7 +2,6 @@
 
 import {ASSET_FORMAT_POLICY} from '@fluxer/constants/src/AssetFormatPolicy';
 
-export const MAX_GUILDS_PREMIUM = 200;
 export const MAX_GUILD_CHANNELS = 500;
 export const MAX_CHANNEL_OVERRIDES = 10000;
 export const MAX_PUSH_SUBSCRIPTIONS_PER_USER = 100;
@@ -69,16 +68,12 @@ export const MAX_BIO_LENGTH = 320;
 export const MAX_BIO_LENGTH_CEILING = 1000;
 export const AVATAR_MAX_SIZE = ASSET_FORMAT_POLICY.avatar.maxBytes;
 export const MAX_RELATIONSHIPS = 1000;
-const MAX_GROUP_DM_MEMBERS = 50;
+const MAX_GROUP_DM_MEMBERS = 100;
 export const MAX_GROUP_DM_RECIPIENTS = MAX_GROUP_DM_MEMBERS;
 export const MAX_GROUP_DM_OTHER_RECIPIENTS = MAX_GROUP_DM_MEMBERS - 1;
 export const MAX_PRIVATE_CHANNELS_PER_USER = 250;
 export const MAX_GROUP_DMS_PER_USER = 150;
-export const MAX_BOOKMARKS_PREMIUM = 300;
-export const MAX_BOOKMARKS_NON_PREMIUM = 50;
 export const SAVED_MESSAGES_PAGE_SIZE = 50;
-export const MAX_FAVORITE_MEMES_PREMIUM = 500;
-export const MAX_FAVORITE_MEMES_NON_PREMIUM = 50;
 export const MAX_FAVORITE_MEME_TAGS = 10;
 export const MAX_FAVORITE_TAGS = 10;
 export const MAX_FAVORITE_GIFS = 10000;

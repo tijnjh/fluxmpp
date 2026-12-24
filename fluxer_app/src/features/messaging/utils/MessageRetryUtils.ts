@@ -28,7 +28,6 @@ export function retryFailedMessage(message: Message): boolean {
 		hasAttachments,
 		allowedMentions: message._allowedMentions,
 		flags: message.flags,
-		favoriteMemeId: message._favoriteMemeId,
 		stickers: [...(message.stickers ?? [])],
 		poll: message._pollRequest,
 	});

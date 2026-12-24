@@ -6,14 +6,13 @@ import {
 	FAVORITES_TRANSFER_DESCRIPTOR,
 	YOUR_FAVORITES_DESCRIPTOR,
 } from '@app/features/favorites/components/FavoritesMessages';
-import FavoritesRollout from '@app/features/favorites/state/FavoritesRollout';
 import {
 	FAVORITES_DESCRIPTOR,
 	MEDIA_DESCRIPTOR as MEDIA_2_DESCRIPTOR,
 	STICKERS_DESCRIPTOR,
 } from '@app/features/i18n/utils/CommonMessageDescriptors';
 import {getPermissionTitleDescriptor} from '@app/features/permissions/utils/PermissionLabelDescriptors';
-import {isDesktop} from '@app/features/ui/utils/NativeUtils';
+// import {isDesktop} from '@app/features/ui/utils/NativeUtils'; // xmppcord: no favorites over xmpp
 import type {SectionDefinition} from '@app/features/user/components/settings_utils/section_registry/SectionRegistryTypes';
 import {
 	COLON_AUTOCOMPLETE_DESCRIPTOR,
@@ -171,6 +170,10 @@ const SAVED_MEDIA_AUTOCOMPLETE_DESCRIPTOR = msg({
 	message: 'Saved media autocomplete',
 	comment: 'Settings search synonym. Used to match this term when the user types it in the settings search bar.',
 });
+const FAVORITES_AUTOCOMPLETE_DESCRIPTOR = msg({
+	message: 'Favorites autocomplete',
+	comment: 'Settings search synonym. Used to match this term when the user types it in the settings search bar.',
+});
 const MEDIA_BUTTON_DESCRIPTOR = msg({
 	message: 'Media button',
 	comment: 'Settings search synonym. Used to match this term when the user types it in the settings search bar.',
@@ -253,6 +256,7 @@ export const chatSettingsSections = [
 			COLON_AUTOCOMPLETE_DESCRIPTOR,
 			EXPRESSION_AUTOCOMPLETE_DESCRIPTOR,
 			SAVED_MEDIA_AUTOCOMPLETE_DESCRIPTOR,
+			FAVORITES_AUTOCOMPLETE_DESCRIPTOR,
 			MEDIA_BUTTON_DESCRIPTOR,
 			SEND_BUTTON_DESCRIPTOR,
 			SCROLL_DESCRIPTOR,
@@ -270,9 +274,15 @@ export const chatSettingsSections = [
 		id: 'favorites-picker',
 		tabType: 'favorites',
 		label: FAVORITES_DISPLAY_DESCRIPTOR,
-		keywords: [FAVORITES_DESCRIPTOR, SAVED_MEDIA_AUTOCOMPLETE_DESCRIPTOR, COMPOSER_BUTTONS_DESCRIPTOR],
+		keywords: [
+			FAVORITES_DESCRIPTOR,
+			SAVED_MEDIA_AUTOCOMPLETE_DESCRIPTOR,
+			FAVORITES_AUTOCOMPLETE_DESCRIPTOR,
+			COMPOSER_BUTTONS_DESCRIPTOR,
+		],
 		isAdvanced: false,
-		isVisible: () => FavoritesRollout.enabled,
+		// xmppcord: no favorites over xmpp
+		isVisible: () => false,
 		tags: ['chat'],
 	},
 	{
@@ -281,7 +291,9 @@ export const chatSettingsSections = [
 		label: COPIES_ON_THIS_COMPUTER_DESCRIPTOR,
 		keywords: [COPIES_ON_THIS_COMPUTER_DESCRIPTOR, FOLDER_KEYWORD_DESCRIPTOR, RESTORE_KEYWORD_DESCRIPTOR],
 		isAdvanced: false,
-		isVisible: () => FavoritesRollout.enabled && isDesktop(),
+		// isVisible: () => isDesktop(),
+		// xmppcord: no favorites over xmpp
+		isVisible: () => false,
 		tags: ['chat'],
 	},
 	{
@@ -290,7 +302,8 @@ export const chatSettingsSections = [
 		label: FAVORITES_TRANSFER_DESCRIPTOR,
 		keywords: [EXPORT_KEYWORD_DESCRIPTOR, IMPORT_KEYWORD_DESCRIPTOR],
 		isAdvanced: false,
-		isVisible: () => FavoritesRollout.enabled,
+		// xmppcord: no favorites over xmpp
+		isVisible: () => false,
 		tags: ['chat'],
 	},
 	{
@@ -300,13 +313,15 @@ export const chatSettingsSections = [
 		keywords: [
 			FAVORITES_DESCRIPTOR,
 			SAVED_MEDIA_AUTOCOMPLETE_DESCRIPTOR,
+			FAVORITES_AUTOCOMPLETE_DESCRIPTOR,
 			IMAGES_DESCRIPTOR,
 			VIDEOS_DESCRIPTOR,
 			EXPORT_KEYWORD_DESCRIPTOR,
 			IMPORT_KEYWORD_DESCRIPTOR,
 		],
 		isAdvanced: false,
-		isVisible: () => FavoritesRollout.enabled,
+		// xmppcord: no favorites over xmpp
+		isVisible: () => false,
 		tags: ['chat'],
 	},
 ] as const satisfies ReadonlyArray<SectionDefinition>;

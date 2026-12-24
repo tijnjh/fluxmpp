@@ -38,18 +38,18 @@
 		"about": "{target, select, message_community {Kamu melaporkan sebuah pesan di #{channelName} di \"{communityName}\" pada {reportedAt, date, long}.} message_dm {Kamu melaporkan sebuah pesan di pesan langsung pada {reportedAt, date, long}.} message {Kamu melaporkan sebuah pesan pada {reportedAt, date, long}.} user {Kamu melaporkan akun \"{username}\" pada {reportedAt, date, long}.} community {Kamu melaporkan komunitas \"{communityName}\" pada {reportedAt, date, long}.} other {Kamu mengirim laporan kepada kami pada {reportedAt, date, long}.}}",
 		"comment_label": "Catatan dari tim kami",
 		"footer_reason": "Kamu menerima email ini karena kamu mengirimkan laporan Digital Services Act di {product_name}.",
-		"intro": "{outcome, select, removed {Kami menghapus konten tersebut karena melanggar aturan kami.} restricted {Akun tersebut melanggar aturan kami, dan kami sudah mengambil tindakan terhadapnya. Demi menjaga privasi semua orang, kami tidak memberi tahu tindakan apa yang diambil.} action_taken {Hal yang kamu laporkan melanggar aturan kami, dan kami sudah mengambil tindakan. Demi menjaga privasi semua orang, kami tidak memberi tahu tindakan apa yang diambil.} no_violation {{concern, select, self_harm {Terima kasih sudah peduli padanya. Tim kami sudah meninjau laporanmu. Membicarakan perasaan sedih atau merasa tidak aman tidak melanggar aturan kami, jadi kami tidak menghapus apa pun, tetapi kami mungkin akan mengirimkan informasi tentang tempat mendapatkan dukungan kepada orang tersebut. Kami tidak pernah memberi tahu siapa yang mengirim laporan. Jika menurutmu seseorang sedang dalam bahaya langsung, hubungi nomor darurat setempat.} other {Tim kami sudah meninjau laporanmu dan menemukan bahwa hal tersebut tidak melanggar aturan kami, jadi kami tidak mengambil tindakan. Laporan tetap bisa mengarah ke langkah lain, misalnya mengirimkan informasi tentang tempat mendapatkan dukungan kepada orang tersebut. Kami tidak pernah memberi tahu siapa yang mengirim laporan.}}} other {Kami telah menutup laporanmu.}}",
+		"intro": "{outcome, select, removed {Kami menghapus konten tersebut karena melanggar aturan kami.} restricted {Akun tersebut melanggar aturan kami, dan kami sudah mengambil tindakan terhadapnya. Demi menjaga privasi semua orang, kami tidak memberi tahu tindakan apa yang diambil.} action_taken {Hal yang kamu laporkan melanggar aturan kami, dan kami sudah mengambil tindakan. Demi menjaga privasi semua orang, kami tidak memberi tahu tindakan apa yang diambil.} no_violation {{concern, select, self_harm {Terima kasih sudah peduli padanya. Tim kami sudah meninjau laporanmu. Membicarakan perasaan sedih atau merasa tidak aman tidak melanggar aturan kami, jadi kami tidak menghapus apa pun, tetapi kami mungkin akan mengirimkan informasi layanan dukungan kepada orang tersebut. Kami tidak pernah memberi tahu siapa yang mengirim laporan. Jika menurutmu seseorang sedang dalam bahaya saat ini, hubungi nomor darurat setempat.} other {Tim kami sudah meninjau laporanmu dan menemukan bahwa hal tersebut tidak melanggar aturan kami, jadi kami tidak mengambil tindakan. Laporan tetap bisa mengarah ke langkah lain, misalnya mengirimkan informasi layanan dukungan kepada orang tersebut. Kami tidak pernah memberi tahu siapa yang mengirim laporan.}}} support_offered {{concern, select, self_harm {Terima kasih sudah peduli padanya. Tim kami sudah mengirimkan informasi layanan dukungan kepada orang tersebut. Kami tidak menghapus apa pun. Kami tidak pernah memberi tahu siapa yang mengirim laporan. Jika menurutmu seseorang sedang dalam bahaya saat ini, hubungi nomor darurat setempat.} other {Tim kami sudah mengirimkan informasi layanan dukungan kepada orang tersebut. Kami tidak menghapus apa pun. Kami tidak pernah memberi tahu siapa yang mengirim laporan.}}} other {Kami telah menutup laporanmu.}}",
 		"note": "{reply, select, yes {Jika kamu tidak setuju, balas email ini dalam 60 hari.} other {{appeals_email, select, null {} other {Jika kamu tidak setuju, kirim email ke <mail>{appeals_email}</mail> dalam 60 hari dan sertakan ID laporan.}}}}{appeals_email, select, null {} other { Jika kamu berada di UE, kamu juga bisa membawanya ke <dsa>badan penyelesaian sengketa di luar pengadilan</dsa> yang tersertifikasi atau mengadu ke Koordinator Layanan Digital di negaramu.}}",
 		"report_label": "ID laporan",
 		"signoff": "Tim {product_name}",
 		"subject": "Kami sudah meninjau laporanmu di {product_name}",
-		"thanks": "{outcome, select, removed {Terima kasih sudah melaporkannya. Laporan seperti milikmu membantu menjaga {product_name} tetap aman bagi semua orang.} restricted {Terima kasih sudah melaporkannya. Laporan seperti milikmu membantu menjaga {product_name} tetap aman bagi semua orang.} action_taken {Terima kasih sudah melaporkannya. Laporan seperti milikmu membantu menjaga {product_name} tetap aman bagi semua orang.} other {Terima kasih sudah memberi tahu kami. Tetap laporkan apa pun yang membuatmu khawatir, meskipun ternyata tidak melanggar aturan kami.}}"
+		"thanks": "{outcome, select, removed {Terima kasih sudah melaporkannya. Laporan seperti milikmu membantu menjaga {product_name} tetap aman bagi semua orang.} restricted {Terima kasih sudah melaporkannya. Laporan seperti milikmu membantu menjaga {product_name} tetap aman bagi semua orang.} action_taken {Terima kasih sudah melaporkannya. Laporan seperti milikmu membantu menjaga {product_name} tetap aman bagi semua orang.} support_offered {Terima kasih sudah memberi tahu kami. Tetap laporkan apa pun yang membuatmu khawatir.} other {Terima kasih sudah memberi tahu kami. Tetap laporkan apa pun yang membuatmu khawatir, meskipun ternyata tidak melanggar aturan kami.}}"
 	},
 	"dsa_report_verification": {
 		"expiry": "Kode ini kedaluwarsa dalam {minutes, plural, other {# menit}}.",
 		"footer_reason": "Kamu menerima email ini karena alamat ini dimasukkan pada formulir laporan Digital Services Act di {product_name}.",
 		"intro": "Gunakan kode ini untuk mengirim laporan Digital Services Act kamu ke {product_name}.",
-		"note": "Jika kamu tidak memintanya, kamu bisa mengabaikan email ini.",
+		"note": "Jika kamu tidak memintanya, kamu bisa mengabaikan email ini.\nKamu tidak perlu membalas email ini.",
 		"signoff": "Tim keamanan {product_name}",
 		"subject": "Kode {product_name}-mu untuk laporan DSA"
 	},
@@ -57,15 +57,15 @@
 		"expiry": "Kode ini kedaluwarsa dalam {minutes, plural, other {# menit}}.",
 		"footer_reason": "Kamu menerima email ini karena alamat ini dimasukkan sebagai email baru untuk akun {product_name}.",
 		"intro": "Masukkan kode ini di aplikasi untuk mengonfirmasi alamat email barumu.",
-		"note": "Jika kamu tidak memintanya, kamu bisa mengabaikan email ini.",
+		"note": "Jika kamu tidak memintanya, kamu bisa mengabaikan email ini.\nKamu tidak perlu membalas email ini.",
 		"signoff": "Tim {product_name}",
 		"subject": "Konfirmasi alamat email {product_name}-mu yang baru"
 	},
 	"email_change_original": {
 		"expiry": "Kode ini kedaluwarsa dalam {minutes, plural, other {# menit}}.",
 		"footer_reason": "Kamu menerima email ini karena seseorang meminta untuk mengubah alamat email di akun {product_name}-mu.",
-		"intro": "Untuk mengubah alamat email di akun {product_name}-mu, masukkan kode ini di aplikasi.",
-		"note": "Jika kamu tidak memintanya, segera ubah kata sandimu.",
+		"intro": "Masukkan kode ini di aplikasi untuk mengubah alamat email di akun {product_name}-mu.",
+		"note": "Jika kamu tidak memintanya, segera ubah kata sandimu.\nKamu tidak perlu membalas email ini.",
 		"signoff": "Tim {product_name}",
 		"subject": "Konfirmasi perubahan email {product_name}-mu"
 	},
@@ -73,9 +73,9 @@
 		"cta": "Batalkan dan amankan akun saya",
 		"footer_reason": "Kamu menerima email ini karena ini adalah alamat email di akun {product_name}-mu sebelum perubahan.",
 		"intro": "Alamat email di akun {product_name}-mu telah diubah.",
-		"lead": "Jika kamu tidak melakukan ini, batalkan perubahan ini dan amankan akunmu.",
+		"lead": "Jika kamu tidak melakukan ini, klik tombol di bawah untuk membatalkan perubahan ini dan mengamankan akunmu.",
 		"new_email_label": "Alamat email baru",
-		"note": "Ini akan mengembalikan alamat email lamamu, mengeluarkanmu dari semua perangkat, menonaktifkan autentikasi dua faktor, dan memintamu membuat kata sandi baru.",
+		"note": "Ini akan mengembalikan alamat email lamamu, mengeluarkanmu dari semua perangkat, menonaktifkan autentikasi dua faktor, dan memintamu membuat kata sandi baru.\nJika kamu yang membuat perubahan ini, kamu tidak perlu melakukan apa pun atau membalas email ini.",
 		"signoff": "Tim keamanan {product_name}",
 		"subject": "Alamat email {product_name}-mu telah diubah"
 	},
@@ -83,8 +83,8 @@
 		"cta": "Konfirmasi alamat email",
 		"expiry": "Tautan ini kedaluwarsa dalam 24 jam.",
 		"footer_reason": "Kamu menerima email ini karena alamat ini digunakan untuk akun {product_name}.",
-		"intro": "Konfirmasi alamat email ini untuk menyelesaikan pembuatan akun {product_name}-mu.",
-		"note": "Jika kamu tidak membuat akun {product_name}, kamu bisa mengabaikan email ini.",
+		"intro": "Klik tombol di bawah untuk mengonfirmasi alamat emailmu dan menyelesaikan pembuatan akun {product_name}-mu.",
+		"note": "Jika kamu tidak membuat akun {product_name}, kamu bisa mengabaikan email ini.\nKamu tidak perlu membalas email ini.",
 		"signoff": "Tim {product_name}",
 		"subject": "Konfirmasi alamat email {product_name}-mu"
 	},
@@ -92,7 +92,7 @@
 		"expiry": "Kode ini akan kedaluwarsa dalam {minutes, plural, other {# menit}}.",
 		"footer_reason": "Kamu menerima email ini karena alamat ini ditambahkan ke akun {product_name}.",
 		"intro": "Masukkan kode ini di aplikasi untuk mengonfirmasi alamat emailmu.",
-		"note": "Jangan bagikan kode ini kepada siapa pun. Staf {product_name} tidak akan pernah memintanya. Jika kamu tidak menambahkan alamat email ini ke akun, kamu bisa mengabaikan email ini.",
+		"note": "Jangan bagikan kode ini kepada siapa pun. Staf {product_name} tidak akan pernah memintanya. Jika kamu tidak menambahkan alamat email ini ke akun, kamu bisa mengabaikan email ini.\nKamu tidak perlu membalas email ini.",
 		"signoff": "Tim {product_name}",
 		"subject": "Kode konfirmasi email {product_name}-mu"
 	},
@@ -157,25 +157,25 @@
 		"footer_reason": "Kamu menerima email ini karena seseorang mencoba masuk ke akun {product_name}-mu dari alamat IP baru.",
 		"intro": "Seseorang mencoba masuk ke akun {product_name}-mu dari alamat IP baru.",
 		"ip_label": "Alamat IP",
-		"lead": "Jika itu kamu, otorisasi alamat IP ini.",
+		"lead": "Jika itu kamu, klik tombol di bawah untuk mengotorisasi alamat IP ini dan menyelesaikan proses masuk.",
 		"location_label": "Lokasi",
-		"note": "Jika itu bukan kamu, segera ubah kata sandimu.",
+		"note": "Jika itu bukan kamu, segera ubah kata sandimu.\nKamu tidak perlu membalas email ini.",
 		"signoff": "Tim {product_name}",
 		"subject": "Otorisasi upaya masuk ke {product_name} dari alamat IP baru"
 	},
 	"mfa_backup_codes_view": {
 		"expiry": "Kode ini kedaluwarsa dalam {minutes, plural, other {# menit}}.",
 		"footer_reason": "Kamu menerima email ini karena seseorang meminta untuk melihat kode cadangan di akun {product_name}-mu.",
-		"intro": "Untuk melihat kode cadangan {product_name}-mu, masukkan kode ini di aplikasi.",
-		"note": "Jika kamu tidak memintanya, mungkin ada orang lain yang bisa mengakses akunmu. Segera ubah kata sandimu.",
+		"intro": "Masukkan kode ini di aplikasi untuk melihat kode cadangan {product_name}-mu.",
+		"note": "Jika kamu tidak memintanya, mungkin ada orang lain yang bisa mengakses akunmu. Segera ubah kata sandimu.\nKamu tidak perlu membalas email ini.",
 		"signoff": "Tim {product_name}",
 		"subject": "Konfirmasi akses ke kode cadangan {product_name}-mu"
 	},
 	"password_change_verification": {
 		"expiry": "Kode ini kedaluwarsa dalam {minutes, plural, other {# menit}}.",
 		"footer_reason": "Kamu menerima email ini karena seseorang meminta untuk mengubah kata sandi di akun {product_name}-mu.",
-		"intro": "Untuk mengubah kata sandi {product_name}-mu, masukkan kode ini di aplikasi.",
-		"note": "Jika kamu tidak memintanya, mungkin ada orang lain yang bisa mengakses akunmu. Segera ubah kata sandimu dan aktifkan autentikasi dua faktor.",
+		"intro": "Masukkan kode ini di aplikasi untuk mengubah kata sandi {product_name}-mu.",
+		"note": "Jika kamu tidak memintanya, mungkin ada orang lain yang bisa mengakses akunmu. Segera ubah kata sandimu dan aktifkan autentikasi dua faktor.\nKamu tidak perlu membalas email ini.",
 		"signoff": "Tim {product_name}",
 		"subject": "Konfirmasi perubahan kata sandi {product_name}-mu"
 	},
@@ -183,10 +183,10 @@
 		"cta": "Atur kata sandi baru",
 		"expiry": "Tautan ini kedaluwarsa dalam 1 jam.",
 		"footer_reason": "Kamu menerima email ini karena ada permintaan pengaturan ulang kata sandi untuk akun {product_name}-mu.",
-		"intro": "Kamu meminta untuk mengatur ulang kata sandi {product_name}-mu.",
+		"intro": "Kamu meminta untuk mengatur ulang kata sandi {product_name}-mu. Klik tombol di bawah untuk mengatur kata sandi baru.",
 		"ip_label": "Alamat IP",
 		"location_label": "Lokasi",
-		"note": "Jika kamu tidak memintanya, kamu bisa mengabaikan email ini.",
+		"note": "Jika kamu tidak memintanya, kamu bisa mengabaikan email ini.\nKamu tidak perlu membalas email ini.",
 		"signoff": "Tim {product_name}",
 		"subject": "Atur ulang kata sandi {product_name}-mu"
 	},
@@ -360,7 +360,7 @@
 		"expiry": "Kode ini akan kedaluwarsa dalam {minutes, plural, other {# menit}}.",
 		"footer_reason": "Kamu menerima email ini karena ada perubahan pada akun {product_name}-mu yang memerlukan kode konfirmasi.",
 		"intro": "Masukkan kode ini di aplikasi untuk memastikan bahwa ini memang kamu sebelum kamu mengubah akun.",
-		"note": "Jangan bagikan kode ini kepada siapa pun. Staf {product_name} tidak akan pernah memintanya. Jika kamu tidak memintanya, mungkin ada orang lain yang menggunakan akunmu. Keluar dari semua sesi dan periksa keamanan akunmu.",
+		"note": "Jangan bagikan kode ini kepada siapa pun. Staf {product_name} tidak akan pernah memintanya. Jika kamu tidak memintanya, mungkin ada orang lain yang menggunakan akunmu. Keluar dari semua sesi dan periksa keamanan akunmu.\nKamu tidak perlu membalas email ini.",
 		"signoff": "Tim {product_name}",
 		"subject": "Kode konfirmasi {product_name}-mu"
 	},
@@ -390,17 +390,17 @@
 		"about": "{target, select, message_community {Kamu melaporkan sebuah pesan di #{channelName} di \"{communityName}\" pada {reportedAt, date, long}.} message_dm {Kamu melaporkan sebuah pesan di pesan langsung pada {reportedAt, date, long}.} message {Kamu melaporkan sebuah pesan pada {reportedAt, date, long}.} user {Kamu melaporkan akun \"{username}\" pada {reportedAt, date, long}.} community {Kamu melaporkan komunitas \"{communityName}\" pada {reportedAt, date, long}.} other {Kamu mengirim laporan kepada kami pada {reportedAt, date, long}.}}",
 		"comment_label": "Catatan dari tim kami",
 		"footer_reason": "Kamu menerima email ini karena kamu mengirimkan laporan di {product_name}.",
-		"intro": "{outcome, select, removed {Kami menghapus konten tersebut karena melanggar aturan kami.} restricted {Akun tersebut melanggar aturan kami, dan kami sudah mengambil tindakan terhadapnya. Demi menjaga privasi semua orang, kami tidak memberi tahu tindakan apa yang diambil.} action_taken {Hal yang kamu laporkan melanggar aturan kami, dan kami sudah mengambil tindakan. Demi menjaga privasi semua orang, kami tidak memberi tahu tindakan apa yang diambil.} no_violation {{concern, select, self_harm {Terima kasih sudah peduli padanya. Tim kami sudah meninjau laporanmu. Membicarakan perasaan sedih atau merasa tidak aman tidak melanggar aturan kami, jadi kami tidak menghapus apa pun, tetapi kami mungkin akan mengirimkan informasi tentang tempat mendapatkan dukungan kepada orang tersebut. Kami tidak pernah memberi tahu siapa yang mengirim laporan. Jika menurutmu seseorang sedang dalam bahaya langsung, hubungi nomor darurat setempat.} other {Tim kami sudah meninjau laporanmu dan menemukan bahwa hal tersebut tidak melanggar aturan kami, jadi kami tidak mengambil tindakan. Laporan tetap bisa mengarah ke langkah lain, misalnya mengirimkan informasi tentang tempat mendapatkan dukungan kepada orang tersebut. Kami tidak pernah memberi tahu siapa yang mengirim laporan.}}} other {Kami telah menutup laporanmu.}}",
+		"intro": "{outcome, select, removed {Kami menghapus konten tersebut karena melanggar aturan kami.} restricted {Akun tersebut melanggar aturan kami, dan kami sudah mengambil tindakan terhadapnya. Demi menjaga privasi semua orang, kami tidak memberi tahu tindakan apa yang diambil.} action_taken {Hal yang kamu laporkan melanggar aturan kami, dan kami sudah mengambil tindakan. Demi menjaga privasi semua orang, kami tidak memberi tahu tindakan apa yang diambil.} no_violation {{concern, select, self_harm {Terima kasih sudah peduli padanya. Tim kami sudah meninjau laporanmu. Membicarakan perasaan sedih atau merasa tidak aman tidak melanggar aturan kami, jadi kami tidak menghapus apa pun, tetapi kami mungkin akan mengirimkan informasi layanan dukungan kepada orang tersebut. Kami tidak pernah memberi tahu siapa yang mengirim laporan. Jika menurutmu seseorang sedang dalam bahaya saat ini, hubungi nomor darurat setempat.} other {Tim kami sudah meninjau laporanmu dan menemukan bahwa hal tersebut tidak melanggar aturan kami, jadi kami tidak mengambil tindakan. Laporan tetap bisa mengarah ke langkah lain, misalnya mengirimkan informasi layanan dukungan kepada orang tersebut. Kami tidak pernah memberi tahu siapa yang mengirim laporan.}}} support_offered {{concern, select, self_harm {Terima kasih sudah peduli padanya. Tim kami sudah mengirimkan informasi layanan dukungan kepada orang tersebut. Kami tidak menghapus apa pun. Kami tidak pernah memberi tahu siapa yang mengirim laporan. Jika menurutmu seseorang sedang dalam bahaya saat ini, hubungi nomor darurat setempat.} other {Tim kami sudah mengirimkan informasi layanan dukungan kepada orang tersebut. Kami tidak menghapus apa pun. Kami tidak pernah memberi tahu siapa yang mengirim laporan.}}} other {Kami telah menutup laporanmu.}}",
 		"note": "{reply, select, yes {Jika kamu tidak setuju, balas email ini dalam 60 hari.} other {{appeals_email, select, null {} other {Jika kamu tidak setuju, kirim email ke <mail>{appeals_email}</mail> dalam 60 hari dan sertakan ID laporan.}}}}{appeals_email, select, null {} other { Jika kamu berada di UE, kamu juga bisa membawanya ke <dsa>badan penyelesaian sengketa di luar pengadilan</dsa> yang tersertifikasi atau mengadu ke Koordinator Layanan Digital di negaramu.}}",
 		"report_label": "ID laporan",
 		"signoff": "Tim {product_name}",
 		"subject": "Kami sudah meninjau laporanmu di {product_name}",
-		"thanks": "{outcome, select, removed {Terima kasih sudah melaporkannya. Laporan seperti milikmu membantu menjaga {product_name} tetap aman bagi semua orang.} restricted {Terima kasih sudah melaporkannya. Laporan seperti milikmu membantu menjaga {product_name} tetap aman bagi semua orang.} action_taken {Terima kasih sudah melaporkannya. Laporan seperti milikmu membantu menjaga {product_name} tetap aman bagi semua orang.} other {Terima kasih sudah memberi tahu kami. Tetap laporkan apa pun yang membuatmu khawatir, meskipun ternyata tidak melanggar aturan kami.}}"
+		"thanks": "{outcome, select, removed {Terima kasih sudah melaporkannya. Laporan seperti milikmu membantu menjaga {product_name} tetap aman bagi semua orang.} restricted {Terima kasih sudah melaporkannya. Laporan seperti milikmu membantu menjaga {product_name} tetap aman bagi semua orang.} action_taken {Terima kasih sudah melaporkannya. Laporan seperti milikmu membantu menjaga {product_name} tetap aman bagi semua orang.} support_offered {Terima kasih sudah memberi tahu kami. Tetap laporkan apa pun yang membuatmu khawatir.} other {Terima kasih sudah memberi tahu kami. Tetap laporkan apa pun yang membuatmu khawatir, meskipun ternyata tidak melanggar aturan kami.}}"
 	},
 	"self_deletion_scheduled": {
 		"footer_reason": "Kamu menerima email ini karena kamu meminta untuk menghapus akun {product_name}-mu.",
 		"intro": "Sesuai permintaanmu, kami akan menghapus akun {product_name}-mu pada {deletionDate, date, long}.",
-		"note": "Jika kamu tidak memintanya, masuk sebelum tanggal itu untuk membatalkannya, lalu ubah kata sandimu.",
+		"note": "Jika kamu tidak memintanya, masuk sebelum tanggal itu untuk membatalkannya, lalu ubah kata sandimu.\nJika kamu memang memintanya, kamu tidak perlu melakukan apa pun atau membalas email ini.",
 		"signoff": "Tim {product_name}",
 		"subject": "Akun {product_name}-mu akan dihapus pada {deletionDate, date, long}"
 	},
@@ -410,7 +410,7 @@
 		"footer_reason": "Kamu menerima email ini karena seseorang meminta untuk masuk ke {product_name} dengan alamat ini.",
 		"intro": "Gunakan kode ini untuk masuk ke {product_name}.",
 		"location_label": "Diminta dari",
-		"note": "Jangan bagikan kode ini kepada siapa pun. Staf {product_name} tidak akan pernah memintanya. Jika kamu tidak mencoba masuk, kamu bisa mengabaikan email ini.",
+		"note": "Jangan bagikan kode ini kepada siapa pun. Staf {product_name} tidak akan pernah memintanya. Jika kamu tidak mencoba masuk, kamu bisa mengabaikan email ini.\nKamu tidak perlu membalas email ini.",
 		"signoff": "Tim {product_name}",
 		"subject": "Kode masuk {product_name}-mu"
 	},
@@ -420,8 +420,21 @@
 		"footer_reason": "Kamu menerima email ini karena seseorang meminta untuk membuat akun {product_name} dengan alamat ini.",
 		"intro": "Gunakan kode ini untuk menyelesaikan pembuatan akun {product_name}-mu.",
 		"location_label": "Diminta dari",
-		"note": "Jangan bagikan kode ini kepada siapa pun. Staf {product_name} tidak akan pernah memintanya. Jika kamu tidak mencoba membuat akun, kamu bisa mengabaikan email ini.",
+		"note": "Jangan bagikan kode ini kepada siapa pun. Staf {product_name} tidak akan pernah memintanya. Jika kamu tidak mencoba membuat akun, kamu bisa mengabaikan email ini.\nKamu tidak perlu membalas email ini.",
 		"signoff": "Tim {product_name}",
 		"subject": "Kode pendaftaran {product_name}-mu"
+	},
+	"support_resources_dm": {
+		"emergency": "Kalau kamu sedang dalam bahaya saat ini, segera telepon {emergency, select, null {nomor darurat setempat} other {{emergency}}}.",
+		"helpline_line": "**{name}**{phone, select, null {{sms, select, null {} other {: {keyword, select, null {kirim SMS ke {sms}} other {kirim SMS {keyword} ke {sms}}}}}} other {: telepon {phone}{sms, select, null {} other {{keyword, select, null { atau kirim SMS ke {sms}} other { atau kirim SMS {keyword} ke {sms}}}}}}}{open, select, always {, 24 jam} null {} other {, {hours}}}. {url}",
+		"helpline_link": "**{name}**: {url}",
+		"helplines_intro": "Berikut beberapa tempat yang bisa kamu hubungi untuk mendapatkan dukungan:",
+		"hours_every_day": "setiap hari {time}",
+		"hours_join": "{first} dan {second}",
+		"hours_to_midnight": "{time} sampai tengah malam",
+		"intro": "{topic, select, suicide_self_harm {Hai {username}. {reason, select, concern {Ada yang mengkhawatirkanmu dan meminta kami menanyakan kabarmu.} other {Kami ingin menanyakan kabarmu.}} Kalau saat ini semuanya terasa berat, kamu tidak perlu menghadapinya sendirian.} mental_health {Hai {username}. {reason, select, concern {Ada yang mengkhawatirkanmu dan meminta kami menanyakan kabarmu.} other {Kami ingin menanyakan kabarmu.}} Kalau kamu sedang melewati masa sulit, bercerita kepada seseorang bisa membantu.} eating_disorders {Hai {username}. {reason, select, concern {Ada yang mengkhawatirkanmu dan meminta kami menanyakan kabarmu.} other {Kami ingin menanyakan kabarmu.}} Kalau saat ini urusan makan atau cara kamu memandang tubuhmu terasa berat, ada orang yang siap membantumu.} abuse {Hai {username}. {reason, select, concern {Ada yang mengkhawatirkanmu dan meminta kami menanyakan kabarmu.} other {Kami ingin menanyakan kabarmu.}} Kalau ada yang menyakitimu atau membuatmu merasa tidak aman, itu bukan salahmu, dan ada orang yang siap membantumu.} child_exploitation {Hai {username}. Kami ingin memastikan kamu tahu ke mana bisa mencari bantuan. Kalau ada yang memaksamu mengirim foto atau melakukan hal yang tidak kamu inginkan, itu bukan salahmu. Kamu tidak akan mendapat masalah karena meminta bantuan.} substance_use {Hai {username}. {reason, select, concern {Ada yang mengkhawatirkanmu dan meminta kami menanyakan kabarmu.} other {Kami ingin menanyakan kabarmu.}} Kalau kamu merasa sulit mengendalikan penggunaan narkoba atau alkohol, ada orang yang siap membantu tanpa menghakimimu.} other {Hai {username}. {reason, select, concern {Ada yang mengkhawatirkanmu dan meminta kami menanyakan kabarmu.} other {Kami ingin menanyakan kabarmu.}} Kalau saat ini semuanya terasa berat, ada orang yang siap membantumu.}}",
+		"no_reply": "Kamu tidak perlu membalas pesan ini.",
+		"signoff": "Tim {product_name}",
+		"subject": "Pesan dari tim {product_name}"
 	}
 }

@@ -288,6 +288,16 @@ impl AdminApiClient {
         Ok(resp.user)
     }
 
+    pub async fn clear_email_bounce(&self, user_id: &str, reason: &str) -> ApiResult<AdminUser> {
+        let response = self
+            .generated_with_reason(Some(reason))?
+            .clear_admin_user_email_bounce(&snowflake(user_id))
+            .await
+            .map_err(|e| self.generated_error(e))?;
+        let resp: UserMutationResponse = self.generated_value(response.into_inner())?;
+        Ok(resp.user)
+    }
+
     pub async fn clear_user_fields(
         &self,
         user_id: &str,
@@ -457,6 +467,30 @@ impl AdminApiClient {
         Ok(())
     }
 
+    pub async fn send_data_package(
+        &self,
+        user_id: &str,
+    ) -> ApiResult<generated_types::HarvestCreationResponseSchema> {
+        let response = self
+            .generated()
+            .send_admin_user_data_package(&snowflake(user_id))
+            .await
+            .map_err(|e| self.generated_error(e))?;
+        Ok(response.into_inner())
+    }
+
+    pub async fn list_data_packages(
+        &self,
+        user_id: &str,
+    ) -> ApiResult<generated_types::AdminUserDataPackageListResponse> {
+        let response = self
+            .generated()
+            .list_admin_user_data_packages(&snowflake(user_id))
+            .await
+            .map_err(|e| self.generated_error(e))?;
+        Ok(response.into_inner())
+    }
+
     pub async fn create_password_reset_link(
         &self,
         user_id: &str,
@@ -543,6 +577,23 @@ impl AdminApiClient {
             .await
             .map_err(|e| self.generated_error(e))?;
         self.generated_value(response.into_inner())
+    }
+
+    pub async fn show_hidden_messages(
+        &self,
+        user_id: &str,
+        audit_log_reason: Option<&str>,
+    ) -> ApiResult<AdminUser> {
+        let body = serde_json::json!({"content_hidden_since": null});
+        let resp: UserMutationResponse = self
+            .send(
+                Method::PATCH,
+                &format!("/admin/users/{}/restrictions", urlencoding::encode(user_id)),
+                Some(&body),
+                audit_log_reason,
+            )
+            .await?;
+        Ok(resp.user)
     }
 
     pub async fn cancel_bulk_message_deletion(&self, user_id: &str) -> ApiResult<AdminUser> {

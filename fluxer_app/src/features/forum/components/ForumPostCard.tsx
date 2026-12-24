@@ -8,6 +8,7 @@ import {
 } from '@app/features/channel/components/embeds/attachments/AttachmentGridItem';
 import {isMediaAttachment} from '@app/features/channel/components/MessageAttachmentUtils';
 import type {Channel} from '@app/features/channel/models/Channel';
+import {locationTabLinkProps} from '@app/features/desktop_tabs/utils/OpenInLocationTab';
 import Emoji from '@app/features/emoji/state/Emoji';
 import styles from '@app/features/forum/components/Forum.module.css';
 import {ForumPostMenuSheet, openForumPostContextMenu} from '@app/features/forum/components/ForumPostContextMenu';
@@ -43,6 +44,7 @@ import {
 	openThreadFromEvent,
 	preventShiftSelection,
 	type ThreadOpenEvent,
+	threadRoute,
 } from '@app/features/threads/commands/ThreadNavigation';
 import {lastActivityId} from '@app/features/threads/state/ChannelThreads';
 import ThreadMemberships from '@app/features/threads/state/ThreadMemberships';
@@ -254,12 +256,12 @@ export const ForumPostCard = observer(({forum, post, grid}: ForumPostCardProps) 
 				/>
 			) : (
 				<div className={styles.cardMediaPlaceholder} data-flx="forum.forum-post-card.card-media-placeholder">
-					<ChatCircleIcon size={32} data-flx="forum.forum-post-card.chat-circle-icon" />
+					<ChatCircleIcon size={remFromPx(32)} data-flx="forum.forum-post-card.chat-circle-icon" />
 				</div>
 			)}
 			{media?.video && (
 				<span className={styles.cardMediaPlay} data-flx="forum.forum-post-card.card-media-play">
-					<PlayIcon size={20} weight="fill" data-flx="forum.forum-post-card.play-icon" />
+					<PlayIcon size={remFromPx(20)} weight="fill" data-flx="forum.forum-post-card.play-icon" />
 				</span>
 			)}
 		</>
@@ -293,6 +295,7 @@ export const ForumPostCard = observer(({forum, post, grid}: ForumPostCardProps) 
 						aria-current={open ? 'true' : undefined}
 						onMouseDown={preventShiftSelection}
 						onClick={handleOpen}
+						{...locationTabLinkProps(threadRoute(post))}
 						onKeyDown={(event) => {
 							if (event.key === 'Enter' || event.key === ' ') {
 								event.preventDefault();
@@ -313,7 +316,7 @@ export const ForumPostCard = observer(({forum, post, grid}: ForumPostCardProps) 
 									<div className={styles.cardHeader} data-flx="forum.forum-post-card.card-header">
 										{pinned && (
 											<PushPinSimpleIcon
-												size={16}
+												size={remFromPx(16)}
 												weight="fill"
 												aria-label={i18n._(D.PINNED_DESCRIPTOR)}
 												data-flx="forum.forum-post-card.push-pin-simple-icon"
@@ -363,7 +366,7 @@ export const ForumPostCard = observer(({forum, post, grid}: ForumPostCardProps) 
 										/>
 										{media?.video && (
 											<span className={styles.cardMediaPlay} data-flx="forum.forum-post-card.card-media-play--2">
-												<PlayIcon size={16} weight="fill" data-flx="forum.forum-post-card.play-icon--2" />
+												<PlayIcon size={remFromPx(16)} weight="fill" data-flx="forum.forum-post-card.play-icon--2" />
 											</span>
 										)}
 									</div>

@@ -2,11 +2,18 @@
 
 import type {ApiContext} from '@app/api/ApiContext';
 import {buildAdminDownloadUrl} from '@app/api/admin/AdminSignedDownloads';
+import {
+	claimReportReview,
+	clearReportReview,
+	readReportReviewClaims,
+	releaseReportReview,
+} from '@app/api/admin/ReportReviewClaims';
 import type {AdminAuditService} from '@app/api/admin/services/AdminAuditService';
 import {
 	describeReporterNotice,
 	type ReporterResolutionNotifier,
 } from '@app/api/admin/services/ReporterResolutionNotifier';
+import {supportResourcesSentKey} from '@app/api/admin/support/SupportResourcesSent';
 import {
 	type ChannelID,
 	createReportID,
@@ -22,18 +29,19 @@ import {
 	createMessageResponseDataService,
 } from '@app/api/channel/services/message/MessageResponseDataService';
 import {resolveNsfwScopeChannel} from '@app/api/channel/utils/ThreadNsfwScope';
-import type {MessageAttachment} from '@app/api/database/types/MessageTypes';
+import type {MessageAttachment, MessageEmbed} from '@app/api/database/types/MessageTypes';
 import type {IARReportNoteRow} from '@app/api/database/types/ReportTypes';
 import type {GuildRepository} from '@app/api/guild/repositories/GuildRepository';
 import type {IStorageService} from '@app/api/infrastructure/IStorageService';
 import type {UserCacheService} from '@app/api/infrastructure/UserCacheService';
 import {Logger} from '@app/api/Logger';
+import {requireGrantedAdminACLs} from '@app/api/middleware/AdminMiddleware';
 import type {RequestCache} from '@app/api/middleware/RequestCacheMiddleware';
 import {createRequestCache} from '@app/api/middleware/RequestCacheMiddleware';
 import type {Guild} from '@app/api/models/Guild';
 import {describeReportFlowAnswers} from '@app/api/report/flows/ReportFlowRegistry';
 import {findReportReason, listReportReasons} from '@app/api/report/flows/ReportReasonCatalog';
-import type {IARMessageContext, IARSubmission} from '@app/api/report/ReportModels';
+import {type IARMessageContext, type IARSubmission, ReportStatus, ReportType} from '@app/api/report/ReportModels';
 import type {ReportRepository} from '@app/api/report/ReportRepository';
 import type {ReportService} from '@app/api/report/ReportService';
 import {getReportSearchService} from '@app/api/SearchFactory';
@@ -41,6 +49,7 @@ import {isHiddenPartial} from '@app/api/user/ProfileVisibility';
 import {formatUserTag} from '@app/api/user/UserTag';
 import {assertSafeByteSize} from '@app/api/utils/ByteSizeUtils';
 import {AdminACLs} from '@fluxer/constants/src/AdminACLs';
+import {MessageTypes} from '@fluxer/constants/src/ChannelConstants';
 import {DELETED_USER_DISCRIMINATOR, DELETED_USER_USERNAME} from '@fluxer/constants/src/UserConstants';
 import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
 import {FeatureTemporarilyDisabledError} from '@fluxer/errors/src/domains/core/FeatureTemporarilyDisabledError';
@@ -77,12 +86,23 @@ interface AdminReportServiceDeps {
 
 interface StaffReportResolution {
 	adminUserId: UserID;
+	acls: ReadonlySet<string>;
 	publicComment: string | null;
 	auditLogReason: string | null;
 	notifyReporter: boolean;
 	resolution: UpdateReportRequest['resolution'];
 	outcome?: ReportItemOutcome;
 	duplicateOf?: ReportID;
+}
+
+const LEFT_UP_OUTCOMES: ReadonlySet<ReportItemOutcome> = new Set(['no_violation', 'support_offered']);
+
+const SUPPORT_OFFERED_UNFIT_CATEGORIES: ReadonlySet<string> = new Set(['child_safety', 'underage_user']);
+
+export function supportOfferedFits(report: Pick<IARSubmission, 'reportType' | 'category' | 'reason'>): boolean {
+	if (report.reportType === ReportType.GUILD || SUPPORT_OFFERED_UNFIT_CATEGORIES.has(report.category)) return false;
+	const reason = report.reason ? findReportReason(report.reason) : null;
+	return reason === null || reason.key === 'wellbeing_concern' || !reason.highestPriority;
 }
 
 function refuse(path: 'outcome' | 'duplicate_of'): never {
@@ -97,10 +117,11 @@ function staffOutcome(
 	if (resolution !== 'duplicate' && duplicateOf !== undefined) refuse('duplicate_of');
 	switch (resolution) {
 		case 'no_violation':
-			if (outcome !== undefined && outcome !== 'no_violation') refuse('outcome');
-			return 'no_violation';
+			if (outcome === undefined) return 'no_violation';
+			if (!LEFT_UP_OUTCOMES.has(outcome)) refuse('outcome');
+			return outcome;
 		case 'actioned':
-			if (outcome === undefined || outcome === 'no_violation') refuse('outcome');
+			if (outcome === undefined || LEFT_UP_OUTCOMES.has(outcome)) refuse('outcome');
 			return outcome;
 		case 'duplicate':
 			if (outcome !== undefined) refuse('outcome');
@@ -202,11 +223,28 @@ export class AdminReportService {
 		const report = await reportService.getReport(reportId);
 		const requestCache = createRequestCache();
 		const reportLookupCache = createReportLookupCache();
-		const [response, notes] = await Promise.all([
+		const [response, notes, claims] = await Promise.all([
 			this.mapReportToResponse(report, true, requestCache, acls, reportLookupCache),
 			this.deps.reportRepository.listNotes(reportId),
+			readReportReviewClaims(this.deps.apiContext.services.kv, [reportId.toString()]),
 		]);
-		return {...response, notes: notes.map(toReportNoteResponse)};
+		return {...response, notes: notes.map(toReportNoteResponse), review_claim: claims.get(reportId.toString()) ?? null};
+	}
+
+	async claimReview(reportId: ReportID, adminUserId: UserID) {
+		const report = await this.deps.reportService.getReport(reportId);
+		if (report.status !== ReportStatus.PENDING) {
+			throw new ReportAlreadyResolvedError();
+		}
+		const admin = await this.deps.apiContext.services.users.findUniqueAssert(adminUserId);
+		return claimReportReview(this.deps.apiContext.services.kv, reportId.toString(), {
+			id: adminUserId.toString(),
+			tag: formatUserTag(admin),
+		});
+	}
+
+	async releaseReview(reportId: ReportID, adminUserId: UserID) {
+		await releaseReportReview(this.deps.apiContext.services.kv, reportId.toString(), adminUserId.toString());
 	}
 
 	async listNotes(reportId: ReportID): Promise<ReportNoteListResponse> {
@@ -232,6 +270,7 @@ export class AdminReportService {
 		reportId: ReportID,
 		{
 			adminUserId,
+			acls,
 			publicComment,
 			auditLogReason,
 			notifyReporter,
@@ -243,6 +282,7 @@ export class AdminReportService {
 		const {reportService, auditService, reporterResolutionNotifier} = this.deps;
 		const reporterOutcome =
 			staffOutcome(resolution, outcome, duplicateOf) ?? (await this.duplicatedOutcome(reportId, duplicateOf));
+		await this.refuseUnbackedSupportOffered([reportId], reporterOutcome, {acls, duplicateOf});
 		const sentComment = notifyReporter ? publicComment : null;
 		const internalComment = notifyReporter ? null : publicComment;
 		const resolvedReport = await reportService.resolveReport(reportId, adminUserId, sentComment, auditLogReason, {
@@ -250,6 +290,7 @@ export class AdminReportService {
 			resolvedBy: 'staff',
 			reporterOutcome,
 		});
+		await clearReportReview(this.deps.apiContext.services.kv, reportId.toString());
 		const notice = reporterOutcome
 			? await reporterResolutionNotifier.notifyReporterOfResolution(resolvedReport, sentComment, reporterOutcome)
 			: null;
@@ -278,6 +319,33 @@ export class AdminReportService {
 			resolved_at: resolvedReport.resolvedAt?.toISOString() ?? null,
 			public_comment: resolvedReport.publicComment,
 		};
+	}
+
+	private async refuseUnbackedSupportOffered(
+		reportIds: Array<ReportID>,
+		outcome: ReportItemOutcome | null,
+		{acls, duplicateOf}: Pick<StaffReportResolution, 'acls' | 'duplicateOf'>,
+	) {
+		if (outcome !== 'support_offered') return;
+		const original = duplicateOf === undefined ? null : await this.deps.reportService.getReport(duplicateOf);
+		if (original === null) requireGrantedAdminACLs(acls, [AdminACLs.SUPPORT_RESOURCES_SEND]);
+		const reports = (
+			await Promise.all([...new Set(reportIds)].map((reportId) => this.deps.reportRepository.getReport(reportId)))
+		).filter((report): report is IARSubmission => report !== null);
+		if (reports.some((report) => !supportOfferedFits(report))) refuse('outcome');
+		for (const report of reports) {
+			const sent = original
+				? original.reportedUserId !== null && original.reportedUserId === report.reportedUserId
+				: await this.supportSentTo(report.reportedUserId);
+			if (!sent) {
+				throw InputValidationError.fromCode('outcome', ValidationErrorCodes.SUPPORT_RESOURCES_NOT_SENT);
+			}
+		}
+	}
+
+	private async supportSentTo(userId: UserID | null): Promise<boolean> {
+		if (userId === null) return false;
+		return (await this.deps.apiContext.services.cache.get<string>(supportResourcesSentKey(userId))) !== null;
 	}
 
 	private async duplicatedOutcome(
@@ -316,11 +384,17 @@ export class AdminReportService {
 				'Report search index lists reports that are no longer stored, run refresh_search_index reports',
 			);
 		}
-		const reports = await Promise.all(
-			orderedReports.map((report) => this.mapReportToResponse(report, false, requestCache, acls, reportLookupCache)),
-		);
+		const [reports, claims] = await Promise.all([
+			Promise.all(
+				orderedReports.map((report) => this.mapReportToResponse(report, false, requestCache, acls, reportLookupCache)),
+			),
+			readReportReviewClaims(
+				this.deps.apiContext.services.kv,
+				orderedReports.map((report) => report.reportId.toString()),
+			),
+		]);
 		return {
-			reports,
+			reports: reports.map((report) => ({...report, review_claim: claims.get(report.report_id) ?? null})),
 			total,
 			offset: data.offset,
 			limit: data.limit,
@@ -379,11 +453,12 @@ export class AdminReportService {
 	}
 
 	async resolveReports(reportIds: Array<ReportID>, resolution: StaffReportResolution): Promise<ResolveReportsResponse> {
-		staffOutcome(resolution.resolution, resolution.outcome, resolution.duplicateOf);
+		let outcome = staffOutcome(resolution.resolution, resolution.outcome, resolution.duplicateOf);
 		if (resolution.duplicateOf !== undefined) {
 			if (reportIds.includes(resolution.duplicateOf)) refuse('duplicate_of');
-			await this.deps.reportService.getReport(resolution.duplicateOf);
+			outcome = (await this.deps.reportService.getReport(resolution.duplicateOf)).reporterOutcome;
 		}
+		await this.refuseUnbackedSupportOffered(reportIds, outcome, resolution);
 		const results: ResolveReportsResponse['results'] = [];
 		for (const reportId of new Set(reportIds)) {
 			results.push({report_id: reportId.toString(), result: await this.resolveOneOf(reportId, resolution)});
@@ -501,6 +576,7 @@ export class AdminReportService {
 			resolved_at: report.resolvedAt?.toISOString() ?? null,
 			resolved_by_admin_id: report.resolvedByAdminId?.toString() ?? null,
 			public_comment: report.publicComment,
+			reporter_outcome: report.reporterOutcome,
 		};
 		if (!includeContext) {
 			return baseResponse;
@@ -552,8 +628,13 @@ export class AdminReportService {
 		requestCache: RequestCache,
 	): Promise<Map<string, UserPartialResponse>> {
 		const authorIds = [
-			...new Set((report.messageContext ?? []).flatMap((message) => (message.authorId ? [message.authorId] : []))),
-		];
+			...new Set(
+				(report.messageContext ?? []).flatMap((message) => [
+					...(message.authorId ? [message.authorId.toString()] : []),
+					...reportContextMentionIds(message),
+				]),
+			),
+		].map((id) => createUserID(BigInt(id)));
 		if (authorIds.length === 0) {
 			return new Map();
 		}
@@ -744,6 +825,15 @@ export class AdminReportService {
 			missing_attachments: message.missingAttachments
 				.filter((attachment) => attachment.attachment_id != null && attachment.filename)
 				.map(mapMissingAttachmentToResponse),
+			embeds: message.embeds.map(mapReportEmbedText),
+			type: message.type,
+			flags: message.flags,
+			mention_everyone: message.mentionEveryone,
+			mentions: reportContextMentionIds(message).map((id) => {
+				const user = authors.get(id);
+				return {id, username: user?.username ?? null, global_name: user?.global_name ?? null};
+			}),
+			stickers: message.stickers.map((sticker) => ({id: sticker.sticker_id.toString(), name: sticker.name})),
 		};
 	}
 
@@ -930,4 +1020,22 @@ interface UserTagInfo {
 	global_name: string | null;
 	discriminator: string;
 	bot: boolean | null;
+}
+
+function reportContextMentionIds(message: IARMessageContext): Array<string> {
+	if (message.type !== MessageTypes.RECIPIENT_ADD && message.type !== MessageTypes.RECIPIENT_REMOVE) {
+		return [];
+	}
+	return message.mentionUsers.map((id) => id.toString());
+}
+
+function mapReportEmbedText(embed: MessageEmbed) {
+	return {
+		title: embed.title,
+		url: embed.url,
+		description: embed.description,
+		author: embed.author ? {name: embed.author.name} : null,
+		footer: embed.footer ? {text: embed.footer.text} : null,
+		fields: (embed.fields ?? []).map((field) => ({name: field.name, value: field.value, inline: field.inline})),
+	};
 }

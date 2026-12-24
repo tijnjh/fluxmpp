@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import {PublicPortAdminPathMiddleware} from '@app/api/admin/AdminAccessGate';
 import {ProductEventContextMiddleware} from '@app/api/infrastructure/events/ProductEvents';
 import {RequestOutcomeMiddleware} from '@app/api/infrastructure/events/RequestOutcomeCounts';
 import {allowedOriginsForLegacyHost} from '@app/api/instance/LegacyWebOrigins';
@@ -19,6 +20,7 @@ import {RequireClientIpMiddleware} from '@app/api/middleware/RequireClientIpMidd
 import {ServiceMiddleware} from '@app/api/middleware/ServiceMiddleware';
 import {TrustedClientIpHeaderMiddleware} from '@app/api/middleware/TrustedClientIpHeaderMiddleware';
 import {UserMiddleware} from '@app/api/middleware/UserMiddleware';
+import {PUBLIC_STATS_PATH} from '@app/api/public_stats/PublicStatsController';
 import type {HonoApp} from '@app/api/types/HonoEnv';
 import {PeerAddressMiddleware} from '@app/api/utils/RequestClientIp';
 import {embeddedWorkerStalledComponents} from '@app/api/worker/EmbeddedWorker';
@@ -60,6 +62,14 @@ export function configureMiddleware(routes: HonoApp, options: MiddlewarePipeline
 			exposedHeaders: [HttpHeaders.ETAG, HttpHeaders.LAST_MODIFIED],
 		}),
 	);
+	const publicStatsCors = cors({
+		origins: '*',
+		methods: ['GET', 'HEAD'],
+		allowedHeaders: [HttpHeaders.IF_NONE_MATCH, HttpHeaders.IF_MODIFIED_SINCE],
+		exposedHeaders: [HttpHeaders.ETAG, 'Link'],
+	});
+	routes.use(PUBLIC_STATS_PATH, publicStatsCors);
+	routes.use(`${PUBLIC_STATS_PATH}/*`, publicStatsCors);
 	applyMiddlewareStack(routes, {
 		requestId: {},
 		cors: {
@@ -125,6 +135,7 @@ export function configureMiddleware(routes: HonoApp, options: MiddlewarePipeline
 	routes.use(RequireClientIpMiddleware());
 	routes.use(ServiceMiddleware);
 	routes.use(NetworkBlockExemptionMiddleware);
+	routes.use(PublicPortAdminPathMiddleware);
 	routes.use(UserMiddleware);
 	routes.use(DateOfBirthGateMiddleware);
 	routes.use(GuildVisitorRequestContextMiddleware);

@@ -256,13 +256,13 @@ These are the values of the top-level `code`, the `APIErrorCode` schema in the [
 | `IP_BAN_DECLINED` | This IP address cannot be added to the blocklist |
 | `IP_BAN_LINKED_TO_DECISION` | This network block belongs to an enforcement decision |
 | `LOCAL_SIGN_IN_METHOD_REQUIRED` | Add another way to sign in, such as a password or passkey, before you disconnect single sign-on |
+| `MANAGED_ROLE_CANNOT_BE_ASSIGNED` | This role belongs to a bot. It can't be added to or removed from members by hand |
+| `MANAGED_ROLE_CANNOT_BE_DELETED` | This role belongs to a bot. Remove the bot from the community to delete it |
 | `MAX_ACTIVE_THREADS` | This community is at its active thread limit of {count} |
 | `MAX_APPLICATIONS` | You can't have more than {limit} applications |
 | `MAX_BADGES` | The limit is {count} badges |
-| `MAX_BOOKMARKS` | You can't have more than {count} bookmarks |
 | `MAX_CATEGORY_CHANNELS` | You can't have more than {count} category channels |
 | `MAX_EMOJIS` | You can't have more than {count} emojis |
-| `MAX_FAVORITE_MEMES` | You can't have more than {count} saved media items |
 | `MAX_FORUM_TAGS` | This channel is at its tag limit of {count} |
 | `MAX_FRIENDS` | You can't have more than {count} friends |
 | `MAX_GROUP_DMS` | You can't have more than {count} group DMs |
@@ -334,7 +334,7 @@ These are the values of the top-level `code`, the `APIErrorCode` schema in the [
 | `RESOURCE_LOCKED` | This resource is being modified |
 | `RESPONSE_VALIDATION_ERROR` | Response validation failed: {errors} |
 | `SEARCH_INDEX_NOT_READY` | The search index isn't ready yet |
-| `SELF_ASSIGNABLE_ROLES_UNAVAILABLE` | Self-assignable roles aren't available in this community |
+| `SELF_ASSIGNABLE_ROLES_UNAVAILABLE` | The Roles page isn't available in this community |
 | `SERVICE_UNAVAILABLE` | Service unavailable |
 | `SESSION_TOKEN_MISMATCH` | Session token mismatch |
 | `SIGN_IN_CODE_EXPIRED` | This code has expired |
@@ -354,7 +354,6 @@ These are the values of the top-level `code`, the `APIErrorCode` schema in the [
 | `STAGE_UNAVAILABLE` | Stages are unavailable right now. Try again later |
 | `FAVORITE_ITEM_UNAVAILABLE` | The original of this favorite is no longer available |
 | `FAVORITE_FILE_MISMATCH` | That file isn't the one this favorite had |
-| `FAVORITES_UNAVAILABLE` | Favorites isn't available yet |
 | `STREAM_KEY_CHANNEL_MISMATCH` | Stream key channel mismatch |
 | `STREAM_KEY_SCOPE_MISMATCH` | Stream key scope mismatch |
 | `STRIPE_BILLING_CYCLE_CHANGE_NEEDS_RESUBSCRIBE` | A Pix or UPI subscription can't switch between monthly and yearly |
@@ -373,6 +372,8 @@ These are the values of the top-level `code`, the `APIErrorCode` schema in the [
 | `STRIPE_WEBHOOK_SIGNATURE_MISSING` | Stripe webhook signature is missing |
 | `SUDO_MODE_REQUIRED` | Sudo mode is required |
 | `SUDO_SECOND_FACTOR_REQUIRED` | Confirm it's you with your authenticator app, passkey or a backup code |
+| `SUPPORT_RESOURCES_BLOCKED` | This account can't get support messages. It's deleted, a bot or a system account, or direct messages are turned off on this instance |
+| `SUPPORT_RESOURCES_SEND_FAILED` | The support message couldn't be sent. Nothing was changed |
 | `SYNCED_PREFERENCES_CONFLICT` | Your preferences changed on another device |
 | `TAG_ALREADY_TAKEN` | This tag is already taken |
 | `TEMPORARY_INVITE_REQUIRES_PRESENCE` | Temporary invite requires presence |
@@ -520,7 +521,7 @@ These are the values of `code` inside `errors`.
 | `DUPLICATE_FILE_INDEX` | Duplicate file index: {index} |
 | `DUPLICATE_POLL_ANSWER_IDS_NOT_ALLOWED` | You can't pick the same answer twice |
 | `DUPLICATE_RECIPIENTS_NOT_ALLOWED` | Duplicate recipients aren't allowed |
-| `DUPLICATE_SELF_ASSIGNABLE_ROLE` | Each role can only be in one self-assignable role section |
+| `DUPLICATE_SELF_ASSIGNABLE_ROLE` | {role} is already in another section. A role can be in one section |
 | `EMAIL_ALREADY_IN_USE` | Email is already in use |
 | `EMAIL_DELIVERY_REQUIRES_EMAIL_IDENTITY` | Email delivery only works when people sign in with an email |
 | `EMAIL_DOMAIN_CANNOT_RECEIVE_MAIL` | This email domain can't receive mail |
@@ -680,8 +681,8 @@ These are the values of `code` inside `errors`.
 | `ROLE_ICON_AND_EMOJI_EXCLUSIVE` | A role can have an image icon or an emoji, not both |
 | `ROLE_ICON_SOURCE_AND_ICON_EXCLUSIVE` | Set a role icon or copy one from another role, not both |
 | `SEARCH_FILTER_NEEDS_MEMBERSHIP` | Join this community to search by person or mention |
-| `SELF_ASSIGNABLE_ROLE_ABOVE_MODERATOR_ROLES` | Self-assignable roles must be below every role with moderation permissions |
-| `SELF_ASSIGNABLE_ROLE_HAS_ELEVATED_PERMISSIONS` | Roles with moderation or admin permissions can't be self-assignable |
+| `SELF_ASSIGNABLE_ROLE_ABOVE_EDITOR` | You can't add {role} or show its section to more members. It's at or above your highest role |
+| `SELF_ASSIGNABLE_ROLE_MANAGED` | {role} belongs to a bot, so it can't be on the Roles page |
 | `SESSION_TIMEOUT` | Session timed out |
 | `SETUP_TOKEN_INVALID` | That setup token is not correct |
 | `SETUP_TOKEN_REQUIRED` | This instance is not set up yet |
@@ -702,10 +703,13 @@ These are the values of `code` inside `errors`.
 | `SSO_USER_INFO_SIGNED_RESPONSE_UNSUPPORTED` | Your sign-in provider sent your profile in a signed format that Fluxer can't use |
 | `STRING_LENGTH_EXACT` | String must be exactly {length} characters |
 | `STRING_LENGTH_INVALID` | String length must be between {min} and {max} characters |
+| `SUPPORT_RESOURCES_HELPLINE_INVALID` | Choose helplines from the list for this topic and country |
+| `SUPPORT_RESOURCES_NOT_SENT` | Send the reported account a support message with Offer support first. Support offered only works for a day after one is sent |
+| `SUPPORT_RESOURCES_REASON_INVALID` | The message can only say someone was worried when it closes a report or starts from a reported message |
+| `SUPPORT_RESOURCES_REPORT_INVALID` | Only open reports about this account or its messages can be closed with a support message |
 | `SYSTEM_CHANNEL_MUST_BE_IN_GUILD` | System channel must be in this community |
 | `SYSTEM_CHANNEL_MUST_BE_TEXT` | System channel must be a text channel |
 | `TAG_ALREADY_TAKEN` | This tag is already taken |
-| `TAG_STYLE_REQUIRES_EMAIL_SIGN_IN` | Tags are only available when people sign in with email |
 | `THIS_VANITY_URL_IS_ALREADY_TAKEN` | This vanity URL is already taken |
 | `TICKET_ALREADY_COMPLETED` | This ticket has already been completed |
 | `TIMEOUT_CANNOT_EXCEED_365_DAYS` | Timeout can't be longer than {maxDays} days from now |

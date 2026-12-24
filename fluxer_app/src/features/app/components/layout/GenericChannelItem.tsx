@@ -5,6 +5,7 @@ import channelItemStyles from '@app/features/app/components/layout/ChannelItem.m
 import channelItemSurfaceStyles from '@app/features/app/components/layout/ChannelItemSurface.module.css';
 import {DropIndicator} from '@app/features/app/components/layout/DropIndicator';
 import type {ScrollIndicatorSeverity} from '@app/features/app/components/layout/ScrollIndicatorOverlay';
+import {openInLocationTabFromEvent} from '@app/features/desktop_tabs/utils/OpenInLocationTab';
 import {isKeyboardActivationKey} from '@app/features/input/utils/KeyboardUtils';
 import FocusRing from '@app/features/ui/focus_ring/FocusRing';
 import {CaretDownIcon} from '@phosphor-icons/react';
@@ -22,6 +23,7 @@ interface GenericChannelItemProps {
 	isOver?: boolean;
 	dropIndicator?: {position: 'top' | 'bottom'; isValid: boolean} | null;
 	onClick?: () => void;
+	tabRoute?: string | null;
 	onDoubleClick?: (event: React.MouseEvent) => void;
 	onContextMenu?: (event: React.MouseEvent) => void;
 	onKeyDown?: (event: React.KeyboardEvent) => void;
@@ -64,6 +66,7 @@ export const GenericChannelItem = React.forwardRef<HTMLDivElement, GenericChanne
 			isOver,
 			dropIndicator,
 			onClick,
+			tabRoute,
 			onDoubleClick,
 			onContextMenu,
 			onKeyDown,
@@ -138,7 +141,13 @@ export const GenericChannelItem = React.forwardRef<HTMLDivElement, GenericChanne
 						className,
 					)}
 					pressedClassName={pressedClassName ?? channelItemStyles.channelItemPressed}
-					onClick={onClick}
+					onClick={(event: React.MouseEvent) => {
+						if (openInLocationTabFromEvent(event, tabRoute)) return;
+						onClick?.();
+					}}
+					onAuxClick={(event: React.MouseEvent) => {
+						openInLocationTabFromEvent(event, tabRoute);
+					}}
 					onDoubleClick={onDoubleClick}
 					onContextMenu={onContextMenu}
 					onFocus={onFocus}

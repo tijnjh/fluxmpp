@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import Accessibility from '@app/features/accessibility/state/Accessibility';
 import {OutlineFrame} from '@app/features/app/components/layout/OutlineFrame';
 import {
 	getRememberedSkeletonMemberGroups,
@@ -27,7 +26,10 @@ import {
 	MemberListSkeletonRow,
 	MemberListSkeletonVariant,
 } from '@app/features/channel/components/MemberListSkeleton';
-import {MemberListUnavailableFallback} from '@app/features/channel/components/shared/MemberListUnavailableFallback';
+import {
+	MemberListHiddenFallback,
+	MemberListUnavailableFallback,
+} from '@app/features/channel/components/shared/MemberListUnavailableFallback';
 import type {Channel} from '@app/features/channel/models/Channel';
 import type {Guild} from '@app/features/guild/models/Guild';
 import {OFFLINE_DESCRIPTOR, ONLINE_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors';
@@ -60,6 +62,7 @@ import * as PermissionUtils from '@app/features/permissions/utils/PermissionUtil
 import Presence from '@app/features/presence/state/Presence';
 import {getRemScaleForDocument} from '@app/features/theme/layout/RemFromPx';
 import type {ScrollerHandle} from '@app/features/ui/components/Scroller';
+import {useAppRemScale} from '@app/features/ui/hooks/useAppRemScale';
 import {getAppRemScale} from '@app/features/ui/utils/AppZoomUtils';
 import type {User} from '@app/features/user/models/User';
 import Users from '@app/features/user/state/Users';
@@ -283,7 +286,6 @@ const LazyMemberList = observer(function LazyMemberList({guild, channel}: LazyMe
 		? SkeletonMemberSurfaceKind.GUILD_VOICE
 		: SkeletonMemberSurfaceKind.GUILD;
 	const rememberedMemberGroups = getRememberedSkeletonMemberGroups(channel.id, memberSurfaceKind);
-	const zoomLevel = Accessibility.zoomLevel;
 	const layouts = useMemo(() => buildMemberListLayout(groups), [groups]);
 	const groupById = useMemo(() => new Map(groups.map((group) => [group.id, group])), [groups]);
 	const totalRows = useMemo(() => {
@@ -292,7 +294,7 @@ const LazyMemberList = observer(function LazyMemberList({guild, channel}: LazyMe
 		}
 		return memberCount;
 	}, [layouts, memberCount]);
-	const remScale = getAppRemScale();
+	const remScale = useAppRemScale();
 	const scaledMemberItemHeight = MEMBER_LIST_ITEM_HEIGHT_PX * remScale;
 	const scaledGroupHeaderHeight = MEMBER_LIST_GROUP_HEADER_HEIGHT_PX * remScale;
 	const scaledScrollChunk = MEMBER_LIST_SCROLL_CHUNK_PX * remScale;
@@ -304,7 +306,7 @@ const LazyMemberList = observer(function LazyMemberList({guild, channel}: LazyMe
 						headerHeight: scaledGroupHeaderHeight,
 					})
 				: null,
-		[layouts, totalRows, scaledMemberItemHeight, scaledGroupHeaderHeight, zoomLevel],
+		[layouts, totalRows, scaledMemberItemHeight, scaledGroupHeaderHeight],
 	);
 	const contentHeight = useMemo(
 		() => (rowOffsets != null ? rowOffsets[rowOffsets.length - 1]! : Math.max(0, totalRows * scaledMemberItemHeight)),
@@ -399,7 +401,7 @@ const LazyMemberList = observer(function LazyMemberList({guild, channel}: LazyMe
 				subscribe(nextSubscriptionRanges);
 			}
 		},
-		[subscribe, totalRows, rowOffsets, scaledMemberItemHeight, scaledScrollChunk, zoomLevel],
+		[subscribe, totalRows, rowOffsets, scaledMemberItemHeight, scaledScrollChunk],
 	);
 	const flushScrollRangeUpdate = useCallback(() => {
 		scrollFrameRef.current = null;
@@ -508,9 +510,9 @@ const LazyMemberList = observer(function LazyMemberList({guild, channel}: LazyMe
 				identityKey={memberListIdentityKey}
 				data-flx="channel.channel-members.lazy-member-list.member-list-container"
 			>
-				<MemberListUnavailableFallback
-					variant="permission_denied"
-					data-flx="channel.channel-members.lazy-member-list.member-list-unavailable-fallback"
+				<MemberListHiddenFallback
+					channel={channel}
+					data-flx="channel.channel-members.lazy-member-list.member-list-hidden-fallback"
 				/>
 			</MemberListContainer>
 		);

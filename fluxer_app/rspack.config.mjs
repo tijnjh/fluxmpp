@@ -26,6 +26,15 @@ import {
 	BOOT_STATE_FORMAT_META_NAME,
 	bootStatePayloadFormat,
 } from '../fluxer_common/js/fluxer-desktop-ipc/src/BootStateContract.ts';
+import {
+	DESKTOP_GLOBAL_TABS_PAYLOAD_META_NAME,
+	DESKTOP_GLOBAL_TABS_PAYLOAD_META_VALUE,
+	DESKTOP_SHELL_OVERLAY_DOCUMENT,
+	DESKTOP_TABS_PAYLOAD_META_NAME,
+	DESKTOP_TABS_PAYLOAD_META_VALUE,
+	DESKTOP_TABS_RAIL_DOCUMENT,
+	DESKTOP_TABS_STRIP_DOCUMENT,
+} from '../fluxer_common/js/fluxer-desktop-ipc/src/DesktopTabsContract.ts';
 import {getLinguiSwcPluginConfig} from './scripts/build/rspack/lingui.mjs';
 import {staticFilesPlugin} from './scripts/build/rspack/static-files.mjs';
 import {moduleMapPlugin} from './scripts/module-map/index.ts';
@@ -656,7 +665,12 @@ export default () => {
 	return {
 		mode,
 		entry: isDesktopRenderer
-			? {main: path.join(SRC_DIR, 'index.tsx')}
+			? {
+					main: path.join(SRC_DIR, 'index.tsx'),
+					rail: {import: path.join(SRC_DIR, 'rail', 'index.tsx'), runtime: false},
+					overlay: {import: path.join(SRC_DIR, 'shell_overlay', 'index.tsx'), runtime: false},
+					strip: {import: path.join(SRC_DIR, 'tabstrip', 'index.tsx'), runtime: false},
+				}
 			: {
 					main: path.join(SRC_DIR, 'index.tsx'),
 					sw: {import: path.join(SRC_DIR, 'features', 'platform', 'service_worker', 'Worker.ts'), runtime: false},
@@ -726,7 +740,6 @@ export default () => {
 						'@app/features/channel/components/EmojiPicker$',
 						'@app/features/channel/components/StickersPicker$',
 						'@app/features/channel/components/pickers/gif/GifPicker$',
-						'@app/features/channel/components/pickers/memes/MemesPicker$',
 						'@app/features/expressions/components/modals/ExpressionPickerSheet$',
 						'@app/features/ui/action_menu/UserContextMenu$',
 						'@app/features/ui/action_menu/GuildMemberContextMenu$',
@@ -815,6 +828,24 @@ export default () => {
 							},
 						},
 					},
+				},
+				{
+					test: /[\\/]i18n[\\/]locales[\\/][^\\/]+[\\/]messages\.mjs$/,
+					issuer: /[\\/]src[\\/]tabstrip[\\/]StripCatalogs\.ts$/,
+					use: [
+						{
+							loader: path.join(ROOT_DIR, 'scripts/build/rspack/strip-catalog-loader.cjs'),
+							options: {
+								messageModules: [
+									path.join(SRC_DIR, 'tabstrip', 'StripMessages.ts'),
+									path.join(SRC_DIR, 'features', 'desktop_tabs', 'components', 'TabGroupMessages.ts'),
+									path.join(SRC_DIR, 'features', 'desktop_tabs', 'components', 'TabStripMessages.ts'),
+									path.join(SRC_DIR, 'features', 'app', 'components', 'layout', 'DownloadsMessages.ts'),
+									path.join(SRC_DIR, 'features', 'desktop_tabs', 'model', 'NamedTabRoutes.ts'),
+								],
+							},
+						},
+					],
 				},
 				{
 					test: /\.module\.css$/,
@@ -949,11 +980,46 @@ export default () => {
 				hash: isDevelopment,
 				inject: 'body',
 				scriptLoading: 'module',
-				excludeChunks: ['sw'],
+				excludeChunks: ['sw', 'rail', 'overlay', 'strip'],
 				...(isDesktopRenderer
-					? {publicPath: '/', meta: {[BOOT_STATE_FORMAT_META_NAME]: bootStatePayloadFormat(SNAPSHOT_SCHEMA_EPOCH)}}
+					? {
+							publicPath: '/',
+							meta: {
+								[BOOT_STATE_FORMAT_META_NAME]: bootStatePayloadFormat(SNAPSHOT_SCHEMA_EPOCH),
+								[DESKTOP_TABS_PAYLOAD_META_NAME]: DESKTOP_TABS_PAYLOAD_META_VALUE,
+								[DESKTOP_GLOBAL_TABS_PAYLOAD_META_NAME]: DESKTOP_GLOBAL_TABS_PAYLOAD_META_VALUE,
+							},
+						}
 					: {meta: {[APP_SHELL_BUILD_META_NAME]: buildInfo.version}}),
 			}),
+			...(isDesktopRenderer
+				? [
+						new HtmlRspackPlugin({
+							template: path.join(ROOT_DIR, DESKTOP_TABS_RAIL_DOCUMENT),
+							filename: DESKTOP_TABS_RAIL_DOCUMENT,
+							inject: 'body',
+							scriptLoading: 'module',
+							chunks: ['rail'],
+							publicPath: '/',
+						}),
+						new HtmlRspackPlugin({
+							template: path.join(ROOT_DIR, DESKTOP_SHELL_OVERLAY_DOCUMENT),
+							filename: DESKTOP_SHELL_OVERLAY_DOCUMENT,
+							inject: 'body',
+							scriptLoading: 'module',
+							chunks: ['overlay'],
+							publicPath: '/',
+						}),
+						new HtmlRspackPlugin({
+							template: path.join(ROOT_DIR, DESKTOP_TABS_STRIP_DOCUMENT),
+							filename: DESKTOP_TABS_STRIP_DOCUMENT,
+							inject: 'body',
+							scriptLoading: 'module',
+							chunks: ['strip'],
+							publicPath: '/',
+						}),
+					]
+				: []),
 			new CopyRspackPlugin({
 				patterns: [
 					{

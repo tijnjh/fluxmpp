@@ -40,11 +40,11 @@ export const EMAIL_I18N_MESSAGES = {
 	dsa_report_resolved: {
 		subject: 'We reviewed your {product_name} report',
 		intro:
-			"{outcome, select, removed {We removed it because it broke our rules.} restricted {The account broke our rules, and we took action on it. To protect everyone's privacy, we don't share which action.} action_taken {It broke our rules, and we took action. To protect everyone's privacy, we don't share which action.} no_violation {{concern, select, self_harm {Thanks for looking out for them. Our team reviewed it. Talking about feeling low or unsafe doesn't break our rules, so we didn't remove anything, but we may send the person support resources. We never share who sent a report. If you think someone is in immediate danger, contact your local emergency number.} other {Our team reviewed it and found it doesn't go against our rules, so we didn't take action on it. A report can still lead to other steps, such as sending the person support resources. We never share who sent a report.}}} other {We closed your report.}}",
+			"{outcome, select, removed {We removed it because it broke our rules.} restricted {The account broke our rules, and we took action on it. To protect everyone's privacy, we don't share which action.} action_taken {It broke our rules, and we took action. To protect everyone's privacy, we don't share which action.} no_violation {{concern, select, self_harm {Thanks for looking out for them. Our team reviewed it. Talking about feeling low or unsafe doesn't break our rules, so we didn't remove anything, but we may send the person support resources. We never share who sent a report. If you think someone is in immediate danger, contact your local emergency number.} other {Our team reviewed it and found it doesn't go against our rules, so we didn't take action on it. A report can still lead to other steps, such as sending the person support resources. We never share who sent a report.}}} support_offered {{concern, select, self_harm {Thanks for looking out for them. Our team sent them support resources. We didn't remove anything. We never share who sent a report. If you think someone is in immediate danger, contact your local emergency number.} other {Our team sent the person support resources. We didn't remove anything. We never share who sent a report.}}} other {We closed your report.}}",
 		about:
 			'{target, select, message_community {You reported a message in #{channelName} in "{communityName}" on {reportedAt, date, long}.} message_dm {You reported a message in a direct message on {reportedAt, date, long}.} message {You reported a message on {reportedAt, date, long}.} user {You reported the account "{username}" on {reportedAt, date, long}.} community {You reported the community "{communityName}" on {reportedAt, date, long}.} other {You sent us a report on {reportedAt, date, long}.}}',
 		thanks:
-			'{outcome, select, removed {Thanks for reporting it. Reports like yours help keep {product_name} safe for everyone.} restricted {Thanks for reporting it. Reports like yours help keep {product_name} safe for everyone.} action_taken {Thanks for reporting it. Reports like yours help keep {product_name} safe for everyone.} other {Thanks for letting us know. Please keep reporting anything that worries you, even if it turns out to be within our rules.}}',
+			'{outcome, select, removed {Thanks for reporting it. Reports like yours help keep {product_name} safe for everyone.} restricted {Thanks for reporting it. Reports like yours help keep {product_name} safe for everyone.} action_taken {Thanks for reporting it. Reports like yours help keep {product_name} safe for everyone.} support_offered {Thanks for letting us know. Please keep reporting anything that worries you.} other {Thanks for letting us know. Please keep reporting anything that worries you, even if it turns out to be within our rules.}}',
 		report_label: 'Report ID',
 		comment_label: 'Note from our team',
 		note: '{reply, select, yes {If you disagree, reply to this email within 60 days.} other {{appeals_email, select, null {} other {If you disagree, email <mail>{appeals_email}</mail> within 60 days and include the report ID.}}}}{appeals_email, select, null {} other { In the EU, you can also go to a certified <dsa>out-of-court dispute settlement body</dsa> or complain to the Digital Services Coordinator in your country.}}',
@@ -55,7 +55,7 @@ export const EMAIL_I18N_MESSAGES = {
 		subject: 'Your {product_name} code for a DSA report',
 		intro: 'Use this code to send your Digital Services Act report to {product_name}.',
 		expiry: 'This code expires in {minutes, plural, one {# minute} other {# minutes}}.',
-		note: "If you didn't ask for this, you can ignore this email.",
+		note: "If you didn't ask for this, you can ignore this email.\nYou don't need to reply to this email.",
 		signoff: 'The {product_name} safety team',
 		footer_reason:
 			'You received this email because this address was entered on a Digital Services Act report form on {product_name}.',
@@ -64,16 +64,16 @@ export const EMAIL_I18N_MESSAGES = {
 		subject: 'Confirm your new {product_name} email address',
 		intro: 'Enter this code in the app to confirm your new email address.',
 		expiry: 'This code expires in {minutes, plural, one {# minute} other {# minutes}}.',
-		note: "If you didn't ask for this, you can ignore this email.",
+		note: "If you didn't ask for this, you can ignore this email.\nYou don't need to reply to this email.",
 		signoff: 'The {product_name} team',
 		footer_reason:
 			'You received this email because this address was entered as the new email for a {product_name} account.',
 	},
 	email_change_original: {
 		subject: 'Confirm your {product_name} email change',
-		intro: 'To change the email address on your {product_name} account, enter this code in the app.',
+		intro: 'Enter this code in the app to change the email address on your {product_name} account.',
 		expiry: 'This code expires in {minutes, plural, one {# minute} other {# minutes}}.',
-		note: "If you didn't ask for this, change your password now.",
+		note: "If you didn't ask for this, change your password now.\nYou don't need to reply to this email.",
 		signoff: 'The {product_name} team',
 		footer_reason:
 			'You received this email because someone asked to change the email address on your {product_name} account.',
@@ -82,19 +82,19 @@ export const EMAIL_I18N_MESSAGES = {
 		subject: 'Your {product_name} email address was changed',
 		intro: 'The email address on your {product_name} account was changed.',
 		new_email_label: 'New email address',
-		lead: "If you didn't do this, undo the change and secure your account.",
+		lead: "If you didn't do this, click the button below to undo the change and secure your account.",
 		cta: 'Undo and secure my account',
-		note: 'This brings back your previous email address, signs you out everywhere, turns off two-factor authentication and asks you to set a new password.',
+		note: "This brings back your previous email address, signs you out everywhere, turns off two-factor authentication and asks you to set a new password.\nIf you made this change, you don't need to do anything or reply to this email.",
 		signoff: 'The {product_name} safety team',
 		footer_reason:
 			'You received this email because it was the email address on your {product_name} account before the change.',
 	},
 	email_verification: {
 		subject: 'Confirm your {product_name} email address',
-		intro: 'Confirm this email address to finish setting up your {product_name} account.',
+		intro: 'Click the button below to confirm your email address and finish setting up your {product_name} account.',
 		cta: 'Confirm email address',
 		expiry: 'This link expires in 24 hours.',
-		note: "If you didn't create a {product_name} account, you can ignore this email.",
+		note: "If you didn't create a {product_name} account, you can ignore this email.\nYou don't need to reply to this email.",
 		signoff: 'The {product_name} team',
 		footer_reason: 'You received this email because this address was used for a {product_name} account.',
 	},
@@ -102,7 +102,7 @@ export const EMAIL_I18N_MESSAGES = {
 		subject: 'Your {product_name} email confirmation code',
 		intro: 'Enter this code in the app to confirm your email address.',
 		expiry: 'This code expires in {minutes, plural, one {# minute} other {# minutes}}.',
-		note: "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't add this email address to an account, you can ignore this email.",
+		note: "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't add this email address to an account, you can ignore this email.\nYou don't need to reply to this email.",
 		signoff: 'The {product_name} team',
 		footer_reason: 'You received this email because this address was added to a {product_name} account.',
 	},
@@ -172,40 +172,40 @@ export const EMAIL_I18N_MESSAGES = {
 		intro: 'Someone tried to sign in to your {product_name} account from a new IP address.',
 		ip_label: 'IP address',
 		location_label: 'Location',
-		lead: 'If it was you, authorize this IP address.',
+		lead: 'If it was you, click the button below to authorize this IP address and finish signing in.',
 		cta: 'Authorize this IP address',
 		expiry: 'This link expires in 30 minutes.',
-		note: "If it wasn't you, change your password now.",
+		note: "If it wasn't you, change your password now.\nYou don't need to reply to this email.",
 		signoff: 'The {product_name} team',
 		footer_reason:
 			'You received this email because someone tried to sign in to your {product_name} account from a new IP address.',
 	},
 	mfa_backup_codes_view: {
 		subject: 'Confirm access to your {product_name} backup codes',
-		intro: 'To view your {product_name} backup codes, enter this code in the app.',
+		intro: 'Enter this code in the app to view your {product_name} backup codes.',
 		expiry: 'This code expires in {minutes, plural, one {# minute} other {# minutes}}.',
-		note: "If you didn't ask for this, someone may have access to your account. Change your password now.",
+		note: "If you didn't ask for this, someone may have access to your account. Change your password now.\nYou don't need to reply to this email.",
 		signoff: 'The {product_name} team',
 		footer_reason:
 			'You received this email because someone asked to view the backup codes on your {product_name} account.',
 	},
 	password_change_verification: {
 		subject: 'Confirm your {product_name} password change',
-		intro: 'To change your {product_name} password, enter this code in the app.',
+		intro: 'Enter this code in the app to change your {product_name} password.',
 		expiry: 'This code expires in {minutes, plural, one {# minute} other {# minutes}}.',
-		note: "If you didn't ask for this, someone may have access to your account. Change your password now and turn on two-factor authentication.",
+		note: "If you didn't ask for this, someone may have access to your account. Change your password now and turn on two-factor authentication.\nYou don't need to reply to this email.",
 		signoff: 'The {product_name} team',
 		footer_reason:
 			'You received this email because someone asked to change the password on your {product_name} account.',
 	},
 	password_reset: {
 		subject: 'Reset your {product_name} password',
-		intro: 'You asked to reset your {product_name} password.',
+		intro: 'You asked to reset your {product_name} password. Click the button below to set a new one.',
 		ip_label: 'IP address',
 		location_label: 'Location',
 		cta: 'Set a new password',
 		expiry: 'This link expires in 1 hour.',
-		note: "If you didn't ask for this, you can ignore this email.",
+		note: "If you didn't ask for this, you can ignore this email.\nYou don't need to reply to this email.",
 		signoff: 'The {product_name} team',
 		footer_reason: 'You received this email because a password reset was requested for your {product_name} account.',
 	},
@@ -421,7 +421,7 @@ export const EMAIL_I18N_MESSAGES = {
 		subject: 'Your {product_name} confirmation code',
 		intro: "Enter this code in the app to confirm it's you before you change your account.",
 		expiry: 'This code expires in {minutes, plural, one {# minute} other {# minutes}}.',
-		note: "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't ask for it, someone may be using your account. Sign out of every session and check your account security.",
+		note: "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't ask for it, someone may be using your account. Sign out of every session and check your account security.\nYou don't need to reply to this email.",
 		signoff: 'The {product_name} team',
 		footer_reason:
 			'You received this email because a change to your {product_name} account asked for a confirmation code.',
@@ -452,11 +452,11 @@ export const EMAIL_I18N_MESSAGES = {
 	report_resolved: {
 		subject: 'We reviewed your {product_name} report',
 		intro:
-			"{outcome, select, removed {We removed it because it broke our rules.} restricted {The account broke our rules, and we took action on it. To protect everyone's privacy, we don't share which action.} action_taken {It broke our rules, and we took action. To protect everyone's privacy, we don't share which action.} no_violation {{concern, select, self_harm {Thanks for looking out for them. Our team reviewed it. Talking about feeling low or unsafe doesn't break our rules, so we didn't remove anything, but we may send the person support resources. We never share who sent a report. If you think someone is in immediate danger, contact your local emergency number.} other {Our team reviewed it and found it doesn't go against our rules, so we didn't take action on it. A report can still lead to other steps, such as sending the person support resources. We never share who sent a report.}}} other {We closed your report.}}",
+			"{outcome, select, removed {We removed it because it broke our rules.} restricted {The account broke our rules, and we took action on it. To protect everyone's privacy, we don't share which action.} action_taken {It broke our rules, and we took action. To protect everyone's privacy, we don't share which action.} no_violation {{concern, select, self_harm {Thanks for looking out for them. Our team reviewed it. Talking about feeling low or unsafe doesn't break our rules, so we didn't remove anything, but we may send the person support resources. We never share who sent a report. If you think someone is in immediate danger, contact your local emergency number.} other {Our team reviewed it and found it doesn't go against our rules, so we didn't take action on it. A report can still lead to other steps, such as sending the person support resources. We never share who sent a report.}}} support_offered {{concern, select, self_harm {Thanks for looking out for them. Our team sent them support resources. We didn't remove anything. We never share who sent a report. If you think someone is in immediate danger, contact your local emergency number.} other {Our team sent the person support resources. We didn't remove anything. We never share who sent a report.}}} other {We closed your report.}}",
 		about:
 			'{target, select, message_community {You reported a message in #{channelName} in "{communityName}" on {reportedAt, date, long}.} message_dm {You reported a message in a direct message on {reportedAt, date, long}.} message {You reported a message on {reportedAt, date, long}.} user {You reported the account "{username}" on {reportedAt, date, long}.} community {You reported the community "{communityName}" on {reportedAt, date, long}.} other {You sent us a report on {reportedAt, date, long}.}}',
 		thanks:
-			'{outcome, select, removed {Thanks for reporting it. Reports like yours help keep {product_name} safe for everyone.} restricted {Thanks for reporting it. Reports like yours help keep {product_name} safe for everyone.} action_taken {Thanks for reporting it. Reports like yours help keep {product_name} safe for everyone.} other {Thanks for letting us know. Please keep reporting anything that worries you, even if it turns out to be within our rules.}}',
+			'{outcome, select, removed {Thanks for reporting it. Reports like yours help keep {product_name} safe for everyone.} restricted {Thanks for reporting it. Reports like yours help keep {product_name} safe for everyone.} action_taken {Thanks for reporting it. Reports like yours help keep {product_name} safe for everyone.} support_offered {Thanks for letting us know. Please keep reporting anything that worries you.} other {Thanks for letting us know. Please keep reporting anything that worries you, even if it turns out to be within our rules.}}',
 		report_label: 'Report ID',
 		comment_label: 'Note from our team',
 		note: '{reply, select, yes {If you disagree, reply to this email within 60 days.} other {{appeals_email, select, null {} other {If you disagree, email <mail>{appeals_email}</mail> within 60 days and include the report ID.}}}}{appeals_email, select, null {} other { In the EU, you can also go to a certified <dsa>out-of-court dispute settlement body</dsa> or complain to the Digital Services Coordinator in your country.}}',
@@ -466,7 +466,7 @@ export const EMAIL_I18N_MESSAGES = {
 	self_deletion_scheduled: {
 		subject: 'Your {product_name} account will be deleted on {deletionDate, date, long}',
 		intro: "As you asked, we'll delete your {product_name} account on {deletionDate, date, long}.",
-		note: "If you didn't ask for this, sign in before then to cancel it, and change your password.",
+		note: "If you didn't ask for this, sign in before then to cancel it, and change your password.\nIf you did, you don't need to do anything or reply to this email.",
 		signoff: 'The {product_name} team',
 		footer_reason: 'You received this email because you asked to delete your {product_name} account.',
 	},
@@ -476,7 +476,7 @@ export const EMAIL_I18N_MESSAGES = {
 		location_label: 'Requested from',
 		device_label: 'Device',
 		expiry: 'This code expires in {minutes, plural, one {# minute} other {# minutes}}.',
-		note: "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't try to sign in, you can ignore this email.",
+		note: "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't try to sign in, you can ignore this email.\nYou don't need to reply to this email.",
 		signoff: 'The {product_name} team',
 		footer_reason: 'You received this email because someone asked to sign in to {product_name} with this address.',
 	},
@@ -486,9 +486,25 @@ export const EMAIL_I18N_MESSAGES = {
 		location_label: 'Requested from',
 		device_label: 'Device',
 		expiry: 'This code expires in {minutes, plural, one {# minute} other {# minutes}}.',
-		note: "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't try to create an account, you can ignore this email.",
+		note: "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't try to create an account, you can ignore this email.\nYou don't need to reply to this email.",
 		signoff: 'The {product_name} team',
 		footer_reason:
 			'You received this email because someone asked to create a {product_name} account with this address.',
+	},
+	support_resources_dm: {
+		subject: 'A message from the {product_name} team',
+		intro:
+			"{topic, select, suicide_self_harm {Hi {username}. {reason, select, concern {Someone was worried about you and asked us to check in.} other {We wanted to check in with you.}} If things feel hard right now, you don't have to go through it alone.} mental_health {Hi {username}. {reason, select, concern {Someone was worried about you and asked us to check in.} other {We wanted to check in with you.}} If you're having a hard time, talking to someone can help.} eating_disorders {Hi {username}. {reason, select, concern {Someone was worried about you and asked us to check in.} other {We wanted to check in with you.}} If food, eating or how you see your body feels hard right now, there are people who can help.} abuse {Hi {username}. {reason, select, concern {Someone was worried about you and asked us to check in.} other {We wanted to check in with you.}} If someone is hurting you or making you feel unsafe, it's not your fault, and there are people who can help.} child_exploitation {Hi {username}. We wanted to make sure you know where to get help. If someone has pressured you into sending pictures or doing things you didn't want to, it's not your fault. You won't get in trouble for asking for help.} substance_use {Hi {username}. {reason, select, concern {Someone was worried about you and asked us to check in.} other {We wanted to check in with you.}} If drugs or alcohol feel hard to manage, there are people who can help without judging you.} other {Hi {username}. {reason, select, concern {Someone was worried about you and asked us to check in.} other {We wanted to check in with you.}} If things feel hard right now, there are people who can help.}}",
+		helplines_intro: 'Here are some places you can get support:',
+		helpline_line:
+			'**{name}**{phone, select, null {{sms, select, null {} other {: {keyword, select, null {text {sms}} other {text {keyword} to {sms}}}}}} other {: call {phone}{sms, select, null {} other {{keyword, select, null {, or text {sms}} other {, or text {keyword} to {sms}}}}}}}{open, select, always {, 24 hours} null {} other {, {hours}}}. {url}',
+		helpline_link: '**{name}**: {url}',
+		hours_join: '{first} and {second}',
+		hours_every_day: 'every day {time}',
+		hours_to_midnight: '{time} to midnight',
+		emergency:
+			"If you're in immediate danger, call {emergency, select, null {your local emergency number} other {{emergency}}} now.",
+		no_reply: "You don't need to reply to this message.",
+		signoff: 'The {product_name} team',
 	},
 } as const;

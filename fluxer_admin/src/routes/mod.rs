@@ -17,10 +17,12 @@ mod limit_config_actions;
 mod message_actions;
 pub mod messages;
 pub mod registrations;
+mod report_queue;
 pub mod reports;
 pub mod system;
 mod system_actions;
 mod user_actions;
+mod user_support;
 mod user_tabs;
 pub mod users;
 pub mod voice;
@@ -61,8 +63,10 @@ pub fn build_router(config: AdminConfig) -> anyhow::Result<Router> {
     let state = AppState::try_new(config)?;
     let protected = Router::new()
         .merge(users::router())
+        .merge(user_support::router())
         .merge(guilds::router())
         .merge(reports::router())
+        .merge(report_queue::router())
         .merge(bans::router())
         .merge(applications::router())
         .merge(codes::router())

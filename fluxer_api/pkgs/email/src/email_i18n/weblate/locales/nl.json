@@ -38,18 +38,18 @@
 		"about": "{target, select, message_community {Je hebt op {reportedAt, date, long} een bericht gemeld in #{channelName} in \"{communityName}\".} message_dm {Je hebt op {reportedAt, date, long} een bericht in een DM gemeld.} message {Je hebt op {reportedAt, date, long} een bericht gemeld.} user {Je hebt op {reportedAt, date, long} het account \"{username}\" gemeld.} community {Je hebt op {reportedAt, date, long} de community \"{communityName}\" gemeld.} other {Je hebt ons op {reportedAt, date, long} een melding gestuurd.}}",
 		"comment_label": "Opmerking van ons team",
 		"footer_reason": "Je hebt deze e-mail ontvangen omdat je een melding op grond van de Digital Services Act hebt ingediend op {product_name}.",
-		"intro": "{outcome, select, removed {We hebben het verwijderd, omdat het onze regels overtrad.} restricted {Het account overtrad onze regels, en we hebben maatregelen genomen. Om ieders privacy te beschermen, vertellen we niet welke maatregel dat was.} action_taken {Het overtrad onze regels, en we hebben maatregelen genomen. Om ieders privacy te beschermen, vertellen we niet welke maatregel dat was.} no_violation {{concern, select, self_harm {Fijn dat je naar die persoon omkijkt. Ons team heeft het bekeken. Zeggen dat je je somber of onveilig voelt, is niet tegen onze regels, dus we hebben niets verwijderd, maar we kunnen de persoon wel informatie over hulp sturen. We delen nooit wie een melding heeft gedaan. Denk je dat iemand in direct gevaar is? Bel dan het lokale alarmnummer.} other {Ons team heeft het bekeken en vond dat het niet tegen onze regels ingaat, dus we hebben geen maatregelen genomen. Een melding kan wel tot andere stappen leiden, bijvoorbeeld dat we de persoon informatie over hulp sturen. We delen nooit wie een melding heeft gedaan.}}} other {We hebben je melding afgesloten.}}",
+		"intro": "{outcome, select, removed {We hebben het verwijderd, omdat het onze regels overtrad.} restricted {Het account overtrad onze regels, en we hebben maatregelen genomen. Om ieders privacy te beschermen, vertellen we niet welke maatregel dat was.} action_taken {Het overtrad onze regels, en we hebben maatregelen genomen. Om ieders privacy te beschermen, vertellen we niet welke maatregel dat was.} no_violation {{concern, select, self_harm {Fijn dat je naar die persoon omkijkt. Ons team heeft het bekeken. Zeggen dat je je somber of onveilig voelt, is niet tegen onze regels, dus we hebben niets verwijderd, maar we kunnen de persoon wel informatie over hulp sturen. We delen nooit wie een melding heeft gedaan. Denk je dat iemand in direct gevaar is? Bel dan het lokale alarmnummer.} other {Ons team heeft het bekeken en vond dat het niet tegen onze regels ingaat, dus we hebben geen maatregelen genomen. Een melding kan wel tot andere stappen leiden, bijvoorbeeld dat we de persoon informatie over hulp sturen. We delen nooit wie een melding heeft gedaan.}}} support_offered {{concern, select, self_harm {Fijn dat je naar die persoon omkijkt. Ons team heeft de persoon informatie over hulp gestuurd. We hebben niets verwijderd. We delen nooit wie een melding heeft gedaan. Denk je dat iemand in direct gevaar is? Bel dan het lokale alarmnummer.} other {Ons team heeft de persoon informatie over hulp gestuurd. We hebben niets verwijderd. We delen nooit wie een melding heeft gedaan.}}} other {We hebben je melding afgesloten.}}",
 		"note": "{reply, select, yes {Ben je het er niet mee eens? Beantwoord deze e-mail dan binnen 60 dagen.} other {{appeals_email, select, null {} other {Ben je het er niet mee eens? Mail dan binnen 60 dagen naar <mail>{appeals_email}</mail> en vermeld het meldings-ID.}}}}{appeals_email, select, null {} other { In de EU kun je ook naar een gecertificeerd <dsa>orgaan voor buitengerechtelijke geschillenbeslechting</dsa> gaan of een klacht indienen bij de digitaledienstencoördinator in je land.}}",
 		"report_label": "Meldings-ID",
 		"signoff": "Het team van {product_name}",
 		"subject": "We hebben je melding op {product_name} beoordeeld",
-		"thanks": "{outcome, select, removed {Bedankt voor je melding. Meldingen zoals de jouwe helpen {product_name} veilig te houden voor iedereen.} restricted {Bedankt voor je melding. Meldingen zoals de jouwe helpen {product_name} veilig te houden voor iedereen.} action_taken {Bedankt voor je melding. Meldingen zoals de jouwe helpen {product_name} veilig te houden voor iedereen.} other {Bedankt dat je het ons hebt laten weten. Blijf alles melden waar je je zorgen over maakt, ook als blijkt dat het binnen onze regels valt.}}"
+		"thanks": "{outcome, select, removed {Bedankt voor je melding. Meldingen zoals de jouwe helpen {product_name} veilig te houden voor iedereen.} restricted {Bedankt voor je melding. Meldingen zoals de jouwe helpen {product_name} veilig te houden voor iedereen.} action_taken {Bedankt voor je melding. Meldingen zoals de jouwe helpen {product_name} veilig te houden voor iedereen.} support_offered {Bedankt dat je het ons hebt laten weten. Blijf alles melden waar je je zorgen over maakt.} other {Bedankt dat je het ons hebt laten weten. Blijf alles melden waar je je zorgen over maakt, ook als blijkt dat het binnen onze regels valt.}}"
 	},
 	"dsa_report_verification": {
 		"expiry": "Deze code verloopt over {minutes, plural, one {# minuut} other {# minuten}}.",
 		"footer_reason": "Je hebt deze e-mail ontvangen omdat dit adres is ingevoerd op een meldingsformulier op grond van de Digital Services Act op {product_name}.",
 		"intro": "Gebruik deze code om je melding op grond van de Digital Services Act naar {product_name} te sturen.",
-		"note": "Als je hier niet om hebt gevraagd, kun je deze e-mail negeren.",
+		"note": "Als je hier niet om hebt gevraagd, kun je deze e-mail negeren.\nJe hoeft niet op deze e-mail te reageren.",
 		"signoff": "Het veiligheidsteam van {product_name}",
 		"subject": "Je {product_name}-code voor een DSA-melding"
 	},
@@ -57,7 +57,7 @@
 		"expiry": "Deze code verloopt over {minutes, plural, one {# minuut} other {# minuten}}.",
 		"footer_reason": "Je hebt deze e-mail ontvangen omdat dit adres is opgegeven als het nieuwe e-mailadres voor een {product_name}-account.",
 		"intro": "Voer deze code in de app in om je nieuwe e-mailadres te bevestigen.",
-		"note": "Als je hier niet om hebt gevraagd, kun je deze e-mail negeren.",
+		"note": "Als je hier niet om hebt gevraagd, kun je deze e-mail negeren.\nJe hoeft niet op deze e-mail te reageren.",
 		"signoff": "Het team van {product_name}",
 		"subject": "Bevestig je nieuwe e-mailadres voor {product_name}"
 	},
@@ -65,7 +65,7 @@
 		"expiry": "Deze code verloopt over {minutes, plural, one {# minuut} other {# minuten}}.",
 		"footer_reason": "Je hebt deze e-mail ontvangen omdat iemand heeft gevraagd om het e-mailadres van je {product_name}-account te wijzigen.",
 		"intro": "Voer deze code in de app in om het e-mailadres van je {product_name}-account te wijzigen.",
-		"note": "Als je hier niet om hebt gevraagd, wijzig dan nu je wachtwoord.",
+		"note": "Als je hier niet om hebt gevraagd, wijzig dan nu je wachtwoord.\nJe hoeft niet op deze e-mail te reageren.",
 		"signoff": "Het team van {product_name}",
 		"subject": "Bevestig de wijziging van je e-mailadres op {product_name}"
 	},
@@ -73,9 +73,9 @@
 		"cta": "Ongedaan maken en account beveiligen",
 		"footer_reason": "Je hebt deze e-mail ontvangen omdat dit het e-mailadres was van je {product_name}-account vóór de wijziging.",
 		"intro": "Het e-mailadres van je {product_name}-account is gewijzigd.",
-		"lead": "Als jij dit niet was, maak de wijziging dan ongedaan en beveilig je account.",
+		"lead": "Als jij dit niet was, klik dan op de knop hieronder om de wijziging ongedaan te maken en je account te beveiligen.",
 		"new_email_label": "Nieuw e-mailadres",
-		"note": "Hiermee krijg je je vorige e-mailadres terug, word je overal uitgelogd, gaat tweefactorauthenticatie uit en stel je een nieuw wachtwoord in.",
+		"note": "Hiermee krijg je je vorige e-mailadres terug, word je overal uitgelogd, gaat tweefactorauthenticatie uit en stel je een nieuw wachtwoord in.\nHeb je deze wijziging zelf gedaan? Dan hoef je niets te doen en ook niet op deze e-mail te reageren.",
 		"signoff": "Het veiligheidsteam van {product_name}",
 		"subject": "Het e-mailadres van je {product_name}-account is gewijzigd"
 	},
@@ -83,8 +83,8 @@
 		"cta": "E-mailadres bevestigen",
 		"expiry": "Deze link verloopt over 24 uur.",
 		"footer_reason": "Je hebt deze e-mail ontvangen omdat dit adres is gebruikt voor een {product_name}-account.",
-		"intro": "Bevestig dit e-mailadres om het instellen van je {product_name}-account af te ronden.",
-		"note": "Als je geen {product_name}-account hebt aangemaakt, kun je deze e-mail negeren.",
+		"intro": "Klik op de knop hieronder om je e-mailadres te bevestigen en het instellen van je {product_name}-account af te ronden.",
+		"note": "Als je geen {product_name}-account hebt aangemaakt, kun je deze e-mail negeren.\nJe hoeft niet op deze e-mail te reageren.",
 		"signoff": "Het team van {product_name}",
 		"subject": "Bevestig je e-mailadres op {product_name}"
 	},
@@ -92,7 +92,7 @@
 		"expiry": "Deze code verloopt over {minutes, plural, one {# minuut} other {# minuten}}.",
 		"footer_reason": "Je hebt deze e-mail ontvangen omdat dit adres is toegevoegd aan een {product_name}-account.",
 		"intro": "Voer deze code in de app in om je e-mailadres te bevestigen.",
-		"note": "Deel deze code met niemand. Medewerkers van {product_name} zullen er nooit om vragen. Als je dit e-mailadres niet aan een account hebt toegevoegd, kun je deze e-mail negeren.",
+		"note": "Deel deze code met niemand. Medewerkers van {product_name} zullen er nooit om vragen. Als je dit e-mailadres niet aan een account hebt toegevoegd, kun je deze e-mail negeren.\nJe hoeft niet op deze e-mail te reageren.",
 		"signoff": "Het team van {product_name}",
 		"subject": "Je {product_name}-code om je e-mailadres te bevestigen"
 	},
@@ -157,9 +157,9 @@
 		"footer_reason": "Je hebt deze e-mail ontvangen omdat iemand probeerde in te loggen op je {product_name}-account vanaf een nieuw IP-adres.",
 		"intro": "Iemand probeerde in te loggen op je {product_name}-account vanaf een nieuw IP-adres.",
 		"ip_label": "IP-adres",
-		"lead": "Was jij dat? Sta dit IP-adres dan toe.",
+		"lead": "Was jij dat? Klik dan op de knop hieronder om dit IP-adres toe te staan en het inloggen af te ronden.",
 		"location_label": "Locatie",
-		"note": "Was jij het niet? Wijzig dan nu je wachtwoord.",
+		"note": "Was jij het niet? Wijzig dan nu je wachtwoord.\nJe hoeft niet op deze e-mail te reageren.",
 		"signoff": "Het team van {product_name}",
 		"subject": "Sta inloggen bij {product_name} vanaf een nieuw IP-adres toe"
 	},
@@ -167,7 +167,7 @@
 		"expiry": "Deze code verloopt over {minutes, plural, one {# minuut} other {# minuten}}.",
 		"footer_reason": "Je hebt deze e-mail ontvangen omdat iemand heeft gevraagd om de back-upcodes van je {product_name}-account te bekijken.",
 		"intro": "Voer deze code in de app in om je {product_name}-back-upcodes te bekijken.",
-		"note": "Als je hier niet om hebt gevraagd, heeft iemand misschien toegang tot je account. Wijzig nu je wachtwoord.",
+		"note": "Als je hier niet om hebt gevraagd, heeft iemand misschien toegang tot je account. Wijzig nu je wachtwoord.\nJe hoeft niet op deze e-mail te reageren.",
 		"signoff": "Het team van {product_name}",
 		"subject": "Bevestig toegang tot je {product_name}-back-upcodes"
 	},
@@ -175,7 +175,7 @@
 		"expiry": "Deze code verloopt over {minutes, plural, one {# minuut} other {# minuten}}.",
 		"footer_reason": "Je hebt deze e-mail ontvangen omdat iemand heeft gevraagd om het wachtwoord van je {product_name}-account te wijzigen.",
 		"intro": "Voer deze code in de app in om je {product_name}-wachtwoord te wijzigen.",
-		"note": "Als je hier niet om hebt gevraagd, heeft iemand misschien toegang tot je account. Wijzig nu je wachtwoord en zet tweefactorauthenticatie aan.",
+		"note": "Als je hier niet om hebt gevraagd, heeft iemand misschien toegang tot je account. Wijzig nu je wachtwoord en zet tweefactorauthenticatie aan.\nJe hoeft niet op deze e-mail te reageren.",
 		"signoff": "Het team van {product_name}",
 		"subject": "Bevestig de wijziging van je wachtwoord op {product_name}"
 	},
@@ -183,10 +183,10 @@
 		"cta": "Nieuw wachtwoord instellen",
 		"expiry": "Deze link verloopt over 1 uur.",
 		"footer_reason": "Je hebt deze e-mail ontvangen omdat er een wachtwoordreset is aangevraagd voor je {product_name}-account.",
-		"intro": "Je hebt gevraagd om je {product_name}-wachtwoord opnieuw in te stellen.",
+		"intro": "Je hebt gevraagd om je {product_name}-wachtwoord opnieuw in te stellen. Klik op de knop hieronder om een nieuw wachtwoord in te stellen.",
 		"ip_label": "IP-adres",
 		"location_label": "Locatie",
-		"note": "Als je hier niet om hebt gevraagd, kun je deze e-mail negeren.",
+		"note": "Als je hier niet om hebt gevraagd, kun je deze e-mail negeren.\nJe hoeft niet op deze e-mail te reageren.",
 		"signoff": "Het team van {product_name}",
 		"subject": "Stel je {product_name}-wachtwoord opnieuw in"
 	},
@@ -360,7 +360,7 @@
 		"expiry": "Deze code verloopt over {minutes, plural, one {# minuut} other {# minuten}}.",
 		"footer_reason": "Je hebt deze e-mail ontvangen omdat een wijziging aan je {product_name}-account om een bevestigingscode vroeg.",
 		"intro": "Voer deze code in de app in om te bevestigen dat jij het bent voordat je je account wijzigt.",
-		"note": "Deel deze code met niemand. Medewerkers van {product_name} zullen er nooit om vragen. Als je er niet om hebt gevraagd, gebruikt iemand misschien je account. Log overal uit en controleer de beveiliging van je account.",
+		"note": "Deel deze code met niemand. Medewerkers van {product_name} zullen er nooit om vragen. Als je er niet om hebt gevraagd, gebruikt iemand misschien je account. Log overal uit en controleer de beveiliging van je account.\nJe hoeft niet op deze e-mail te reageren.",
 		"signoff": "Het team van {product_name}",
 		"subject": "Je {product_name}-bevestigingscode"
 	},
@@ -390,17 +390,17 @@
 		"about": "{target, select, message_community {Je hebt op {reportedAt, date, long} een bericht gemeld in #{channelName} in \"{communityName}\".} message_dm {Je hebt op {reportedAt, date, long} een bericht in een DM gemeld.} message {Je hebt op {reportedAt, date, long} een bericht gemeld.} user {Je hebt op {reportedAt, date, long} het account \"{username}\" gemeld.} community {Je hebt op {reportedAt, date, long} de community \"{communityName}\" gemeld.} other {Je hebt ons op {reportedAt, date, long} een melding gestuurd.}}",
 		"comment_label": "Opmerking van ons team",
 		"footer_reason": "Je hebt deze e-mail ontvangen omdat je een melding hebt ingediend op {product_name}.",
-		"intro": "{outcome, select, removed {We hebben het verwijderd, omdat het onze regels overtrad.} restricted {Het account overtrad onze regels, en we hebben maatregelen genomen. Om ieders privacy te beschermen, vertellen we niet welke maatregel dat was.} action_taken {Het overtrad onze regels, en we hebben maatregelen genomen. Om ieders privacy te beschermen, vertellen we niet welke maatregel dat was.} no_violation {{concern, select, self_harm {Fijn dat je naar die persoon omkijkt. Ons team heeft het bekeken. Zeggen dat je je somber of onveilig voelt, is niet tegen onze regels, dus we hebben niets verwijderd, maar we kunnen de persoon wel informatie over hulp sturen. We delen nooit wie een melding heeft gedaan. Denk je dat iemand in direct gevaar is? Bel dan het lokale alarmnummer.} other {Ons team heeft het bekeken en vond dat het niet tegen onze regels ingaat, dus we hebben geen maatregelen genomen. Een melding kan wel tot andere stappen leiden, bijvoorbeeld dat we de persoon informatie over hulp sturen. We delen nooit wie een melding heeft gedaan.}}} other {We hebben je melding afgesloten.}}",
+		"intro": "{outcome, select, removed {We hebben het verwijderd, omdat het onze regels overtrad.} restricted {Het account overtrad onze regels, en we hebben maatregelen genomen. Om ieders privacy te beschermen, vertellen we niet welke maatregel dat was.} action_taken {Het overtrad onze regels, en we hebben maatregelen genomen. Om ieders privacy te beschermen, vertellen we niet welke maatregel dat was.} no_violation {{concern, select, self_harm {Fijn dat je naar die persoon omkijkt. Ons team heeft het bekeken. Zeggen dat je je somber of onveilig voelt, is niet tegen onze regels, dus we hebben niets verwijderd, maar we kunnen de persoon wel informatie over hulp sturen. We delen nooit wie een melding heeft gedaan. Denk je dat iemand in direct gevaar is? Bel dan het lokale alarmnummer.} other {Ons team heeft het bekeken en vond dat het niet tegen onze regels ingaat, dus we hebben geen maatregelen genomen. Een melding kan wel tot andere stappen leiden, bijvoorbeeld dat we de persoon informatie over hulp sturen. We delen nooit wie een melding heeft gedaan.}}} support_offered {{concern, select, self_harm {Fijn dat je naar die persoon omkijkt. Ons team heeft de persoon informatie over hulp gestuurd. We hebben niets verwijderd. We delen nooit wie een melding heeft gedaan. Denk je dat iemand in direct gevaar is? Bel dan het lokale alarmnummer.} other {Ons team heeft de persoon informatie over hulp gestuurd. We hebben niets verwijderd. We delen nooit wie een melding heeft gedaan.}}} other {We hebben je melding afgesloten.}}",
 		"note": "{reply, select, yes {Ben je het er niet mee eens? Beantwoord deze e-mail dan binnen 60 dagen.} other {{appeals_email, select, null {} other {Ben je het er niet mee eens? Mail dan binnen 60 dagen naar <mail>{appeals_email}</mail> en vermeld het meldings-ID.}}}}{appeals_email, select, null {} other { In de EU kun je ook naar een gecertificeerd <dsa>orgaan voor buitengerechtelijke geschillenbeslechting</dsa> gaan of een klacht indienen bij de digitaledienstencoördinator in je land.}}",
 		"report_label": "Meldings-ID",
 		"signoff": "Het team van {product_name}",
 		"subject": "We hebben je melding op {product_name} beoordeeld",
-		"thanks": "{outcome, select, removed {Bedankt voor je melding. Meldingen zoals de jouwe helpen {product_name} veilig te houden voor iedereen.} restricted {Bedankt voor je melding. Meldingen zoals de jouwe helpen {product_name} veilig te houden voor iedereen.} action_taken {Bedankt voor je melding. Meldingen zoals de jouwe helpen {product_name} veilig te houden voor iedereen.} other {Bedankt dat je het ons hebt laten weten. Blijf alles melden waar je je zorgen over maakt, ook als blijkt dat het binnen onze regels valt.}}"
+		"thanks": "{outcome, select, removed {Bedankt voor je melding. Meldingen zoals de jouwe helpen {product_name} veilig te houden voor iedereen.} restricted {Bedankt voor je melding. Meldingen zoals de jouwe helpen {product_name} veilig te houden voor iedereen.} action_taken {Bedankt voor je melding. Meldingen zoals de jouwe helpen {product_name} veilig te houden voor iedereen.} support_offered {Bedankt dat je het ons hebt laten weten. Blijf alles melden waar je je zorgen over maakt.} other {Bedankt dat je het ons hebt laten weten. Blijf alles melden waar je je zorgen over maakt, ook als blijkt dat het binnen onze regels valt.}}"
 	},
 	"self_deletion_scheduled": {
 		"footer_reason": "Je hebt deze e-mail ontvangen omdat je hebt verzocht om je {product_name}-account te verwijderen.",
 		"intro": "Zoals je hebt gevraagd, verwijderen we je {product_name}-account op {deletionDate, date, long}.",
-		"note": "Als je hier niet om hebt gevraagd, log dan vóór die datum in om het te annuleren en wijzig je wachtwoord.",
+		"note": "Als je hier niet om hebt gevraagd, log dan vóór die datum in om het te annuleren en wijzig je wachtwoord.\nHeb je hier wel om gevraagd? Dan hoef je niets te doen en ook niet op deze e-mail te reageren.",
 		"signoff": "Het team van {product_name}",
 		"subject": "Je {product_name}-account wordt verwijderd op {deletionDate, date, long}"
 	},
@@ -410,7 +410,7 @@
 		"footer_reason": "Je hebt deze e-mail ontvangen omdat iemand heeft gevraagd om in te loggen op {product_name} met dit adres.",
 		"intro": "Gebruik deze code om in te loggen bij {product_name}.",
 		"location_label": "Aangevraagd vanaf",
-		"note": "Deel deze code met niemand. Medewerkers van {product_name} zullen er nooit om vragen. Als je niet hebt geprobeerd in te loggen, kun je deze e-mail negeren.",
+		"note": "Deel deze code met niemand. Medewerkers van {product_name} zullen er nooit om vragen. Als je niet hebt geprobeerd in te loggen, kun je deze e-mail negeren.\nJe hoeft niet op deze e-mail te reageren.",
 		"signoff": "Het team van {product_name}",
 		"subject": "Je {product_name}-inlogcode"
 	},
@@ -420,8 +420,21 @@
 		"footer_reason": "Je hebt deze e-mail ontvangen omdat iemand heeft gevraagd om een {product_name}-account aan te maken met dit adres.",
 		"intro": "Gebruik deze code om het aanmaken van je {product_name}-account af te ronden.",
 		"location_label": "Aangevraagd vanaf",
-		"note": "Deel deze code met niemand. Medewerkers van {product_name} zullen er nooit om vragen. Als je niet hebt geprobeerd een account aan te maken, kun je deze e-mail negeren.",
+		"note": "Deel deze code met niemand. Medewerkers van {product_name} zullen er nooit om vragen. Als je niet hebt geprobeerd een account aan te maken, kun je deze e-mail negeren.\nJe hoeft niet op deze e-mail te reageren.",
 		"signoff": "Het team van {product_name}",
 		"subject": "Je {product_name}-registratiecode"
+	},
+	"support_resources_dm": {
+		"emergency": "Ben je in direct gevaar, bel dan nu {emergency, select, null {je lokale alarmnummer} other {{emergency}}}.",
+		"helpline_line": "**{name}**{phone, select, null {{sms, select, null {} other {: {keyword, select, null {sms {sms}} other {sms {keyword} naar {sms}}}}}} other {: bel {phone}{sms, select, null {} other {{keyword, select, null { of sms {sms}} other { of sms {keyword} naar {sms}}}}}}}{open, select, always {, 24 uur per dag} null {} other {, {hours}}}. {url}",
+		"helpline_link": "**{name}**: {url}",
+		"helplines_intro": "Hier kun je steun krijgen:",
+		"hours_every_day": "elke dag {time}",
+		"hours_join": "{first} en {second}",
+		"hours_to_midnight": "{time} tot middernacht",
+		"intro": "{topic, select, suicide_self_harm {Hoi {username}. {reason, select, concern {Iemand maakte zich zorgen om je en vroeg ons om even contact met je op te nemen.} other {We wilden even horen hoe het met je gaat.}} Als het nu zwaar voor je is, hoef je er niet alleen doorheen.} mental_health {Hoi {username}. {reason, select, concern {Iemand maakte zich zorgen om je en vroeg ons om even contact met je op te nemen.} other {We wilden even horen hoe het met je gaat.}} Als je het moeilijk hebt, kan praten met iemand helpen.} eating_disorders {Hoi {username}. {reason, select, concern {Iemand maakte zich zorgen om je en vroeg ons om even contact met je op te nemen.} other {We wilden even horen hoe het met je gaat.}} Als eten, of hoe je naar je lichaam kijkt, nu zwaar voor je is, zijn er mensen die kunnen helpen.} abuse {Hoi {username}. {reason, select, concern {Iemand maakte zich zorgen om je en vroeg ons om even contact met je op te nemen.} other {We wilden even horen hoe het met je gaat.}} Als iemand je pijn doet of je een onveilig gevoel geeft, is dat niet jouw schuld, en er zijn mensen die kunnen helpen.} child_exploitation {Hoi {username}. We willen je laten weten waar je hulp kunt krijgen. Als iemand je onder druk heeft gezet om foto’s te sturen of dingen te doen die je niet wilde, is dat niet jouw schuld. Je komt niet in de problemen als je om hulp vraagt.} substance_use {Hoi {username}. {reason, select, concern {Iemand maakte zich zorgen om je en vroeg ons om even contact met je op te nemen.} other {We wilden even horen hoe het met je gaat.}} Als je moeite hebt met drugs of alcohol, zijn er mensen die je kunnen helpen zonder je te veroordelen.} other {Hoi {username}. {reason, select, concern {Iemand maakte zich zorgen om je en vroeg ons om even contact met je op te nemen.} other {We wilden even horen hoe het met je gaat.}} Als het nu zwaar voor je is, zijn er mensen die kunnen helpen.}}",
+		"no_reply": "Je hoeft niet op dit bericht te reageren.",
+		"signoff": "Het team van {product_name}",
+		"subject": "Een bericht van het team van {product_name}"
 	}
 }
