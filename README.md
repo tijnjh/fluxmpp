@@ -33,7 +33,7 @@ the fluxer interface does not change. an in-page fluxer instance ([LocalInstance
 - shared history: each browser uploads the text it decrypted, encrypted, to your own server, so a new login can read messages that were sent before it existed
 - status toast: a small toast at the top shows when you are offline or not connected, and what runs in the background (syncing missed messages, encryption keys, history backup). it floats over the page, so nothing moves. tap it to put it away: progress stays away until the work is done, and a new problem shows again
 - clear notices when a message cannot be decrypted: what happened, whose side the problem is on, and what to do
-- missed messages are fetched and decrypted when you open the tab again or reconnect
+- missed direct messages are fetched and decrypted when you open the tab again or reconnect. a room is only fetched when you open it, so it shows no unread mark for what was said while you were away
 - history shows while it loads: messages come in one by one, from the oldest to the newest
 - Read receipts (XEP-0333) in direct chats and rooms. Marking a chat read shares the message ID with the chat outside OMEMO encryption.
 - names in rooms work as in gajim: type `@` and choose a person, and only their name goes in the message. a message with your nickname in it stands out, and shows a number on the room

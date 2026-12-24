@@ -149,6 +149,8 @@ export class XmppSession {
 	private readonly firstSeen = new Map<string, number>();
 	/** what we sent to rooms, whose echo fluxer must not get as a second message */
 	private readonly sentToRooms = new Set<string>();
+	/** rooms whose messages fluxer has asked for, so it holds them and they must have no holes */
+	private readonly openedRooms = new Set<string>();
 	private readonly started = Date.now();
 	private readonly lifecycle = new AbortController();
 	private heartbeat?: ReturnType<typeof setInterval>;
@@ -425,7 +427,8 @@ export class XmppSession {
 		try {
 			if (!this.omemo) await this.enqueue(() => this.startOmemo());
 			// No "with" filter on the account archive, so new correspondents are included.
-			const chats = ['', ...this.rooms.joinedJids()];
+			// a room is only fetched once it was opened. the others load when you open them
+			const chats = ['', ...this.rooms.joinedJids().filter((jid) => this.openedRooms.has(jid))];
 			const failed: Array<string> = [];
 			for (const [index, jid] of chats.entries()) {
 				if (!this.ready || !this.listeners.size) return;
@@ -957,6 +960,13 @@ export class XmppSession {
 		const jid = jidOfChannel(channelId);
 		if (!jid) return [];
 		const room = this.rooms.has(jid);
+		// what the room misses is fetched from here on. a page of the newest messages starts over,
+		// an older page must not skip over a hole that is not fetched yet
+		if (room && ((!page.before && !page.after && !page.around) || !this.openedRooms.has(jid))) {
+			// the time first, so a sync that runs now does not start from an old one
+			await this.kv.set(`archive-sync:${jid}`, Date.now());
+			this.openedRooms.add(jid);
+		}
 		const limit = Math.min(Math.max(page.limit, 1), 100);
 		const timeOf = (id: string) => snowflakeToDate(BigInt(id)).toISOString();
 		const newer = (a: {id: string}, b: string) => BigInt(a.id) > BigInt(b);
