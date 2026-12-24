@@ -13,6 +13,9 @@ ask a Fluxer server is answered inside the page.
 - `src/xmpp/XmppSession.ts` is one XMPP account as Fluxer data and events: the roster becomes users
   and friends, each contact a direct message channel, chat messages `MESSAGE_CREATE`, chat states
   `TYPING_START`, presence `PRESENCE_UPDATE`, and history comes from the archive (XEP-0313).
+- `src/xmpp/Revisions.ts` is edits and deletions: an edit (XEP-0308) or a deletion (XEP-0424, XEP-0425) is a
+  message of its own, kept by the id it names until the message it changes is here, and only taken from
+  the one who sent that message, or from the room when a moderator deletes it.
 - `src/xmpp/Rooms.ts` is group chats (XEP-0045) as communities: each joined room is a community with
   one `chat` channel, its occupants are the members (answering the member list of gateway op 14),
   and the rooms to join come from the bookmarks of the account (XEP-0402). Creating a community makes
@@ -78,7 +81,7 @@ one of them. Running the earlier client as the other one (its WebSocket field se
 ## Cut so far
 
 - UI that needs the Fluxer server is commented out, with an `fluxmpp:` comment that says why: favorites,
-  pins, search, forward, edit and delete of messages, friend requests, notes, status, saved media,
+  pins, search, forward, friend requests, notes, status, saved media,
   stickers, GIFs, group chats, calls and the settings that go with them. Long upstream lists use a
   small set of names instead: `SETTINGS_WITHOUT_EFFECT` and `ACTIONS_WITHOUT_EFFECT`.
 - Settings and mutes are kept per account in this browser (`src/xmpp/Settings.ts`), not on a server.

@@ -314,15 +314,16 @@ function getMessagePermissionsForChannel(message: Message, channel: Channel): Me
 	const shouldRenderSuppressEmbeds =
 		message.isUserMessage() && canSuppressEmbeds && (isEmbedsSuppressed(message) || message.embeds.length > 0);
 	const isThread = channel.isThread();
-	// fluxmpp: a sent message can not be edited, deleted, pinned, forwarded or made a thread of over xmpp
+	// fluxmpp: a sent message can not be pinned, forwarded or made a thread of over xmpp
 	return {
 		channel,
 		isDM,
 		canSendMessages,
 		canAddReactions: canAddReactions && (!isThread || canWriteInThread(channel, 'react')),
-		canEditMessage: false && canEditMessageInChannel && editDenial === null,
-		editBlock: null, // isMessageEditBlock(editDenial) ? editDenial : null,
-		canDeleteMessage: false && canDeleteMessage,
+		// fluxmpp: the text of a file message is its link, so editing it would drop the file
+		canEditMessage: canEditMessageInChannel && editDenial === null && message.attachments.length === 0,
+		editBlock: isMessageEditBlock(editDenial) ? editDenial : null,
+		canDeleteMessage,
 		canDeleteAttachment: false && canDeleteAttachment,
 		canPinMessage: false && canPinMessage && (!isThread || canWriteInThread(channel, 'pin')),
 		canForwardMessage: false && canForwardMessage,

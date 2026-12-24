@@ -438,11 +438,7 @@ function withBrowserReservedDefaultsCleared(configs: ReadonlyArray<KeybindConfig
 
 // fluxmpp: nothing answers these keys here
 const ACTIONS_WITHOUT_EFFECT: ReadonlySet<KeybindCommand> = new Set<KeybindCommand>([
-	'message_edit',
-	'message_delete',
 	'message_pin',
-	'message_edit_prev',
-	'message_edit_next',
 	'message_forward',
 	'message_mark_unread',
 	'message_bookmark',

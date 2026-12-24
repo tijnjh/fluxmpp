@@ -39,13 +39,14 @@ the fluxer interface does not change. an in-page fluxer instance ([LocalInstance
 - names in rooms work as in gajim: type `@` and choose a person, and only their name goes in the message. a message with your nickname in it stands out, and shows a number on the room
 - plain-text quotes that you can edit before you send them. in a room, the quote says who wrote it
 - Unicode reactions (XEP-0444). Reaction emoji travel outside OMEMO encryption.
+- edit (XEP-0308) and delete (XEP-0424) your own messages, and see the edits and deletions of others, also the ones a room moderator makes (XEP-0425). a delete asks other apps to hide the message: an app without support still shows it, and the archive of the server may keep it. a file message can be deleted but not edited
 - files: HTTP upload (XEP-0363), encrypted files (`aesgcm://`, XEP-0454), and inline images
 - profile pictures (XEP-0084, XEP-0153)
 - on iOS: haptic feedback on taps, and a layout that fits the keyboard
 
 ## what does not work yet
 
-- edits and deletes are not sent over XMPP
+- deleting the messages of others as a room moderator
 - voice and video calls
 - fluxer-only features such as forwarding, threads, publishing and the notification inbox are turned off
 

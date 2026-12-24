@@ -69,7 +69,7 @@ const SETTINGS_WITHOUT_EFFECT: ReadonlySet<string> = new Set([
 	'keybinds-ptt',
 	'keybinds-mute',
 	'keybinds-deafen',
-	// no blocked people, and no message can be edited
+	// no blocked people, and a file message can not be edited
 	'advanced-hide-blocked-messages',
 	'chat-settings-keep-attachments-on-empty-edit',
 	// files go up when you send them, and there is no inbox

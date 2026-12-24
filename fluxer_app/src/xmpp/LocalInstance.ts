@@ -279,6 +279,31 @@ const routes: Array<[string, RegExp, Handler]> = [
 			}
 		}),
 	],
+	[
+		'PATCH',
+		/^\/api\/channels\/(\d+)\/messages\/(\d+)$/,
+		authed(async (session, request, [, channelId = '', messageId = '']) => {
+			const {content} = (await request.json()) as {content?: string | null};
+			try {
+				if (!content?.trim()) throw new Error('a message can not be empty, delete it instead');
+				return json(await session.editMessage(channelId, messageId, content));
+			} catch (error) {
+				return json({code: sendFailureOf(error, 'MESSAGE_EDIT_FAILED'), message: reasonOf(error)}, 400);
+			}
+		}),
+	],
+	[
+		'DELETE',
+		/^\/api\/channels\/(\d+)\/messages\/(\d+)$/,
+		authed(async (session, _request, [, channelId = '', messageId = '']) => {
+			try {
+				await session.deleteMessage(channelId, messageId);
+				return new Response(null, {status: 204});
+			} catch (error) {
+				return json({code: 'MESSAGE_DELETE_FAILED', message: reasonOf(error)}, 400);
+			}
+		}),
+	],
 	// a room is a community: making one makes a room, its address is its invite, leaving leaves it
 	[
 		'POST',
