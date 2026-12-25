@@ -16,6 +16,11 @@ ask a Fluxer server is answered inside the page.
 - `src/xmpp/Revisions.ts` is edits and deletions: an edit (XEP-0308) or a deletion (XEP-0424, XEP-0425) is a
   message of its own, kept by the id it names until the message it changes is here, and only taken from
   the one who sent that message, or from the room when a moderator deletes it.
+- `src/xmpp/Replies.ts` is replies (XEP-0461). a reply repeats the answered message as a quote in its
+  body, marked as a fallback (XEP-0428), for apps that do not know replies. the quote is left out when
+  the answered message can be shown, and stays when it is not here, so it always shows once.
+- `src/xmpp/ReadPositions.ts` is how far each chat was read, kept in the browser and shared with other
+  devices through a private PEP node (XEP-0490).
 - `src/xmpp/Rooms.ts` is group chats (XEP-0045) as communities: each joined room is a community with
   one `chat` channel, its occupants are the members (answering the member list of gateway op 14),
   and the rooms to join come from the bookmarks of the account (XEP-0402). Creating a community makes
@@ -65,8 +70,14 @@ fluxer_app/fluxmpp/setup.sh
 cd fluxer_app && FLUXER_APP_DEV_PORT=5173 ./node_modules/.bin/rspack serve --mode development
 ```
 
-Sign in with a JID in the email field. Direct messages and rooms work, with OMEMO, profile pictures
-files and reactions. To answer a message you quote it: the reply logic of Fluxer is off.
+Sign in with a JID in the email field. Direct messages and rooms work, with OMEMO, profile pictures,
+files, reactions and replies.
+
+The tests need only Node, and the Cloudflare build (`fluxmpp/build.sh`) runs them before it builds:
+
+```sh
+cd fluxer_app && node --test 'src/**/*.test.mjs'
+```
 
 ## Debug against a local server
 

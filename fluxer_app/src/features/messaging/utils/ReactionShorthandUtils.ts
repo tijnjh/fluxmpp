@@ -4,6 +4,7 @@ import type {Channel} from '@app/features/channel/models/Channel';
 import type {FlatEmoji} from '@app/features/emoji/types/EmojiTypes';
 import {getSkinTonedSurrogate} from '@app/features/expressions/utils/SkinToneUtils';
 import UnicodeEmojis from '@app/features/expressions/utils/UnicodeEmojis';
+import MessageReply from '@app/features/messaging/state/MessageReply';
 import Messages from '@app/features/messaging/state/MessagingMessages';
 import type {ReactionEmoji} from '@app/features/messaging/utils/ReactionUtils';
 import {resolveTypedEmojiToken} from '@app/features/messaging/utils/TypedEmojiShortcodeUtils';
@@ -51,6 +52,10 @@ export function parseReactionShorthand(
 }
 
 export function getReactionShorthandTargetId(channelId: string): string | null {
+	const reply = MessageReply.getReplyingMessage(channelId);
+	if (reply !== null) {
+		return reply.messageId;
+	}
 	const messages = Messages.getMessages(channelId).toArray();
 	return messages[messages.length - 1]?.id ?? null;
 }

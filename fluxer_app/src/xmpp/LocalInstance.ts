@@ -92,6 +92,13 @@ const reasonOf = (error: unknown) => (error instanceof Error ? error.message : S
 
 const sendFailureOf = (error: unknown, code: string) => (error instanceof KeysOffError ? 'ENCRYPTION_KEYS_OFF' : code);
 
+/** what fluxer posts to send a message */
+type SendPayload = {content?: string; nonce?: string; message_reference?: {message_id?: string; type?: number}};
+
+/** the message a new one replies to. type 1 is a forward, which is not one */
+const answeredBy = ({message_reference: reference}: SendPayload) =>
+	reference?.type === 1 ? undefined : reference?.message_id;
+
 /** a form error fluxer shows under the field it names */
 const formError = (path: string, message: string) =>
 	json({code: 'INVALID_FORM_BODY', message, errors: [{path, code: 'INVALID_FORM_BODY', message}]}, 400);
@@ -120,12 +127,9 @@ const routes: Array<[string, RegExp, Handler]> = [
 		authed(async (session, request) => {
 			const {read_states: entries} = (await request.json()) as {read_states: ReadStateAckRequestEntry[]};
 			const {default: Relationships} = await import('@app/features/relationship/state/Relationships');
+			const blocked = (id: string) => Relationships.isBlocked(id);
 			await Promise.all(
-				entries.map((entry) =>
-					entry.manual
-						? undefined
-						: session.markDisplayed(entry.channel_id, entry.message_id, (id) => Relationships.isBlocked(id)),
-				),
+				entries.map((entry) => session.acknowledge(entry.channel_id, entry.message_id, entry.manual === true, blocked)),
 			);
 			return json({
 				read_states: entries.map((entry) => ({
@@ -258,22 +262,20 @@ const routes: Array<[string, RegExp, Handler]> = [
 			// files come as multipart: the message in payload_json and each file as files[n]
 			if (request.headers.get('content-type')?.includes('multipart/form-data')) {
 				const form = await request.formData();
-				const payload = JSON.parse(String(form.get('payload_json') ?? '{}')) as {
-					content?: string;
-					nonce?: string;
-				};
+				const payload = JSON.parse(String(form.get('payload_json') ?? '{}')) as SendPayload;
 				const files = [...form.entries()].flatMap(([name, value]) =>
 					name.startsWith('files[') && value instanceof File ? [value] : [],
 				);
 				try {
-					return json(await session.sendFiles(channelId, files, payload.content ?? '', payload.nonce));
+					const {content = '', nonce} = payload;
+					return json(await session.sendFiles(channelId, files, content, nonce, answeredBy(payload)));
 				} catch (error) {
 					return json({code: sendFailureOf(error, 'FILE_UPLOAD_FAILED'), message: reasonOf(error)}, 400);
 				}
 			}
-			const body = (await request.json()) as {content?: string; nonce?: string};
+			const body = (await request.json()) as SendPayload;
 			try {
-				return json(await session.sendMessage(channelId, body.content ?? '', body.nonce));
+				return json(await session.sendMessage(channelId, body.content ?? '', body.nonce, answeredBy(body)));
 			} catch (error) {
 				return json({code: sendFailureOf(error, 'MESSAGE_SEND_FAILED'), message: reasonOf(error)}, 400);
 			}

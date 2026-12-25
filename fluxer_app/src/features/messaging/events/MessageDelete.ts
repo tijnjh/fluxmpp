@@ -8,6 +8,7 @@ import type {GatewayHandlerContext} from '@app/features/gateway/events/EventRout
 import MessagePollVotes from '@app/features/messaging/state/MessagePollVotes';
 import MessageReactions from '@app/features/messaging/state/MessageReactions';
 import MessageReferences from '@app/features/messaging/state/MessageReferences';
+import MessageReply from '@app/features/messaging/state/MessageReply';
 import Messages from '@app/features/messaging/state/MessagingMessages';
 import SavedMessageState from '@app/features/messaging/state/SavedMessageState';
 import MentionFeed from '@app/features/notification/state/MentionFeed';
@@ -30,6 +31,7 @@ export function handleMessageDelete(data: MessageDeletePayload, _context: Gatewa
 	MessageReferences.handleMessageDelete(data.channel_id, data.id);
 	MessageReactions.handleMessageDelete(data.id);
 	MessagePollVotes.handleMessageDelete(data.id);
+	MessageReply.handleMessageDelete(data.channel_id, data.id);
 	ReadStates.handleMessageDelete({channelId: data.channel_id});
 	MentionFeed.handleMessageDelete(data.id);
 	Notification.handleMessageDelete({channelId: data.channel_id});

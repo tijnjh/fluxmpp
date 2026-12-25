@@ -20,7 +20,11 @@ import {modal, push as pushModal} from '@app/features/ui/commands/ModalCommands'
 import Users from '@app/features/user/state/Users';
 import {MessageStates, MessageTypes, Permissions} from '@fluxer/constants/src/ChannelConstants';
 import {CHANNEL_RATE_LIMIT_PER_USER_MAX} from '@fluxer/constants/src/LimitConstants';
-import type {MessageAttachment, MessageStickerItem} from '@fluxer/schema/src/domains/message/MessageResponseSchemas';
+import type {
+	AllowedMentions,
+	MessageAttachment,
+	MessageStickerItem,
+} from '@fluxer/schema/src/domains/message/MessageResponseSchemas';
 import type {MessageCreatePoll} from '@fluxer/schema/src/domains/message/PollSchemas';
 import * as SnowflakeUtils from '@fluxer/snowflake/src/SnowflakeUtils';
 import {useLingui} from '@lingui/react/macro';
@@ -29,6 +33,8 @@ import {useCallback} from 'react';
 interface UseMessageSubmissionOptions {
 	accountKey: string | null;
 	channel: Channel | null;
+	referencedMessage: Message | null;
+	replyingMessage: {messageId: string; mentioning: boolean} | null;
 	clearSegments?: () => void;
 }
 
@@ -84,7 +90,12 @@ function settlePendingSend(
 		});
 }
 
-export const useMessageSubmission = ({accountKey, channel}: UseMessageSubmissionOptions) => {
+export const useMessageSubmission = ({
+	accountKey,
+	channel,
+	referencedMessage,
+	replyingMessage,
+}: UseMessageSubmissionOptions) => {
 	const {i18n} = useLingui();
 	const sendMessage = useCallback(
 		(
@@ -104,32 +115,48 @@ export const useMessageSubmission = ({accountKey, channel}: UseMessageSubmission
 			if (isBlockedBySlowmode(channel)) return false;
 			const nonce = SnowflakeUtils.fromTimestamp(Date.now());
 			if (!MessageCommands.reserveSend(channel.id, nonce)) return false;
+			const messageReference = MessageSubmitUtils.prepareMessageReference(channel.id, referencedMessage);
 			RollingTypingSender.handleOwnMessageSent(channel.id);
 			DraftCommands.deleteDraft(accountKey, channel.id);
+			MessageCommands.stopReply(channel.id);
 			const uploadingAttachments = MessageSubmitUtils.createUploadingAttachments(
-				MessageSubmitUtils.claimMessageAttachments(channel.id, nonce, content),
+				MessageSubmitUtils.claimMessageAttachments(
+					channel.id,
+					nonce,
+					content,
+					messageReference,
+					replyingMessage?.mentioning,
+				),
 				{
 					formatMultipleFileLabel: (count) => formatUploadingAttachmentSummary(i18n, count),
 				},
 			);
 			const hasAttachmentsFinal = uploadingAttachments.length > 0 || hasAttachments;
+			const allowedMentions: AllowedMentions = {replied_user: replyingMessage?.mentioning ?? true};
 			const message = MessageSubmitUtils.createOptimisticMessage(
 				{
 					content,
 					channelId: channel.id,
 					nonce,
 					currentUser,
+					referencedMessage,
+					replyMentioning: replyingMessage?.mentioning,
 					stickers,
 				},
 				uploadingAttachments,
 			);
-			MessageCommands.createOptimistic(channel.id, message.toJSON());
+			MessageCommands.createOptimistic(channel.id, {
+				...message.toJSON(),
+				referenced_message: referencedMessage?.toJSON(),
+			});
 			SlowmodeCommands.prepareMessageSend(channel.id);
 			const pendingSend = SlowmodeCommands.recordPendingMessageSend(channel.id);
 			const sending = MessageCommands.send(channel.id, {
 				content: message.content,
 				nonce,
 				hasAttachments: hasAttachmentsFinal,
+				allowedMentions,
+				messageReference,
 				flags: message.flags,
 				stickers,
 				tts,
@@ -147,7 +174,7 @@ export const useMessageSubmission = ({accountKey, channel}: UseMessageSubmission
 			ComponentBus.dispatch('MESSAGE_SENT', {channelId: channel.id});
 			return true;
 		},
-		[accountKey, channel?.id, i18n],
+		[accountKey, channel?.id, i18n, referencedMessage, replyingMessage],
 	);
 	const sendPoll = useCallback(
 		(poll: MessageCreatePoll) => {
@@ -156,22 +183,31 @@ export const useMessageSubmission = ({accountKey, channel}: UseMessageSubmission
 			if (isBlockedBySlowmode(channel)) return false;
 			const nonce = SnowflakeUtils.fromTimestamp(Date.now());
 			if (!MessageCommands.reserveSend(channel.id, nonce)) return false;
+			const messageReference = MessageSubmitUtils.prepareMessageReference(channel.id, referencedMessage);
+			MessageCommands.stopReply(channel.id);
 			const message = MessageSubmitUtils.createOptimisticMessage(
 				{
 					content: '',
 					channelId: channel.id,
 					nonce,
 					currentUser,
+					referencedMessage,
+					replyMentioning: replyingMessage?.mentioning,
 					poll,
 				},
 				[],
 			);
-			MessageCommands.createOptimistic(channel.id, message.toJSON());
+			MessageCommands.createOptimistic(channel.id, {
+				...message.toJSON(),
+				referenced_message: referencedMessage?.toJSON(),
+			});
 			SlowmodeCommands.prepareMessageSend(channel.id);
 			const pendingSend = SlowmodeCommands.recordPendingMessageSend(channel.id);
 			const sending = MessageCommands.send(channel.id, {
 				content: '',
 				nonce,
+				allowedMentions: {replied_user: replyingMessage?.mentioning ?? true},
+				messageReference,
 				flags: message.flags,
 				poll,
 			});
@@ -179,7 +215,7 @@ export const useMessageSubmission = ({accountKey, channel}: UseMessageSubmission
 			ComponentBus.dispatch('MESSAGE_SENT', {channelId: channel.id});
 			return true;
 		},
-		[accountKey, channel?.id],
+		[accountKey, channel?.id, referencedMessage, replyingMessage],
 	);
 	const sendOptimisticMessage = useCallback(
 		(
@@ -198,29 +234,42 @@ export const useMessageSubmission = ({accountKey, channel}: UseMessageSubmission
 			const nonce = SnowflakeUtils.fromTimestamp(Date.now());
 			if (!MessageCommands.reserveSend(channel.id, nonce)) return;
 			RollingTypingSender.handleOwnMessageSent(channel.id);
+			MessageCommands.stopReply(channel.id);
 			const message = new Message({
 				id: nonce,
 				channel_id: channel.id,
 				author: currentUser.toJSON(),
-				type: MessageTypes.DEFAULT,
+				type: referencedMessage ? MessageTypes.REPLY : MessageTypes.DEFAULT,
 				flags: 0,
 				pinned: false,
 				mention_everyone: false,
 				content: messageData.content,
 				timestamp: new Date().toISOString(),
-				mentions: [],
+				mentions: [...(referencedMessage && replyingMessage?.mentioning ? [referencedMessage.author.toJSON()] : [])],
+				message_reference: referencedMessage
+					? {channel_id: channel.id, message_id: referencedMessage.id, type: 0}
+					: undefined,
 				state: MessageStates.SENDING,
 				nonce,
 				attachments: messageData.attachments || [],
 				stickers: messageData.stickers || [],
+				_allowedMentions: referencedMessage ? {replied_user: replyingMessage?.mentioning ?? true} : undefined,
 			});
-			MessageCommands.createOptimistic(channel.id, message.toJSON());
+			MessageCommands.createOptimistic(channel.id, {
+				...message.toJSON(),
+				referenced_message: referencedMessage?.toJSON(),
+			});
 			SlowmodeCommands.prepareMessageSend(channel.id);
+			const allowedMentions: AllowedMentions = {replied_user: replyingMessage?.mentioning ?? true};
 			const pendingSend = SlowmodeCommands.recordPendingMessageSend(channel.id);
 			const sending = MessageCommands.send(channel.id, {
 				content: messageData.content,
 				nonce,
 				hasAttachments: sendOptions.hasAttachments,
+				allowedMentions,
+				messageReference: referencedMessage
+					? {channel_id: channel.id, message_id: referencedMessage.id, type: 0}
+					: undefined,
 				flags: 0,
 				stickers: messageData.stickers || [],
 			});
@@ -236,7 +285,7 @@ export const useMessageSubmission = ({accountKey, channel}: UseMessageSubmission
 			settlePendingSend(channel.id, pendingSend, sending);
 			ComponentBus.dispatch('MESSAGE_SENT', {channelId: channel.id});
 		},
-		[accountKey, channel?.id],
+		[accountKey, channel?.id, referencedMessage, replyingMessage],
 	);
 	return {sendMessage, sendOptimisticMessage, sendPoll};
 };

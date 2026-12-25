@@ -383,15 +383,15 @@ const CHOOSE_HOW_CHAT_MOVES_AFTER_YOU_SEND_A_MESSAGE_DESCRIPTOR = msg({
 });
 
 const DOUBLE_CLICK_MESSAGE_ACTIONS_DESCRIPTOR = msg({
-	message: 'Double-click a message to quote it',
+	message: 'Double-click a message to edit or reply',
 	comment: 'Settings search entry label. Names the settings search entry in the settings UI.',
 });
-const DOUBLE_CLICK_EDITS_OR_QUOTES_DESCRIPTOR = msg({
-	message: 'Puts the message in your text area as a quote',
+const DOUBLE_CLICK_EDITS_OR_REPLIES_DESCRIPTOR = msg({
+	message: "Double-click your own message to edit it, or someone else's message to reply to it",
 	comment: 'Settings search entry description. One-line summary of what the settings search entry controls.',
 });
-const QUICK_QUOTE_DESCRIPTOR = msg({
-	message: 'Quick quote',
+const QUICK_REPLY_DESCRIPTOR = msg({
+	message: 'Quick reply',
 	comment: 'Settings search synonym. Used to match this term when the user types it in the settings search bar.',
 });
 
@@ -660,8 +660,8 @@ export const chatSettingsIndex: Array<SearchableSettingDescriptor> = [
 		tabType: 'chat_settings',
 		sectionId: 'input',
 		label: DOUBLE_CLICK_MESSAGE_ACTIONS_DESCRIPTOR,
-		keywords: [DOUBLE_CLICK_DESCRIPTOR, QUICK_QUOTE_DESCRIPTOR, MESSAGE_EDITING_DESCRIPTOR],
-		description: DOUBLE_CLICK_EDITS_OR_QUOTES_DESCRIPTOR,
+		keywords: [DOUBLE_CLICK_DESCRIPTOR, QUICK_REPLY_DESCRIPTOR, MESSAGE_EDITING_DESCRIPTOR],
+		description: DOUBLE_CLICK_EDITS_OR_REPLIES_DESCRIPTOR,
 		audience: 'advanced',
 		tags: ['chat'],
 	},

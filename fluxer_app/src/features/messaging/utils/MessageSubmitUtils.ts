@@ -11,7 +11,12 @@ import {channelLetsModeratorsSeeVotes} from '@app/features/messaging/utils/PollU
 import type {User} from '@app/features/user/models/User';
 import {MessageStates, MessageTypes} from '@fluxer/constants/src/ChannelConstants';
 import {POLL_DEFAULT_DURATION_HOURS, PollLayoutTypes, PollResultsVisibility} from '@fluxer/constants/src/PollConstants';
-import type {MessageAttachment, MessageStickerItem} from '@fluxer/schema/src/domains/message/MessageResponseSchemas';
+import type {
+	AllowedMentions,
+	MessageAttachment,
+	MessageReference,
+	MessageStickerItem,
+} from '@fluxer/schema/src/domains/message/MessageResponseSchemas';
 import type {MessageCreatePoll, MessagePollResponse} from '@fluxer/schema/src/domains/message/PollSchemas';
 
 interface MessageSubmitData {
@@ -19,6 +24,8 @@ interface MessageSubmitData {
 	channelId: string;
 	nonce: string;
 	currentUser: User;
+	referencedMessage?: Message | null;
+	replyMentioning?: boolean;
 	stickers?: Array<MessageStickerItem>;
 	poll?: MessageCreatePoll;
 }
@@ -88,25 +95,38 @@ export function createOptimisticMessage(data: MessageSubmitData, attachments: Ar
 		id: data.nonce,
 		channel_id: data.channelId,
 		author: data.currentUser.toJSON(),
-		type: MessageTypes.DEFAULT,
+		type: data.referencedMessage ? MessageTypes.REPLY : MessageTypes.DEFAULT,
 		flags,
 		pinned: false,
 		mention_everyone: false,
 		content,
 		timestamp: new Date().toISOString(),
-		mentions: [],
+		mentions: [...(data.referencedMessage && data.replyMentioning ? [data.referencedMessage.author.toJSON()] : [])],
+		message_reference: data.referencedMessage
+			? {channel_id: data.channelId, message_id: data.referencedMessage.id, type: 0}
+			: undefined,
 		state: MessageStates.SENDING,
 		nonce: data.nonce,
 		attachments,
 		poll: data.poll ? buildOptimisticPoll(data.poll, data.channelId) : undefined,
+		_allowedMentions: data.referencedMessage ? {replied_user: data.replyMentioning ?? true} : undefined,
 		_pollRequest: data.poll,
 	});
+}
+
+export function prepareMessageReference(
+	channelId: string,
+	referencedMessage?: Message | null,
+): MessageReference | undefined {
+	return referencedMessage ? {channel_id: channelId, message_id: referencedMessage.id, type: 0} : undefined;
 }
 
 export function claimMessageAttachments(
 	channelId: string,
 	nonce: string,
 	content: string,
+	messageReference?: MessageReference,
+	replyMentioning?: boolean,
 ): Array<{
 	filename: string;
 	file: {
@@ -114,8 +134,13 @@ export function claimMessageAttachments(
 	};
 }> {
 	const normalized = normalizeMessageContent(content);
+	const allowedMentions: AllowedMentions = {replied_user: replyMentioning ?? true};
 	return CloudUpload.claimAttachmentsForMessage(channelId, nonce, undefined, {
 		content: normalized.content,
+		messageReference: messageReference?.message_id
+			? {...messageReference, message_id: messageReference.message_id}
+			: undefined,
+		allowedMentions,
 		flags: normalized.flags,
 	});
 }

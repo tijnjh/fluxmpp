@@ -27,6 +27,7 @@ export function retryFailedMessage(message: Message): boolean {
 		nonce: message.nonce,
 		hasAttachments,
 		allowedMentions: message._allowedMentions,
+		messageReference: message.messageReference,
 		flags: message.flags,
 		stickers: [...(message.stickers ?? [])],
 		poll: message._pollRequest,

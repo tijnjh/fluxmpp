@@ -39,6 +39,7 @@ import MessageEditMobile from '@app/features/messaging/state/MessageEditMobile';
 import MessagePollVotes from '@app/features/messaging/state/MessagePollVotes';
 import MessageQueue from '@app/features/messaging/state/MessageQueue';
 import MessageReferences from '@app/features/messaging/state/MessageReferences';
+import MessageReply from '@app/features/messaging/state/MessageReply';
 import Messages from '@app/features/messaging/state/MessagingMessages';
 import SavedMessageState from '@app/features/messaging/state/SavedMessageState';
 import {prefetchMessageAuthors} from '@app/features/messaging/utils/MessageAuthorPrefetch';
@@ -63,6 +64,7 @@ import {http} from '@app/features/platform/transport/RestTransport';
 import {HttpError} from '@app/features/platform/types/EndpointError';
 import type {RestResponse} from '@app/features/platform/types/TransportTypes';
 import {Logger} from '@app/features/platform/utils/AppLogger';
+import {ComponentBus} from '@app/features/platform/utils/ComponentBus';
 import {failureCode, failureMessage} from '@app/features/platform/utils/ResponseInspection';
 import * as ReadStateCommands from '@app/features/read_state/commands/ReadStateCommands';
 import ReadStates from '@app/features/read_state/state/ReadStates';
@@ -1116,11 +1118,34 @@ export async function crosspost(i18n: I18n, channelId: string, messageId: string
 export function deleteLocal(channelId: string, messageId: string): void {
 	logger.debug(`Deleting message ${messageId} locally in channel ${channelId}`);
 	Messages.handleMessageDelete({id: messageId, channelId});
+	MessageReply.handleMessageDelete(channelId, messageId);
 }
 
 export function revealMessage(channelId: string, messageId: string | null): void {
 	logger.debug(`Revealing message ${messageId} in channel ${channelId}`);
 	Messages.handleMessageReveal({channelId, messageId});
+}
+
+export function startReply(channelId: string, messageId: string, mentioning: boolean): void {
+	logger.debug(`Starting reply to message ${messageId} in channel ${channelId}, mentioning=${mentioning}`);
+	MessageReply.startReply(channelId, messageId, mentioning);
+	ComponentBus.dispatch('FOCUS_TEXTAREA', {channelId});
+	window.requestAnimationFrame(() => {
+		ComponentBus.dispatch('FOCUS_TEXTAREA', {channelId});
+	});
+	window.setTimeout(() => {
+		ComponentBus.dispatch('FOCUS_TEXTAREA', {channelId});
+	}, 300);
+}
+
+export function stopReply(channelId: string): void {
+	logger.debug(`Stopping reply in channel ${channelId}`);
+	MessageReply.stopReply(channelId);
+}
+
+export function setReplyMentioning(channelId: string, mentioning: boolean): void {
+	logger.debug(`Setting reply mentioning in channel ${channelId}: ${mentioning}`);
+	MessageReply.setMentioning(channelId, mentioning);
 }
 
 export function startEdit(channelId: string, messageId: string, initialContent: string): void {

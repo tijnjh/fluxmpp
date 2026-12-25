@@ -3,15 +3,22 @@
 import type {Channel} from '@app/features/channel/models/Channel';
 import {HIDDEN_SPOILER_DESCRIPTOR, MESSAGE_COUNT_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors';
 import type {Message} from '@app/features/messaging/models/MessagingMessage';
+import Messages from '@app/features/messaging/state/MessagingMessages';
 import {renderAstToPlaintext} from '@app/features/messaging/utils/markdown/Plaintext';
 import type {Node as MarkdownNode} from '@app/features/messaging/utils/markdown/parser/Nodes';
 import {getEmojiName} from '@app/features/messaging/utils/ReactionUtils';
 import {SystemMessageUtils} from '@app/features/messaging/utils/SystemMessageUtils';
 import ChannelThreads from '@app/features/threads/state/ChannelThreads';
 import * as DateUtils from '@app/features/user/utils/DateFormatting';
+import * as NicknameUtils from '@app/features/user/utils/NicknameUtils';
 import type {I18n} from '@lingui/core';
 import {msg} from '@lingui/core/macro';
 
+const REPLYING_TO_DESCRIPTOR = msg({
+	message: 'replying to {authorName}',
+	comment:
+		'Screen reader fragment in the spoken summary of a message that replies to another message. Lowercase because it appears inside a longer sentence. authorName is who wrote the message being replied to.',
+});
 const EDITED_DESCRIPTOR = msg({
 	message: 'edited',
 	comment:
@@ -65,6 +72,15 @@ const truncateSpokenText = (text: string): string => {
 	const normalized = normalizeSpokenText(text);
 	if (normalized.length <= MAX_SPOKEN_CONTENT_LENGTH) return normalized;
 	return `${normalized.slice(0, MAX_SPOKEN_CONTENT_LENGTH - 3).trimEnd()}...`;
+};
+
+const describeReplyContext = (message: Message, channel: Channel, i18n: I18n): string | null => {
+	const reference = message.messageReference;
+	if (!reference?.message_id || message.isCrosspostCopy) return null;
+	const referenced = Messages.getMessage(reference.channel_id ?? message.channelId, reference.message_id);
+	if (!referenced) return null;
+	const authorName = NicknameUtils.getNickname(referenced.author, channel.guildId, channel.id);
+	return i18n._(REPLYING_TO_DESCRIPTOR, {authorName});
 };
 
 const describeAccessories = (message: Message, i18n: I18n): Array<string> => {
@@ -128,6 +144,7 @@ export function buildMessageAccessibleName({
 		const systemText = SystemMessageUtils.stringify(message, i18n);
 		if (systemText) return `${normalizeSpokenText(systemText)}, ${timeLabel}`;
 	}
+	const header = [authorName, describeReplyContext(message, channel, i18n)].filter(Boolean).join(', ');
 	const content = truncateSpokenText(
 		renderAstToPlaintext(astNodes as Array<MarkdownNode>, {
 			channelId: channel.id,
@@ -148,5 +165,5 @@ export function buildMessageAccessibleName({
 		message.pinned ? i18n._(PINNED_DESCRIPTOR) : null,
 	].filter((part): part is string => Boolean(part));
 	const spokenBody = [body, ...details].filter(Boolean).join(', ');
-	return `${authorName}, ${timeLabel}: ${spokenBody}`;
+	return `${header}, ${timeLabel}: ${spokenBody}`;
 }

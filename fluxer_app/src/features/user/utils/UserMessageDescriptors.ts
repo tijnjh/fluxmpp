@@ -287,6 +287,11 @@ export const DISPLAY_NAME_DESCRIPTOR = msg({
 	comment: 'Settings search entry label. Also used as a search synonym in the settings search bar.',
 });
 
+export const MENTION_PREFERENCE_SECTION_TITLE_DESCRIPTOR = msg({
+	message: 'Mention preference',
+	comment: 'Notifications settings: section heading for the default reply-mention behavior.',
+});
+
 export const TEXT_TO_SPEECH_NOTIFICATIONS_DESCRIPTOR = msg({
 	message: 'Text-to-speech notifications',
 	comment: 'Notifications settings: section heading for text-to-speech notification behavior.',

@@ -37,7 +37,8 @@ the fluxer interface does not change. an in-page fluxer instance ([LocalInstance
 - history shows while it loads: messages come in one by one, from the oldest to the newest
 - Read receipts (XEP-0333) in direct chats and rooms. Marking a chat read shares the message ID with the chat outside OMEMO encryption.
 - names in rooms work as in gajim: type `@` and choose a person, and only their name goes in the message. a message with your nickname in it stands out, and shows a number on the room
-- plain-text quotes that you can edit before you send them. in a room, the quote says who wrote it
+- replies (XEP-0461): the message you answer shows above your answer. an app that does not know replies shows it as a quote instead. "quote" in the menu of a message gives you a plain-text quote that you can edit before you send it
+- what you read stays read after a reload, and your other devices learn of it (XEP-0490), when your server and your other apps can do that
 - Unicode reactions (XEP-0444). Reaction emoji travel outside OMEMO encryption.
 - edit (XEP-0308) and delete (XEP-0424) your own messages, and see the edits and deletions of others, also the ones a room moderator makes (XEP-0425). a delete asks other apps to hide the message: an app without support still shows it, and the archive of the server may keep it. a file message can be deleted but not edited
 - files: HTTP upload (XEP-0363), encrypted files (`aesgcm://`, XEP-0454), and inline images

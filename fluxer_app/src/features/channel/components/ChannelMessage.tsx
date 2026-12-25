@@ -14,7 +14,7 @@ import {MessageActionBottomSheet} from '@app/features/channel/components/Message
 import {
 	getMessagePermissions,
 	requestDeleteMessage,
-	requestMessageQuote,
+	requestMessageReply,
 	startMessageEdit,
 } from '@app/features/channel/components/MessageActionUtils';
 import {useMessageHoverState} from '@app/features/channel/components/MessageHoverState';
@@ -27,6 +27,7 @@ import {MarkdownContext} from '@app/features/messaging/components/markdown/rende
 import type {Message as MessageModel} from '@app/features/messaging/models/MessagingMessage';
 import MessageEdit from '@app/features/messaging/state/MessageEdit';
 import MessageFocus from '@app/features/messaging/state/MessageFocus';
+import MessageReply from '@app/features/messaging/state/MessageReply';
 import {buildMessageAccessibleName} from '@app/features/messaging/utils/MessageAccessibleName';
 import {getMessageComponent} from '@app/features/messaging/utils/MessageComponentUtils';
 import {NodeType} from '@app/features/messaging/utils/markdown/parser/Enums';
@@ -144,6 +145,8 @@ export type MessageBehaviorOverrides = Partial<{
 	messageGroupSpacing: number;
 	messageDisplayCompact: boolean;
 	isEditing: boolean;
+	isReplying: boolean;
+	isHighlight: boolean;
 	forceUnknownMessageType: boolean;
 	contextMenuOpen: boolean;
 	disableContextMenu: boolean;
@@ -212,6 +215,8 @@ export const Message: React.FC<MessageProps> = observer((props) => {
 	const messageDisplayCompact =
 		compact ?? behaviorOverrides?.messageDisplayCompact ?? UserSettings.getMessageDisplayCompact();
 	const isEditing = behaviorOverrides?.isEditing ?? MessageEdit.isEditing(message.channelId, message.id);
+	const isReplying = behaviorOverrides?.isReplying ?? MessageReply.isReplying(message.channelId, message.id);
+	const isHighlight = behaviorOverrides?.isHighlight ?? MessageReply.isHighlight(message.id);
 	const forceUnknownMessageType =
 		behaviorOverrides?.forceUnknownMessageType ?? DeveloperOptions.forceUnknownMessageType;
 	const messageGroupSpacing =
@@ -254,9 +259,17 @@ export const Message: React.FC<MessageProps> = observer((props) => {
 				startMessageEdit(message, channel);
 				return;
 			}
-			requestMessageQuote(message, {sourceChannel: channel});
+			if (!isReplying) requestMessageReply(message, {sourceChannel: channel});
 		},
-		[previewContext, message, channel, isEditing, mobileLayoutEnabled, behaviorOverrides?.disableDoubleClick],
+		[
+			previewContext,
+			message,
+			channel,
+			isEditing,
+			isReplying,
+			mobileLayoutEnabled,
+			behaviorOverrides?.disableDoubleClick,
+		],
 	);
 	const handleAltKeyDown = useCallback(
 		(event: React.KeyboardEvent<HTMLDivElement>) => {
@@ -545,7 +558,9 @@ export const Message: React.FC<MessageProps> = observer((props) => {
 					styles.messageGrouped,
 				systemFollowsSystem && styles.systemMessageFollowsSystem,
 				!previewContext && message.isMentioned() && !isStageSystemMessage(message) && styles.messageMentioned,
-				!previewContext && isJumpTarget && styles.messageHighlight,
+				!previewContext &&
+					(isReplying || isHighlight || isJumpTarget) &&
+					(isReplying ? styles.messageReplying : styles.messageHighlight),
 				message.type === MessageTypes.CLIENT_SYSTEM && message.author.id === FLUXERBOT_ID && styles.messageClientSystem,
 				isLongPressing && styles.messageLongPress,
 				!previewContext && (contextMenuOpen || isPopoutOpen) && styles.contextMenuActive,
@@ -569,6 +584,8 @@ export const Message: React.FC<MessageProps> = observer((props) => {
 			message,
 			prevMessage,
 			previewContext,
+			isReplying,
+			isHighlight,
 			isJumpTarget,
 			isLongPressing,
 			contextMenuOpen,
@@ -636,6 +653,11 @@ export const Message: React.FC<MessageProps> = observer((props) => {
 					data-flx-author-self={message.author.id === Users.currentUserId ? 'true' : undefined}
 					data-flx-author-bot={message.author.bot ? 'true' : undefined}
 					data-flx-author-webhook={message.webhookId != null ? 'true' : undefined}
+					data-flx-reply={
+						message.type === MessageTypes.REPLY || (message.messageReference != null && !message.isCrosspostCopy)
+							? 'true'
+							: undefined
+					}
 					data-flx-blocked={message.blocked ? 'true' : undefined}
 					data-flx-pinned={message.pinned ? 'true' : undefined}
 					data-flx-call={message.type === MessageTypes.CALL ? 'true' : undefined}

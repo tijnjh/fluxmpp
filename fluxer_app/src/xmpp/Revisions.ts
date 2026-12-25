@@ -28,6 +28,8 @@ export interface Revision {
 	time: number;
 	/** the new text, or null when the message is deleted */
 	text: string | null;
+	/** the new text with the quote of the answered message, for when that one cant be shown */
+	quoted?: string | undefined;
 	encrypted?: boolean;
 }
 

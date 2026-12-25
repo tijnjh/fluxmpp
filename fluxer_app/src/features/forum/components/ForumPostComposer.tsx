@@ -184,6 +184,7 @@ export const ForumPostComposer = observer(({forum, onClose}: ForumPostComposerPr
 					disabled={cooldownSeconds > 0}
 					typingEnabled={false}
 					onSubmit={handleSubmit}
+					enableReply={false}
 					enableEditLast={false}
 					enableSlashCommands={false}
 					submitOnEnter={false}

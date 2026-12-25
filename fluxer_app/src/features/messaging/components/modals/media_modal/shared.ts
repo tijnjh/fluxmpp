@@ -82,7 +82,7 @@ export const FORWARD_MEDIA_DESCRIPTOR = msg({
 	comment: 'Tooltip on the media viewer button that forwards only the current media item.',
 });
 export const REPLY_TO_MEDIA_MESSAGE_DESCRIPTOR = msg({
-	message: 'Quote message',
+	message: 'Reply to message',
 	comment: 'Tooltip on the media viewer button that closes the viewer and replies to the message containing the media.',
 });
 export const OPEN_POST_DESCRIPTOR = msg({

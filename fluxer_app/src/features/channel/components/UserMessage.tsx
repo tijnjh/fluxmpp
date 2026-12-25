@@ -15,6 +15,7 @@ import {MessageTimeoutIndicator} from '@app/features/channel/components/MessageT
 import {MessageUsername} from '@app/features/channel/components/MessageUsername';
 import {useMessageViewContext} from '@app/features/channel/components/MessageViewContext';
 import {Poll} from '@app/features/channel/components/Poll';
+import {ReplyPreview} from '@app/features/channel/components/ReplyPreview';
 import {TimestampWithTooltip} from '@app/features/channel/components/TimestampWithTooltip';
 import {createSystemMessage} from '@app/features/devtools/utils/CommandUtils';
 import Emoji from '@app/features/emoji/state/Emoji';
@@ -584,6 +585,15 @@ export const UserMessage = observer(() => {
 	if (messageDisplayCompact) {
 		return (
 			<SpoilerSyncProvider data-flx="channel.user-message.spoiler-sync-provider--2">
+				{message.messageReference && message.messageReference.type === 0 && !message.isCrosspostCopy && (
+					<ReplyPreview
+						message={message}
+						channelId={channel.id}
+						guildId={channel.guildId}
+						messageDisplayCompact={messageDisplayCompact}
+						data-flx="channel.user-message.reply-preview"
+					/>
+				)}
 				<CompactMessageLayout
 					message={message}
 					shouldGroup={shouldGroup}
@@ -667,6 +677,15 @@ export const UserMessage = observer(() => {
 	}
 	return (
 		<SpoilerSyncProvider data-flx="channel.user-message.spoiler-sync-provider--3">
+			{message.messageReference && message.messageReference.type === 0 && !message.isCrosspostCopy && (
+				<ReplyPreview
+					message={message}
+					channelId={channel.id}
+					guildId={channel.guildId}
+					messageDisplayCompact={messageDisplayCompact}
+					data-flx="channel.user-message.reply-preview--2"
+				/>
+			)}
 			{(message.content || isEditing) && (!shouldHideContent || isEditing) && (
 				<div className={styles.messageContent} data-flx="channel.user-message.message-content--2">
 					{!shouldGroup && jumpHeading}

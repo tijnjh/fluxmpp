@@ -10,6 +10,7 @@
  */
 
 import {mergeBySentTime, sentAt} from '@app/features/messaging/utils/MessagePaginationUtils';
+import {formatMessageQuote} from '@app/features/messaging/utils/MessageQuoteUtils';
 import {AVATAR_METADATA, Avatars, photoOf} from '@app/xmpp/Avatars';
 import {toBase64} from '@app/xmpp/Bytes';
 import {
@@ -19,24 +20,26 @@ import {
 	roomSenderUnknownNotice,
 } from '@app/xmpp/EncryptionNotice';
 import {HistoryBackup} from '@app/xmpp/HistoryBackup';
-import {Interactions, REACTIONS} from './Interactions';
 import {channelIdOf, guildIdOf, jidOfChannel, jidOfUser, messageIdOf, userIdOf} from '@app/xmpp/Ids';
 import {bare, domainOf, localOf, resourceOf, type Status, statusOfShow} from '@app/xmpp/Jid';
 import {type Kv, kvOf} from '@app/xmpp/Kv';
 import {Media, mediaUrlOf} from '@app/xmpp/Media';
 import {isEncrypted, setEncrypted} from '@app/xmpp/MessageEncryption';
+import {hasName} from '@app/xmpp/Names';
 import {DEVICELIST_NODE, OMEMO_NS, Omemo, parseDeviceList} from '@app/xmpp/Omemo';
 import {OmemoKeys} from '@app/xmpp/OmemoKeys';
-import {hasName} from '@app/xmpp/Names';
 import {type Room, Rooms, type UserWire} from '@app/xmpp/Rooms';
 import {Settings} from '@app/xmpp/Settings';
 import XmppActivity from '@app/xmpp/XmppActivity';
 import {snowflakeToDate} from '@fluxer/snowflake/src/Snowflake';
-import {MARKERS, ReadReceipts} from './ReadReceipts';
-import {type Author, CORRECTION, OCCUPANT_ID, RETRACTION, type Revision, Revisions, retractionOf} from './Revisions';
 import type {Client} from '@xmpp/client';
 import {client, xml} from '@xmpp/client';
 import type {Element} from '@xmpp/xml';
+import {Interactions, REACTIONS} from './Interactions';
+import {DISPLAYED, displayedIdOf, ReadPositions} from './ReadPositions';
+import {MARKERS, ReadReceipts} from './ReadReceipts';
+import {FALLBACK, REPLY, ReplyTargets, replyOf, withoutFallback} from './Replies';
+import {type Author, CORRECTION, OCCUPANT_ID, RETRACTION, type Revision, Revisions, retractionOf} from './Revisions';
 
 const NS = {
 	carbons: 'urn:xmpp:carbons:2',
@@ -58,7 +61,7 @@ const NS = {
 	conference: 'jabber:x:conference',
 	bookmarks: 'urn:xmpp:bookmarks:1',
 	oob: 'jabber:x:oob',
-	fallback: 'urn:xmpp:fallback:0',
+	pubsub: 'http://jabber.org/protocol/pubsub',
 };
 
 const CAPS_NODE = 'https://github.com/tijnjh/fluxer';
@@ -74,11 +77,13 @@ const FEATURES = [
 	NS.oob,
 	CORRECTION,
 	RETRACTION,
+	REPLY,
+	`${DISPLAYED}+notify`,
 	`${DEVICELIST_NODE}+notify`,
 	`${AVATAR_METADATA}+notify`,
 	`${NS.bookmarks}+notify`,
 ].toSorted();
-const FALLBACK = 'this message is encrypted with omemo, which your client does not seem to support';
+const OMEMO_FALLBACK = 'this message is encrypted with omemo, which your client does not seem to support';
 const DELETED_FALLBACK = 'a message was deleted, which your client does not seem to support';
 /** how many archive pages one request of fluxer may page through to fill its page */
 const ARCHIVE_PAGES = 10;
@@ -117,6 +122,16 @@ export interface Account {
 }
 
 type Listener = (event: string, data: unknown) => void;
+
+/** what makes a message of fluxer a reply */
+type Answering = {message_reference?: {message_id: string} | undefined; referenced_message?: unknown};
+/** what we send to make a message a reply: the element, and the quote for clients without replies */
+type ReplyHead = {id: string | undefined; to: string; quote: string};
+
+const replyFields = (channel: string, message: string) => ({
+	type: 19,
+	message_reference: {channel_id: channel, message_id: message, type: 0},
+});
 
 const RANK: Record<Status, number> = {online: 3, dnd: 2, idle: 1, offline: 0};
 
@@ -177,6 +192,10 @@ export class XmppSession {
 	readonly settings: Settings;
 	private history: HistoryBackup | null = null;
 	private readonly revisions: Revisions;
+	private readonly positions: ReadPositions;
+	private readonly replies = new ReplyTargets();
+	/** by message: how the replies here were sent, which an edit of one has to say again */
+	private readonly replyHeads = new Map<string, ReplyHead>();
 	/** incoming stanzas, one at a time: omemo ratchets must move in the order messages came */
 	private queue: Promise<unknown> = Promise.resolve();
 
@@ -185,6 +204,7 @@ export class XmppSession {
 		this.kv = kvOf(this.me);
 		this.settings = new Settings(this.kv);
 		this.revisions = new Revisions(this.kv);
+		this.positions = new ReadPositions(this.kv);
 		const request = (iq: Element, timeout = 15_000) => this.client.iqCaller.request(iq, timeout);
 		this.rooms = new Rooms({
 			me: this.me,
@@ -194,6 +214,7 @@ export class XmppSession {
 			userOf: (jid) => this.userOf(jid),
 			isContact: (jid) => this.roster.has(jid),
 			avatarOf: (key) => this.avatars.hashOf(key),
+			lastMessageOf: (jid) => this.positions.newest(jid),
 			photo: (key, hash) => this.photo(key, hash),
 		});
 		this.avatars = new Avatars({
@@ -277,7 +298,8 @@ export class XmppSession {
 
 	channelOf(jid: string) {
 		this.knownChannels.add(jid);
-		return {id: channelIdOf(jid), type: 1, recipients: [this.userOf(jid)], last_message_id: null, flags: 0};
+		const lastMessage = this.positions.newest(jid);
+		return {id: channelIdOf(jid), type: 1, recipients: [this.userOf(jid)], last_message_id: lastMessage, flags: 0};
 	}
 
 	private statusOf(jid: string): Status {
@@ -301,7 +323,11 @@ export class XmppSession {
 				.filter((jid) => this.roster.get(jid)?.subscription !== 'none')
 				.map((jid) => ({id: userIdOf(jid), type: 1, user: this.userOf(jid), nickname: null, since: null})),
 			presences: contacts.map((jid) => ({user: {id: userIdOf(jid)}, status: this.statusOf(jid)})),
-			read_states: [],
+			read_states: this.positions.states().map(({jid, read, mentions}) => ({
+				id: channelIdOf(jid),
+				last_message_id: read,
+				mention_count: mentions,
+			})),
 			user_guild_settings: this.settings.roomsWire(),
 			pinned_dms: [],
 			notes: {},
@@ -527,6 +553,9 @@ export class XmppSession {
 		const xmpp = this.client;
 		// the pictures of the last session, so READY already has them
 		const restored = this.avatars.restore().catch(() => {});
+		const positions = this.positions.load().catch((error: unknown) => {
+			console.warn('[XmppSession] could not load how far chats were read', error);
+		});
 		await xmpp
 			.send(xml('iq', {type: 'set', id: crypto.randomUUID()}, xml('enable', {xmlns: NS.carbons})))
 			.catch(() => {});
@@ -546,10 +575,73 @@ export class XmppSession {
 		const rooms = this.rooms.start().catch((error: unknown) => {
 			console.warn('[XmppSession] rooms did not start', error);
 		});
+		const displayed = positions.then(() => this.fetchDisplayed());
 		// the archive may hold omemo messages, so the keys are ready before fluxer asks for history
 		await this.startOmemo();
 		await rooms;
+		await displayed;
 		void XmppActivity.track('joining your rooms', () => this.rooms.settled());
+	}
+
+	/** how far our other clients read each chat (xep-0490) */
+	private async fetchDisplayed() {
+		try {
+			const result = await this.client.iqCaller.request(
+				xml('iq', {type: 'get'}, xml('pubsub', {xmlns: NS.pubsub}, xml('items', {node: DISPLAYED}))),
+				10_000,
+			);
+			this.applyDisplayed(result.getChild('pubsub', NS.pubsub)?.getChild('items')?.getChildren('item') ?? []);
+		} catch (error) {
+			// there is no such node before a client wrote to it
+			if (!(error instanceof Error && error.name === 'StanzaError'))
+				console.warn('[XmppSession] could not get how far chats were read', error);
+		}
+	}
+
+	private applyDisplayed(items: Array<Element>) {
+		for (const item of items) {
+			const jid = item.attrs.id as string | undefined;
+			const server = displayedIdOf(item);
+			if (jid && server) this.readElsewhere(jid, this.positions.displayed(jid, {server}));
+		}
+	}
+
+	/** another client of ours read a chat up to a message, which fluxer is told */
+	private readElsewhere(jid: string, message: string | null) {
+		if (!message) return;
+		const mentions = this.positions.mentions(jid);
+		this.emit('MESSAGE_ACK', {channel_id: channelIdOf(jid), message_id: message, mention_count: mentions});
+	}
+
+	private async publishDisplayed(jid: string, {message, server}: {message: string; server: string}) {
+		const field = (name: string, value: string) => xml('field', {var: name}, xml('value', {}, value));
+		const by = this.rooms.has(jid) ? jid : this.me;
+		const stanzaId = xml('stanza-id', {xmlns: NS.sid, by, id: server});
+		await this.client.iqCaller.request(
+			xml(
+				'iq',
+				{type: 'set'},
+				xml(
+					'pubsub',
+					{xmlns: NS.pubsub},
+					xml('publish', {node: DISPLAYED}, xml('item', {id: jid}, xml('displayed', {xmlns: DISPLAYED}, stanzaId))),
+					xml(
+						'publish-options',
+						{},
+						xml(
+							'x',
+							{xmlns: NS.form, type: 'submit'},
+							xml('field', {var: 'FORM_TYPE', type: 'hidden'}, xml('value', {}, `${NS.pubsub}#publish-options`)),
+							field('pubsub#persist_items', 'true'),
+							field('pubsub#max_items', 'max'),
+							field('pubsub#send_last_published_item', 'never'),
+							field('pubsub#access_model', 'whitelist'),
+						),
+					),
+				),
+			),
+		);
+		this.positions.published(jid, message);
 	}
 
 	private async startOmemo() {
@@ -641,6 +733,8 @@ export class XmppSession {
 			} else if (items?.attrs.node === NS.bookmarks && from === this.me) {
 				this.rooms.applyBookmarks(items.getChildren('item'));
 				this.rooms.applyRetractions(items.getChildren('retract').map((retract) => retract.attrs.id ?? ''));
+			} else if (items?.attrs.node === DISPLAYED && from === this.me) {
+				this.applyDisplayed(items.getChildren('item'));
 			}
 			return;
 		}
@@ -691,6 +785,8 @@ export class XmppSession {
 			} else if (!this.knownChannels.has(message.chat)) {
 				this.emit('CHANNEL_CREATE', this.channelOf(message.chat));
 			}
+			// it came in before a reload and READY counted it, so fluxer would count it twice
+			if (message.counted) return;
 			this.emit('MESSAGE_CREATE', message.wire);
 			return;
 		}
@@ -782,15 +878,34 @@ export class XmppSession {
 		return this.revisions.latest({chat: origin.chat, names, roomId, author: origin.author})?.text === null;
 	}
 
-	/** a message as it is now: with its newest edit, or null when it was deleted */
+	/** a message as it is now, with the one it answers as that is now. null when it was deleted */
 	private revised<T extends {id: string; channel_id?: string}>(wire: T): T | null {
+		const current = this.edited(wire) as (T & Answering) | null;
+		const answered = current?.message_reference?.message_id;
+		if (!current || !answered) return current;
+		const known = this.revisions.message(wire.channel_id ?? '', answered);
+		const target = known && this.edited(known.wire);
+		// fluxer says the original was deleted for null
+		if (!target) return {...current, referenced_message: null};
+		const {
+			reactions: _,
+			referenced_message: __,
+			...preview
+		} = target as typeof target & {reactions?: unknown} & Answering;
+		return {...current, referenced_message: preview};
+	}
+
+	/** a message with its newest edit, or null when it was deleted */
+	private edited<T extends {id: string; channel_id?: string}>(wire: T): T | null {
 		const revision = this.revisions.of(wire.id);
 		if (!revision) return wire;
 		if (revision.text === null) return null;
 		setEncrypted(wire.id, revision.encrypted === true);
+		// a reply that shows the answered message does without the quote of it
+		const content = (wire as Answering).message_reference ? revision.text : (revision.quoted ?? revision.text);
 		const edited = {
 			...wire,
-			content: revision.text,
+			content,
 			attachments: [],
 			edited_timestamp: new Date(revision.time).toISOString(),
 		};
@@ -798,7 +913,7 @@ export class XmppSession {
 		const room = jid ? this.rooms.get(jid) : undefined;
 		if (!room) return edited;
 		const author = (wire as {author?: {id: string}}).author?.id;
-		const forUs = author !== userIdOf(this.me) && hasName(revision.text, [room.nick, this.me]);
+		const forUs = author !== userIdOf(this.me) && hasName(content, [room.nick, this.me]);
 		return {...edited, mentions: forUs ? [this.userOf(this.me)] : []};
 	}
 
@@ -807,6 +922,7 @@ export class XmppSession {
 		for (const {wire} of await this.revisions.add(chat, name, revision, now)) {
 			const current = this.revised(wire);
 			if (!current) {
+				this.positions.forget(chat, wire.id);
 				this.emit('MESSAGE_DELETE', {id: wire.id, channel_id: wire.channel_id});
 				continue;
 			}
@@ -851,6 +967,7 @@ export class XmppSession {
 		if (displayed) {
 			const reader = room ? this.rooms.userOfOccupant(room, nick, sender) : this.userOf(from);
 			if (reader.id !== userIdOf(this.me)) this.receipts.displayed(channel, displayed, reader.id, time);
+			else this.readElsewhere(chat, this.positions.displayed(chat, {ref: displayed}));
 			if (!body && !encrypted) return null;
 		}
 		if (reactions?.attrs.id) {
@@ -897,7 +1014,10 @@ export class XmppSession {
 				body = sender ? await this.plaintextOf(key, sender, encrypted, time) : roomSenderUnknownNotice();
 			}
 			if (body !== null) {
-				const revision = {by: author, time, text: withoutPings(body), encrypted: encrypted !== undefined};
+				const full = withoutPings(body);
+				const text = replyOf(stanza) ? withoutPings(await this.withoutQuote(stanza, body, key)) : full;
+				const quoted = text === full ? undefined : full;
+				const revision = {by: author, time, text, quoted, encrypted: encrypted !== undefined};
 				await this.revise(chat, replaced, revision, !archiveId);
 			}
 			return null;
@@ -906,11 +1026,16 @@ export class XmppSession {
 		const id = this.idOf(key, time);
 		if (!archiveId) this.rememberSeen(key);
 		this.receipts.remember(channel, referenceId, id);
+		const serverId = groupchat
+			? roomStanzaId
+			: (stanza.getChildren('stanza-id', NS.sid).find((sid) => sid.attrs.by === this.me)?.attrs.id ?? archiveId);
+		this.readElsewhere(chat, this.positions.identify(chat, id, {server: serverId, ref: referenceId}));
 		if (live && this.delivered.has(id)) {
 			// The room assigns its stable ID only when it echoes our outgoing message.
 			if (room && roomStanzaId && nick === room.nick) {
 				this.interactions.roomEcho(id, roomStanzaId);
 				this.revisions.echoed(id, roomStanzaId, author.occupant);
+				this.answerable(chat, [roomStanzaId], id);
 			}
 			this.sentToRooms.delete(key);
 			return null;
@@ -923,11 +1048,21 @@ export class XmppSession {
 			// a key transport message, which only sets up the session
 			if (body === null) return null;
 		}
+		// a reply shows the message it answers and leaves out the quote of it, or keeps the quote
+		const reply = replyOf(stanza);
+		const answered = reply ? this.replies.find(chat, reply.id) : undefined;
+		const unquoted = reply ? await this.withoutQuote(stanza, body ?? '', key) : (body ?? '');
 		// a message that is only a file link shows the file
-		let content = withoutPings(body ?? '');
+		let content = withoutPings(answered ? unquoted : (body ?? ''));
 		const extra: Record<string, unknown> = {
 			reactions: this.interactions.summary(channel, referenceId, userIdOf(this.me)),
+			...(answered ? replyFields(channel, answered) : {}),
 		};
+		if (reply) {
+			const quote = body?.endsWith(unquoted) ? body.slice(0, body.length - unquoted.length) : '';
+			this.replyHeads.set(id, {id: reply.id, to: reply.to ?? chat, quote});
+			if (!answered) this.replies.wait(chat, reply.id, {channel, reply: id, text: withoutPings(unquoted)});
+		}
 		const link = mediaUrlOf(stanza, content);
 		if (link) {
 			try {
@@ -942,7 +1077,10 @@ export class XmppSession {
 		await this.revisions.load(chat);
 		if (room) {
 			const member = this.rooms.memberOf(room, {nick});
-			const forUs = member.user.id !== userIdOf(this.me) && hasName(content, [room.nick, this.me]);
+			const answersUs = answered
+				? this.revisions.message(channel, answered)?.wire.author.id === userIdOf(this.me)
+				: reply?.to === `${room.jid}/${room.nick}`;
+			const forUs = member.user.id !== userIdOf(this.me) && (answersUs || hasName(content, [room.nick, this.me]));
 			const wire = this.wireMessage(id, channelIdOf(chat), member.user, content, time, {
 				...extra,
 				guild_id: guildIdOf(chat),
@@ -952,15 +1090,48 @@ export class XmppSession {
 			this.receipts.setAudience(id, this.audience(chat, room, wire.author.id));
 			this.interactions.remember(wire, referenceId);
 			this.revisions.remember({chat, names, roomId: roomStanzaId, author, wire});
+			// only the stanza-id of the room names a room message in a reply
+			this.answerable(chat, roomStanzaId ? [roomStanzaId] : [], id);
 			const current = this.revised(wire);
-			return current && {chat, key, room, wire: current};
+			const counted =
+				current !== null &&
+				this.positions.seen(chat, id, {own: member.user.id === userIdOf(this.me), mention: live && forUs});
+			return current && {chat, key, room, wire: current, counted};
 		}
 		const wire = this.wireMessage(id, channel, this.userOf(from === this.me ? this.me : chat), content, time, extra);
 		this.receipts.setAudience(id, this.audience(chat, room, wire.author.id));
 		this.interactions.remember(wire, referenceId);
 		this.revisions.remember({chat, names, author, wire});
+		this.answerable(
+			chat,
+			[originId, stanza.attrs.id].filter((name) => name !== undefined),
+			id,
+		);
 		const current = this.revised(wire);
-		return current && {chat, key, room, wire: current};
+		const counted = current !== null && this.positions.seen(chat, id, {own: from === this.me, mention: live});
+		return current && {chat, key, room, wire: current, counted};
+	}
+
+	/**
+	 * the body of a reply without the quote of the answered message. a body that could not be
+	 * decrypted is a notice of ours, which the positions of the sender say nothing about
+	 */
+	private async withoutQuote(stanza: Element, body: string, key: string) {
+		if (stanza.getChild('encrypted', OMEMO_NS) && (await this.cachedPlaintext([key])) === undefined) return body;
+		return withoutFallback(stanza, body);
+	}
+
+	/** a message replies can name. the ones that showed their quote until now show it instead */
+	private answerable(chat: string, names: Array<string>, message: string) {
+		for (const {channel, reply, text} of this.replies.add(chat, names, message)) {
+			const wire = this.revisions.message(channel, reply)?.wire;
+			if (!wire) continue;
+			Object.assign(wire, replyFields(channel, message), {content: text});
+			const current = this.revised(wire);
+			if (!current) continue;
+			const {reactions: _, ...update} = current as typeof current & {reactions?: unknown};
+			this.emit('MESSAGE_UPDATE', update);
+		}
 	}
 
 	private async plaintextOf(key: string, from: string, encrypted: Element, time: number, legacyKey?: string) {
@@ -1188,8 +1359,9 @@ export class XmppSession {
 		return this.enqueue(async () => {
 			const out = [];
 			for (const result of results) {
-				// edits are read in order with the messages, also for the ones of the page before this one
-				if (!wanted.has(result) && !isEditInArchive(result)) continue;
+				// edits are read in order with the messages, also for the ones of the page before this one. and
+				// the deleted messages, so a reply to one says so and does not show its quote
+				if (!wanted.has(result) && !isEditInArchive(result) && !this.isDeleted(result)) continue;
 				const forwarded = result.getChild('forwarded', NS.forward);
 				const inner = forwarded?.getChild('message');
 				const stamp = forwarded?.getChild('delay', NS.delay)?.attrs.stamp;
@@ -1297,7 +1469,22 @@ export class XmppSession {
 	}
 	private sentMarkers = new Map<string, string>();
 
-	async markDisplayed(channel: string, message: string, blocked: (id: string) => boolean) {
+	/** fluxer read a chat up to a message, or with `manual` marked it as unread from there on */
+	async acknowledge(channel: string, message: string, manual: boolean, blocked: (id: string) => boolean) {
+		const jid = jidOfChannel(channel);
+		if (!jid) return;
+		const news = this.positions.read(jid, message, manual);
+		void this.positions.save();
+		if (manual) return;
+		if (news) {
+			void this.publishDisplayed(jid, news).catch((error: unknown) => {
+				console.warn('[XmppSession] could not share how far a chat was read', error);
+			});
+		}
+		await this.markDisplayed(channel, message, blocked);
+	}
+
+	private async markDisplayed(channel: string, message: string, blocked: (id: string) => boolean) {
 		const target = this.interactions.find(channel, message);
 		if (!target || target.wire.author.id === userIdOf(this.me) || blocked(target.wire.author.id)) return;
 		const {jid, room} = this.chatOf(channel);
@@ -1340,18 +1527,36 @@ export class XmppSession {
 		});
 	}
 
-	async sendMessage(channelId: string, content: string, nonce?: string) {
+	async sendMessage(channelId: string, content: string, nonce?: string, answered?: string) {
 		const {jid, room} = await this.openChat(channelId);
-		return this.send(jid, room, content, {recipients: await this.recipientsOf(jid, room), nonce});
+		const recipients = await this.recipientsOf(jid, room);
+		const reply = answered ? this.replyTo(jid, room, answered, recipients) : undefined;
+		return this.send(jid, room, content, {recipients, nonce, reply});
+	}
+
+	/** how to send a reply to a message that fluxer has */
+	private replyTo(jid: string, room: Room | undefined, messageId: string, recipients: Array<string> | null) {
+		const known = this.revisions.message(channelIdOf(jid), messageId);
+		const current = known && this.edited(known.wire);
+		if (!known || !current) throw new Error('the message you reply to is not here anymore');
+		const {attachments = []} = current as typeof current & {attachments?: Array<{filename: string}>};
+		const content = current.content || attachments.map((file) => file.filename).join(', ');
+		// the quote of an encrypted message must not go out unencrypted
+		const quotable = (this.omemo !== null && recipients !== null) || !isEncrypted(messageId);
+		const author = room ? known.author.nick : undefined;
+		const quote = quotable ? (formatMessageQuote(content, {author}) ?? '') : '';
+		const to = room ? `${jid}/${known.author.nick}` : (known.author.jid ?? jid);
+		return {message: messageId, id: this.replies.nameOf(messageId), to, quote};
 	}
 
 	/**
 	 * files, each as a message that is only its link as every xmpp client sends them, then the
 	 * text. fluxer shows its pending message where the first file lands, so they go in that order
 	 */
-	async sendFiles(channelId: string, files: Array<File>, content: string, nonce?: string) {
+	async sendFiles(channelId: string, files: Array<File>, content: string, nonce?: string, answered?: string) {
 		const {jid, room} = await this.openChat(channelId);
 		const recipients = await this.recipientsOf(jid, room);
+		const reply = answered ? this.replyTo(jid, room, answered, recipients) : undefined;
 		let first = null;
 		for (const file of files) {
 			const stanzaId = crypto.randomUUID();
@@ -1364,11 +1569,13 @@ export class XmppSession {
 				oob: upload.oob,
 				shown: {content: '', attachments: [upload.attachment]},
 				nonce: first ? undefined : nonce,
+				// the text is the reply. with only files it is the first one, whose body stays just the link
+				reply: reply && !first && !content.trim() ? {...reply, quote: ''} : undefined,
 			});
 			first ??= message;
 		}
 		if (content.trim()) {
-			const text = await this.send(jid, room, content, {recipients, nonce: first ? undefined : nonce});
+			const text = await this.send(jid, room, content, {recipients, nonce: first ? undefined : nonce, reply});
 			first ??= text;
 		}
 		return first;
@@ -1381,18 +1588,24 @@ export class XmppSession {
 		body: string,
 		recipients: Array<string> | null,
 		time: number,
+		reply?: ReplyHead,
 	) {
 		const children = [
 			xml('markable', {xmlns: MARKERS}),
 			xml('origin-id', {xmlns: NS.sid, id: stanzaId}),
 			xml('active', {xmlns: NS.chatStates}),
 		];
+		if (reply?.id) children.push(xml('reply', {xmlns: REPLY, id: reply.id, to: reply.to}));
+		if (reply?.quote) {
+			const end = String(Array.from(reply.quote).length);
+			children.push(xml('fallback', {xmlns: FALLBACK, for: REPLY}, xml('body', {start: '0', end})));
+		}
 		if (this.omemo && recipients) {
 			children.push(
 				await this.omemo.encrypt(recipients, body),
 				xml('encryption', {xmlns: NS.eme, namespace: OMEMO_NS, name: 'OMEMO'}),
 				xml('store', {xmlns: NS.hints}),
-				xml('body', {}, FALLBACK),
+				xml('body', {}, OMEMO_FALLBACK),
 			);
 			// our own copy is not encrypted for this device, so its text is kept for the archive
 			await this.rememberPlaintext(key, body, time);
@@ -1424,13 +1637,22 @@ export class XmppSession {
 		const stanzaId = crypto.randomUUID();
 		const key = `${jid}/${stanzaId}`;
 		const time = Date.now();
-		const children = await this.textChildren(key, stanzaId, content, recipients, time);
+		// an edited reply is still a reply, to clients with replies and without. what fluxer has is
+		// without the quote when it shows the answered message, and with it when it does not
+		const head = this.replyHeads.get(messageId);
+		const referenced = (known.wire as Answering).message_reference !== undefined;
+		const body = head && referenced ? head.quote + content : content;
+		const quote = head && body.startsWith(head.quote) ? head.quote : '';
+		const reply = head && {...head, quote};
+		const children = await this.textChildren(key, stanzaId, body, recipients, time, reply);
 		children.push(xml('replace', {xmlns: CORRECTION, id: name}));
 		if (room) this.sentToRooms.add(key);
 		await this.client.send(xml('message', {to: jid, type: room ? 'groupchat' : 'chat', id: stanzaId}, ...children));
 		// someone who reads the edit read the message
 		this.receipts.remember(channelId, stanzaId, messageId);
-		await this.revise(jid, name, {by: known.author, time, text: content, encrypted}, true);
+		const quoted = quote ? body : undefined;
+		const revision = {by: known.author, time, text: body.slice(quote.length), quoted, encrypted};
+		await this.revise(jid, name, revision, true);
 		return this.revised(known.wire);
 	}
 
@@ -1448,7 +1670,7 @@ export class XmppSession {
 				{to: jid, type: room ? 'groupchat' : 'chat', id: stanzaId},
 				xml('retract', {xmlns: RETRACTION, id: name}),
 				xml('origin-id', {xmlns: NS.sid, id: stanzaId}),
-				xml('fallback', {xmlns: NS.fallback, for: RETRACTION}),
+				xml('fallback', {xmlns: FALLBACK, for: RETRACTION}),
 				xml('body', {}, DELETED_FALLBACK),
 				xml('store', {xmlns: NS.hints}),
 			),
@@ -1467,12 +1689,15 @@ export class XmppSession {
 			oob?: string | null;
 			/** what fluxer shows, when it is not the body */
 			shown?: {content: string; attachments: Array<unknown>};
+			reply?: (ReplyHead & {message: string}) | undefined;
 		},
 	) {
 		const stanzaId = options.stanzaId ?? crypto.randomUUID();
 		const key = `${jid}/${stanzaId}`;
 		const time = Date.now();
-		const children = await this.textChildren(key, stanzaId, body, options.recipients, time);
+		const {reply} = options;
+		const sent = (reply?.quote ?? '') + body;
+		const children = await this.textChildren(key, stanzaId, sent, options.recipients, time, reply);
 		// the link of a file, said again so clients know to show it
 		if (options.oob && !(this.omemo && options.recipients))
 			children.push(xml('x', {xmlns: NS.oob}, xml('url', {}, options.oob)));
@@ -1485,13 +1710,18 @@ export class XmppSession {
 		setEncrypted(id, this.omemo !== null && options.recipients !== null);
 		this.receipts.remember(channelIdOf(jid), stanzaId, id);
 		this.receipts.setAudience(id, this.audience(jid, room, userIdOf(this.me), options.recipients));
-		const content = options.shown?.content ?? body;
+		// a room that gives no stanza-ids has no replies, so the quote is all there is to show
+		const content = options.shown?.content ?? (reply && !reply.id ? sent : body);
+		const channelId = channelIdOf(jid);
+		if (reply) this.replyHeads.set(id, reply);
+		this.positions.identify(jid, id, {ref: stanzaId});
+		this.positions.seen(jid, id, {own: true, mention: false});
 		const own: Author = room ? {nick: room.nick, jid: this.me} : {jid: this.me};
 		const extra: Record<string, unknown> = {
 			...(options.nonce ? {nonce: options.nonce} : {}),
 			...(options.shown ? {attachments: options.shown.attachments} : {}),
+			...(reply?.id ? replyFields(channelId, reply.message) : {}),
 		};
-		const channelId = channelIdOf(jid);
 		if (room) {
 			const member = this.rooms.memberOf(room, {nick: room.nick});
 			const message = this.wireMessage(id, channelId, member.user, content, time, {
@@ -1501,14 +1731,17 @@ export class XmppSession {
 			});
 			this.interactions.remember(message, stanzaId);
 			this.revisions.remember({chat: jid, names: [stanzaId], author: own, wire: message});
-			this.emit('MESSAGE_CREATE', message);
-			return message;
+			const current = this.revised(message) ?? message;
+			this.emit('MESSAGE_CREATE', current);
+			return current;
 		}
 		const message = this.wireMessage(id, channelId, this.userOf(this.me), content, time, extra);
 		this.interactions.remember(message, stanzaId);
 		this.revisions.remember({chat: jid, names: [stanzaId], author: own, wire: message});
-		this.emit('MESSAGE_CREATE', message);
-		return message;
+		this.answerable(jid, [stanzaId], id);
+		const current = this.revised(message) ?? message;
+		this.emit('MESSAGE_CREATE', current);
+		return current;
 	}
 
 	/** fluxer posts typing every few seconds while you type, xmpp needs composing once per burst */

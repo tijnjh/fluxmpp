@@ -44,6 +44,7 @@ import {
 	EditMessageIcon,
 	QuoteIcon,
 	RemoveAllReactionsIcon,
+	ReplyIcon,
 	RetryIcon,
 	SpeakMessageIcon,
 	StopSpeakingIcon,
@@ -61,6 +62,10 @@ import {msg} from '@lingui/core/macro';
 import {useLingui} from '@lingui/react/macro';
 import {useCallback, useEffect, useMemo, useState} from 'react';
 
+const QUOTE_DESCRIPTOR = msg({
+	message: 'Quote',
+	comment: 'Message menu action that puts a message in the composer as an editable quote.',
+});
 const MESSAGE_DEBUG_DESCRIPTOR = msg({
 	message: 'Message debug',
 	comment: 'Title of the developer-mode message debug modal opened from the message context menu.',
@@ -119,6 +124,7 @@ export const messageActionMenuItemIds = {
 	viewReactions: 'view_reactions',
 	removeAllReactions: 'remove_all_reactions',
 	reply: 'reply',
+	quote: 'quote',
 	forward: 'forward',
 	crosspost: 'message_crosspost',
 	createThread: 'create_thread',
@@ -286,12 +292,19 @@ export const useMessageActionMenuData = (
 			if (message.isUserMessage() && supportsInteractiveActions && permissions?.canSendMessages && !hideReply) {
 				interactionActions.push({
 					id: messageActionMenuItemIds.reply,
-					icon: <QuoteIcon size={20} data-flx="channel.message-action-menu.groups.reply-icon" />,
+					icon: <ReplyIcon size={20} data-flx="channel.message-action-menu.groups.reply-icon" />,
 					label: i18n._(REPLY_DESCRIPTOR),
-					onClick: handlers.handleQuote,
+					onClick: handlers.handleReply,
 					shortcut: (
 						<KeybindHint action="message_reply" data-flx="channel.message-action-menu.groups.keybind-hint--3" />
 					),
+				});
+				// fluxmpp: a quote you can cut down and type under, next to the real reply
+				interactionActions.push({
+					id: messageActionMenuItemIds.quote,
+					icon: <QuoteIcon size={20} data-flx="channel.message-action-menu.groups.quote-icon" />,
+					label: i18n._(QUOTE_DESCRIPTOR),
+					onClick: handlers.handleQuote,
 				});
 			}
 			// if (message.isUserMessage() && supportsInteractiveActions && permissions?.canForwardMessage) {

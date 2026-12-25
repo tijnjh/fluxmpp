@@ -3,6 +3,7 @@
 import {ChannelIcon} from '@app/features/channel/components/ChannelIcon';
 import {remFromPx} from '@app/features/theme/layout/RemFromPx';
 import {
+	ArrowBendUpLeftIcon,
 	ArrowBendUpRightIcon,
 	ArrowLeftIcon,
 	ArrowRightIcon,
@@ -98,11 +99,18 @@ interface IconProps {
 	className?: string;
 }
 
+export const ReplyIcon: React.FC<IconProps> = observer(({size = 16}) => (
+	<ArrowBendUpLeftIcon
+		size={remFromPx(size)}
+		weight="fill"
+		data-flx="ui.action-menu.context-menu-icons.reply-icon.arrow-bend-up-left-icon"
+	/>
+));
 export const QuoteIcon: React.FC<IconProps> = observer(({size = 16}) => (
 	<QuotesIcon
 		size={remFromPx(size)}
 		weight="fill"
-		data-flx="ui.action-menu.context-menu-icons.reply-icon.arrow-bend-up-left-icon"
+		data-flx="ui.action-menu.context-menu-icons.quote-icon.quotes-icon"
 	/>
 ));
 export const CreateThreadIcon: React.FC<IconProps> = observer(({size = 16}) => (

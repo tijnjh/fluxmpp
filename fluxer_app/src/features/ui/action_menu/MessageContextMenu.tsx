@@ -500,6 +500,7 @@ export const MessageContextMenu: React.FC<MessageContextMenuProps> = observer(
 		const editItem = itemById.get(ids.edit);
 		const endPollItem = itemById.get(ids.endPoll);
 		const replyItem = itemById.get(ids.reply);
+		const quoteItem = itemById.get(ids.quote);
 		const forwardItem = itemById.get(ids.forward);
 		const createThreadItem = itemById.get(ids.createThread);
 		const crosspostItem = itemById.get(ids.crosspost);
@@ -591,6 +592,7 @@ export const MessageContextMenu: React.FC<MessageContextMenuProps> = observer(
 					{editItem && renderDataMenuItem(editItem, 'edit')}
 					{endPollItem && renderDataMenuItem(endPollItem, 'end-poll')}
 					{replyItem && renderDataMenuItem(replyItem, 'reply')}
+					{quoteItem && renderDataMenuItem(quoteItem, 'quote')}
 					{forwardItem && renderDataMenuItem(forwardItem, 'forward')}
 					{createThreadItem && renderDataMenuItem(createThreadItem, 'create-thread')}
 					{crosspostItem && renderDataMenuItem(crosspostItem, 'crosspost')}

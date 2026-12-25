@@ -193,6 +193,7 @@ export const ThreadCreatePane = observer(({parent, messageId}: ThreadCreatePaneP
 				disabled={disabled}
 				typingEnabled={false}
 				onSubmit={handleSubmit}
+				enableReply={false}
 				enableEditLast={false}
 				enableSlashCommands={false}
 				draftChannelId={draftKey}

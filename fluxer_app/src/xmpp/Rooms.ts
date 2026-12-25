@@ -63,6 +63,8 @@ export interface RoomHost {
 	isContact(jid: string): boolean;
 	/** the hash of the picture of a jid, room or `room/nick` */
 	avatarOf(key: string): string | null;
+	/** the newest message seen in a room, which fluxer marks it unread by */
+	lastMessageOf: (jid: string) => string | null;
 	/** the picture hash a presence carried (undefined when it said none), or a picture to fetch */
 	photo(key: string, hash: string | null | undefined): void;
 }
@@ -673,7 +675,7 @@ export class Rooms {
 			position: 0,
 			parent_id: null,
 			permission_overwrites: [],
-			last_message_id: null,
+			last_message_id: this.host.lastMessageOf(room.jid),
 			nsfw: false,
 			rate_limit_per_user: 0,
 		};

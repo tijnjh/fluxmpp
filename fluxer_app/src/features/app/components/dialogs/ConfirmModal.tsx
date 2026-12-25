@@ -91,6 +91,7 @@ export const ConfirmModal = observer(
 		const previewBehaviorOverrides = useMemo(
 			() => ({
 				isEditing: false,
+				isHighlight: false,
 				disableContextMenu: true,
 				disableDoubleClick: true,
 				disableContextMenuTracking: true,

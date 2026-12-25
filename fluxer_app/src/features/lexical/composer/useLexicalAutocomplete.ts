@@ -64,6 +64,7 @@ import type {GuildMember} from '@app/features/member/models/GuildMember';
 import GuildMembers from '@app/features/member/state/GuildMembers';
 import {nameInRoom} from '@app/features/member/utils/NameInRoom';
 import * as HighlightCommands from '@app/features/messaging/commands/HighlightCommands';
+import * as MessageCommands from '@app/features/messaging/commands/MessageCommands';
 import * as ReactionCommands from '@app/features/messaging/commands/ReactionCommands';
 import Messages from '@app/features/messaging/state/MessagingMessages';
 import {
@@ -730,6 +731,7 @@ export function useLexicalAutocomplete({
 				const targetId = channel == null ? null : getReactionShorthandTargetId(channel.id);
 				if (channel != null && targetId !== null) {
 					ReactionCommands.addReaction(i18n, channel.id, targetId, toReactionEmoji(option.emoji));
+					MessageCommands.stopReply(channel.id);
 					handle.clear();
 					return;
 				}

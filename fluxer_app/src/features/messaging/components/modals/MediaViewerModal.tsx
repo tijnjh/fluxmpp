@@ -7,7 +7,7 @@ import {useMessageActionMenuData} from '@app/features/channel/components/Message
 import {
 	getMessagePermissions,
 	requestMessageForward,
-	requestMessageQuote,
+	requestMessageReply,
 } from '@app/features/channel/components/MessageActionUtils';
 import type {Channel} from '@app/features/channel/models/Channel';
 import {isMediaDownloadHidden} from '@app/features/forum/utils/MediaDownloadPolicy';
@@ -520,10 +520,10 @@ const MediaViewerModalComponent: FC = observer(() => {
 			permissions?.canForwardMessage &&
 			(forwardMediaSelection?.attachmentIds?.length || forwardMediaSelection?.embedIndices?.length),
 	);
-	const handleQuote = useCallback(() => {
+	const handleReply = useCallback(() => {
 		if (!message) return;
 		MediaViewerCommands.closeMediaViewer();
-		requestMessageQuote(message, {sourceChannel});
+		requestMessageReply(message, {sourceChannel});
 	}, [message, sourceChannel]);
 	const handleViewPost = useCallback(() => {
 		if (!sourcePost) return;
@@ -762,7 +762,7 @@ const MediaViewerModalComponent: FC = observer(() => {
 						: handleCopyMedia
 				}
 				onDeleteAttachment={deletableAttachmentId ? handleDeleteAttachment : undefined}
-				onReply={!sourcePost && permissions?.canSendMessages ? handleQuote : undefined}
+				onReply={!sourcePost && permissions?.canSendMessages ? handleReply : undefined}
 				onForward={canForwardCurrentMedia ? handleForward : undefined}
 				onViewPost={sourcePost ? handleViewPost : undefined}
 				enablePanZoom={currentItem.type === 'image' || currentItem.type === 'gif' || currentItem.type === 'gifv'}

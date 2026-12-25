@@ -54,7 +54,7 @@ import {
 	ForwardIcon,
 	MoreIcon,
 	PinIcon,
-	QuoteIcon,
+	ReplyIcon,
 	RetryIcon,
 } from '@app/features/ui/action_menu/ContextMenuIcons';
 import {MessageContextMenu} from '@app/features/ui/action_menu/MessageContextMenu';
@@ -632,13 +632,13 @@ const MessageActionBarCore: React.FC<MessageActionBarCoreProps> = observer(
 										{canReply && (
 											<MessageActionBarButton
 												icon={
-													<QuoteIcon
+													<ReplyIcon
 														size={20}
 														data-flx="channel.message-action-bar.message-action-bar-core.reply-icon--2"
 													/>
 												}
 												label={i18n._(REPLY_DESCRIPTOR)}
-												onClick={handlers.handleQuote}
+												onClick={handlers.handleReply}
 												data-flx="channel.message-action-bar.message-action-bar-core.message-action-bar-button.reply--2"
 											/>
 										)}
@@ -699,10 +699,10 @@ const MessageActionBarCore: React.FC<MessageActionBarCoreProps> = observer(
 								{!showFullActions && canReply && !showsEditInTail && (
 									<MessageActionBarButton
 										icon={
-											<QuoteIcon size={20} data-flx="channel.message-action-bar.message-action-bar-core.reply-icon" />
+											<ReplyIcon size={20} data-flx="channel.message-action-bar.message-action-bar-core.reply-icon" />
 										}
 										label={i18n._(REPLY_DESCRIPTOR)}
-										onClick={handlers.handleQuote}
+										onClick={handlers.handleReply}
 										data-flx="channel.message-action-bar.message-action-bar-core.message-action-bar-button.reply"
 									/>
 								)}

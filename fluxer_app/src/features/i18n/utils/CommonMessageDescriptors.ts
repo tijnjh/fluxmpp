@@ -669,8 +669,8 @@ export const REVERSE_IMAGE_SEARCH_DESCRIPTOR = msg({
 	comment: 'Generic action label that runs a reverse-image search on the selected media.',
 });
 export const REPLY_DESCRIPTOR = msg({
-	message: 'Quote',
-	comment: 'Generic action label that inserts a message as an editable quote.',
+	message: 'Reply',
+	comment: 'Generic action label that opens the reply composer for a message.',
 });
 export const REMOVED_FROM_FAVORITES_TOAST_DESCRIPTOR = msg({
 	message: 'Removed from Favorite channels',
