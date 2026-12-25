@@ -19,6 +19,8 @@ pnpm install --filter "fluxer_app..." --frozen-lockfile
 bash fluxer_app/fluxmpp/setup.sh
 
 cd fluxer_app
+# a failing test stops the build, so it is not deployed
+node --test 'src/**/*.test.mjs'
 export NODE_ENV=production
 export BUILD_VERSION="${WORKERS_CI_COMMIT_SHA:-$(git rev-parse HEAD)}"
 ./node_modules/.bin/rspack build --mode production
