@@ -40,6 +40,7 @@ import {DISPLAYED, displayedIdOf, ReadPositions} from './ReadPositions';
 import {MARKERS, ReadReceipts} from './ReadReceipts';
 import {FALLBACK, REPLY, ReplyTargets, replyOf, withoutFallback} from './Replies';
 import {type Author, CORRECTION, OCCUPANT_ID, RETRACTION, type Revision, Revisions, retractionOf} from './Revisions';
+import {TrustRequests} from './TrustRequests';
 
 const NS = {
 	carbons: 'urn:xmpp:carbons:2',
@@ -193,6 +194,7 @@ export class XmppSession {
 	private history: HistoryBackup | null = null;
 	private readonly revisions: Revisions;
 	private readonly positions: ReadPositions;
+	private readonly trust: TrustRequests;
 	private readonly replies = new ReplyTargets();
 	/** by message: how the replies here were sent, which an edit of one has to say again */
 	private readonly replyHeads = new Map<string, ReplyHead>();
@@ -231,6 +233,10 @@ export class XmppSession {
 			online: () => this.checkConnection(),
 			send: (stanza) => this.client.send(stanza),
 			enqueue: (work) => this.enqueue(work),
+		});
+		this.trust = new TrustRequests(this.kv, {
+			fingerprint: () => this.omemo?.fingerprint ?? null,
+			introduce: (jid) => this.keys.reset(jid),
 		});
 	}
 
@@ -1045,6 +1051,7 @@ export class XmppSession {
 			// before the stanza-id of the room came first, an archived room message was kept by its own id
 			const legacyKey = roomStanzaId && stanza.attrs.id ? `${chat}/${stanza.attrs.id}` : undefined;
 			body = sender ? await this.plaintextOf(key, sender, encrypted, time, legacyKey) : roomSenderUnknownNotice();
+			if (live && sender && body !== null) await this.checkTrust(origin, sender, encrypted, time);
 			// a key transport message, which only sets up the session
 			if (body === null) return null;
 		}
@@ -1155,6 +1162,40 @@ export class XmppSession {
 			}
 			return decryptFailedNotice(error, from === this.me);
 		}
+	}
+
+	/** a new message without a key for this browser: gets the app of the sender to encrypt for us too */
+	private async checkTrust(
+		{chat, room, nick}: {chat: string; room: Room | undefined; nick: string},
+		sender: string,
+		encrypted: Element,
+		time: number,
+	) {
+		if (sender === this.me || !this.omemo) return;
+		if (this.omemo.isForUs(encrypted)) {
+			this.trust.readable(sender);
+			return;
+		}
+		// a stranger learns nothing about us, and a room without encryption has nobody to ask
+		if (room ? !room.secret : !this.roster.has(chat)) return;
+		await this.trust.missed(chat, sender, nick, time).catch((error: unknown) => {
+			console.warn('[XmppSession] could not see to the trust of', sender, error);
+		});
+	}
+
+	/** asks the people in a chat whose messages we cant read to trust our key */
+	private async askForTrust(channel: string, blocked: (id: string) => boolean) {
+		const {jid} = this.chatOf(channel);
+		await this.trust.ask(
+			jid,
+			(person) => blocked(userIdOf(person)),
+			async (text) => {
+				const {room} = await this.openChat(channel);
+				const recipients = await this.recipientsOf(jid, room);
+				if (!recipients) throw new Error('this chat is not encrypted');
+				await this.send(jid, room, text, {recipients});
+			},
+		);
 	}
 
 	private async cachedPlaintext(keys: Array<string>) {
@@ -1476,6 +1517,10 @@ export class XmppSession {
 		const news = this.positions.read(jid, message, manual);
 		void this.positions.save();
 		if (manual) return;
+		// only now, as writing in a chat marks it as read. it also keeps our other browsers from asking too
+		void this.askForTrust(channel, blocked).catch((error: unknown) => {
+			console.warn('[XmppSession] could not ask to trust our key', error);
+		});
 		if (news) {
 			void this.publishDisplayed(jid, news).catch((error: unknown) => {
 				console.warn('[XmppSession] could not share how far a chat was read', error);

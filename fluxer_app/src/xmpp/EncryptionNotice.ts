@@ -42,7 +42,7 @@ export function decryptFailedNotice(error: unknown, fromSelf: boolean) {
 			why: `${sender} did not know about this browser when it sent the message. this is normal for messages that were sent before you signed in here`,
 			todo: fromSelf
 				? 'read it in your other app. if new messages also show this, open the OMEMO settings of your other app and trust this browser'
-				: 'read it on a device that you used at that time. if new messages also show this, ask the sender to trust this browser in the OMEMO settings of their app',
+				: 'read it on a device that you used at that time. if new messages also show this, their app must trust the key of this browser. fluxmpp asks for that in the chats with your contacts and in private rooms',
 		});
 	}
 	if (message.includes('Message key not found')) {
