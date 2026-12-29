@@ -53,9 +53,9 @@ ask a Fluxer server is answered inside the page.
   encrypted
 - `src/xmpp/TrustRequests.ts` is for people whose app does not encrypt for this browser. their app first
   gets our key in an OMEMO message without text, in case it does not know this browser yet. if their next
-  messages still leave us out, one encrypted message in the chat asks them to trust our fingerprint. it
-  goes out when you read the chat, as writing marks it as read, and at most once a week for each person.
-  strangers are not asked
+  messages still leave us out, one message in the chat asks them to trust our fingerprint. it is not
+  encrypted, as they may not be able to read us either. it goes out when you read the chat, as writing
+  marks it as read, and at most once a week for each person. strangers are not asked
 - `src/xmpp/IdentityBackup.ts` keeps the OMEMO identity key in a private PEP node, encrypted with a
   key from the XMPP password, so each new browser gets its own device id but the same fingerprint.
   Browsers that did not start for 30 days leave the device list. `src/xmpp/EncryptionNotice.ts`

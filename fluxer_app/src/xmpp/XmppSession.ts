@@ -1183,7 +1183,10 @@ export class XmppSession {
 		});
 	}
 
-	/** asks the people in a chat whose messages we cant read to trust our key */
+	/**
+	 * asks the people in a chat whose messages we cant read to trust our key. this goes out unencrypted,
+	 * as they may not be able to read us either, and it says nothing secret: a fingerprint is public
+	 */
 	private async askForTrust(channel: string, blocked: (id: string) => boolean) {
 		const {jid} = this.chatOf(channel);
 		await this.trust.ask(
@@ -1191,9 +1194,7 @@ export class XmppSession {
 			(person) => blocked(userIdOf(person)),
 			async (text) => {
 				const {room} = await this.openChat(channel);
-				const recipients = await this.recipientsOf(jid, room);
-				if (!recipients) throw new Error('this chat is not encrypted');
-				await this.send(jid, room, text, {recipients});
+				await this.send(jid, room, text, {recipients: null});
 			},
 		);
 	}
