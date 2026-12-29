@@ -168,6 +168,11 @@ export class Omemo {
     return this.keys?.device;
   }
 
+  /** the fingerprint of our own key, once there is one */
+  get fingerprint() {
+    return this.keys ? fingerprint(this.keys.identity.pubKey) : null;
+  }
+
   /**
    * makes our keys on the first run, and makes sure our device and bundle are published. a new
    * browser takes the identity key from the backup on the server, so its fingerprint is one that
@@ -609,6 +614,16 @@ export class Omemo {
     }
   }
 
+  /** the key in an <encrypted> element that is for this browser, if the sender put one in */
+  private ourKey(encrypted: Element) {
+    const keys = encrypted.getChild("header")?.getChildren("key") ?? [];
+    return keys.find((key) => Number(key.attrs.rid) === this.keys?.device);
+  }
+
+  isForUs(encrypted: Element) {
+    return this.ourKey(encrypted) !== undefined;
+  }
+
   /** the text in an <encrypted> element, or null when it holds no text for us */
   async decrypt(from: string, encrypted: Element) {
     const keys = this.keys;
@@ -617,7 +632,7 @@ export class Omemo {
     }
     const header = encrypted.getChild("header");
     const sid = Number(header?.attrs.sid);
-    const ours = header?.getChildren("key").find((key) => Number(key.attrs.rid) === keys.device);
+    const ours = this.ourKey(encrypted);
     if (!header || !ours) {
       throw new Error("this message was not encrypted for this device");
     }
